@@ -13,7 +13,7 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Action | Control |
 | --- | --- |
 | Choose a verb | Click it, or press `G` `P` `U` `O` `L` `S` `C` `T` `W` |
-| Look at something | Right-click it |
+| Talk to a person, or look at a thing | Right-click it |
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
 | Toggle voice-over | "Voice" button |

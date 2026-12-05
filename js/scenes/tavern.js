@@ -47,6 +47,7 @@ function drawTavern(now){
   poly('#2e7c32',171,47-bob,178,47-bob,180,52-bob,178,57,172,57);R(173,42-bob,7,6,'#489a3c');R(174,42-bob,4,1,'#a4d458');
   poly('#ffcc40',180,43-bob,184,45-bob,182,49-bob,180,46-bob);R(177,44-bob,2,2,'#ffffff');R(178,44-bob,1,1,'#000000');
   poly('#ae2818',171,49-bob,176,50-bob,174,58,171,55);R(171,55,2,4,'#4650d0');
+  layer(121,()=>{
   // Hardtack and his table
   R(40,96,3,14,'#36190e');R(46,92,18,3,'#36190e');
   drawPerson(72,119,HARD,0,1);
@@ -55,6 +56,9 @@ function drawTavern(now){
   ctx.fillStyle='#4a2412';ctx.beginPath();ctx.ellipse(65,106,36,7,0,0,Math.PI*2);ctx.fill();
   ctx.fillStyle='#945224';ctx.beginPath();ctx.ellipse(65,104,35,5.5,0,0,Math.PI*2);ctx.fill();
   R(40,101,28,1,'#c8823c');R(90,96,7,8,'#85653c');R(90,96,2,8,'#dcc288');R(90,95,7,2,'#efdcae');R(97,98,2,4,'#85653c');R(46,100,8,3,'#efdcae');R(56,99,2,5,'#2e7c32');R(56,97,2,2,'#dc9e50');
+  });
+  layer(150,()=>{
   // foreground: a barrel in shadow
   poly('#140806',0,150,0,128,6,124,16,126,21,150);R(0,133,19,2,'#2a1e12');
+  });
 }

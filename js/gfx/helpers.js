@@ -1,5 +1,12 @@
 "use strict";
 
+/* ---------- depth ---------- */
+// Things that can stand in front of the hero are queued with the y where they touch the ground,
+// then painted back to front together with him.
+const LAYERS=[];
+function layer(base,paint){LAYERS.push([base,paint]);}
+function paintLayers(){LAYERS.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());LAYERS.length=0;}
+
 /* ---------- drawing helpers ---------- */
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
 function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}

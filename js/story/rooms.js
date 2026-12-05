@@ -57,7 +57,7 @@ dock:{floor:[104,126],draw:drawDock,hot:[
 ]},
 tavern:{floor:[114,145],draw:drawTavern,onEnter:async()=>{if(!F().seenTav){F().seenTav=true;await say('hard',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},hot:[
   {name:'door',r:[116,44,34,64],at:[133,116],exit:'dock',look:"The door back out to the dock."},
-  {name:'dartboard',r:[30,35,22,22],at:[44,118],look:"A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.",pick:"Hardtack's sitting right there. Better not."},
+  {name:'dartboard',r:[30,35,22,22],at:[44,128],look:"A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.",pick:"Hardtack's sitting right there. Better not."},
   {name:'shelf of bottles',r:[212,26,104,38],at:[240,116],look:"Grog, grog, extra-strong grog, and something labelled 'DO NOT'.",pick:()=>say('molly',"Hands off the merchandise, sweetheart.")},
   {name:'bar counter',r:[203,86,117,26],at:[240,116],look:"A sticky bar counter. My shoes are making little kissing noises.",push:"It's nailed down. Probably for good reason."},
   {name:'Molly',r:[255,64,22,26],at:[242,116],person:true,face:1,look:"Molly, the bartender. She looks like she could arm-wrestle a kraken and win.",talk:talkMolly,pick:"Absolutely not.",
@@ -67,11 +67,11 @@ tavern:{floor:[114,145],draw:drawTavern,onEnter:async()=>{if(!F().seenTav){F().s
     talk:async()=>{if(!F().fed){await say('P',"Hello, pretty bird.");await say('parrot',"SQUAWK! CRACKER! CRACKER! SQUAWK!");}else{await say('parrot',"SQUAWK! 'Men tremble at my name!' 'They're trying not to laugh!' HAHAHA!");}},
     pick:"It's Molly's parrot. And it bites.",
     give:{biscuit:async()=>{del('biscuit');F().fed=true;await say('parrot',"SQUAWK! CRUNCH CRUNCH CRUNCH!");await say('parrot',"SQUAWK! 'Grown men tremble at the very sound of my name!'");await say('parrot',"SQUAWK! 'That's because they're trying so hard not to laugh!' HAHAHAHA!");F().know_c2=true;await say('molly',"Ha! She's been squawking that one since old Barnaby said it to Hardtack. He went purple as a plum.");await say('hard',"Shut that bird up, Molly!");}}},
-  {name:'Captain Hardtack',r:[58,74,28,32],at:[96,118],person:true,face:-1,
+  {name:'Captain Hardtack',r:[58,74,28,32],at:[112,122],person:true,face:-1,
     look:()=>say('P',F().won?"Captain Hardtack, sulking into his grog.":"Captain Hardtack. Big hat, big beard, even bigger ego."),
     talk:talkHardtack,pick:"He weighs more than my whole boat.",
     give:{coin:()=>say('hard',"I don't take bribes, cook. I take VICTORIES! HAR!")}},
-  {name:'table',r:[30,99,70,22],at:[96,118],look:"A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST' in his handwriting."},
+  {name:'table',r:[30,99,70,22],at:[112,122],look:"A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST' in his handwriting."},
 ]},
 shop:{floor:[114,145],draw:drawShop,hot:[
   {name:'door',r:[12,44,32,66],at:[30,118],exit:'dock',look:"The door back out to the dock."},
@@ -85,7 +85,7 @@ shop:{floor:[114,145],draw:drawShop,hot:[
   {name:'glass case',r:[238,70,46,18],at:[255,118],look:"A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.",
     pick:"It's locked. And Quibble is watching me like a hawk.",open:"Locked. Of course it's locked."},
 ]},
-jungle:{floor:[100,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().seenJun=true;await say('barn',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},hot:[
+jungle:{floor:[107,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().seenJun=true;await say('barn',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},hot:[
   {name:'hut',r:[200,22,104,82],at:[250,108],look:"A ramshackle hut made of driftwood and stubbornness.",open:()=>say('barn',"Oi! Private property!"),push:"It wobbles alarmingly. I'd better stop."},
   {name:'sign',r:[136,64,44,42],at:[150,112],look:"The sign reads: KEEP OUT!! The second exclamation mark feels personal."},
   {name:'old hermit',r:[168,72,24,48],at:[158,122],person:true,face:1,

@@ -46,5 +46,5 @@ function invClick(id){
   const v=verb==='walk'?'look':verb;resetVerb();
   run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);return say('P',rnd(INVDEF[v]||DEF[v]));});
 }
-// "Use X" on an item alone happens if you pick Use, then the item, then click the same item again? Simpler: double-click.
+// Double-clicking an item uses it on its own.
 function invDbl(id){if(busy||speech||ended)return;const d=INV[id];resetVerb();run(()=>d.use1?(typeof d.use1==='string'?say('P',d.use1):d.use1()):(d.open?(typeof d.open==='string'?say('P',d.open):d.open()):say('P',rnd(NO_USE1))));}

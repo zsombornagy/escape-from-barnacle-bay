@@ -4,7 +4,14 @@
 const VERBS=[['give','Give'],['pick','Pick up'],['use','Use'],['open','Open'],['look','Look at'],['push','Push'],['close','Close'],['talk','Talk to'],['walk','Walk to']];
 const VL=Object.fromEntries(VERBS);
 function renderVerbs(){const v=$('verbs');v.innerHTML='';for(const [id,l] of VERBS){const b=document.createElement('button');b.className='verb'+(verb===id&&id!=='walk'?' sel':'');b.textContent=l;b.onclick=()=>{if(busy||ended)return;verb=id;item1=null;renderVerbs();renderInv();updSentence();};v.appendChild(b);}}
-function renderInv(){const v=$('inv');v.innerHTML='';for(const id of S.inv){const b=document.createElement('button');b.className='item'+(item1===id?' sel':'');b.append(icon(id),ITEMS[id]);b.onclick=()=>invClick(id);b.ondblclick=()=>invDbl(id);b.onmouseenter=()=>{hover=ITEMS[id];updSentence();};b.onmouseleave=()=>{hover='';updSentence();};v.appendChild(b);}}
+function renderInv(){const v=$('inv');v.innerHTML='';for(const id of S.inv){const b=document.createElement('button');b.className='item'+(item1===id?' sel':'');b.append(icon(id),ITEMS[id]);b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>invDbl(id);b.onmouseenter=()=>{hover=ITEMS[id];updSentence();};b.onmouseleave=()=>{hover='';updSentence();};v.appendChild(b);}}
+// With no verb chosen a click means "look", so wait a moment in case it's the start of a double-click ("use").
+let lookTimer=0;
+function itemClicked(e,id){
+  clearTimeout(lookTimer);
+  if(verb!=='walk')invClick(id);
+  else if(e.detail<2)lookTimer=setTimeout(()=>invClick(id),280);
+}
 function resetVerb(){verb='walk';item1=null;renderVerbs();renderInv();updSentence();}
 function updSentence(){
   if(busy||ended){$('sentence').textContent='';return;}

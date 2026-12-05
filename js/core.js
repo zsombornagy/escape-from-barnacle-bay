@@ -9,7 +9,7 @@ const P={x:140,y:128,tx:140,ty:128,face:1,frame:0,walking:false,arrive:null,hidd
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const F=()=>S.f;
 const has=id=>S.inv.includes(id);
-function add(id){if(!has(id))S.inv.push(id);renderInv();}
+function add(id){if(!has(id)){S.inv.push(id);Sound.sfx('pickup');}renderInv();}
 function del(id){S.inv=S.inv.filter(i=>i!==id);if(item1===id)item1=null;renderInv();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}

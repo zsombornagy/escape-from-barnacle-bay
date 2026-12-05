@@ -8,6 +8,7 @@ function walkTo(x,y,cb){
   P.tx=x;P.ty=y;P.arrive=cb||null;P.walking=true;
 }
 async function go(room){
+  if(ROOMS[room]!==ROOMS[S.room])Sound.sfx('door');
   const from=S.room;S.room=room;const e=ENTRY[room][from]||ENTRY[room].def;
   P.x=P.tx=e[0];P.y=P.ty=e[1];P.walking=false;P.arrive=null;fade=1;hover='';save();
   if(ROOMS[room].onEnter){await wait(250);await ROOMS[room].onEnter();}

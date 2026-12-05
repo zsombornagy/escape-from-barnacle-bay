@@ -12,7 +12,7 @@
   <div id="sentence"></div>
   <div id="ui"><div id="verbs"></div><div id="inv"></div></div>
   <div id="dialog"></div>
-  <div id="bar"><span>Right-click = Look at · Click during speech to skip · Progress saves automatically</span><span id="controls"><button id="restart">Restart</button></span></div>
+  <div id="bar"><span>Right-click = Look at · Click during speech to skip · Progress saves automatically</span><span id="controls"><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
 </div>
 
 <div class="overlay" id="title">
@@ -38,6 +38,8 @@
 </div>
 
 <script src="js/core.js"></script>
+<script src="js/audio/songs.js"></script>
+<script src="js/audio/sound.js"></script>
 <script src="js/gfx/helpers.js"></script>
 <script src="js/gfx/effects.js"></script>
 <script src="js/gfx/characters.js"></script>
@@ -55,6 +57,7 @@
 <script src="js/engine/actions.js"></script>
 <script src="js/engine/ui.js"></script>
 <script src="js/engine/save.js"></script>
+<script src="js/audio/controls.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

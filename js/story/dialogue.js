@@ -62,7 +62,9 @@ const BOASTS=[
 ];
 const COMEBACK={c1:"I heard about that. It was a garden hose, and the hose won.",c2:"That's because they're trying so hard not to laugh.",c3:"Pity it spends all its time running away."};
 const LAME=["Oh yeah? Well... so's your face!","I'm rubber, you're glue!","...Nice hat, though.","I know you are, but what am I?","My mum says I'm very brave."];
-async function battle(){
+let dueling=false; // true during a Boast Battle, so the music can change
+async function battle(){dueling=true;try{await duel();}finally{dueling=false;}}
+async function duel(){
   await say('hard',"HAR! A challenger! Prepare to be out-bragged, cook!");
   for(const b of BOASTS){
     await say('hard',b.b);
@@ -79,7 +81,7 @@ async function battle(){
     }
     await say('hard',b.r);
   }
-  F().won=true;
+  F().won=true;dueling=false;Sound.sfx('fanfare');
   await say('hard',"Impossible... beaten... by a COOK?!");
   await say('molly',"Ha! About time someone took you down a peg, Horatio.");
   await say('hard',"Bah! A deal's a deal. Take the compass. May it point you far, FAR away from me.");

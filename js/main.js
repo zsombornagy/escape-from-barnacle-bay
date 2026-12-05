@@ -4,6 +4,7 @@
 let last=performance.now();
 function loop(now){
   const dt=Math.min(50,now-last);last=now;
+  Sound.music(currentTrack());
   if(S){
     if(P.walking){const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy),sp=0.075*dt;
       if(d<=sp){P.x=P.tx;P.y=P.ty;P.walking=false;const a=P.arrive;P.arrive=null;if(a)a();}

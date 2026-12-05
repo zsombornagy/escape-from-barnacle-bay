@@ -53,3 +53,4 @@ canvas#c.hot{cursor:pointer;}
 .panel button{font-weight:bold;font-size:18px;margin:8px;padding:9px 22px;background:linear-gradient(#5c3a20,#2a1a0e);color:var(--gold-light);
   border:2px solid var(--gold);border-radius:5px;}
 .panel button:hover{background:linear-gradient(#8a5a30,#4a2c1a);color:#fff;}
+#mute,#volume{position:relative;z-index:6;} /* usable on the title and end screens too */

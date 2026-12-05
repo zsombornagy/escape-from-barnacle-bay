@@ -16,7 +16,9 @@ function loop(now){
     ATMOSPHERE[S.room](now);
     drawSpeech();
     if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H);}
-  }else{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,960,450);}
+  }else{ // title screen: a live view of the beach behind the panel
+    S={f:{}};ctx.setTransform(K,0,0,K,0,0);ROOMS.beach.draw(now);ATMOSPHERE.beach(now);S=null;
+  }
   requestAnimationFrame(loop);
 }
 showTitle();

@@ -44,3 +44,7 @@ tools/              voice-over generator (spoils nothing when run)
 ## Made with AI
 
 This is a personal project built with AI assistance. The first version was an AI-generated single HTML file; it was then split into modules, given a visual pass and given music and an AI-generated voice-over with Claude Code. The commit history shows each step.
+
+## License
+
+[MIT](LICENSE) © 2026 Zsombor Nagy

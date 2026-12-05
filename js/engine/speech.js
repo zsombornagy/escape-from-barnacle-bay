@@ -2,8 +2,8 @@
 
 /* ---------- speech & choices ---------- */
 const SPK={P:()=>[P.x,P.y-48,'#ffffff'],pru:()=>[259,52,'#ffe066'],molly:()=>[265,62,'#ff9ecf'],hard:()=>[70,72,'#ff7a6a'],parrot:()=>[176,36,'#7dff7d'],quib:()=>[225,62,'#c9a0ff'],barn:()=>[180,70,'#8fd3ff']};
-function say(who,t){return new Promise(res=>{if(!t){res();return;}speech={who,t,res,until:performance.now()+Math.max(1500,t.length*58)};});}
-function skipSpeech(){if(speech){const r=speech.res;speech=null;r();}}
+function say(who,t){return new Promise(res=>{if(!t){res();return;}const spoken=Voice.play(who,t);speech={who,t,res,until:performance.now()+(spoken?spoken+350:Math.max(1500,t.length*58))};});}
+function skipSpeech(){if(speech){Voice.stop();const r=speech.res;speech=null;r();}}
 function wrap(t,n){const w=t.split(' '),out=[];let l='';for(const x of w){if((l+' '+x).trim().length>n){out.push(l);l=x;}else l=(l+' '+x).trim();}if(l)out.push(l);return out;}
 function drawSpeech(){
   if(!speech)return;const [x,y,c]=SPK[speech.who]();

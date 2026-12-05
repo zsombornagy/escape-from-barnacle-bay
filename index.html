@@ -12,7 +12,7 @@
   <div id="sentence"></div>
   <div id="ui"><div id="verbs"></div><div id="inv"></div></div>
   <div id="dialog"></div>
-  <div id="bar"><span>Right-click = Look at · Click during speech to skip · Progress saves automatically</span><span id="controls"><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
+  <div id="bar"><span>Right-click = Look at · Click during speech to skip · Progress saves automatically</span><span id="controls"><button id="voice">Voice: on</button><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
 </div>
 
 <div class="overlay" id="title">
@@ -23,6 +23,7 @@
     <p>Now he's stranded on Barnacle Bay with nothing but an apron and his wits. Mostly the apron.</p>
     <p class="how">Click a verb, then click something on screen.<br>For <b>Use</b> or <b>Give</b>: click the verb, then an item in your inventory, then the target.<br>Talk to everyone. Look at everything.</p>
     <div id="titleBtns"></div>
+    <button id="narrate">&#9654; Read me the story</button>
   </div>
 </div>
 
@@ -40,6 +41,8 @@
 <script src="js/core.js"></script>
 <script src="js/audio/songs.js"></script>
 <script src="js/audio/sound.js"></script>
+<script src="js/audio/voice-manifest.js"></script>
+<script src="js/audio/voice.js"></script>
 <script src="js/gfx/helpers.js"></script>
 <script src="js/gfx/effects.js"></script>
 <script src="js/gfx/characters.js"></script>

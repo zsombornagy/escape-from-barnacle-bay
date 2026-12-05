@@ -6,7 +6,7 @@ let ctx=cv.getContext('2d'); // swapped briefly while characters are drawn off-s
 const W=320,H=150,K=3,SAVE='barnacle_bay_save_v1';
 let S=null,verb='walk',item1=null,busy=false,hover='',speech=null,fade=0,ended=false;
 const P={x:140,y:128,tx:140,ty:128,face:1,frame:0,walking:false,arrive:null,hidden:false};
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
 const F=()=>S.f;
 const has=id=>S.inv.includes(id);
 function add(id){if(!has(id)){S.inv.push(id);Sound.sfx('pickup');}renderInv();}

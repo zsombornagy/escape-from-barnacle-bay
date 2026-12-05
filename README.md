@@ -14,15 +14,17 @@ Open `index.html` in a modern browser. There is nothing to install or build.
 | Look at something | Right-click it |
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
+| Toggle voice-over | "Voice" button |
 
 Progress is saved automatically in the browser.
 
 ## Under the hood
 
-Plain HTML, CSS and JavaScript with no dependencies and no asset files:
+Plain HTML, CSS and JavaScript with no runtime dependencies:
 
 - All art is drawn in code on a `<canvas>`.
 - Music, ambience and sound effects are synthesised live with the Web Audio API.
+- The voice-over is pre-generated with the open [Chatterbox](https://github.com/resemble-ai/chatterbox) speech model (MIT), imitating synthetic reference voices made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). No real person's voice is used. The clips carry Chatterbox's inaudible watermark.
 - Classic scripts rather than ES modules, so the game also works straight from disk.
 
 ```
@@ -35,8 +37,10 @@ js/story/           items, puzzles, dialogue, hotspots (spoilers!)
 js/engine/          speech, actions, interface, saving
 js/audio/           songs, synthesiser, sound controls
 js/main.js          game loop
+assets/voice/       generated speech clips
+tools/              voice-over generator (spoils nothing when run)
 ```
 
 ## Made with AI
 
-This is a personal project built with AI assistance. The first version was an AI-generated single HTML file; it was then split into modules, given a visual pass and given music with Claude Code. The commit history shows each step.
+This is a personal project built with AI assistance. The first version was an AI-generated single HTML file; it was then split into modules, given a visual pass and given music and an AI-generated voice-over with Claude Code. The commit history shows each step.

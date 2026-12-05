@@ -10,7 +10,13 @@ function renderSound(){
   const p=Sound.prefs,b=$('mute');
   b.textContent=p.muted?'Sound: off':'Sound: on';b.setAttribute('aria-pressed',String(!p.muted));
   $('volume').value=p.volume*100;
+  const v=$('voice');v.textContent=Voice.on?'Voice: on':'Voice: off';v.setAttribute('aria-pressed',String(Voice.on));
+  Voice.refresh();
 }
+$('voice').onclick=()=>{Voice.toggle();renderSound();};
+// the title card, read aloud on request (browsers won't play sound before a click)
+const narrationText=()=>[...document.querySelectorAll('#title .panel p:not(.how)')].map(p=>p.textContent.trim()).join(' ');
+$('narrate').onclick=()=>Voice.play('narrator',narrationText());
 $('mute').onclick=()=>{Sound.toggle();renderSound();};
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();}});

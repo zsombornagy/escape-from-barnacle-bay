@@ -7,7 +7,7 @@ const Sound=(()=>{
   try{Object.assign(prefs,JSON.parse(localStorage.getItem(PREFS)));}catch(e){}
   const SEMITONE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
   const AMBIENCE={title:{surf:0.10},beach:{surf:0.12},dock:{surf:0.07},jungle:{crickets:true},ending:{surf:0.10}};
-  let ac=null,master,noiseBuf,track=null,wanted=null;
+  let ac=null,master,musicBus,noiseBuf,track=null,wanted=null;
 
   function freq(n){
     const m=/^([a-g])(#?)(\d)$/.exec(n);
@@ -44,7 +44,7 @@ const Sound=(()=>{
 
   function startTrack(name){
     const song=SONGS[name],t=ac.currentTime;
-    const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+0.8);out.connect(master);
+    const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+0.8);out.connect(musicBus);
     const tr={name,out,step:song.step,voices:song.voices.map(v=>({wave:v.wave,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.1,loops:[],cricket:t+1};
     const amb=AMBIENCE[name]||{};
     if(amb.surf){ // looping filtered noise whose volume swells like waves
@@ -102,6 +102,7 @@ const Sound=(()=>{
     if(!ac){
       ac=new AC();master=ac.createGain();
       const limiter=ac.createDynamicsCompressor();master.connect(limiter);limiter.connect(ac.destination);
+      musicBus=ac.createGain();musicBus.connect(master);
       noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);
       const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       apply();setInterval(schedule,40);
@@ -115,6 +116,7 @@ const Sound=(()=>{
   return {
     prefs,
     music(name){wanted=name;},
+    duck(quiet){if(ac)musicBus.gain.setTargetAtTime(quiet?0.3:1,ac.currentTime,0.12);}, // make room for speech
     sfx(name){if(ac&&ac.state==='running')EFFECTS[name](ac.currentTime+0.01);},
     toggle(){prefs.muted=!prefs.muted;apply();},
     setVolume(v){prefs.volume=v;prefs.muted=false;apply();},

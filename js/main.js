@@ -11,14 +11,15 @@ function loop(now){
       else{P.x+=dx/d*sp;P.y+=dy/d*sp;if(Math.abs(dx)>0.3)P.face=dx>0?1:-1;}}
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);
-    ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
+    ctx.clearRect(0,0,W,H);
     ROOMS[S.room].draw(now);
     if(!P.hidden)drawPerson(P.x,P.y,FENN,P.walking?Math.floor(now/130)%4+1:0,P.face);
     ATMOSPHERE[S.room](now);
-    drawSpeech();
     if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H);}
+    Screen.present();
+    drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of the beach behind the panel
-    S={f:{}};ctx.setTransform(K,0,0,K,0,0);ROOMS.beach.draw(now);ATMOSPHERE.beach(now);S=null;
+    S={f:{}};ROOMS.beach.draw(now);ATMOSPHERE.beach(now);Screen.present();S=null;
   }
   requestAnimationFrame(loop);
 }

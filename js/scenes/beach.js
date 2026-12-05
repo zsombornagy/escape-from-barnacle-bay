@@ -21,7 +21,7 @@ function drawBeach(now){
   for(const [sx,sy] of [[46,141],[112,146],[214,112],[272,143],[120,104]]){R(sx,sy,3,2,'#f4e6d0');R(sx+1,sy-1,1,1,'#e0a890');}
   for(const [gx,gy] of [[178,97],[196,99],[280,96],[224,96]])for(let i=-3;i<4;i++)R(gx+i*2,gy-4+Math.abs(i),1,5-Math.abs(i),'#3a6a2a');
   shadow(262,130,18);shadow(58,120,46,0.22);
-  R(306,106,3,26,'#6b4a2a');R(286,100,32,9,'#8a6a3a');text('DOCKS>',302,107,6,'#2a1a0a');
+  R(306,106,3,26,'#6b4a2a');R(286,100,32,9,'#8a6a3a');text('DOCKS>',302,107,'#2a1a0a');
   drawBoat(now);
   drawPalm();
   if(!f.crabGone)drawCrab(150,124,now);

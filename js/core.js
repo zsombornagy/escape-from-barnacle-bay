@@ -2,7 +2,7 @@
 
 const $=id=>document.getElementById(id);
 const cv=$('c');
-let ctx=cv.getContext('2d'); // swapped briefly while characters are drawn off-screen
+let ctx=null; // the low-resolution screen (see gfx/screen.js); swapped while characters are drawn
 const W=320,H=150,K=3,SAVE='barnacle_bay_save_v1';
 let S=null,verb='walk',item1=null,busy=false,hover='',speech=null,fade=0,ended=false;
 const P={x:140,y:128,tx:140,ty:128,face:1,frame:0,walking:false,arrive:null,hidden:false};

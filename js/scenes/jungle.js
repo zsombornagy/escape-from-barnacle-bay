@@ -22,7 +22,7 @@ function drawJungle(now){
   for(const [mx,my] of [[24,106],[30,108],[296,112],[118,140],[262,138]]){R(mx,my,2,3,'#d8d0b8');R(mx-1,my-2,4,2,'#c0483a');R(mx,my-2,1,1,'#fff');}
   for(const [fx,fy] of [[8,148],[60,150],[300,150],[232,150],[318,108],[104,102]])
     for(let i=-4;i<5;i++){ctx.strokeStyle=i%2?'#1f5a2c':'#2a7038';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(fx,fy);ctx.quadraticCurveTo(fx+i*3,fy-14,fx+i*6,fy-8+Math.abs(i));ctx.stroke();}
-  R(156,84,3,22,'#5a3a1a');R(138,66,40,20,'#8a6a3a');text('KEEP',158,74,5,'#2a1a0a');text('OUT!!',158,82,5,'#7a1a0a');
+  R(156,84,3,22,'#5a3a1a');R(138,66,40,20,'#8a6a3a');text('KEEP',158,74,'#2a1a0a');text('OUT!!',158,82,'#7a1a0a');
   for(let i=0;i<9;i++){const fx=(i*47+Math.sin(now/700+i)*12+W)%W,fy=40+(i*23)%50+Math.cos(now/500+i)*5;if((now/300+i)%3>1)R(fx,fy,1,1,'#ffff8a');}
   R(170,112,20,8,'#5a3a1a');R(172,110,16,3,'#7a5a3a');
   drawPerson(180,118,Object.assign({},BARN,{lboot:!!f.happy}),0,-1);

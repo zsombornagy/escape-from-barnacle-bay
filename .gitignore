@@ -2,3 +2,4 @@ __pycache__/
 .DS_Store
 voice-work/
 voice-samples/
+_inbox/

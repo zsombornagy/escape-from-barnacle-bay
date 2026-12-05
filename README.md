@@ -1,0 +1,42 @@
+# Escape from Barnacle Bay
+
+A short point-and-click pirate adventure that runs in the browser, in the style of the classic verb-menu adventure games.
+
+Fennimore Pike, ship's cook, wakes from a nap in a flour barrel to find his crew has sailed off with his secret chowder recipe. Help him get off the island.
+
+## Play
+
+Open `index.html` in a modern browser. There is nothing to install or build.
+
+| Action | Control |
+| --- | --- |
+| Choose a verb | Click it, or press `G` `P` `U` `O` `L` `S` `C` `T` `W` |
+| Look at something | Right-click it |
+| Skip a line of speech | Click the scene, or press `Esc` |
+| Toggle sound | `M` |
+
+Progress is saved automatically in the browser.
+
+## Under the hood
+
+Plain HTML, CSS and JavaScript with no dependencies and no asset files:
+
+- All art is drawn in code on a `<canvas>`.
+- Music, ambience and sound effects are synthesised live with the Web Audio API.
+- Classic scripts rather than ES modules, so the game also works straight from disk.
+
+```
+index.html
+css/style.css
+js/core.js          shared state and helpers
+js/gfx/             drawing helpers, characters, lighting, inventory icons
+js/scenes/          one file per location
+js/story/           items, puzzles, dialogue, hotspots (spoilers!)
+js/engine/          speech, actions, interface, saving
+js/audio/           songs, synthesiser, sound controls
+js/main.js          game loop
+```
+
+## Made with AI
+
+This is a personal project built with AI assistance. The first version was an AI-generated single HTML file; it was then split into modules, given a visual pass and given music with Claude Code. The commit history shows each step.

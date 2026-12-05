@@ -6,7 +6,9 @@ Fennimore Pike, ship's cook, wakes from a nap in a flour barrel to find his crew
 
 ## Play
 
-Open `index.html` in a modern browser. There is nothing to install or build.
+**[Play it in your browser](https://zsombornagy.github.io/escape-from-barnacle-bay/)**
+
+Or open `index.html` from a copy of this repository. There is nothing to install or build.
 
 | Action | Control |
 | --- | --- |

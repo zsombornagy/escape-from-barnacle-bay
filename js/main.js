@@ -13,6 +13,7 @@ function loop(now){
     ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
     ROOMS[S.room].draw(now);
     if(!P.hidden)drawPerson(P.x,P.y,FENN,P.walking?Math.floor(now/130)%4+1:0,P.face);
+    ATMOSPHERE[S.room](now);
     drawSpeech();
     if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H);}
   }else{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,960,450);}

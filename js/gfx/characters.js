@@ -1,6 +1,6 @@
 "use strict";
 
-function drawPerson(x,y,o,frame,face){
+function paintPerson(x,y,o,frame,face){
   x=Math.round(x);y=Math.round(y);face=face||1;
   const s=frame?((frame%2)?1:-1):0, B=o.boots||'#2a1a10';
   if(o.dress){R(x-6,y-14,12,13,o.dress);R(x-4,y-2,3,2,B);R(x+1,y-2,3,2,B);}
@@ -30,6 +30,24 @@ function drawPerson(x,y,o,frame,face){
   if(o.hat==='bun'){R(x-2,y-40,5,4,o.hair);}
   if(o.hat==='bald'){R(x-4,y-36,8,1,o.skin);R(x-5,y-34,1,4,'#bbb');R(x+4,y-34,1,4,'#bbb');}
 }
+/* Characters are painted off-screen first so they can be given a dark outline. */
+const buffer=()=>{const c=document.createElement('canvas');c.width=40;c.height=56;return c;};
+const SPRITE=buffer(),SILHOUETTE=buffer();
+function drawPerson(x,y,o,frame,face){
+  x=Math.round(x);y=Math.round(y);
+  const main=ctx,sc=SPRITE.getContext('2d'),oc=SILHOUETTE.getContext('2d');
+  sc.clearRect(0,0,40,56);ctx=sc;
+  paintPerson(20,50,o,frame,face);
+  if((performance.now()+(o.shirt.length+x)*97)%3700<140)R((face||1)>0?21:18,18,1,2,o.skin); // blink
+  ctx=main;
+  oc.globalCompositeOperation='source-over';oc.clearRect(0,0,40,56);oc.drawImage(SPRITE,0,0);
+  oc.globalCompositeOperation='source-in';oc.fillStyle='#140a14';oc.fillRect(0,0,40,56);
+  shadow(x,y,11);
+  const smooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]])ctx.drawImage(SILHOUETTE,x-20+dx,y-50+dy);
+  ctx.drawImage(SPRITE,x-20,y-50);ctx.imageSmoothingEnabled=smooth;
+}
+
 const FENN={skin:'#f0c8a0',hair:'#c0602a',shirt:'#3a5fa0',stripes:'#2a4a80',apron:true,pants:'#5a4030',hat:'toque'};
 const HARD={skin:'#e0b090',hair:'#111',shirt:'#eee',coat:'#a01e1e',sleeve:'#a01e1e',pants:'#222',beard:'#151515',beardLen:6,patch:true,hat:'tricorn'};
 const MOLLY={skin:'#f0c8a0',hair:'#7a3a1a',shirt:'#e8e0c8',dress:'#2f6a3a',vest:'#2f6a3a',hat:'bun'};

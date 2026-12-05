@@ -6,8 +6,10 @@ const Sound=(()=>{
   const prefs={muted:false,volume:0.6};
   try{Object.assign(prefs,JSON.parse(localStorage.getItem(PREFS)));}catch(e){}
   const SEMITONE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
-  const AMBIENCE={title:{surf:0.10},beach:{surf:0.12},dock:{surf:0.07},jungle:{crickets:true},ending:{surf:0.10}};
-  let ac=null,master,musicBus,noiseBuf,track=null,wanted=null;
+  // looping surf and wind (volume), plus occasional sounds (average seconds between them)
+  const AMBIENCE={title:{surf:0.09,wind:0.025},beach:{surf:0.14,wind:0.02,gull:11},dock:{surf:0.07,creak:6,buoy:13},
+    tavern:{creak:9},shop:{creak:12},jungle:{wind:0.02,cricket:1.4,bird:9},battle:{},ending:{surf:0.11,gull:7}};
+  let ac=null,master,musicBus,hall,noiseBuf,track=null,wanted=null;
 
   function freq(n){
     const m=/^([a-g])(#?)(\d)$/.exec(n);
@@ -36,32 +38,78 @@ const Sound=(()=>{
     s.buffer=noiseBuf;flt.type=type;flt.frequency.value=f;
     s.connect(flt);flt.connect(envelope(out,t,vol,dur));s.start(t,Math.random());s.stop(t+dur+0.02);
   }
+  // An oscillator bank through a low-pass filter, shaped by attack and release.
+  function voice(out,f,t,dur,vol,o){
+    const g=ac.createGain(),flt=ac.createBiquadFilter(),end=t+dur+o.release;
+    flt.type='lowpass';flt.frequency.setValueAtTime(o.bright,t);flt.Q.value=o.q||0.7;
+    if(o.darken)flt.frequency.exponentialRampToValueAtTime(o.darken,t+Math.min(dur,0.5));
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+o.attack);
+    if(o.decay)g.gain.exponentialRampToValueAtTime(0.0008,end);
+    else{g.gain.linearRampToValueAtTime(vol*0.8,t+Math.max(o.attack+0.01,dur));g.gain.linearRampToValueAtTime(0.0001,end);}
+    flt.connect(g);g.connect(out);
+    let wobble=null;
+    if(o.vibrato){
+      wobble=ac.createGain();const lfo=ac.createOscillator();lfo.frequency.value=5.2;
+      wobble.gain.setValueAtTime(0,t);wobble.gain.linearRampToValueAtTime(o.vibrato,t+Math.min(0.5,dur));
+      lfo.connect(wobble);lfo.start(t);lfo.stop(end);
+    }
+    for(const [wave,ratio,cents,level] of o.parts){
+      const osc=ac.createOscillator(),mix=ac.createGain();
+      osc.type=wave;osc.frequency.value=f*ratio;osc.detune.value=cents;mix.gain.value=level;
+      if(wobble)wobble.connect(osc.detune);
+      osc.connect(mix);mix.connect(flt);osc.start(t);osc.stop(end+0.05);
+    }
+  }
+  const INSTRUMENTS={
+    drone:(o,f,t,d,v)=>voice(o,f,t,d,v,{attack:1.2,release:1.6,bright:340,parts:[['sawtooth',1,-7,0.5],['sawtooth',1,8,0.5],['sine',2,0,0.7],['triangle',3,4,0.15]]}),
+    choir:(o,f,t,d,v)=>voice(o,f,t,d,v,{attack:0.9,release:1.4,bright:1100,vibrato:9,parts:[['sawtooth',1,-11,0.4],['triangle',1,9,0.8],['sine',2,3,0.2]]}),
+    squeeze:(o,f,t,d,v)=>voice(o,f,t,d*0.92,v,{attack:0.07,release:0.12,bright:1900,vibrato:11,parts:[['square',1,-8,0.45],['sawtooth',1,9,0.4],['square',2,5,0.12]]}),
+    whistle:(o,f,t,d,v)=>{voice(o,f,t,d*0.95,v,{attack:0.09,release:0.25,bright:5000,vibrato:22,parts:[['sine',1,0,1],['triangle',2,0,0.06]]});hiss(o,t,Math.min(d,0.5),v*0.22,'bandpass',f*2);},
+    lute:(o,f,t,d,v)=>voice(o,f,t,0.9,v,{attack:0.006,release:0.5,decay:true,bright:3200,darken:420,parts:[['triangle',1,0,1],['sawtooth',1,5,0.35]]}),
+    bass:(o,f,t,d,v)=>voice(o,f,t,d*0.85,v,{attack:0.02,release:0.2,bright:600,parts:[['triangle',1,0,1],['sine',1,6,0.6]]}),
+    bell:(o,f,t,d,v)=>voice(o,f,t,1.2,v,{attack:0.004,release:1.8,decay:true,bright:9000,parts:[['sine',1,0,1],['sine',2.76,0,0.35],['sine',5.4,0,0.12],['sine',1,7,0.4]]}),
+    marimba:(o,f,t,d,v)=>voice(o,f,t,0.35,v,{attack:0.004,release:0.35,decay:true,bright:2400,parts:[['sine',1,0,1],['sine',3.9,0,0.25]]}),
+  };
   function drum(out,k,t,vol){
-    if(k==='k')tone(out,'sine',130,t,0.13,vol*2.2,45);
-    else if(k==='s')hiss(out,t,0.11,vol,'bandpass',1800);
-    else hiss(out,t,0.04,vol*0.6,'highpass',7000);
+    if(k==='d'){tone(out,'sine',105,t,0.45,vol*1.8,42);hiss(out,t,0.09,vol*0.7,'lowpass',420);}
+    else if(k==='t'){tone(out,'sine',185,t,0.22,vol,95);hiss(out,t,0.05,vol*0.5,'bandpass',900);}
+    else if(k==='w'){tone(out,'triangle',820,t,0.05,vol*0.6,600);}
+    else hiss(out,t,0.09,vol*0.35,'highpass',5200);
+  }
+
+  // Sounds of the place, scattered at random.
+  const SOUNDS={
+    cricket:(o,t)=>{for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},
+    gull:(o,t)=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}},
+    creak:(o,t)=>{const f=70+Math.random()*60;for(let i=0;i<9;i++)tone(o,'sawtooth',f+i*4,t+i*0.045,0.04,0.018+0.012*Math.sin(i/3));},
+    buoy:(o,t)=>{INSTRUMENTS.bell(o,392,t,1,0.022);INSTRUMENTS.bell(o,370,t+0.9,1,0.014);},
+    bird:(o,t)=>{tone(o,'sine',900,t,0.18,0.03,1500);tone(o,'sine',1500,t+0.22,0.3,0.025,700);},
+  };
+  function loopNoise(tr,out,type,f,level,rate){
+    const s=ac.createBufferSource(),flt=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
+    s.buffer=noiseBuf;s.loop=true;flt.type=type;flt.frequency.value=f;
+    g.gain.value=level;lfo.frequency.value=rate;depth.gain.value=level*0.85;
+    lfo.connect(depth);depth.connect(g.gain);s.connect(flt);flt.connect(g);g.connect(out);s.start();lfo.start();
+    tr.loops.push(s,lfo);
   }
 
   function startTrack(name){
     const song=SONGS[name],t=ac.currentTime;
-    const out=ac.createGain();out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+0.8);out.connect(musicBus);
-    const tr={name,out,step:song.step,voices:song.voices.map(v=>({wave:v.wave,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.1,loops:[],cricket:t+1};
+    const out=ac.createGain(),wet=ac.createGain();
+    out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.4);
+    out.connect(musicBus);out.connect(wet);wet.gain.value=song.reverb;wet.connect(hall);
+    const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.15,loops:[],sounds:[]};
     const amb=AMBIENCE[name]||{};
-    if(amb.surf){ // looping filtered noise whose volume swells like waves
-      const s=ac.createBufferSource(),flt=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
-      s.buffer=noiseBuf;s.loop=true;flt.type='lowpass';flt.frequency.value=520;
-      g.gain.value=amb.surf;lfo.frequency.value=0.13;depth.gain.value=amb.surf*0.8;
-      lfo.connect(depth);depth.connect(g.gain);s.connect(flt);flt.connect(g);g.connect(out);s.start();lfo.start();
-      tr.loops.push(s,lfo);
-    }
-    tr.crickets=!!amb.crickets;
+    if(amb.surf)loopNoise(tr,out,'lowpass',520,amb.surf,0.11);
+    if(amb.wind)loopNoise(tr,out,'bandpass',340,amb.wind,0.047);
+    for(const k in SOUNDS)if(amb[k])tr.sounds.push({play:SOUNDS[k],every:amb[k],at:t+amb[k]*(0.3+Math.random())});
     return tr;
   }
   function stopTrack(tr){
     const t=ac.currentTime;
     tr.out.gain.cancelScheduledValues(t);tr.out.gain.setValueAtTime(tr.out.gain.value,t);tr.out.gain.linearRampToValueAtTime(0,t+0.5);
     tr.loops.forEach(n=>n.stop(t+0.6));
-    setTimeout(()=>tr.out.disconnect(),900);
+    setTimeout(()=>{tr.out.disconnect();tr.wet.disconnect();},900);
   }
   function schedule(){
     if(!ac||ac.state!=='running')return;
@@ -72,15 +120,14 @@ const Sound=(()=>{
     while(track.next<now+0.2){
       for(const v of track.voices){
         const e=v.events[track.i%v.events.length];if(!e)continue;
-        if(v.wave==='noise')drum(track.out,e.n,track.next,v.vol);
-        else tone(track.out,v.wave,freq(e.n),track.next,e.len*track.step*0.95,v.vol);
+        if(v.inst==='drum')drum(track.out,e.n,track.next,v.vol);
+        else for(const n of e.n.split('+'))INSTRUMENTS[v.inst](track.out,freq(n),track.next,e.len*track.step,v.vol);
       }
       track.i++;track.next+=track.step;
     }
-    if(track.crickets&&track.cricket<now+0.2){
-      const t=Math.max(track.cricket,now+0.05);
-      for(let i=0;i<4;i++)tone(track.out,'sine',4300,t+i*0.06,0.035,0.025);
-      track.cricket=t+0.7+Math.random()*1.4;
+    for(const a of track.sounds)if(a.at<now+0.2){
+      a.play(track.out,Math.max(a.at,now+0.05));
+      a.at=Math.max(a.at,now)+a.every*(0.6+Math.random()*0.8);
     }
   }
 
@@ -103,6 +150,11 @@ const Sound=(()=>{
       ac=new AC();master=ac.createGain();
       const limiter=ac.createDynamicsCompressor();master.connect(limiter);limiter.connect(ac.destination);
       musicBus=ac.createGain();musicBus.connect(master);
+      // a stone-cellar echo, made from decaying noise
+      hall=ac.createConvolver();
+      const tail=ac.createBuffer(2,Math.floor(ac.sampleRate*2.8),ac.sampleRate);
+      for(let c=0;c<2;c++){const d=tail.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3.2);}
+      hall.buffer=tail;const level=ac.createGain();level.gain.value=0.55;hall.connect(level);level.connect(musicBus);
       noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);
       const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       apply();setInterval(schedule,40);

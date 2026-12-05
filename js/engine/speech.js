@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- speech & choices ---------- */
-const SPK={P:()=>[P.x,P.y-48,'#ffffff'],pru:()=>[259,52,'#ffe066'],molly:()=>[265,62,'#ff9ecf'],hard:()=>[70,72,'#ff7a6a'],parrot:()=>[176,36,'#7dff7d'],quib:()=>[225,62,'#c9a0ff'],barn:()=>[180,70,'#8fd3ff']};
+const SPK={P:()=>[P.x,P.y-62,'#ffffff'],pru:()=>[259,44,'#fff290'],molly:()=>[265,48,'#f4a8f4'],hard:()=>[70,58,'#ff8a6a'],parrot:()=>[176,36,'#a4ff8c'],quib:()=>[225,48,'#d8a0ff'],barn:()=>[180,60,'#8fd3ff']};
 function say(who,t){return new Promise(res=>{if(!t){res();return;}const spoken=Voice.play(who,t);speech={who,t,res,until:performance.now()+(spoken?spoken+350:Math.max(1500,t.length*58))};});}
 function skipSpeech(){if(speech){Voice.stop();const r=speech.res;speech=null;r();}}
 function drawSpeech(){

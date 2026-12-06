@@ -48,6 +48,7 @@ const ATMOSPHERE={
     for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
   },
   tavern(now){
+    light(45,93,20,'255,170,60',0.25*flicker(now,4)); // the candle on Hardtack's table
     light(104,26,74,'255,150,50',0.2*flicker(now,2));light(290,20,60,'255,150,50',0.17*flicker(now,7));light(85,56,30,'80,100,255',0.12);
     motes(now,16,50,26,260,80,'rgba(255,220,160,0.4)',0.002);
   },

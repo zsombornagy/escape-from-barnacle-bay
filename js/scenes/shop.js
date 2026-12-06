@@ -10,7 +10,7 @@ function drawShop(now){
   line(52,7,52,22,'#05041c');ctx.strokeStyle='#dc9e50';ctx.lineWidth=1;for(const rx of [7,3.5]){ctx.beginPath();ctx.ellipse(52,28,rx,7,0,0,Math.PI*2);ctx.stroke();}R(45,28,14,1,'#dc9e50');
   line(292,8,292,40,'#05041c');circ(292,47,7,'#ae682e');circ(290,45,4,'#dc9e50');for(let i=0;i<8;i++)line(292,47,292+Math.cos(i*0.8)*11,47+Math.sin(i*0.8)*11,'#7a401c');
   // floor
-  boards(110,150,'#453320','#18141f','#64492c',175);R(0,106,W,5,'#04141c');
+  still('shop-floor',()=>boards(110,150,'#453320','#18141f','#64492c',175,'#2a1e12'));R(0,106,W,5,'#04141c');
   poly('#2e1660',78,123,214,123,232,143,62,143);poly('#642a8c',84,126,209,126,221,140,73,140);
   for(let x=78;x<224;x+=8){R(x,143,1,3,'#ffcc40');}R(90,133,114,1,'#ffac30');
   // door

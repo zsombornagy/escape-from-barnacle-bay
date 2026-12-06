@@ -43,7 +43,7 @@ function drawBeach(now){
   grad('#a68450','#64492c',94,150);
   poly('#c4a468',0,96,176,95,150,112,96,120,40,150,0,150);
   for(let x=0;x<176;x+=2){const t=Math.round(Math.sin(now/700+x/17)*1.8+Math.sin(x/9));R(x,94+t,2,1,'#e4e2e8');R(x,95+t,2,1,'#a0bcf4');if(x%6===0)R(x,98+t,3,1,'#dcc288');}
-  speckle(0,100,W,50,220,'#85653c',3);speckle(0,100,170,50,50,'#efdcae',80);
+  still('beach-sand',()=>{mottle(0,100,W,50,60,'#85653c',3);mottle(0,100,170,50,16,'#efdcae',80);});
   for(const [x,y] of [[46,141],[112,146],[214,112],[272,143],[120,104]]){R(x,y,3,2,'#efdcae');R(x+1,y-1,1,1,'#de9a70');R(x,y+2,4,1,'#453320');}
   for(const [x,y] of [[180,99],[197,100],[281,98],[226,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
   shadow(262,131,20,0.35);shadow(58,121,48,0.35);

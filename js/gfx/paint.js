@@ -116,14 +116,16 @@ function boulder(cx,cy,rx,ry,cols,seed,lx,ly){
 
 /* ---------- masonry ----------
    Courses of rounded stones of uneven width in dark mortar, each lit along its top and
-   left edges and shadowed along its bottom and right. cols run dark→light, cols[0] is mortar. */
-function stones(x0,y0,w,h,cols,seed){
+   left edges and shadowed along its bottom and right. cols run dark→light, cols[0] is mortar;
+   size scales the stones (0.6 makes bricks). */
+function stones(x0,y0,w,h,cols,seed,size){
+  size=size||1;
   const top=cols.length-1;
   R(x0,y0,w,h,cols[0]);
   for(let row=0,y=y0;y<y0+h;row++){
-    const ch=5+Math.floor(noise(seed+row*3.7)*3);
+    const ch=Math.max(3,Math.round((5+Math.floor(noise(seed+row*3.7)*3))*size));
     for(let x=x0-Math.floor(noise(seed+row)*8),i=0;x<x0+w;i++){
-      const sw=6+Math.floor(noise(seed+row*17+i*5.3)*7),body=Math.max(2,top-2+Math.round(noise(seed+row*7+i*3.1)-0.3));
+      const sw=Math.max(3,Math.round((6+Math.floor(noise(seed+row*17+i*5.3)*7))*size)),body=Math.max(2,top-2+Math.round(noise(seed+row*7+i*3.1)-0.3));
       const l=Math.max(x0,x+1),r=Math.min(x0+w,x+sw),b=Math.min(y0+h,y+ch);
       if(r-l>1&&b-y>2){
         R(l,y+1,r-l,b-y-1,cols[body]);                       // face
@@ -136,4 +138,25 @@ function stones(x0,y0,w,h,cols,seed){
     }
     y+=ch;
   }
+}
+
+/* ---------- plaster ----------
+   Mottling: n small irregular patches of colour c (a few pixels each, never single pixels),
+   for weathered plaster, packed earth or sand. */
+function mottle(x,y,w,h,n,c,k){
+  for(let i=0;i<n;i++){
+    let px=Math.floor(x+noise(i*2+k)*w),py=Math.floor(y+noise(i*2+k+1)*h);
+    const len=3+Math.floor(noise(i+k*3)*5);
+    for(let j=0;j<len;j++){
+      R(px,py,2,1,c);
+      const d=noise(i*7+j+k);px+=d<0.4?1:d<0.6?-1:0;py+=d>0.75?1:0;
+    }
+  }
+}
+// a ragged patch where the plaster has fallen off and bricks show: a dark rim, bricks, a lit lip on top
+function brickPatch(cx,cy,rx,ry,wall,lip,bricks,seed){
+  const edge=g=>{ctx.beginPath();for(let i=0;i<14;i++){const a=i/14*Math.PI*2,k=0.7+noise(seed+i)*0.5+g;ctx.lineTo(cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k);}ctx.closePath();};
+  edge(0.15);ctx.fillStyle=wall;ctx.fill();
+  ctx.save();edge(0);ctx.clip();stones(cx-rx*1.3,cy-ry*1.3,rx*2.6,ry*2.6,bricks,seed,0.65);ctx.restore();
+  for(let i=7;i<=14;i++){const a=i/14*Math.PI*2,k=0.7+noise(seed+(i%14))*0.5+0.15;R(cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k-1,2,1,lip);}
 }

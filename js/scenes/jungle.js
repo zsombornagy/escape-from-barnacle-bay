@@ -3,7 +3,7 @@
 function drawJungle(now){
   const f=F();
   nightSky(now,98,['#05041c','#3838bc']);
-  light(166,26,40,'150,180,255',0.3);circ(166,26,8,'#e4e2e8');circ(163,24,2,'#c4c2ca');
+  light(166,26,34,'150,180,255',0.18);circ(166,26,8,'#e4e2e8');circ(163,24,2,'#c4c2ca');
   // distant peak and canopy
   poly('#181468',96,98,128,56,138,62,152,44,170,66,184,60,212,98);poly('#221c84',152,44,156,68,140,98,126,98,144,66);
   for(let i=0;i<46;i++)rock(noise(i)*W,76+noise(i+7)*22+Math.sin(i)*3,7+noise(i+3)*9,6+noise(i+1)*5,'#04141c','#08283a','#0c405a');

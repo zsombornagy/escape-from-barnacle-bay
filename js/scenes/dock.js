@@ -3,7 +3,7 @@
 function drawDock(now){
   const f=F();
   nightSky(now,96,['#05041c','#2c28a0']);
-  light(292,20,36,'170,190,255',0.35);circ(292,20,10,'#e4e2e8');circ(289,18,3,'#c4c2ca');circ(295,24,2,'#c4c2ca');circ(297,16,9,'#0e0c44');
+  light(292,20,30,'170,190,255',0.18);circ(292,20,10,'#e4e2e8');circ(289,18,3,'#c4c2ca');circ(295,24,2,'#c4c2ca');circ(297,16,9,'#0e0c44');
   // distant harbour and a tall ship
   R(0,80,W,22,'#0a0834');
   for(let i=0;i<20;i++)R((noise(i)*330+now*0.004)%330-5,82+noise(i+6)*18,6,1,'#221c84');

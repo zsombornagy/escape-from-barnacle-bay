@@ -22,7 +22,7 @@ function drawBeach(now){
   poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
   for(let i=0;i<70;i++){const x=176+noise(i)*144,y=22+noise(i+90)*52+Math.max(0,200-x)*0.7;rock(x,y,5+noise(i+3)*6,3+noise(i+4)*4,'#0a2012','#15481e',i%3?'#1f6028':'#2e7c32');}
   for(const [x,y,w] of [[290,84,22],[170,90,10],[224,86,13],[316,70,14]])rock(x,y,w,w*0.7,'#18141f','#36323e','#63606c');
-  ctx.fillStyle='#04080a';ctx.beginPath();ctx.ellipse(203,84,13,19,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#000000';ctx.beginPath();ctx.ellipse(203,84,13,19,0,0,Math.PI*2);ctx.fill();
   poly('#85653c',196,97,200,80,208,80,214,97);
   // sand
   grad('#a68450','#64492c',94,150);

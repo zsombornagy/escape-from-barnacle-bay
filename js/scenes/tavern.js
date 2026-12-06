@@ -29,7 +29,7 @@ function drawTavern(now){
   ctx.fillStyle='#7a401c';ctx.beginPath();ctx.moveTo(119,108);ctx.lineTo(119,60);ctx.arc(133,60,14,Math.PI,0);ctx.lineTo(147,108);ctx.fill();
   for(let x=124;x<147;x+=6)R(x,48,1,60,'#36190e');R(119,64,28,2,'#18141f');R(119,92,28,2,'#18141f');R(141,78,3,3,'#ffcc40');
   // floor
-  R(0,104,W,4,'#24100a');boards(108,150,'#603016','#24100a','#7a401c',150);
+  R(0,104,W,4,'#24100a');still('tavern-floor',()=>boards(108,150,'#603016','#24100a','#7a401c',150,'#4a2412'));
   ctx.fillStyle='#5e100a';ctx.beginPath();ctx.ellipse(152,135,64,11,0,0,Math.PI*2);ctx.fill();
   ctx.strokeStyle='#c8823c';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(152,135,55,8,0,0,Math.PI*2);ctx.stroke();
   // lanterns

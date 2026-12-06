@@ -97,3 +97,27 @@ function boulder(cx,cy,rx,ry,cols,seed,lx,ly){
     R(x,y,1,1,cols[Math.max(0,Math.min(top,Math.round((s+0.4)/1.7*top)))]);
   }
 }
+
+/* ---------- masonry ----------
+   Courses of rounded stones of uneven width in dark mortar, each lit along its top and
+   left edges and shadowed along its bottom and right. cols run dark→light, cols[0] is mortar. */
+function stones(x0,y0,w,h,cols,seed){
+  const top=cols.length-1;
+  R(x0,y0,w,h,cols[0]);
+  for(let row=0,y=y0;y<y0+h;row++){
+    const ch=5+Math.floor(noise(seed+row*3.7)*3);
+    for(let x=x0-Math.floor(noise(seed+row)*8),i=0;x<x0+w;i++){
+      const sw=6+Math.floor(noise(seed+row*17+i*5.3)*7),body=Math.max(2,top-2+Math.round(noise(seed+row*7+i*3.1)-0.3));
+      const l=Math.max(x0,x+1),r=Math.min(x0+w,x+sw),b=Math.min(y0+h,y+ch);
+      if(r-l>1&&b-y>2){
+        R(l,y+1,r-l,b-y-1,cols[body]);                       // face
+        R(l+1,y+1,r-l-2,1,cols[Math.min(top,body+1)]);        // lit top edge
+        R(l,y+2,1,b-y-3,cols[Math.min(top,body+1)]);          // lit left edge
+        R(l+1,b-1,r-l-1,1,cols[body-1]);R(r-1,y+2,1,b-y-3,cols[body-1]); // shadowed bottom and right
+        if(r-l>4&&noise(seed+row*5+i)>0.4)R(l+2+Math.floor(noise(seed+i*9+row)*(r-l-4)),y+2+Math.floor(noise(seed+i+row*9)*(b-y-4)),2,1,cols[body-1]); // a pit
+      }
+      x+=sw;
+    }
+    y+=ch;
+  }
+}

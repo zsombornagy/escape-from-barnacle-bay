@@ -16,8 +16,7 @@ function loop(now){
     if(!P.hidden)layer(P.y,()=>drawPerson(P.x,P.y,FENN,P.walking?Math.floor(now/130)%4+1:0,P.face));
     paintLayers();
     ATMOSPHERE[S.room](now);
-    if(fade>0){ctx.fillStyle='rgba(0,0,0,'+fade+')';ctx.fillRect(0,0,W,H);}
-    Screen.present();
+    Screen.present(fade);
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of the beach behind the panel
     S={f:{}};ROOMS.beach.draw(now);paintLayers();ATMOSPHERE.beach(now);Screen.present();S=null;

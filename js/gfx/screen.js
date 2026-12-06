@@ -71,7 +71,9 @@ const Screen=(()=>{
     lights=[];
   }
 
-  function present(){
+  // dim: how far the finished picture is faded to black, for the fade between rooms. It's applied
+  // after the palette, so colours dim smoothly instead of hopping between palette entries.
+  function present(dim){
     gatherLight();
     const img=lc.getImageData(0,0,W,H),d=img.data,px=new Uint32Array(d.buffer);
     for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
@@ -83,6 +85,7 @@ const Screen=(()=>{
     }
     lc.putImageData(img,0,0);
     out.imageSmoothingEnabled=false;out.drawImage(low,0,0,cv.width,cv.height);
+    if(dim>0){out.fillStyle='rgba(0,0,0,'+dim+')';out.fillRect(0,0,cv.width,cv.height);}
   }
 
   // crosshair pointers, brighter over something you can interact with

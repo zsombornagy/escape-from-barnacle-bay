@@ -22,7 +22,10 @@ function shadow(x,y,rx,a){
 }
 // a pool of light (see Screen.light); a×6 is how many palette steps it brightens at its centre
 function light(x,y,r,rgb,a){Screen.light(x,y,r,a*6,rgb);}
-function flicker(now,k){return 1+Math.sin(now/90+k)*0.06+Math.sin(now/233+k*3)*0.08;}
+// Lamp flicker in held steps, the way old games cycled a lamp's palette colours: the brightness
+// jumps to a new level a few times a second and holds it, so the edge of the light stays still
+// between flickers instead of crawling every frame.
+function flicker(now,k){const t=Math.floor(now/140+k*0.37);return 1+(noise(t*1.7+k)-0.5)*0.24;}
 function motes(now,n,x,y,w,h,c,speed){
   for(let i=0;i<n;i++){
     const px=x+(noise(i)*w+Math.sin(now/900+i)*5+w)%w;

@@ -10,16 +10,17 @@ function drawTavern(now){
     const bricks=['#2a2018','#5a2c22','#7c4030','#a05a40'];
     brickPatch(25,88,12,8,'#2a2018','#887664',bricks,5);brickPatch(104,94,7,5,'#2a2018','#887664',bricks,9);
   });
-  for(const [x,y] of [[8,70],[96,34],[196,78],[160,40]]){line(x,y,x+7,y+9,'#2a2018');line(x+7,y+9,x+5,y+17,'#2a2018');line(x+7,y+9,x+14,y+12,'#2a2018');}
+  for(const [x,y] of [[8,70],[104,36],[196,78],[160,40]]){line(x,y,x+7,y+9,'#2a2018');line(x+7,y+9,x+5,y+17,'#2a2018');line(x+7,y+9,x+14,y+12,'#2a2018');}
   beam(-2,28,322,24,6,'#4a2412','#ae682e');
   beam(52,26,60,108,7,'#4a2412','#945224');beam(197,25,193,108,7,'#4a2412','#945224');
   beam(2,0,56,28,5,'#36190e','#7a401c');beam(126,0,56,28,5,'#36190e','#7a401c');beam(250,0,198,26,5,'#36190e','#7a401c');
   // round window high in the gable, and an arched one below
   circ(158,13,12,'#945224');circ(158,13,10,'#24100a');circ(158,13,8,'#3838bc');for(let i=0;i<6;i++)line(158,13,158+Math.cos(i*1.05)*9,13+Math.sin(i*1.05)*9,'#945224');circ(158,13,2,'#dc9e50');
-  ctx.fillStyle='#945224';ctx.beginPath();ctx.moveTo(68,76);ctx.lineTo(68,50);ctx.arc(85,50,17,Math.PI,0);ctx.lineTo(102,76);ctx.fill();
-  ctx.fillStyle='#221c84';ctx.beginPath();ctx.moveTo(71,73);ctx.lineTo(71,50);ctx.arc(85,50,14,Math.PI,0);ctx.lineTo(99,73);ctx.fill();
-  for(let i=0;i<10;i++)R(72+noise(i)*24,52+noise(i+4)*20,4,1,'#4650d0');
-  circ(92,46,3,'#e4e2e8');R(84,36,2,37,'#4a2412');R(71,52,28,2,'#4a2412');R(71,63,28,1,'#4a2412');R(66,74,38,4,'#ae682e');R(66,78,38,1,'#36190e');
+  // (kept small and high, so its sill clears Hardtack's hat)
+  ctx.fillStyle='#945224';ctx.beginPath();ctx.moveTo(70,58);ctx.lineTo(70,45);ctx.arc(85,45,15,Math.PI,0);ctx.lineTo(100,58);ctx.fill();
+  ctx.fillStyle='#221c84';ctx.beginPath();ctx.moveTo(73,57);ctx.lineTo(73,45);ctx.arc(85,45,12,Math.PI,0);ctx.lineTo(97,57);ctx.fill();
+  for(let i=0;i<7;i++)R(74+noise(i)*19,47+noise(i+4)*9,4,1,'#4650d0');
+  R(90,37,3,1,'#e4e2e8');R(89,38,5,3,'#e4e2e8');R(90,41,3,1,'#e4e2e8');R(84,33,2,24,'#4a2412');R(73,45,24,2,'#4a2412');R(68,56,34,4,'#ae682e');R(68,60,34,1,'#36190e');
   // dartboard
   circ(41,46,11,'#18141f');circ(41,46,9,'#efdcae');circ(41,46,7,'#ae2818');circ(41,46,4,'#efdcae');circ(41,46,1.8,'#ae2818');
   R(37,42,6,7,'#c4a468');R(38,43,4,2,'#18141f');R(39,45,2,3,'#18141f');line(43,44,49,39,'#c4c2ca');

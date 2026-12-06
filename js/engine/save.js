@@ -1,12 +1,12 @@
 "use strict";
 
 /* ---------- save / start ---------- */
-function newState(){return {room:'beach',inv:[],f:{},px:140,py:128};}
+function newState(){return {room:'beach',inv:[],f:{},px:112,py:134};}
 function save(){if(!S||ended)return;try{S.px=P.x;S.py=P.y;localStorage.setItem(SAVE,JSON.stringify(S));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(SAVE));return s&&s.room&&s.f?s:null;}catch(e){return null;}}
 function start(state,intro){
   dueling=false;S=state;S.f.launched=false;ended=false;P.hidden=false;
-  P.x=P.tx=S.px||140;P.y=P.ty=S.py||128;P.walking=false;P.arrive=null;P.face=1;
+  P.x=P.tx=S.px||112;P.y=P.ty=S.py||134;P.walking=false;P.arrive=null;P.face=1;
   $('title').style.display='none';$('end').style.display='none';
   $('dialog').style.display='none';$('ui').style.display='flex';
   speech=null;Voice.stop();fade=1;resetVerb();renderInv();

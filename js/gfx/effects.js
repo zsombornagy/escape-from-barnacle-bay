@@ -3,7 +3,6 @@
 /* ---------- textures & lighting ---------- */
 // Repeatable pseudo-random value in [0,1), so textures don't shimmer between frames.
 function noise(i){const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v);}
-function speckle(x,y,w,h,n,c,k){for(let i=0;i<n;i++)R(x+noise(i+k)*w,y+noise(i*3+k+1)*h,1,1,c);}
 
 // Banded sky with checkerboard dithering between neighbouring colours.
 function sky(cols,y0,y1){

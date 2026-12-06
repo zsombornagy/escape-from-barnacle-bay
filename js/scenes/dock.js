@@ -40,7 +40,7 @@ function drawDock(now){
   R(234,83,50,4,'#ae682e');R(234,83,50,1,'#dc9e50');
   R(233,89,52,9,'#18141f');text('DOCKMASTER',259,96,'#ffcc40');
   // quay of worn planks
-  boards(101,128,'#64492c','#2a1e12','#85653c',160);
+  still('dock-quay',()=>boards(101,128,'#64492c','#2a1e12','#85653c',160,'#453320'));
   R(0,101,W,1,'#a68450');R(0,126,W,3,'#2a1e12');
   for(const x of [57,170,259])poly('rgba(255,190,80,0.2)',x-11,102,x+11,102,x+26,125,x-26,125);
   // water below

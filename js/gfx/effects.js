@@ -41,7 +41,7 @@ const ATMOSPHERE={
   },
   dock(now){
     for(const [x,y] of [[23,58],[90,57]])light(x,y,32,'255,150,50',0.22*flicker(now,x));
-    light(259,72,40,'255,200,90',0.14);light(141,63,24,'60,220,220',0.14);light(120,57,34,'255,200,90',0.28*flicker(now,9));
+    light(259,72,40,'255,200,90',0.14);light(120,57,24,'255,200,90',0.28*flicker(now,9));
     for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
   },
   tavern(now){

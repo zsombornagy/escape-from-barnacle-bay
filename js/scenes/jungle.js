@@ -52,8 +52,11 @@ function drawJungle(now){
   layer(150,()=>{
   // mushrooms, ferns and foreground
   for(const [x,y] of [[24,106],[30,108],[296,112],[118,144],[262,144]]){R(x,y,2,4,'#efdcae');poly('#ae2818',x-3,y,x,y-4,x+2,y-4,x+5,y);R(x,y-2,1,1,'#ffffff');}
-  for(const [x,y,c] of [[8,150,'#1f6028'],[62,152,'#15481e'],[300,151,'#1f6028'],[232,153,'#15481e'],[320,110,'#0e3216'],[100,103,'#15481e']])
-    for(let i=-5;i<6;i++){const ex=x+i*6,ey=y-10+Math.abs(i)*1.6;line(x,y,x+i*3,y-16,c);line(x+i*3,y-16,ex,ey,c);R(x+i*3,y-16,2,1,'#489a3c');}
+  still('jungle-undergrowth',()=>{
+    const near=['#082010','#15481e','#2e7c32','#489a3c'],far=['#04120a','#0e3216','#15481e','#1f6028'];
+    fern(100,104,11,far,3);fern(316,111,13,far,8);
+    fern(6,152,40,near,21);broadleaf(68,152,30,near,5);fern(236,152,24,near,13);broadleaf(304,152,36,near,17);
+  });
   rock(292,153,30,12,'#05041c','#181468','#2c28a0');
   });
 }

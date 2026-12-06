@@ -2,9 +2,10 @@
 
 function drawShop(now){
   // sea-green panelled walls
-  grad('#08283a','#12607c',0,110);
-  for(let x=-10;x<W;x+=30){beam(x+4,0,x,110,3,'#04141c','#1c849c');}
-  for(let x=6;x<W;x+=30)for(let y=10;y<100;y+=16){R(x+9,y,1,4,'#1c849c');R(x+7,y+1,5,1,'#1c849c');}
+  still('shop-walls',()=>{
+    planks(0,0,W,110,['#04141c','#08283a','#0c405a','#12607c','#1c849c'],31);
+    for(const x of [4,71,149,226,300])beam(x+3,0,x,110,4,'#04141c','#1c849c'); // posts, unevenly spaced
+  });
   poly('#24100a',0,0,320,0,320,7,200,11,110,6,0,10);beam(0,10,110,6,2,'#36190e','#945224');beam(110,6,320,8,2,'#36190e','#945224');
   // hanging curiosities
   line(52,7,52,22,'#05041c');ctx.strokeStyle='#dc9e50';ctx.lineWidth=1;for(const rx of [7,3.5]){ctx.beginPath();ctx.ellipse(52,28,rx,7,0,0,Math.PI*2);ctx.stroke();}R(45,28,14,1,'#dc9e50');

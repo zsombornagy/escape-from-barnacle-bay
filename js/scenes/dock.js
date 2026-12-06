@@ -12,6 +12,8 @@ function drawDock(now){
   line(84,84,116,24,'#05041c');line(134,82,100,34,'#05041c');R(121,86,2,2,'#ffcc40');
   // Rusty Anchor: a leaning timber tavern
   poly('#221c84',6,102,10,28,110,26,106,102);
+  still('dock-anchor-siding',()=>{ctx.save();ctx.beginPath();ctx.moveTo(6,102);ctx.lineTo(10,28);ctx.lineTo(110,26);ctx.lineTo(106,102);ctx.closePath();ctx.clip();
+    planks(0,26,112,76,['#05041c','#0a0834','#100e4e','#181468','#221c84','#2c28a0'],41,true);ctx.restore();});
   poly('#181468',-4,31,22,6,66,13,96,3,118,30,110,33,60,22,10,33);
   line(-4,31,22,6,'#5a6ee0');line(22,6,66,13,'#4650d0');line(66,13,96,3,'#5a6ee0');line(96,3,118,30,'#4650d0');
   for(let i=0;i<44;i++){const x=10+noise(i)*98;R(x,16+noise(i+3)*13,5,1,'#0a0834');}
@@ -29,6 +31,8 @@ function drawDock(now){
   poly('#4a2412',27,30,89,28,88,40,28,41);R(28,30,61,1,'#ae682e');text('RUSTY ANCHOR',58,38,'#ffcc40');
   // Quibble's: narrow and crooked
   poly('#100e4e',124,102,128,40,202,36,200,102);
+  still('dock-quibble-siding',()=>{ctx.save();ctx.beginPath();ctx.moveTo(124,102);ctx.lineTo(128,40);ctx.lineTo(202,36);ctx.lineTo(200,102);ctx.closePath();ctx.clip();
+    planks(122,36,82,66,['#05041c','#0a0834','#100e4e','#181468','#221c84'],57,true);ctx.restore();});
   poly('#0a0834',118,43,150,19,170,25,210,38,206,42,164,31,124,45);line(118,43,150,19,'#3838bc');line(150,19,210,38,'#2c28a0');
   R(155,21,13,13,'#05041c');R(157,23,9,9,'#ffac30');R(157,23,9,4,'#ffcc40');R(161,23,1,9,'#4a2412');R(157,27,9,1,'#4a2412'); // lit attic window
   for(const [a,b,c,d] of [[127,40,125,102],[154,36,154,102],[201,36,199,102],[127,66,155,66],[155,56,200,54],[128,86,154,70]])beam(a,b,c,d,3,'#05041c','#2c28a0');

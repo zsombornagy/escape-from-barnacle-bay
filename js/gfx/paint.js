@@ -160,3 +160,44 @@ function brickPatch(cx,cy,rx,ry,wall,lip,bricks,seed){
   ctx.save();edge(0);ctx.clip();stones(cx-rx*1.3,cy-ry*1.3,rx*2.6,ry*2.6,bricks,seed,0.65);ctx.restore();
   for(let i=7;i<=14;i++){const a=i/14*Math.PI*2,k=0.7+noise(seed+(i%14))*0.5+0.15;R(cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k-1,2,1,lip);}
 }
+
+/* ---------- undergrowth ----------
+   No two plants alike: each is built from its seed. cols run dark→light. */
+// A fern: arching fronds that droop under their own weight, leaflets shrinking towards each tip.
+// Side fronds are drawn first and darker, so the middle ones stand in front of them.
+function fern(x,y,s,cols,seed){
+  const n=5+Math.floor(noise(seed)*4),fronds=[];
+  for(let f=0;f<n;f++){
+    const a=-Math.PI/2+((f+0.5)/n-0.5)*2.6+(noise(seed+f)-0.5)*0.35;
+    fronds.push([a,s*(0.65+noise(seed+f*3)*0.5)]);
+  }
+  fronds.sort((p,q)=>Math.abs(Math.cos(q[0]))-Math.abs(Math.cos(p[0])));
+  for(const [a,L] of fronds){
+    const back=Math.abs(Math.cos(a))>0.6,dark=cols[back?0:1],lit=cols[back?1:2],tip=cols[Math.min(cols.length-1,back?2:3)];
+    const droop=L*0.55*Math.abs(Math.cos(a)),steps=Math.ceil(L);
+    let px=x,py=y;
+    for(let k=1;k<=steps;k++){
+      const t=k/steps,nx=x+Math.cos(a)*L*t,ny=y+Math.sin(a)*L*t+droop*t*t;
+      line(px,py,nx,ny,dark);
+      if(k%2===0&&t<0.95){ // a pair of leaflets, angled towards the tip
+        const dx=nx-px,dy=ny-py,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,ll=1+(1-t)*s*0.16;
+        line(nx,ny,nx+(-uy+ux*0.6)*ll,ny+(ux+uy*0.6)*ll,lit);
+        line(nx,ny,nx+(uy+ux*0.6)*ll,ny+(-ux+uy*0.6)*ll,dark);
+      }
+      px=nx;py=ny;
+    }
+    R(px,py,1,1,tip);
+  }
+}
+// A broadleaf plant: a few long pointed leaves, each lit on one side of its midrib.
+function broadleaf(x,y,s,cols,seed){
+  const n=3+Math.floor(noise(seed)*3);
+  for(let f=0;f<n;f++){
+    const a=-Math.PI/2+((f+0.5)/n-0.5)*2.2+(noise(seed+f*5)-0.5)*0.4,L=s*(0.7+noise(seed+f*2)*0.4),wd=L*0.22;
+    const droop=L*0.4*Math.abs(Math.cos(a)),pt=t=>[x+Math.cos(a)*L*t,y+Math.sin(a)*L*t+droop*t*t];
+    const side=sgn=>{const p=[];for(let k=0;k<=10;k++){const t=k/10,[cx,cy]=pt(t),w=Math.sin(Math.PI*Math.min(1,t*1.15))*wd*sgn;p.push(cx-Math.sin(a)*w,cy+Math.cos(a)*w);}return p;};
+    const mid=[];for(let k=10;k>=0;k--)mid.push(...pt(k/10));
+    poly(cols[1],...side(1),...mid);poly(cols[2],...side(-1),...mid);
+    for(let k=1;k<10;k++){const [a0,b0]=pt((k-1)/10),[a1,b1]=pt(k/10);line(a0,b0,a1,b1,cols[0]);}
+  }
+}

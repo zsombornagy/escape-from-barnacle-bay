@@ -28,7 +28,7 @@ function drawBeach(now){
       foliage(jx,jy,11+noise(x+row)*5,8+noise(x*3+row)*3,leaves,row*100+x,-0.75,-0.65,row*0.12);
     }
   });
-  for(const [x,y,w] of [[290,84,22],[170,90,10],[224,86,13],[316,70,14]])rock(x,y,w,w*0.7,'#18141f','#36323e','#63606c');
+  still('beach-boulders',()=>{for(const [x,y,w] of [[316,70,14],[290,84,22],[170,90,10],[224,86,13]])boulder(x,y,w,w*0.7,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],x);});
   // the jungle trail: a ragged gap under the canopy, trunks inside, a muddy path winding up into it
   poly('#04120a',187,98,188,84,191,74,196,68,201,66,205,63,210,65,215,70,218,78,220,88,221,98);
   poly('#000000',193,98,194,86,197,77,202,72,207,72,211,77,214,87,215,98);
@@ -61,7 +61,7 @@ function drawBeach(now){
   layer(150,()=>{
   // foreground: wreck timbers and rocks
   poly('#140806',0,150,0,136,9,131,13,141,17,127,22,141,30,138,34,150);
-  rock(312,150,26,11,'#0c0a14','#26222e','#4a4652');
+  still('beach-foreground-rock',()=>boulder(312,152,26,13,['#000000','#0c0a14','#18141f','#26222e','#36323e','#4a4652'],7));
   });
 }
 function drawPalm(now){
@@ -91,7 +91,7 @@ function drawBoat(now){
   poly('#ae682e',bx-6,by+3,bx+86,by+3,bx+85,by+6,bx-5,by+6);R(bx-5,by+3,90,1,'#dc9e50');
   for(let i=1;i<5;i++){R(bx+i*17,by+7,1,12,'#24100a');R(bx+i*17+2,by+8,1,1,'#c4c2ca');}
   R(bx+40,by+10,5,4,f.plugged?'#dc9e50':'#000000');if(f.plugged)R(bx+40,by+10,5,1,'#f6da9c');
-  rock(6,115,9,8,'#18141f','#4a4652','#807d88');
+  still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
   if(!f.unchained){for(let i=0;i<5;i++){R(10+i*2,109+(i%2),2,2,'#a19ea8');}R(5,112,7,6,'#ffac30');R(5,112,7,1,'#fff290');R(6,108,1,4,'#dc9e50');R(10,108,1,4,'#dc9e50');R(7,108,3,1,'#dc9e50');R(8,114,1,2,'#000000');}
   else for(let i=0;i<6;i++)R(3+i*3,124+(i%2),2,1,'#a19ea8');
   if(f.launched)R(0,54,W,44,'rgba(190,186,225,'+(k*0.75)+')');

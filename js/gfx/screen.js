@@ -32,7 +32,7 @@ const Screen=(()=>{
   let legacy=false;
 
   const low=document.createElement('canvas');low.width=W;low.height=H;
-  const lc=low.getContext('2d',{willReadFrequently:true});
+  const lc=crisp(low.getContext('2d',{willReadFrequently:true}));
   const out=cv.getContext('2d');
   const clamp=v=>v<0?0:v>255?255:v;
 

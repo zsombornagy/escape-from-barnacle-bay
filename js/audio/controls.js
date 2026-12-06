@@ -24,7 +24,6 @@ $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();
 $('version').textContent='v'+VERSION;};
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();
 $('version').textContent='v'+VERSION;}
-  if(e.key.toLowerCase()==='d')Screen.toggleLegacy(); // temporary: compare with the old frame-wide dither
 });
 document.addEventListener('click',e=>{if(e.target.closest('button'))Sound.sfx(e.target.closest('.opt')?'talk':'click');});
 renderSound();

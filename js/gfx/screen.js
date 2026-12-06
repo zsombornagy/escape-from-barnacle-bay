@@ -28,9 +28,7 @@ const Screen=(()=>{
   for(let i=0;i<32768;i++)idx[i]=near((i>>10)*8+4,(i>>5&31)*8+4,(i&31)*8+4);
   const lut=new Uint32Array(32768).map((_,i)=>COL[idx[i]]);
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-  const BAYER=ORDER.map(v=>Math.round((v/16-0.47)*14));     // the old frame-wide dither, kept for comparison
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
-  let legacy=false;
 
   const low=document.createElement('canvas');low.width=W;low.height=H;
   const lc=crisp(low.getContext('2d',{willReadFrequently:true}));
@@ -77,8 +75,8 @@ const Screen=(()=>{
     gatherLight();
     const img=lc.getImageData(0,0,W,H),d=img.data,px=new Uint32Array(d.buffer);
     for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-      const o=(y&3)*4+(x&3),t=legacy?BAYER[o]:0,j=i*4;
-      let p=idx[clamp(d[j]+t)>>3<<10|clamp(d[j+1]+t)>>3<<5|clamp(d[j+2]+t)>>3];
+      const o=(y&3)*4+(x&3),j=i*4;
+      let p=idx[d[j]>>3<<10|d[j+1]>>3<<5|d[j+2]>>3];
       const L=level[i];
       if(L){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
       px[i]=COL[p];
@@ -122,6 +120,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,light,toggleLegacy:()=>(legacy=!legacy)};
+  return {ctx:lc,out,present,ditherGrad,light};
 })();
 ctx=Screen.ctx;

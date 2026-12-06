@@ -24,8 +24,6 @@ function shadow(x,y,rx,a){
 // a pool of light (see Screen.light); a×6 is how many palette steps it brightens at its centre
 function light(x,y,r,rgb,a){Screen.light(x,y,r,a*6,rgb);}
 function flicker(now,k){return 1+Math.sin(now/90+k)*0.06+Math.sin(now/233+k*3)*0.08;}
-// darken towards the edges of the screen, a few palette steps at the corners
-function vignette(a){Screen.vignette(a*5);}
 function motes(now,n,x,y,w,h,c,speed){
   for(let i=0;i<n;i++){
     const px=x+(noise(i)*w+Math.sin(now/900+i)*5+w)%w;
@@ -46,17 +44,14 @@ const ATMOSPHERE={
     for(const [x,y] of [[23,58],[90,57]])light(x,y,32,'255,150,50',0.22*flicker(now,x));
     light(259,72,40,'255,200,90',0.14);light(141,63,24,'60,220,220',0.14);light(120,57,34,'255,200,90',0.28*flicker(now,9));
     for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
-    vignette(0.3);
   },
   tavern(now){
     light(104,26,74,'255,150,50',0.2*flicker(now,2));light(290,20,60,'255,150,50',0.17*flicker(now,7));light(85,56,30,'80,100,255',0.12);
     motes(now,16,50,26,260,80,'rgba(255,220,160,0.4)',0.002);
-    vignette(0.42);
   },
   shop(now){
     light(100,20,82,'255,180,80',0.2*flicker(now,5));light(256,80,20,'255,215,110',0.22+Math.sin(now/500)*0.07);
     motes(now,14,20,20,280,90,'rgba(190,255,240,0.35)',0.0015);
-    vignette(0.42);
   },
   jungle(now){
     for(let i=0;i<14;i++){
@@ -65,6 +60,5 @@ const ATMOSPHERE={
       if(a>0.15){light(x,y,6,'200,255,110',0.4*a);R(x,y,1,1,'rgba(240,255,170,'+a+')');}
     }
     light(222,70,36,'255,160,50',0.28*flicker(now,3));
-    vignette(0.36);
   },
 };

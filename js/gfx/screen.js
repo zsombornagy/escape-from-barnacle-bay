@@ -38,18 +38,17 @@ const Screen=(()=>{
   const clamp=v=>v<0?0:v>255?255:v;
 
   /* Lighting, the palette way: a light doesn't blend a glow over the picture, it moves each
-     colour some steps up its own ramp (a vignette moves them down). The steps fade with distance,
+     colour some steps up its own ramp. The steps fade with distance,
      and only a narrow band where one step meets the next is dithered, like a hand-drawn pool of light.
      A light may also carry a tint, which warms or cools the fairly neutral colours it lights
      (stone, wood, skin); strongly coloured things just get brighter along their own ramp. */
-  let lights=[],shade=0;
+  let lights=[];
   const level=new Float32Array(W*H),tintOf=new Int16Array(W*H),best=new Float32Array(W*H);
   const tints=[],stepped=new Map();
   function light(x,y,r,steps,rgb){
     let t=-1;if(rgb){t=tints.indexOf(rgb);if(t<0)t=tints.push(rgb)-1;}
     lights.push([x,y,r,steps,t]);
   }
-  function vignette(steps){shade=steps;}
   // palette entry p moved k steps along its ramp, tinted
   const sat=([r,g,b])=>{const hi=Math.max(r,g,b);return hi?(hi-Math.min(r,g,b))/hi:0;};
   function step(p,k,t){
@@ -69,10 +68,7 @@ const Screen=(()=>{
         const i=y*W+x,v=steps*(1-d/r);level[i]+=v;if(v>best[i]){best[i]=v;tintOf[i]=t;}
       }
     }
-    if(shade)for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-      const d=Math.hypot(x-W/2,y-H/2);if(d>60)level[i]-=shade*Math.min(1,(d-60)/140);
-    }
-    lights=[];shade=0;
+    lights=[];
   }
 
   function present(){
@@ -123,6 +119,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,light,vignette,toggleLegacy:()=>(legacy=!legacy)};
+  return {ctx:lc,out,present,ditherGrad,light,toggleLegacy:()=>(legacy=!legacy)};
 })();
 ctx=Screen.ctx;

@@ -73,7 +73,7 @@ function paintPerson(x,y,o,frame,mouth,blink){
 
 /* Characters are painted off-screen first, so they can be mirrored and given a soft edge. */
 const buffer=()=>{const c=document.createElement('canvas');c.width=48;c.height=70;return c;};
-const SPRITE=buffer(),SILHOUETTE=buffer();
+const SPRITE=buffer(),SILHOUETTE=buffer();crisp(SPRITE.getContext('2d'));
 function drawPerson(x,y,o,frame,face){
   x=Math.round(x);y=Math.round(y);face=face||1;
   const main=ctx,sc=SPRITE.getContext('2d'),oc=SILHOUETTE.getContext('2d'),now=performance.now();

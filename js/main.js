@@ -16,10 +16,10 @@ function loop(now){
     if(!P.hidden)layer(P.y,()=>drawPerson(P.x,P.y,FENN,P.walking?Math.floor(now/130)%4+1:0,P.face));
     paintLayers();
     ATMOSPHERE[S.room](now);
-    Screen.present(fade);
+    Screen.grade(S.room);Screen.present(fade);
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of the beach behind the panel
-    S={f:{}};ROOMS.beach.draw(now);paintLayers();ATMOSPHERE.beach(now);Screen.present();S=null;
+    S={f:{}};ROOMS.beach.draw(now);paintLayers();ATMOSPHERE.beach(now);Screen.grade('beach');Screen.present();S=null;
   }
   requestAnimationFrame(loop);
 }

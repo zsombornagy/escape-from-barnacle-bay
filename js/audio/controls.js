@@ -19,6 +19,8 @@ const narrationText=()=>[...document.querySelectorAll('#title .panel p:not(.how)
 $('narrate').onclick=()=>Voice.play('narrator',narrationText());
 $('mute').onclick=()=>{Sound.toggle();renderSound();};
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
-document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();}});
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();}
+  if(e.key.toLowerCase()==='d')Screen.toggleLegacy(); // temporary: compare with the old frame-wide dither
+});
 document.addEventListener('click',e=>{if(e.target.closest('button'))Sound.sfx(e.target.closest('.opt')?'talk':'click');});
 renderSound();

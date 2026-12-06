@@ -39,3 +39,40 @@ function boards(y0,y1,base,gap,hi,vx){
   for(let i=-14;i<=14;i++){line(vx+i*17,y0,vx+i*38,y1,gap);line(vx+i*17+1,y0,vx+i*38+2,y1,hi);}
   for(let i=0;i<34;i++){const y=y0+2+noise(i+5)*(y1-y0-4),x=noise(i+61)*W;R(x,y,7+noise(i)*8,1,gap);}
 }
+
+/* ---------- foliage ----------
+   A clump is a mass of small overlapping leaves, not an ellipse: a dark body, then leaves
+   placed from the top down so each row's shadowed underside peeks out below the next.
+   Leaves facing the light (lx,ly points towards it) take lighter colours from cols (dark→light),
+   dim darkens a whole clump (one lower down, in the canopy's shade);
+   leaves near the rim poke past the body and give it a ragged, leafy outline. */
+function leaf(x,y,c,under,shine){
+  R(x-1,y,3,1,c);R(x-2,y+1,5,1,c);R(x-2,y+2,5,1,under);
+  if(shine)R(x-1,y,1,1,shine);
+}
+function foliage(cx,cy,rx,ry,cols,seed,lx,ly,dim){
+  lx=lx===undefined?-0.75:lx;ly=ly===undefined?-0.65:ly;
+  ctx.fillStyle=cols[0];ctx.beginPath();ctx.ellipse(cx,cy+ry*0.1,rx*0.85,ry*0.8,0,0,Math.PI*2);ctx.fill();
+  const leaves=[],n=Math.round(rx*ry*0.3)+4,top=cols.length-1;
+  for(let i=0;i<n;i++){
+    const a=noise(seed+i*3)*Math.PI*2,d=Math.sqrt(noise(seed+i*3+1)),dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+    leaves.push([cx+dx*rx,cy+dy*ry,(dx*lx+dy*ly)*1.2+(noise(seed+i*3+2)-0.5)*0.5-(dim||0)]);
+  }
+  leaves.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y,lit] of leaves){
+    const k=Math.max(1,Math.min(top,Math.round(1+(lit+0.8)/1.8*(top-1))));
+    leaf(x,y,cols[k],cols[k-1],lit>0.55&&k<top?cols[k+1]:null);
+  }
+}
+
+/* ---------- still scenery ----------
+   Parts of a scene that never move are painted once into their own layer and reused. */
+const STILL={};
+function still(key,paint){
+  let c=STILL[key];
+  if(!c){
+    c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
+    const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
+  }
+  ctx.drawImage(c,0,0);
+}

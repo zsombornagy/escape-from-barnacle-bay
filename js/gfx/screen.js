@@ -27,6 +27,28 @@ const Screen=(()=>{
   const idx=new Uint8Array(32768);
   for(let i=0;i<32768;i++)idx[i]=near((i>>10)*8+4,(i>>5&31)*8+4,(i&31)*8+4);
   const lut=new Uint32Array(32768).map((_,i)=>COL[idx[i]]);
+
+  /* Each room's own palette: the shared one, graded for the room's mood. Dark colours lean
+     towards the room's shadow hue and bright ones towards its highlight hue, the more so the
+     darker or brighter they are, so every ramp shifts hue along its length (deep purple or blue
+     shadows, warm highlights) as hand-made palettes do. Scenes, lighting and ramps all work on
+     the shared palette; only the colours finally shown change. */
+  const MOODS={
+    beach: {shadow:[52,20,96], dark:0.38,light:[255,196,140],bright:0.16}, // sunset
+    dock:  {shadow:[8,8,60],   dark:0.34,light:[255,214,150],bright:0.10}, // night, lamplit
+    tavern:{shadow:[64,14,22], dark:0.34,light:[255,222,150],bright:0.16}, // candlelight
+    shop:  {shadow:[4,34,46],  dark:0.34,light:[255,232,170],bright:0.10}, // sea-green, one lamp
+    jungle:{shadow:[6,22,56],  dark:0.38,light:[196,220,255],bright:0.14}, // moonlit
+  };
+  let shown=COL,mood='';
+  function grade(name){
+    if(name===mood)return;mood=name;const m=MOODS[name];
+    shown=!m?COL:new Uint32Array(PAL.map(([r,g,b])=>{
+      const L=(0.299*r+0.587*g+0.114*b)/255,s=m.dark*(1-L)*(1-L),h=m.bright*L*L,k=1-s-h;
+      const [R,G,B]=[0,1,2].map(i=>Math.round([r,g,b][i]*k+m.shadow[i]*s+m.light[i]*h));
+      return (0xff000000|B<<16|G<<8|R)>>>0;
+    }));
+  }
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
 
@@ -79,7 +101,7 @@ const Screen=(()=>{
       let p=idx[d[j]>>3<<10|d[j+1]>>3<<5|d[j+2]>>3];
       const L=level[i];
       if(L){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
-      px[i]=COL[p];
+      px[i]=shown[p];
     }
     lc.putImageData(img,0,0);
     out.imageSmoothingEnabled=false;out.drawImage(low,0,0,cv.width,cv.height);
@@ -120,6 +142,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,light};
+  return {ctx:lc,out,present,ditherGrad,light,grade};
 })();
 ctx=Screen.ctx;

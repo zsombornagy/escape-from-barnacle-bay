@@ -6,13 +6,23 @@ function drawJungle(now){
   light(166,26,34,'150,180,255',0.18);circ(166,26,8,'#e4e2e8');circ(163,24,2,'#c4c2ca');
   // distant peak and canopy
   poly('#181468',96,98,128,56,138,62,152,44,170,66,184,60,212,98);poly('#221c84',152,44,156,68,140,98,126,98,144,66);
-  for(let i=0;i<46;i++)rock(noise(i)*W,76+noise(i+7)*22+Math.sin(i)*3,7+noise(i+3)*9,6+noise(i+1)*5,'#04141c','#08283a','#0c405a');
+  // leafy clumps, each lit from the moon's direction
+  const moonlit=(x,y,rx,ry,cols,seed,dim)=>{const dx=166-x,dy=26-y,d=Math.hypot(dx,dy)||1;foliage(x,y,rx,ry,cols,seed,dx/d,dy/d,dim);};
+  still('jungle-bushes',()=>{ // distant undergrowth, cool and low in contrast
+    for(let row=0,y=80;y<100;row++,y+=7)for(let x=-6+(row%2)*9;x<W+10;x+=18)
+      moonlit(x+(noise(row*13+x)-0.5)*6,y+(noise(row*7+x)-0.5)*4+Math.sin(x)*2,10+noise(x+row)*4,7+noise(x*5+row)*2,['#04141c','#08283a','#0c405a','#12607c'],500+row*90+x,row*0.15);
+  });
   // twisted trunks
   const trunk=(x,lean,w)=>{poly('#18141f',x-w,104,x-w/2+lean/2,56,x-w/2+lean,0,x+w/2+lean,0,x+w/2+lean/3,52,x+w+3,104,x+w/2,98,x,106,x-w/3,97);
     line(x-w/2+lean/2,56,x-w/2+lean,2,'#4a4652');line(x-w,103,x-w/2+lean/2,56,'#36323e');for(let i=0;i<9;i++)R(x-2+noise(i+x)*5+lean*(1-i/9)/2,8+i*10,1,6,'#000000');};
   trunk(14,10,12);trunk(56,-9,9);trunk(104,8,7);trunk(196,-6,9);trunk(310,-8,11);
   line(58,30,84,18,'#18141f',3);line(16,52,-2,36,'#18141f',3);
-  for(let i=0;i<64;i++){const x=noise(i+12)*330-5,y=noise(i+55)*20-5+((x>128&&x<192)?-12:0);rock(x,y,9+noise(i)*8,5+noise(i+2)*5,'#04120a','#0e3216',i%4?'#15481e':'#2e7c32');}
+  still('jungle-canopy',()=>{ // the canopy overhead, with a gap where the moon shows through
+    for(let row=0,y=-3;y<16;row++,y+=8)for(let x=-4+(row%2)*10;x<W+12;x+=19){
+      const jx=x+(noise(row*11+x)-0.5)*8,jy=y+(noise(row*5+x)-0.5)*5+(jx>128&&jx<192?-10:0);
+      moonlit(jx,jy,12+noise(jx+row)*5,7+noise(jx*3+row)*3,['#04120a','#082010','#0e3216','#15481e','#1f6028'],900+row*70+x,0);
+    }
+  });
   for(const [x,len] of [[30,40],[72,54],[118,28],[190,42],[313,52]])
     for(let y=8;y<len;y+=3){const s=Math.sin(now/1400+x)*y/18+Math.sin(y/5);R(x+s,y,1,3,'#1f6028');if(y%9===2)R(x+s+1,y,3,2,'#489a3c');}
   // ground

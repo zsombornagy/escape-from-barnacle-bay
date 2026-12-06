@@ -4,7 +4,10 @@
 const VERBS=[['give','Give'],['pick','Pick up'],['use','Use'],['open','Open'],['look','Look at'],['push','Push'],['close','Close'],['talk','Talk to'],['walk','Walk to']];
 const VL=Object.fromEntries(VERBS);
 function renderVerbs(){const v=$('verbs');v.innerHTML='';for(const [id,l] of VERBS){const b=document.createElement('button');b.className='verb'+(verb===id&&id!=='walk'?' sel':'');b.textContent=l;b.onclick=()=>{if(busy||ended)return;verb=id;item1=null;renderVerbs();renderInv();updSentence();};v.appendChild(b);}}
-function renderInv(){const v=$('inv');v.innerHTML='';for(const id of S.inv){const b=document.createElement('button');b.className='item'+(item1===id?' sel':'');b.append(icon(id),ITEMS[id]);b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>invDbl(id);b.onmouseenter=()=>{hover=ITEMS[id];updSentence();};b.onmouseleave=()=>{hover='';updSentence();};v.appendChild(b);}}
+function renderInv(){const v=$('inv');v.innerHTML='';for(const id of S.inv){const b=document.createElement('button');b.className='item'+(item1===id?' sel':'');b.append(icon(id),ITEMS[id]);b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>invDbl(id);b.oncontextmenu=e=>invRight(e,id);b.onmouseenter=()=>{hover=ITEMS[id];updSentence();};b.onmouseleave=()=>{hover='';updSentence();};v.appendChild(b);}}
+// Right-clicking an item looks at it, as right-clicking a thing in the scene does.
+function invRight(e,id){e.preventDefault();clearTimeout(lookTimer);if(speech){skipSpeech();return;}if(busy||ended)return;verb='walk';item1=null;invClick(id);}
+$('ui').addEventListener('contextmenu',e=>e.preventDefault()); // no browser menu over the verbs either
 // With no verb chosen a click means "look", so wait a moment in case it's the start of a double-click ("use").
 let lookTimer=0;
 function itemClicked(e,id){

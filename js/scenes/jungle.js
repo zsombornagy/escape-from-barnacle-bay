@@ -46,7 +46,11 @@ function drawJungle(now){
   poly('#85653c',137,67,179,65,177,87,139,86);R(138,67,40,1,'#c4a468');line(139,77,177,76,'#4a2412');text('KEEP',158,74,'#140806');text('OUT!!',158,84,'#861a10');
   layer(121,()=>{
   // log seat and the hermit
-  poly('#4a2412',167,112,188,110,192,118,170,121);R(168,110,19,3,'#945224');circ(189,115,3.5,'#c8823c');
+  shadow(203,120,18,0.4);
+  R(188,110,30,9,'#4a2412');R(188,110,30,2,'#7a401c');R(188,111,30,1,'#945224');R(188,117,30,2,'#24100a'); // bark, lit on top
+  for(const [x,y,w] of [[192,113,6],[201,115,8],[210,113,5],[196,116,4]])R(x,y,w,1,'#36190e');
+  ctx.fillStyle='#ae682e';ctx.beginPath();ctx.ellipse(218,114.5,3,4.5,0,0,Math.PI*2);ctx.fill(); // the sawn end, with rings
+  ctx.fillStyle='#7a401c';ctx.beginPath();ctx.ellipse(218,114.5,2,3,0,0,Math.PI*2);ctx.fill();R(218,114,1,1,'#ae682e');
   drawPerson(181,119,Object.assign({},BARN,{lboot:!!f.happy}),0,-1);
   });
   layer(150,()=>{

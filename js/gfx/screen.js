@@ -17,15 +17,16 @@ const Screen=(()=>{
     'ff8a28 ffac30 ffcc40 ffe45c fff290 fffbd0',
     '5a2c22 7c4030 a05a40 c47a54 de9a70 f0ba90 fcd8b4',
     '2a2018 3c3024 524436 6c5c4a 887664',
-  ].join(' ').split(' ').map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));
+  ].map(r=>r.split(' ').map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16))));
+  // every palette entry, and which ramp it sits on and how far up
+  const PAL=[],RAMP=[],POS=[],RAMPS=ramps.map((r,k)=>r.map((c,p)=>{RAMP.push(k);POS.push(p);return PAL.push(c)-1;}));
+  const COL=new Uint32Array(PAL.map(([r,g,b])=>(0xff000000|b<<16|g<<8|r)>>>0));
 
   // nearest palette entry for every colour, at 5 bits per channel
-  const lut=new Uint32Array(32768);
-  for(let i=0;i<32768;i++){
-    const r=(i>>10)*8+4,g=(i>>5&31)*8+4,b=(i&31)*8+4;let best=0,bd=1e9;
-    for(const [pr,pg,pb] of ramps){const m=(r+pr)/2,d=(2+m/256)*(r-pr)**2+4*(g-pg)**2+(3-m/256)*(b-pb)**2;if(d<bd){bd=d;best=0xff000000|pb<<16|pg<<8|pr;}}
-    lut[i]=best>>>0;
-  }
+  const near=(r,g,b)=>{let best=0,bd=1e9;PAL.forEach(([pr,pg,pb],k)=>{const m=(r+pr)/2,d=(2+m/256)*(r-pr)**2+4*(g-pg)**2+(3-m/256)*(b-pb)**2;if(d<bd){bd=d;best=k;}});return best;};
+  const idx=new Uint8Array(32768);
+  for(let i=0;i<32768;i++)idx[i]=near((i>>10)*8+4,(i>>5&31)*8+4,(i&31)*8+4);
+  const lut=new Uint32Array(32768).map((_,i)=>COL[idx[i]]);
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const BAYER=ORDER.map(v=>Math.round((v/16-0.47)*14));     // the old frame-wide dither, kept for comparison
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
@@ -36,11 +37,53 @@ const Screen=(()=>{
   const out=cv.getContext('2d');
   const clamp=v=>v<0?0:v>255?255:v;
 
+  /* Lighting, the palette way: a light doesn't blend a glow over the picture, it moves each
+     colour some steps up its own ramp (a vignette moves them down). The steps fade with distance,
+     and only a narrow band where one step meets the next is dithered, like a hand-drawn pool of light.
+     A light may also carry a tint, which warms or cools the fairly neutral colours it lights
+     (stone, wood, skin); strongly coloured things just get brighter along their own ramp. */
+  let lights=[],shade=0;
+  const level=new Float32Array(W*H),tintOf=new Int16Array(W*H),best=new Float32Array(W*H);
+  const tints=[],stepped=new Map();
+  function light(x,y,r,steps,rgb){
+    let t=-1;if(rgb){t=tints.indexOf(rgb);if(t<0)t=tints.push(rgb)-1;}
+    lights.push([x,y,r,steps,t]);
+  }
+  function vignette(steps){shade=steps;}
+  // palette entry p moved k steps along its ramp, tinted
+  const sat=([r,g,b])=>{const hi=Math.max(r,g,b);return hi?(hi-Math.min(r,g,b))/hi:0;};
+  function step(p,k,t){
+    const key=(p*64+k+32)*64+t+1;let v=stepped.get(key);
+    if(v===undefined){
+      const ramp=RAMPS[RAMP[p]];v=ramp[Math.max(0,Math.min(ramp.length-1,POS[p]+k))];
+      if(t>=0&&k>0&&sat(PAL[v])<0.5){const f=Math.min(0.3,0.1*k),[r,g,b]=PAL[v],c=tints[t].split(',').map(Number);v=near(r+(c[0]-r)*f,g+(c[1]-g)*f,b+(c[2]-b)*f);}
+      stepped.set(key,v);
+    }
+    return v;
+  }
+  function gatherLight(){
+    level.fill(0);tintOf.fill(-1);best.fill(0);
+    for(const [lx,ly,r,steps,t] of lights){
+      for(let y=Math.max(0,Math.floor(ly-r));y<Math.min(H,Math.ceil(ly+r));y++)for(let x=Math.max(0,Math.floor(lx-r));x<Math.min(W,Math.ceil(lx+r));x++){
+        const d=Math.hypot(x+0.5-lx,y+0.5-ly);if(d>=r)continue;
+        const i=y*W+x,v=steps*(1-d/r);level[i]+=v;if(v>best[i]){best[i]=v;tintOf[i]=t;}
+      }
+    }
+    if(shade)for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+      const d=Math.hypot(x-W/2,y-H/2);if(d>60)level[i]-=shade*Math.min(1,(d-60)/140);
+    }
+    lights=[];shade=0;
+  }
+
   function present(){
+    gatherLight();
     const img=lc.getImageData(0,0,W,H),d=img.data,px=new Uint32Array(d.buffer);
     for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-      const t=legacy?BAYER[(y&3)*4+(x&3)]:0,j=i*4;
-      px[i]=lut[clamp(d[j]+t)>>3<<10|clamp(d[j+1]+t)>>3<<5|clamp(d[j+2]+t)>>3];
+      const o=(y&3)*4+(x&3),t=legacy?BAYER[o]:0,j=i*4;
+      let p=idx[clamp(d[j]+t)>>3<<10|clamp(d[j+1]+t)>>3<<5|clamp(d[j+2]+t)>>3];
+      const L=level[i];
+      if(L){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
+      px[i]=COL[p];
     }
     lc.putImageData(img,0,0);
     out.imageSmoothingEnabled=false;out.drawImage(low,0,0,cv.width,cv.height);
@@ -80,6 +123,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,toggleLegacy:()=>(legacy=!legacy)};
+  return {ctx:lc,out,present,ditherGrad,light,vignette,toggleLegacy:()=>(legacy=!legacy)};
 })();
 ctx=Screen.ctx;

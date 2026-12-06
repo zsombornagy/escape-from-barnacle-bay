@@ -21,16 +21,11 @@ function shadow(x,y,rx,a){
   ctx.fillStyle='rgba(0,0,0,'+(a||0.28)+')';
   ctx.beginPath();ctx.ellipse(x,y,rx,2.2,0,0,Math.PI*2);ctx.fill();
 }
-function light(x,y,r,rgb,a){
-  ctx.save();ctx.globalCompositeOperation='lighter';
-  glow(x,y,r,'rgba('+rgb+','+a+')');ctx.restore();
-}
+// a pool of light (see Screen.light); a×6 is how many palette steps it brightens at its centre
+function light(x,y,r,rgb,a){Screen.light(x,y,r,a*6,rgb);}
 function flicker(now,k){return 1+Math.sin(now/90+k)*0.06+Math.sin(now/233+k*3)*0.08;}
-function vignette(a){
-  const g=ctx.createRadialGradient(W/2,H/2,60,W/2,H/2,200);
-  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,10,'+a+')');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-}
+// darken towards the edges of the screen, a few palette steps at the corners
+function vignette(a){Screen.vignette(a*5);}
 function motes(now,n,x,y,w,h,c,speed){
   for(let i=0;i<n;i++){
     const px=x+(noise(i)*w+Math.sin(now/900+i)*5+w)%w;
@@ -42,7 +37,6 @@ function motes(now,n,x,y,w,h,c,speed){
 /* ---------- foreground atmosphere, drawn over characters ---------- */
 const ATMOSPHERE={
   beach(now){
-    light(64,56,66,'255,120,90',0.12);
     for(let i=0;i<3;i++){
       const x=drift(now,0.012+i*0.003,i*130,440),y=14+i*8+Math.sin(now/500+i)*2,u=Math.floor(now/260+i)%2;
       R(x,y,2,1,'#05041c');R(x-3,y-1+u*2,3,1,'#05041c');R(x+2,y-1+u*2,3,1,'#05041c');

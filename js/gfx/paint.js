@@ -33,11 +33,27 @@ function nightSky(now,y1,cols){
   for(let i=0;i<110;i++){const x=Math.floor(noise(i)*W),y=Math.floor(noise(i+200)*noise(i+400)*y1);R(x,y,1,1,i%5?'#5a6ee0':'#c4c2ca');}
   for(let i=0;i<7;i++)sparkle(Math.floor(noise(i+31)*W),3+Math.floor(noise(i+77)*y1*0.55),now,i);
 }
-// floorboards running away from the viewer
-function boards(y0,y1,base,gap,hi,vx){
-  R(0,y0,W,y1-y0,base);
-  for(let i=-14;i<=14;i++){line(vx+i*17,y0,vx+i*38,y1,gap);line(vx+i*17+1,y0,vx+i*38+2,y1,hi);}
-  for(let i=0;i<34;i++){const y=y0+2+noise(i+5)*(y1-y0-4),x=noise(i+61)*W;R(x,y,7+noise(i)*8,1,gap);}
+// Floorboards running away from the viewer, towards a vanishing point above x=vx. Each plank
+// has its own tone (base, or alt for some), broken grain lines along it, a joint or two across
+// just that plank, and the odd knot. gap is the crack between planks, hi the lit edge beside it.
+function boards(y0,y1,base,gap,hi,vx,alt){
+  alt=alt||base;
+  const edge=(i,y)=>vx+i*(17+21*(y-y0)/(y1-y0));
+  for(let i=-14;i<14;i++){
+    const tone=noise(i*3.3+vx)>0.62?alt:base,grain=tone===alt?gap:alt;
+    poly(tone,edge(i,y0),y0,edge(i+1,y0),y0,edge(i+1,y1),y1,edge(i,y1),y1);
+    for(const f of [0.3,0.62])for(let y=y0+1;y<y1;){
+      const run=3+Math.floor(noise(i*7+y+f*50)*7);
+      if(noise(i*13+y*0.7+f*90)>0.35){const at=v=>edge(i,v)+(edge(i+1,v)-edge(i,v))*f,e=Math.min(y1-1,y+run);line(at(y),y,at(e),e,grain);}
+      y+=run+2;
+    }
+    for(let j=0;j<2;j++)if(noise(i*5+j*19+vx)>0.45){ // a joint across this plank only
+      const y=Math.round(y0+3+noise(i*11+j*7)*(y1-y0-6)),l=edge(i,y),r=edge(i+1,y);
+      R(l+1,y,r-l-1,1,gap);R(l+1,y+1,r-l-1,1,hi);
+    }
+    if(noise(i*17+vx)>0.75){const y=Math.round(y0+4+noise(i*23)*(y1-y0-8)),x=(edge(i,y)+edge(i+1,y))/2;R(x-1,y,3,1,gap);R(x,y-1,1,1,hi);}
+  }
+  for(let i=-14;i<=14;i++){line(edge(i,y0),y0,edge(i,y1),y1,gap);line(edge(i,y0)+1,y0,edge(i,y1)+2,y1,hi);}
 }
 
 /* ---------- foliage ----------

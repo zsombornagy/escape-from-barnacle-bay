@@ -71,20 +71,18 @@ function paintPerson(x,y,o,frame,mouth,blink){
   R(x+1+p[2],t-25,3,1,shade(sleeve,1.2));R(x+1+p[2],t-24,2,3,skin);
 }
 
-/* Characters are painted off-screen first, so they can be mirrored and given a soft edge. */
+/* Characters are painted off-screen first, so they can be mirrored. */
 const buffer=()=>{const c=document.createElement('canvas');c.width=48;c.height=70;return c;};
-const SPRITE=buffer(),SILHOUETTE=buffer();crisp(SPRITE.getContext('2d'));
+const SPRITE=buffer();crisp(SPRITE.getContext('2d'));
 function drawPerson(x,y,o,frame,face){
   x=Math.round(x);y=Math.round(y);face=face||1;
-  const main=ctx,sc=SPRITE.getContext('2d'),oc=SILHOUETTE.getContext('2d'),now=performance.now();
+  const main=ctx,sc=SPRITE.getContext('2d'),now=performance.now();
   const talking=speech&&CAST[speech.who]===o&&Math.floor(now/140)%3!==0;
   sc.setTransform(1,0,0,1,0,0);sc.clearRect(0,0,48,70);
   if(face<0)sc.setTransform(-1,0,0,1,48,0);
   ctx=sc;paintPerson(24,66,o,frame,talking,(now+(o.shirt.length+x)*97)%3700<140);ctx=main;
-  oc.globalCompositeOperation='source-over';oc.clearRect(0,0,48,70);oc.drawImage(SPRITE,0,0);
-  oc.globalCompositeOperation='source-in';oc.fillStyle='rgba(12,10,20,0.6)';oc.fillRect(0,0,48,70);
   shadow(x,y,12,0.35);
-  ctx.drawImage(SILHOUETTE,x-24-face,y-66);ctx.drawImage(SPRITE,x-24,y-66);
+  ctx.drawImage(SPRITE,x-24,y-66);
 }
 
 const FENN={skin:'#f0ba90',hair:'#ae682e',shirt:'#3838bc',stripes:'#5a6ee0',apron:true,pants:'#85653c',hat:'toque'};

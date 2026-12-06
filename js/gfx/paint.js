@@ -201,3 +201,31 @@ function broadleaf(x,y,s,cols,seed){
     for(let k=1;k<10;k++){const [a0,b0]=pt((k-1)/10),[a1,b1]=pt(k/10);line(a0,b0,a1,b1,cols[0]);}
   }
 }
+
+/* ---------- planking ----------
+   Wall boards of uneven width, each lit along its leading edge with a dark seam on the other,
+   a tone of its own, short connected grain streaks, the odd joint and knot.
+   Upright boards for panelling, or across (across=true) as clapboard siding, where each
+   board's lower edge casts a thin shadow on the one beneath. cols run dark→light. */
+function planks(x0,y0,w,h,cols,seed,across){
+  const top=cols.length-1,len=across?w:h,span=across?h:w;
+  // draw in board space: u runs along a board, v across the boards
+  const px=(u,v,lu,lv,c)=>across?R(x0+u,y0+v,lu,lv,c):R(x0+v,y0+u,lv,lu,c);
+  for(let v=0,i=0;v<span;i++){
+    const bw=across?4+Math.floor(noise(seed+i*3.1)*2):6+Math.floor(noise(seed+i*3.1)*4);
+    const body=Math.max(1,Math.min(top-1,top-1-Math.round(noise(seed+i*7.7)*1.4))),bv=Math.min(bw,span-v);
+    px(0,v,len,bv,cols[body]);
+    px(0,v,len,1,cols[body+1]);                                  // lit edge
+    px(0,v+bv-1,len,1,cols[Math.max(0,body-2)]);                  // seam (or shadow under the board above)
+    for(let u=Math.floor(noise(seed+i)*9);u<len;){                // grain
+      const run=4+Math.floor(noise(seed+i*13+u)*10);
+      if(bv>3&&noise(seed+i*5+u*0.3)>0.45)px(u,v+1+Math.floor(noise(seed+u+i)*(bv-2)),run,1,cols[body-1]);
+      u+=run+3+Math.floor(noise(seed+u*3+i)*8);
+    }
+    for(let u=Math.floor(noise(seed+i*11)*90);u<len;u+=70+Math.floor(noise(seed+u+i*17)*90)){ // joints
+      px(u,v,1,bv,cols[Math.max(0,body-2)]);px(u+1,v,1,bv,cols[body+1]);
+    }
+    if(bv>4&&noise(seed+i*19)>0.7){const u=Math.floor(noise(seed+i*23)*(len-4));px(u,v+2,2,1,cols[Math.max(0,body-2)]);px(u,v+1,2,1,cols[body+1]);} // knot
+    v+=bw;
+  }
+}

@@ -15,7 +15,12 @@ function R(x,y,w,h,c){
 }
 function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
 // pass dither to blend smoothly (skies, sea); otherwise the blend snaps to clean bands
-function grad(a,b,y0,y1,dither){if(dither){Screen.ditherGrad(a,b,y0,y1);return;}const g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);ctx.fillStyle=g;ctx.fillRect(0,y0,W,y1-y0);}
+function grad(a,b,y0,y1,dither){
+  if(dither){Screen.ditherGrad(a,b,y0,y1);return;}
+  // row by row, since the browser's own gradients add faint dither that shows where colours change
+  const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),B=[1,3,5].map(i=>parseInt(b.substr(i,2),16)),h=y1-y0;
+  for(let y=0;y<h;y++){const f=h>1?y/(h-1):0;ctx.fillStyle='rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*f))+')';ctx.fillRect(0,y0+y,W,1);}
+}
 function text(t,x,y,c){Pixel.tiny(ctx,t,x,y,c);}
 let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const STARS=Array.from({length:60},()=>[rand()*W,rand()*70,rand()]);

@@ -87,7 +87,7 @@ shop:{floor:[114,145],draw:drawShop,hot:[
 ]},
 jungle:{floor:[107,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().seenJun=true;await say('barn',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},hot:[
   {name:'hut',r:[200,22,104,82],at:[250,108],look:"A ramshackle hut made of driftwood and stubbornness.",open:()=>say('barn',"Oi! Private property!"),push:"It wobbles alarmingly. I'd better stop."},
-  {name:'sign',r:[136,64,44,42],at:[150,112],look:"The sign reads: KEEP OUT!! The second exclamation mark feels personal."},
+  {name:'sign',r:[64,64,44,42],at:[86,112],look:"The sign reads: KEEP OUT!! The second exclamation mark feels personal."},
   {name:'old hermit',r:[168,72,24,48],at:[158,122],person:true,face:1,
     look:()=>say('P',F().happy?"Old Barnaby, happily wiggling his toes inside both boots.":"An old hermit with a beard down to his belt. He's only wearing one boot. His other foot looks very cold."),
     talk:talkBarnaby,pick:"He's ninety-seven. I'm not carrying him anywhere.",

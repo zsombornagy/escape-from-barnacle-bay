@@ -18,10 +18,15 @@ function drawDock(now){
   R(88,0,8,12,'#181468');R(87,0,10,2,'#4650d0');
   for(let i=0;i<4;i++){const t=(now/2600+i/4)%1;circ(92+t*18,-1+(1-t)*2-t*3,1.5+t*3,'rgba(160,165,215,'+(0.4*(1-t))+')');}
   for(const [a,b,c,d] of [[9,28,7,102],[38,28,39,102],[74,27,73,102],[109,26,105,102],[10,46,108,44],[9,66,43,66],[71,65,107,66],[11,28,38,46],[108,27,74,44]])beam(a,b,c,d,3,'#0a0834','#3838bc');
-  lattice(16,50,15,15,true,now);lattice(83,49,15,15,true,now);lattice(18,75,13,16,false,now);lattice(85,75,13,16,false,now);
-  R(42,64,30,38,'#0a0834');ctx.fillStyle='#4a2412';ctx.beginPath();ctx.moveTo(45,102);ctx.lineTo(45,74);ctx.arc(57,74,12,Math.PI,0);ctx.lineTo(69,102);ctx.fill();
-  for(let x=49;x<69;x+=5)R(x,66,1,36,'#24100a');R(45,78,24,2,'#18141f');R(45,92,24,2,'#18141f');R(63,85,2,3,'#ffcc40');
-  poly('#4a2412',27,31,89,29,88,43,28,44);R(28,31,61,1,'#ae682e');text('RUSTY ANCHOR',58,40,'#ffcc40');
+  // the same wall as seen from inside the tavern, mirrored: a tall door, an arched window
+  // beside it and a round one up high, both glowing from within
+  const arch=(x0,x1,top,bottom,c)=>{const r=(x1-x0)/2;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x0,bottom);ctx.lineTo(x0,top+r);ctx.arc(x0+r,top+r,r,Math.PI,0);ctx.lineTo(x1,bottom);ctx.fill();};
+  arch(80,100,48,78,'#0a0834');arch(82,98,50,76,'#ffcc40');R(82,68,16,8,'#ff8a28');R(89,50,2,26,'#4a2412');R(82,61,16,2,'#4a2412');R(78,77,24,2,'#3838bc');
+  circ(24,56,8,'#0a0834');circ(24,56,6,'#ffcc40');for(let i=0;i<6;i++)line(24,56,24+Math.cos(i*1.05)*6,56+Math.sin(i*1.05)*6,'#4a2412');R(23,55,2,2,'#dc9e50');
+  arch(40,74,41,102,'#0a0834');arch(43,71,44,102,'#4a2412');
+  for(let x=48;x<70;x+=5){const top=Math.ceil(58-Math.sqrt(Math.max(0,196-(x-57)**2)));R(x,top,1,102-top,'#24100a');}
+  R(43,70,28,2,'#18141f');R(43,90,28,2,'#18141f');R(65,80,2,3,'#ffcc40');
+  poly('#4a2412',27,30,89,28,88,40,28,41);R(28,30,61,1,'#ae682e');text('RUSTY ANCHOR',58,38,'#ffcc40');
   // Quibble's: narrow and crooked
   poly('#100e4e',124,102,128,40,202,36,200,102);
   poly('#0a0834',118,43,150,19,170,25,210,38,206,42,164,31,124,45);line(118,43,150,19,'#3838bc');line(150,19,210,38,'#2c28a0');

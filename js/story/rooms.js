@@ -40,7 +40,7 @@ dock:{floor:[104,126],draw:drawDock,hot:[
   {name:'water',r:[0,128,320,22],at:[150,126],look:"Deep, dark harbour water. People have been dropping things in there for centuries.",
     pick:"It slips through my fingers.",talk:"'Hello down there!' Nothing. Not even a mermaid.",
     use:{rod:async()=>{const f=F();if(f.boot)return say('P',"I cast again... seaweed. More seaweed. I think the harbour's run out of junk.");await say('P',"I cast the line into the harbour...");await wait(900);await say('P',"Something's biting! It's heavy! It's...");f.boot=true;add('boot');await say('P',"...a boot. A soggy old left boot. Thrilling.");}}},
-  {name:'Rusty Anchor tavern',r:[44,66,26,36],at:[57,106],exit:'tavern',look:"The Rusty Anchor. It smells of grog, fish and bad decisions."},
+  {name:'Rusty Anchor tavern',r:[42,43,30,59],at:[57,106],exit:'tavern',look:"The Rusty Anchor. It smells of grog, fish and bad decisions."},
   {name:"Quibble's Curios",r:[158,68,24,34],at:[170,106],exit:'shop',look:"Quibble's Curios. 'Oddities, Necessities, Absolutely No Refunds.'"},
   {name:'Dockmaster Pruitt',r:[228,52,62,50],at:[250,112],person:true,face:1,
     look:"Dockmaster Pruitt. He has the look of a man who has stamped ten thousand forms and loved every single one.",

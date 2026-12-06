@@ -3,7 +3,7 @@
 function drawBeach(now){
   const f=F();
   nightSky(now,40,['#0a0834','#2c28a0']);
-  grad('#2c28a0','#d474bc',34,50);grad('#d474bc','#ffac30',50,59);
+  grad('#2c28a0','#d474bc',34,50,true);grad('#d474bc','#ffac30',50,59,true);
   // setting sun and long clouds
   light(64,56,40,'255,150,80',0.45);circ(64,57,11,'#ffcc40');circ(64,57,8,'#fff290');
   for(const [s,o,y,w,c] of [[0.002,40,20,70,'#2e1660'],[0.0014,230,31,96,'#46207a'],[0.0026,350,44,60,'#8a3a98']]){
@@ -14,7 +14,7 @@ function drawBeach(now){
   poly('#2e1660',70,59,92,48,101,51,114,38,121,43,127,41,142,52,158,47,180,59);
   poly('#46207a',114,38,117,49,108,59,100,59,108,48);
   // sea
-  grad('#2c28a0','#05041c',58,98);R(0,58,W,1,'#d474bc');
+  grad('#2c28a0','#05041c',58,98,true);R(0,58,W,1,'#d474bc');
   for(let i=0;i<46;i++){const x=(noise(i)*340+now*0.006*(1+i%3))%340-10,y=61+noise(i+8)*34;R(x,y,3+(y-58)/5,1,i%3?'#3838bc':'#5a6ee0');}
   for(let i=0;i<17;i++){const w=24-i+Math.sin(now/300+i*2)*6;R(64-w/2+Math.sin(i*2.3)*3,60+i*2.1,w,1,i<8?'#ffcc40':'#ff8a28');}
   for(let i=0;i<4;i++)R(drift(now,0.005,i*115,440),55+(i%2)*3,64,2,'rgba(200,190,240,0.35)'); // the fog bank

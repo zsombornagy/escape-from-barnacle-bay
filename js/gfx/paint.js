@@ -29,7 +29,7 @@ function sparkle(x,y,now,k){
   if(a>0.8){R(x-2,y,1,1,'#5a6ee0');R(x+2,y,1,1,'#5a6ee0');R(x,y-2,1,1,'#5a6ee0');R(x,y+2,1,1,'#5a6ee0');}
 }
 function nightSky(now,y1,cols){
-  grad(cols[0],cols[1],0,y1);
+  grad(cols[0],cols[1],0,y1,true);
   for(let i=0;i<110;i++){const x=Math.floor(noise(i)*W),y=Math.floor(noise(i+200)*noise(i+400)*y1);R(x,y,1,1,i%5?'#5a6ee0':'#c4c2ca');}
   for(let i=0;i<7;i++)sparkle(Math.floor(noise(i+31)*W),3+Math.floor(noise(i+77)*y1*0.55),now,i);
 }

@@ -1,8 +1,9 @@
 "use strict";
 
-/* ---------- low-resolution screen with a fixed palette and ordered dithering ----------
-   Everything is painted at 320x150, snapped to a limited palette (dithering the
-   in-between shades, as VGA artwork did), then scaled up with hard pixel edges. */
+/* ---------- low-resolution screen with a fixed palette ----------
+   Everything is painted at 320x150, snapped to the nearest colour of a limited palette,
+   then scaled up with hard pixel edges. Dithering is not applied across the frame: like
+   a pixel artist, a scene asks for it only where it wants a smooth blend (see ditherGrad). */
 const Screen=(()=>{
   const ramps=[
     '000000 0c0a14 18141f 26222e 36323e 4a4652 63606c 807d88 a19ea8 c4c2ca e4e2e8 ffffff',
@@ -25,7 +26,10 @@ const Screen=(()=>{
     for(const [pr,pg,pb] of ramps){const m=(r+pr)/2,d=(2+m/256)*(r-pr)**2+4*(g-pg)**2+(3-m/256)*(b-pb)**2;if(d<bd){bd=d;best=0xff000000|pb<<16|pg<<8|pr;}}
     lut[i]=best>>>0;
   }
-  const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>Math.round((v/16-0.47)*14));
+  const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  const BAYER=ORDER.map(v=>Math.round((v/16-0.47)*14));     // the old frame-wide dither, kept for comparison
+  const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
+  let legacy=false;
 
   const low=document.createElement('canvas');low.width=W;low.height=H;
   const lc=low.getContext('2d',{willReadFrequently:true});
@@ -35,7 +39,7 @@ const Screen=(()=>{
   function present(){
     const img=lc.getImageData(0,0,W,H),d=img.data,px=new Uint32Array(d.buffer);
     for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
-      const t=BAYER[(y&3)*4+(x&3)],j=i*4;
+      const t=legacy?BAYER[(y&3)*4+(x&3)]:0,j=i*4;
       px[i]=lut[clamp(d[j]+t)>>3<<10|clamp(d[j+1]+t)>>3<<5|clamp(d[j+2]+t)>>3];
     }
     lc.putImageData(img,0,0);
@@ -54,6 +58,28 @@ const Screen=(()=>{
   cv.style.setProperty('--cursor',crosshair('#c4c2ca'));
   cv.style.setProperty('--cursor-hot',crosshair('#fff290'));
 
-  return {ctx:lc,out,present};
+  // A vertical blend from colour a to colour b, dithered between palette colours.
+  // Rows are worked out once and kept, since the same blends are painted every frame.
+  const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+  const blends={};
+  function ditherGrad(a,b,y0,y1){
+    const key=a+b+y0+','+y1;let c=blends[key];
+    if(!c){
+      const h=y1-y0,A=hex(a),B=hex(b);
+      c=blends[key]=document.createElement('canvas');c.width=W;c.height=h;
+      const g=c.getContext('2d'),img=g.createImageData(W,h),px=new Uint32Array(img.data.buffer);
+      for(let y=0,i=0;y<h;y++){
+        const f=h>1?y/(h-1):0,col=A.map((v,k)=>v+(B[k]-v)*f);
+        for(let x=0;x<W;x++,i++){
+          const t=SPREAD[((y0+y)&3)*4+(x&3)];
+          px[i]=lut[clamp(col[0]+t)>>3<<10|clamp(col[1]+t)>>3<<5|clamp(col[2]+t)>>3];
+        }
+      }
+      g.putImageData(img,0,0);
+    }
+    lc.drawImage(c,0,y0);
+  }
+
+  return {ctx:lc,out,present,ditherGrad,toggleLegacy:()=>(legacy=!legacy)};
 })();
 ctx=Screen.ctx;

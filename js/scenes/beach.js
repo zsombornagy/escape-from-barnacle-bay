@@ -20,7 +20,14 @@ function drawBeach(now){
   for(let i=0;i<4;i++)R(drift(now,0.005,i*115,440),55+(i%2)*3,64,2,'rgba(200,190,240,0.35)'); // the fog bank
   // jungle cliff
   poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
-  for(let i=0;i<70;i++){const x=176+noise(i)*144,y=22+noise(i+90)*52+Math.max(0,200-x)*0.7;rock(x,y,5+noise(i+3)*6,3+noise(i+4)*4,'#0a2012','#15481e',i%3?'#1f6028':'#2e7c32');}
+  still('beach-cliff',()=>{ // rows of leafy clumps, lit from the sunset on the left
+    const leaves=['#04120a','#082010','#0e3216','#15481e','#1f6028','#2e7c32'];
+    for(let row=0,y=26;y<84;row++,y+=10)for(let x=170+(row%2)*10;x<334;x+=20){
+      const jx=x+(noise(row*31+x)-0.5)*8,jy=y+(noise(row*17+x)-0.5)*5;
+      if(jy<24+Math.max(0,200-jx)*0.7)continue;
+      foliage(jx,jy,11+noise(x+row)*5,8+noise(x*3+row)*3,leaves,row*100+x,-0.75,-0.65,row*0.12);
+    }
+  });
   for(const [x,y,w] of [[290,84,22],[170,90,10],[224,86,13],[316,70,14]])rock(x,y,w,w*0.7,'#18141f','#36323e','#63606c');
   // the jungle trail: a ragged gap under the canopy, trunks inside, a muddy path winding up into it
   poly('#04120a',187,98,188,84,191,74,196,68,201,66,205,63,210,65,215,70,218,78,220,88,221,98);

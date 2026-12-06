@@ -76,3 +76,24 @@ function still(key,paint){
   }
   ctx.drawImage(c,0,0);
 }
+
+/* ---------- boulders ----------
+   An irregular lump with a flat base, shaded in facets: the outline wobbles, the surface
+   is split into a few flat planes each lit as a whole, and a coarse 2x2 grain breaks up
+   the planes into clusters (never lone pixels). cols run dark→light; (lx,ly) points at the light. */
+function boulder(cx,cy,rx,ry,cols,seed,lx,ly){
+  lx=lx===undefined?-0.75:lx;ly=ly===undefined?-0.65:ly;
+  const top=cols.length-1,base=cy+ry*0.55,facets=5+Math.floor(noise(seed)*3);
+  const wob=a=>1+0.12*Math.sin(a*3+seed)+0.07*Math.sin(a*5+seed*2);
+  for(let y=Math.floor(cy-ry*1.2);y<base;y++)for(let x=Math.floor(cx-rx*1.2);x<cx+rx*1.2;x++){
+    const dx=(x+0.5-cx)/rx,dy=(y+0.5-cy)/ry,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+    if(d>wob(a))continue;
+    // the facet this pixel belongs to: its middle direction stands in for the surface normal
+    const f=(Math.floor((a/Math.PI/2+0.5)*facets+noise(seed+3)*0.5)+0.5)/facets*Math.PI*2-Math.PI,
+          rim=Math.min(1,d/wob(a)),nx=Math.cos(f)*rim,ny=Math.sin(f)*rim,nz=Math.sqrt(Math.max(0,1-rim*rim));
+    const grain=(noise(seed+(x>>1)*7.1+(y>>1)*13.3)-0.5)*0.5;
+    let s=(nx*lx+ny*ly)*1.0+nz*0.4+grain-(y>base-2?0.6:0);
+    if(rim>0.8&&nx*lx+ny*ly<-0.2)s=-1; // a dark rim on the side away from the light
+    R(x,y,1,1,cols[Math.max(0,Math.min(top,Math.round((s+0.4)/1.7*top)))]);
+  }
+}

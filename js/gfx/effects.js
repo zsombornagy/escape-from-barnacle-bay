@@ -41,7 +41,6 @@ const ATMOSPHERE={
       const x=drift(now,0.012+i*0.003,i*130,440),y=14+i*8+Math.sin(now/500+i)*2,u=Math.floor(now/260+i)%2;
       R(x,y,2,1,'#05041c');R(x-3,y-1+u*2,3,1,'#05041c');R(x+2,y-1+u*2,3,1,'#05041c');
     }
-    vignette(0.28);
   },
   dock(now){
     for(const [x,y] of [[23,58],[90,57]])light(x,y,32,'255,150,50',0.22*flicker(now,x));

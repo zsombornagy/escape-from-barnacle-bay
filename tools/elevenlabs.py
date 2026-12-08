@@ -8,7 +8,7 @@ Clips go to the same work folder as the Chatterbox generator, so `generate_voice
 Usage:
   python tools/elevenlabs.py credits                      # credits used and left
   python tools/elevenlabs.py design WHO... [--describe TEXT] [--model ID] [--preview TEXT] # three more candidate voices each, in voice-samples/design/
-  python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice, replacing the old one
+  python tools/elevenlabs.py keep WHO N [--keep-old]      # save candidate N as WHO's voice, replacing (and deleting) the old one
   python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
   python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
   python tools/elevenlabs.py redo WORK_DIR ID... [--go]    # speak those clips again, with another seed
@@ -103,8 +103,8 @@ def design(names, description=None, model=None, preview=None):
         print(f"{who}: candidates {first}..{len(made)} in voice-samples/design/")
 
 
-def keep(who, n):
-    """Saves candidate n as the speaker's voice, deleting the voice it replaces from the account."""
+def keep(who, n, keep_old=False):
+    """Saves candidate n as the speaker's voice, deleting the voice it replaces unless asked to keep it."""
     cfg = config()
     v = cfg["voices"][who]
     made = json.loads((SAMPLES / "design" / f"{who}.json").read_text())
@@ -116,9 +116,9 @@ def keep(who, n):
     old = v["voice_id"]
     v["voice_id"], v["description"] = saved["voice_id"], chosen["description"]
     save_config(cfg)
-    if old:
+    if old and not keep_old:
         call("DELETE", f"/v1/voices/{old}")
-    print(f"{who}: saved candidate {n} as '{v['name']}'" + (", old voice deleted" if old else ""))
+    print(f"{who}: saved candidate {n} as '{v['name']}'" + (f", old voice {old} kept" if keep_old else ", old voice deleted" if old else ""))
 
 
 def directions():
@@ -272,7 +272,7 @@ if __name__ == "__main__":
         names = [a for a in rest if not a.startswith("--") and a not in opts.values()]
         design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"), opts.get("preview"))
     elif command == "keep":
-        keep(rest[0], int(rest[1]))
+        keep(rest[0], int(rest[1]), "--keep-old" in rest)
     elif command == "redo":
         redo(Path(rest[0]), [a for a in rest[1:] if a != "--go"], "--go" in rest)
     elif command in ("sample", "speak"):

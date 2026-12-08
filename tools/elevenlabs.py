@@ -11,7 +11,8 @@ Usage:
   python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice, replacing the old one
   python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
   python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
-`sample` and `speak` only report what they would cost unless given --go. Prints no dialogue.
+  python tools/elevenlabs.py redo WORK_DIR ID... [--go]    # speak those clips again, with another seed
+`sample`, `speak` and `redo` only report what they would cost unless given --go. Prints no dialogue.
 """
 import base64
 import hashlib
@@ -149,12 +150,12 @@ def fingerprint(cfg, who, said):
     return hashlib.sha1(data.encode()).hexdigest()[:12]
 
 
-def tts(cfg, who, said, target):
+def tts(cfg, who, said, target, seed=7):
     """Speak one line (already in spoken form) into a trimmed mono WAV and return its length in seconds."""
     v, s = cfg["voices"][who], settings(cfg, who)
     model = s.pop("model_id")
     pcm = call("POST", f"/v1/text-to-speech/{v['voice_id']}?output_format=pcm_{RATE}", {
-        "text": said, "model_id": model, "voice_settings": s, "seed": 7})
+        "text": said, "model_id": model, "voice_settings": s, "seed": seed})
     raw = target.with_suffix(".raw")
     raw.write_bytes(pcm)
     trim = "silenceremove=start_periods=1:start_threshold=-50dB"
@@ -176,8 +177,8 @@ def ready(cfg, names):
 
 
 def spend(jobs, go):
-    """jobs: list of (who, spoken_text, wav_path, done_callback). Asks for --go before spending credits."""
-    needed = sum(len(said) for _, said, _, _ in jobs)
+    """jobs: list of (who, spoken_text, wav_path, done_callback[, seed]). Asks for --go before spending credits."""
+    needed = sum(len(job[1]) for job in jobs)
     left, _ = credits_left()
     print(f"{len(jobs)} lines, about {needed} credits; {left} credits left")
     if not jobs or not go:
@@ -187,10 +188,28 @@ def spend(jobs, go):
     if needed > left:
         sys.exit("Not enough credits for all of them.")
     cfg = config()
-    for n, (who, said, path, done) in enumerate(jobs, 1):
-        seconds = tts(cfg, who, said, path)
+    for n, (who, said, path, done, *seed) in enumerate(jobs, 1):
+        seconds = tts(cfg, who, said, path, *seed)
         done(seconds)
         print(f"{n}/{len(jobs)} {who} {seconds:.1f}s", flush=True)
+
+
+def redo(work, ids, go):
+    """Speak the given clips again with the next seed, for takes that came out wrong."""
+    cfg = config()
+    jobs = []
+    for who, text in json.loads((work / "lines.json").read_text()):
+        name = line_id(who, text)
+        if name not in ids:
+            continue
+        meta = work / f"{name}.json"
+        info = json.loads(meta.read_text())
+        seed = info.get("seed", 7) + 1
+
+        def done(seconds, meta=meta, info=info, seed=seed):
+            meta.write_text(json.dumps({**info, "seed": seed, "seconds": round(seconds, 2)}))
+        jobs.append((who, spoken(text), work / f"{name}.wav", done, seed))
+    spend(jobs, go)
 
 
 def speakers(cfg, args):
@@ -254,6 +273,8 @@ if __name__ == "__main__":
         design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"))
     elif command == "keep":
         keep(rest[0], int(rest[1]))
+    elif command == "redo":
+        redo(Path(rest[0]), [a for a in rest[1:] if a != "--go"], "--go" in rest)
     elif command in ("sample", "speak"):
         work = Path(rest[0])
         (sample if command == "sample" else speak)(work, rest[1:])

@@ -97,4 +97,4 @@ jungle:{floor:[107,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().s
   {name:'path to the beach',r:[0,92,14,58],at:[4,124],exit:'beach',look:["The path back down to the beach.","Downhill all the way. My favourite kind of path.","Back to the sand, the sea and the crab."]},
 ]},
 };
-const ENTRY={beach:{dock:[296,126],jungle:[204,100],def:[112,134]},dock:{beach:[14,116],tavern:[57,106],shop:[170,106],def:[60,116]},tavern:{def:[133,118]},shop:{def:[30,120]},jungle:{def:[18,124]}};
+const ENTRY={beach:{dock:[296,126],jungle:[204,100],def:[112,134]},dock:{beach:[14,116],tavern:[57,106],shop:[170,106],def:[60,116]},tavern:{def:[133,118,-1]},shop:{def:[30,120]},jungle:{def:[18,124]}};

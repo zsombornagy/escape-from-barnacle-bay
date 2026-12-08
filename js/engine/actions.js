@@ -10,7 +10,9 @@ function walkTo(x,y,cb){
 async function go(room){
   if(ROOMS[room]!==ROOMS[S.room])Sound.sfx('door');
   const from=S.room;S.room=room;const e=ENTRY[room][from]||ENTRY[room].def;
-  P.x=P.tx=e[0];P.y=P.ty=e[1];P.walking=false;P.arrive=null;fade=1;hover='';save();
+  P.x=P.tx=e[0];P.y=P.ty=e[1];P.walking=false;
+  P.face=e[2]||(e[0]<W/2?1:-1); // into the room, unless the entrance says otherwise
+  P.arrive=null;fade=1;hover='';save();
   if(ROOMS[room].onEnter){await wait(250);await ROOMS[room].onEnter();}
 }
 function hotAt(x,y){const hs=ROOMS[S.room].hot;for(let i=hs.length-1;i>=0;i--){const h=hs[i];if(h.show&&!h.show())continue;const [a,b,c,d]=h.r;if(x>=a&&x<a+c&&y>=b&&y<b+d)return h;}return null;}

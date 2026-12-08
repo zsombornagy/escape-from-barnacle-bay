@@ -30,7 +30,7 @@ Plain HTML, CSS and JavaScript with no runtime dependencies:
 - Textures come from small brushes (`js/gfx/paint.js`): foliage, ferns, boulders, masonry, floorboards, wall planking and weathered plaster. Each takes a seed, so no two clumps or stones are alike, and still scenery is painted once and reused every frame.
 - The pixel font is original; `tools/make_font.py` rebuilds the web font from `js/gfx/font.js`.
 - Music, ambience and sound effects are synthesised live with the Web Audio API: original modal themes with drones, concertina, lute and frame drum, in a generated reverb.
-- The voice-over is pre-generated with the open [Chatterbox](https://github.com/resemble-ai/chatterbox) speech model (MIT), imitating synthetic reference voices made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). No real person's voice is used. The clips carry Chatterbox's inaudible watermark.
+- The voice-over is pre-generated with [ElevenLabs](https://elevenlabs.io) text-to-speech, in voices designed for each character from a written description, so no real person's voice is used. `tools/elevenlabs.py` speaks only lines that are new or changed, and the clips are named after their text, so an edited line never plays stale audio. The older generator for the open Chatterbox model is still in `tools/generate_voices.py`, which also builds the clips and manifest.
 - Classic scripts rather than ES modules, so the game also works straight from disk.
 
 ```

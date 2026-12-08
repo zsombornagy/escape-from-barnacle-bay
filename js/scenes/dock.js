@@ -3,7 +3,11 @@
 function drawDock(now){
   const f=F();
   nightSky(now,96,['#05041c','#2c28a0']);
-  light(292,20,30,'170,190,255',0.18);circ(292,20,10,'#e4e2e8');circ(289,18,3,'#c4c2ca');circ(295,24,2,'#c4c2ca');circ(297,16,9,'#0e0c44');
+  light(292,20,30,'170,190,255',0.18);// a crescent: the pixels inside the moon but outside the shadow's disc, so no dark disc shows against the sky
+  for(let y=10;y<31;y++)for(let x=282;x<303;x++){
+    const lit=(x+0.5-292)**2+(y+0.5-20)**2<100,shadowed=(x+0.5-297)**2+(y+0.5-16)**2<81;
+    if(lit&&!shadowed)R(x,y,1,1,(x-289)**2+(y-18)**2<9||(x-295)**2+(y-24)**2<4?'#c4c2ca':'#e4e2e8');
+  }
   // distant harbour and a tall ship
   R(0,80,W,22,'#0a0834');
   for(let i=0;i<20;i++)R((noise(i)*330+now*0.004)%330-5,82+noise(i+6)*18,6,1,'#221c84');

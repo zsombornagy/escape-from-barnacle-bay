@@ -3,3 +3,4 @@ __pycache__/
 voice-work/
 voice-samples/
 _inbox/
+.elevenlabs-key

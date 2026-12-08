@@ -1,6 +1,7 @@
 """Voice-over with ElevenLabs (https://elevenlabs.io): design voices, audition them, speak the script.
 
-Voices and settings live in tools/voices.json. The API key is read from ELEVENLABS_API_KEY or from
+Voices and settings live in tools/voices.json; tools/voice_directions.json can rewrite how a line is
+spoken (eleven_v3 tags like [laughs]) without changing the game text. The API key is read from ELEVENLABS_API_KEY or from
 .elevenlabs-key in the project folder (git-ignored). Needs only ffmpeg and the Python standard library.
 Clips go to the same work folder as the Chatterbox generator, so `generate_voices.py build` publishes them.
 
@@ -16,6 +17,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -23,10 +25,11 @@ import urllib.request
 import wave
 from pathlib import Path
 
-from generate_voices import line_id, pronounceable
+from generate_voices import line_id
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(__file__).resolve().parent / "voices.json"
+DIRECTIONS = Path(__file__).resolve().parent / "voice_directions.json"
 SAMPLES = ROOT / "voice-samples"
 API = "https://api.elevenlabs.io"
 RATE = 24000
@@ -107,24 +110,41 @@ def keep(who, n):
     print(f"{who}: saved candidate {n} as '{v['name']}', voice id written to tools/voices.json")
 
 
+def directions():
+    """Game text -> what to send instead, e.g. with eleven_v3 tags such as [laughs]. Unused entries are harmless."""
+    return json.loads(DIRECTIONS.read_text()) if DIRECTIONS.exists() else {}
+
+
+def plain(text):
+    """The game text made speakable: stage sounds and capitals are read as words."""
+    text = text.replace("*", "").replace("7-B", "seven B").replace("—", ", ")
+    # Short shouted words could be spelled out letter by letter; longer ones keep their capitals for emphasis.
+    text = re.sub(r"\b[A-Z]{2,4}\b", lambda m: m.group().capitalize(), text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def spoken(text):
+    return directions().get(text) or plain(text)
+
+
 def settings(cfg, who):
     v = cfg["voices"][who]
     return {"model_id": v.get("model_id", cfg["model_id"]), **cfg["settings"], **v.get("settings", {})}
 
 
-def fingerprint(cfg, who):
-    """Changes whenever a speaker's voice or settings change, so their lines are spoken again."""
+def fingerprint(cfg, who, said):
+    """Changes whenever a line's voice, settings or spoken form change, so it is spoken again."""
     v = cfg["voices"][who]
-    data = json.dumps([v["voice_id"], settings(cfg, who), v.get("pitch", 0)], sort_keys=True)
+    data = json.dumps([v["voice_id"], settings(cfg, who), v.get("pitch", 0), said], sort_keys=True)
     return hashlib.sha1(data.encode()).hexdigest()[:12]
 
 
-def tts(cfg, who, text, target):
-    """Speak one line into a trimmed mono WAV and return its length in seconds."""
+def tts(cfg, who, said, target):
+    """Speak one line (already in spoken form) into a trimmed mono WAV and return its length in seconds."""
     v, s = cfg["voices"][who], settings(cfg, who)
     model = s.pop("model_id")
     pcm = call("POST", f"/v1/text-to-speech/{v['voice_id']}?output_format=pcm_{RATE}", {
-        "text": pronounceable(text), "model_id": model, "voice_settings": s, "seed": 7})
+        "text": said, "model_id": model, "voice_settings": s, "seed": 7})
     raw = target.with_suffix(".raw")
     raw.write_bytes(pcm)
     trim = "silenceremove=start_periods=1:start_threshold=-50dB"
@@ -146,8 +166,8 @@ def ready(cfg, names):
 
 
 def spend(jobs, go):
-    """jobs: list of (who, text, wav_path, done_callback). Asks for --go before spending credits."""
-    needed = sum(len(pronounceable(text)) for _, text, _, _ in jobs)
+    """jobs: list of (who, spoken_text, wav_path, done_callback). Asks for --go before spending credits."""
+    needed = sum(len(said) for _, said, _, _ in jobs)
     left, _ = credits_left()
     print(f"{len(jobs)} lines, about {needed} credits; {left} credits left")
     if not jobs or not go:
@@ -157,8 +177,8 @@ def spend(jobs, go):
     if needed > left:
         sys.exit("Not enough credits for all of them.")
     cfg = config()
-    for n, (who, text, path, done) in enumerate(jobs, 1):
-        seconds = tts(cfg, who, text, path)
+    for n, (who, said, path, done) in enumerate(jobs, 1):
+        seconds = tts(cfg, who, said, path)
         done(seconds)
         print(f"{n}/{len(jobs)} {who} {seconds:.1f}s", flush=True)
 
@@ -179,9 +199,14 @@ def sample(work, args):
         theirs = sorted((t for w, t in lines if w == who), key=len)
         # A short, a middling and a long line, to hear the voice in different moods.
         picks = sorted({theirs[0], theirs[len(theirs) // 2], theirs[-1]}, key=len) if theirs else []
-        for n, text in enumerate(picks, 1):
-            wav = folder / f"{who}-{n}.wav"
-            jobs.append((who, text, wav, lambda _, wav=wav: (to_mp3(wav, wav.with_suffix(".mp3")), wav.unlink())))
+        takes = [(f"{who}-{n}", spoken(text)) for n, text in enumerate(picks, 1)]
+        # Lines with directions, spoken both ways, to hear whether the directions help.
+        directed = [t for t in theirs if t in directions()]
+        for n, text in enumerate(directed, 1):
+            takes += [(f"{who}-fx{n}-plain", plain(text)), (f"{who}-fx{n}-directed", spoken(text))]
+        for stem, said in takes:
+            wav = folder / f"{stem}.wav"
+            jobs.append((who, said, wav, lambda _, wav=wav: (to_mp3(wav, wav.with_suffix(".mp3")), wav.unlink())))
     spend(jobs, "--go" in args)
     if "--go" in args:
         print("Samples in voice-samples/lines/")
@@ -194,14 +219,15 @@ def speak(work, args):
     ready(cfg, sorted({w for w, _ in lines}))
     jobs = []
     for who, text in lines:
-        name, mark = line_id(who, text), fingerprint(cfg, who)
+        said = spoken(text)
+        name, mark = line_id(who, text), fingerprint(cfg, who, said)
         meta = work / f"{name}.json"
         if meta.exists() and json.loads(meta.read_text()).get("voice") == mark:
             continue
 
         def done(seconds, meta=meta, who=who, mark=mark):
             meta.write_text(json.dumps({"who": who, "engine": "elevenlabs", "voice": mark, "seconds": round(seconds, 2)}))
-        jobs.append((who, text, work / f"{name}.wav", done))
+        jobs.append((who, said, work / f"{name}.wav", done))
     spend(jobs, "--go" in args)
 
 

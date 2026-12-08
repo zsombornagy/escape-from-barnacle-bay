@@ -10,7 +10,8 @@ EXPLORE = r"""async()=>{
   let pool=[],prefix=[],pos=0; const STOP={};
   Math.random=()=>0.5; window.setTimeout=f=>{queueMicrotask(f)}; save=()=>{};
   rnd=a=>{pool=a;return a[0];};
-  nth=(k,a)=>{a.forEach(t=>add('P',t));return a[0];};
+  nth=(k,a)=>{pool=a;return a[0];};
+  greet=async(w,k,a)=>{a.forEach(t=>add(w,t));};
   say=async(w,t)=>{if(pool.includes(t))pool.forEach(x=>add(w,x));pool=[];add(w,t);};
   choose=async list=>{if(pos<prefix.length)return prefix[pos++];throw {stop:STOP,n:list.length};};
   LAME.forEach(t=>add('P',t));

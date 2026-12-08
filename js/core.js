@@ -10,6 +10,8 @@ function rnd(a){return a[Math.floor(Math.random()*a.length)];}
 const F=()=>S.f;
 // Lines for repeat visits: each call gives the next line, then they start over. Counts live in the save.
 function nth(key,lines){S.seen=S.seen||{};const n=S.seen[key]||0;S.seen[key]=n+1;return lines[n%lines.length];}
+// A greeting: the first line on meeting someone, then the others in turn on later visits.
+function greet(who,key,lines){S.seen=S.seen||{};const n=S.seen[key]||0;S.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
 const has=id=>S.inv.includes(id);
 function add(id){if(!has(id)){S.inv.push(id);Sound.sfx('pickup');}renderInv();}
 function del(id){S.inv=S.inv.filter(i=>i!==id);if(item1===id)item1=null;renderInv();}

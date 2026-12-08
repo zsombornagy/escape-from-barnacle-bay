@@ -26,11 +26,12 @@ async function perform(v,h,it){
   return say('P',rnd(DEF[v]));
 }
 function act(h,x,y,v){
-  const it=item1;resetVerb();
+  const it=item1;doing=h&&v!=='walk'?sentence():'';resetVerb();
   if(!h){walkTo(x,y);return;}
   const cx=h.r[0]+h.r[2]/2;
-  if(v==='look'){if(Math.abs(cx-P.x)>2)P.face=cx>P.x?1:-1;run(()=>perform(v,h,it));return;}
-  walkTo(h.at[0],h.at[1],()=>{P.face=h.face||(cx>P.x?1:-1);run(()=>perform(v,h,it));});
+  const arrived=()=>{doing='';run(()=>perform(v,h,it));};
+  if(v==='look'){if(Math.abs(cx-P.x)>2)P.face=cx>P.x?1:-1;arrived();return;}
+  walkTo(h.at[0],h.at[1],()=>{P.face=h.face||(cx>P.x?1:-1);arrived();});
 }
 function invClick(id){
   if(busy||speech||ended)return;

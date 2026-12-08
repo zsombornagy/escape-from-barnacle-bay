@@ -16,15 +16,15 @@ function itemClicked(e,id){
   else if(e.detail<2)lookTimer=setTimeout(()=>invClick(id),280);
 }
 function resetVerb(){verb='walk';item1=null;renderVerbs();renderInv();updSentence();}
-function updSentence(){
-  if(busy||ended){$('sentence').textContent='';return;}
-  let s=VL[verb];if(item1)s+=' '+ITEMS[item1]+(verb==='give'?' to':' with');if(hover&&hover!==ITEMS[item1])s+=' '+hover;
-  $('sentence').textContent=s;
-}
+// The sentence the verb, item and hovered thing make, e.g. "Use Key with Padlock".
+function sentence(){let s=VL[verb];if(item1)s+=' '+ITEMS[item1]+(verb==='give'?' to':' with');if(hover&&hover!==ITEMS[item1])s+=' '+hover;return s;}
+// While walking over to do something, the line shows what will be done there.
+let doing='';
+function updSentence(){$('sentence').textContent=busy||ended?'':doing||sentence();}
 function updUI(){$('ui').classList.toggle('busy',busy);updSentence();}
 function evPos(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H];}
 cv.addEventListener('click',e=>{if(speech){skipSpeech();return;}if(busy||ended||!S)return;const [x,y]=evPos(e);act(hotAt(x,y),x,y,verb);});
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(speech){skipSpeech();return;}if(busy||ended||!S)return;const [x,y]=evPos(e);const h=hotAt(x,y);if(h){const v=h.person?'talk':'look';verb=v;item1=null;act(h,x,y,v);}});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(speech){skipSpeech();return;}if(busy||ended||!S)return;const [x,y]=evPos(e);const h=hotAt(x,y);if(h){const v=h.person?'talk':'look';verb=v;item1=null;hover=h.name;act(h,x,y,v);}});
 cv.addEventListener('mousemove',e=>{if(!S)return;const [x,y]=evPos(e);const h=hotAt(x,y);const n=h?h.name:'';cv.classList.toggle('hot',!!h);if(n!==hover){hover=n;updSentence();}});
 cv.addEventListener('mouseleave',()=>{hover='';updSentence();});
 document.addEventListener('keydown',e=>{

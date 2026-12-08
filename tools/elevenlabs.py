@@ -7,7 +7,7 @@ Clips go to the same work folder as the Chatterbox generator, so `generate_voice
 
 Usage:
   python tools/elevenlabs.py credits                      # credits used and left
-  python tools/elevenlabs.py design WHO... [--describe TEXT] [--model ID] # three more candidate voices each, in voice-samples/design/
+  python tools/elevenlabs.py design WHO... [--describe TEXT] [--model ID] [--preview TEXT] # three more candidate voices each, in voice-samples/design/
   python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice, replacing the old one
   python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
   python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
@@ -82,7 +82,7 @@ def to_mp3(source, target):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), str(target)], check=True)
 
 
-def design(names, description=None, model=None):
+def design(names, description=None, model=None, preview=None):
     """Adds three candidates per speaker, numbered after any already made."""
     cfg = config()
     folder = SAMPLES / "design"
@@ -91,14 +91,14 @@ def design(names, description=None, model=None):
         v = cfg["voices"][who]
         described = description or v["description"]
         result = call("POST", "/v1/text-to-voice/design?output_format=mp3_44100_128", {
-            "voice_description": described, "text": v["preview"], "model_id": model or cfg["design_model_id"]})
+            "voice_description": described, "text": preview or v["preview"], "model_id": model or cfg["design_model_id"]})
         listing = folder / f"{who}.json"
         made = json.loads(listing.read_text()) if listing.exists() else []
         made = [m if isinstance(m, dict) else {"id": m, "description": v["description"]} for m in made]
         first = len(made) + 1
-        for preview in result["previews"]:
-            made.append({"id": preview["generated_voice_id"], "description": described})
-            (folder / f"{who}-{len(made)}.mp3").write_bytes(base64.b64decode(preview["audio_base_64"]))
+        for candidate in result["previews"]:
+            made.append({"id": candidate["generated_voice_id"], "description": described})
+            (folder / f"{who}-{len(made)}.mp3").write_bytes(base64.b64decode(candidate["audio_base_64"]))
         listing.write_text(json.dumps(made, indent=1))
         print(f"{who}: candidates {first}..{len(made)} in voice-samples/design/")
 
@@ -267,10 +267,10 @@ if __name__ == "__main__":
     if command == "credits":
         show_credits()
     elif command == "design":
-        # Optional: --describe "a different description", --model eleven_multilingual_ttv_v2
-        opts = {k: rest[rest.index("--" + k) + 1] for k in ("describe", "model") if "--" + k in rest}
+        # Optional: --describe "a different description", --model eleven_multilingual_ttv_v2, --preview "text to read"
+        opts = {k: rest[rest.index("--" + k) + 1] for k in ("describe", "model", "preview") if "--" + k in rest}
         names = [a for a in rest if not a.startswith("--") and a not in opts.values()]
-        design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"))
+        design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"), opts.get("preview"))
     elif command == "keep":
         keep(rest[0], int(rest[1]))
     elif command == "redo":

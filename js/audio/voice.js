@@ -15,14 +15,17 @@ const Voice=(()=>{
   const level=()=>Sound.prefs.muted?0:Math.min(1,Sound.prefs.volume*1.5);
   function stop(){if(clip){clip.pause();clip=null;Sound.duck(false);}}
   // Returns how long the clip lasts in milliseconds, or 0 if the line should be timed as text.
-  function play(who,text){
+  // ended(played) is called when the clip has really finished, which can be later than its length
+  // if it was slow to load; played is false if it couldn't play at all.
+  function play(who,text,ended){
     stop();
     const id=lineId(who,text),seconds=VOICE_CLIPS[id];
     if(!on||!seconds||!level())return 0;
     const a=clip=new Audio('assets/voice/'+id+'.mp3');
     a.volume=level();Sound.duck(true);
-    a.onended=()=>{if(clip===a)stop();};
-    a.play().catch(()=>{if(clip===a)stop();});
+    const done=played=>{if(clip!==a)return;stop();if(ended)ended(played);};
+    a.onended=()=>done(true);a.onerror=()=>done(false);
+    a.play().catch(()=>done(false));
     return seconds*1000;
   }
   return {

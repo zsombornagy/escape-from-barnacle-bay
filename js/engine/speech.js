@@ -2,7 +2,13 @@
 
 /* ---------- speech & choices ---------- */
 const SPK={P:()=>[P.x,P.y-62,'#ffffff'],pru:()=>[259,44,'#fff290'],molly:()=>[265,48,'#f4a8f4'],hard:()=>[70,58,'#ff8a6a'],parrot:()=>[176,36,'#a4ff8c'],quib:()=>[225,48,'#d8a0ff'],barn:()=>[180,60,'#8fd3ff']};
-function say(who,t){return new Promise(res=>{if(!t){res();return;}const spoken=Voice.play(who,t);speech={who,t,res,until:performance.now()+(spoken?spoken+350:Math.max(1500,t.length*58))};});}
+const textTime=t=>Math.max(1500,t.length*58);
+// A voiced line stays up until its clip ends (plus a beat), however late the clip started; the
+// generous deadline only matters if the clip stalls. Unvoiced lines are timed by their length.
+function say(who,t){return new Promise(res=>{if(!t){res();return;}
+  const s={who,t,res,until:Infinity};speech=s;
+  const spoken=Voice.play(who,t,played=>{if(speech===s)s.until=Math.min(s.until,performance.now()+(played?350:textTime(t)));});
+  s.until=Math.min(s.until,performance.now()+(spoken?spoken+5000:textTime(t)));});}
 function skipSpeech(){if(speech){Voice.stop();const r=speech.res;speech=null;r();}}
 function drawSpeech(){
   if(!speech)return;const [x,y,c]=SPK[speech.who]();

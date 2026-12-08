@@ -120,6 +120,27 @@ def speak(work, part, parts):
         print(f"part {part}: {n}/{len(mine)} score {score:.2f}", flush=True)
 
 
+LOUDNESS = -18.0  # LUFS, the same for every clip
+# Trim rumble, then even out loud and soft words within a line.
+POLISH = "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=1"
+
+
+def loudness(args):
+    """Integrated loudness in LUFS (EBU R128) of what ffmpeg makes from args."""
+    log = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", *args, "-af", POLISH + ",ebur128",
+                          "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
+def master(source, target):
+    """Polish a take, bring it to exactly LOUDNESS with one fixed gain, and catch peaks with a limiter.
+    A fixed gain keeps the delivery intact, where loudnorm's automatic gain rides misjudge short lines."""
+    gain = LOUDNESS - loudness(["-i", str(source)])
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-af",
+                    f"{POLISH},volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false",
+                    "-ac", "1", "-ar", "24000", "-b:a", "48k", str(target)], check=True)
+
+
 def build(work):
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = {}
@@ -127,9 +148,7 @@ def build(work):
         name = line_id(who, text)
         assert name not in manifest, "hash collision"
         info = json.loads((work / f"{name}.json").read_text())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / f"{name}.wav"),
-                        "-af", "loudnorm=I=-18:TP=-2", "-ac", "1", "-ar", "24000", "-b:a", "48k",
-                        str(OUT / f"{name}.mp3")], check=True)
+        master(work / f"{name}.wav", OUT / f"{name}.mp3")
         manifest[name] = info["seconds"]
     for old in OUT.glob("*.mp3"):
         if old.stem not in manifest:

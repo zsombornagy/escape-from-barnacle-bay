@@ -1,0 +1,55 @@
+{
+  "model_id": "eleven_v3",
+  "design_model_id": "eleven_ttv_v3",
+  "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0, "speed": 1.0},
+  "voices": {
+    "P": {
+      "name": "Barnacle Bay - Hero",
+      "description": "Man in his thirties with a light, friendly English accent. Dry, wry comic delivery, quick-witted, slightly put-upon but good-humoured. Clear, studio-quality recording.",
+      "preview": "Right. So I'm a cook, not an adventurer. I make soup. Very good soup, as it happens. And yet here I am, on a beach, with a stick, talking to myself. Marvellous.",
+      "voice_id": null
+    },
+    "narrator": {
+      "name": "Barnacle Bay - Narrator",
+      "description": "Mature British storyteller with a warm, rich voice. Measured pace, a hint of theatrical mischief, like the narrator of an old adventure serial. Clear, studio-quality recording.",
+      "preview": "Our story begins on a quiet morning, on a small island far from any map worth reading. The tide was out, the gulls were grumbling, and nobody suspected what the day had in store.",
+      "voice_id": null
+    },
+    "pru": {
+      "name": "Barnacle Bay - Pruitt",
+      "description": "Middle-aged Englishman, prim and nasal, an officious bureaucrat. Clipped, precise speech, quietly exasperated, loves his rules. Clear, studio-quality recording.",
+      "preview": "Name? Purpose of visit? Have you filled in the yellow form? No? Then I'm afraid I can't help you. The yellow form comes before the green form. It has always been this way.",
+      "voice_id": null
+    },
+    "hard": {
+      "name": "Barnacle Bay - Hardtack",
+      "description": "Big, booming pirate captain with a deep, gravelly voice. Boastful and loud, West Country pirate accent, larger than life, laughs at his own jokes. Clear, studio-quality recording.",
+      "preview": "Ahoy there! Do ye know who I am? I've sailed every sea there is, and two that aren't! Bring me a tankard, and make it a big one, for I am a very big man! Har har har!",
+      "voice_id": null
+    },
+    "molly": {
+      "name": "Barnacle Bay - Molly",
+      "description": "Woman in her forties with a warm Cockney accent. Husky, sardonic and motherly, unimpressed by anyone, runs a rough tavern. Clear, studio-quality recording.",
+      "preview": "Wipe your boots, love, I've only just done that floor. What'll it be? And don't say the special, there isn't one. There's grog, and there's yesterday's grog. Your choice.",
+      "voice_id": null
+    },
+    "quib": {
+      "name": "Barnacle Bay - Quibble",
+      "description": "Older man, a smooth, sly and theatrical shopkeeper. Slightly sing-song, oily charm, English accent, always selling something. Clear, studio-quality recording.",
+      "preview": "Welcome, welcome! Step inside, mind the stuffed eel. Everything you see is genuine, authentic, and very nearly one of a kind. Prices are fair, my friend. Fair to me, anyway.",
+      "voice_id": null
+    },
+    "barn": {
+      "name": "Barnacle Bay - Barnaby",
+      "description": "Very old man, cranky and forgetful, croaky and wheezy, missing most of his teeth. Rural English accent, mutters to himself and suddenly shouts. Clear, studio-quality recording.",
+      "preview": "Eh? What's that? Speak up! In my day we didn't have visitors, we had weather, and we were grateful for it. Now where did I put my spoon. I had a spoon. Who took my spoon?",
+      "voice_id": null
+    },
+    "parrot": {
+      "name": "Barnacle Bay - Parrot",
+      "description": "Shrill, raspy, squawking cartoon parrot. High-pitched, cackling and mischievous, comic. Clear, studio-quality recording.",
+      "preview": "Squawk! Pretty bird! Pretty bird! Who's a clever bird then? Me! Me! Give us a cracker! Squawk! No crackers? Then give us two crackers! Hahaha! Squawk!",
+      "voice_id": null
+    }
+  }
+}

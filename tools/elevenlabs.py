@@ -1,0 +1,222 @@
+"""Voice-over with ElevenLabs (https://elevenlabs.io): design voices, audition them, speak the script.
+
+Voices and settings live in tools/voices.json. The API key is read from ELEVENLABS_API_KEY or from
+.elevenlabs-key in the project folder (git-ignored). Needs only ffmpeg and the Python standard library.
+Clips go to the same work folder as the Chatterbox generator, so `generate_voices.py build` publishes them.
+
+Usage:
+  python tools/elevenlabs.py credits                      # credits used and left
+  python tools/elevenlabs.py design WHO...                # three candidate voices each, in voice-samples/design/
+  python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice
+  python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
+  python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
+`sample` and `speak` only report what they would cost unless given --go. Prints no dialogue.
+"""
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+import wave
+from pathlib import Path
+
+from generate_voices import line_id, pronounceable
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = Path(__file__).resolve().parent / "voices.json"
+SAMPLES = ROOT / "voice-samples"
+API = "https://api.elevenlabs.io"
+RATE = 24000
+
+
+def api_key():
+    key = os.environ.get("ELEVENLABS_API_KEY") or ""
+    path = ROOT / ".elevenlabs-key"
+    if not key and path.exists():
+        key = path.read_text().strip()
+    if not key:
+        sys.exit("No API key: put it in .elevenlabs-key in the project folder, or set ELEVENLABS_API_KEY.")
+    return key
+
+
+def call(method, path, body=None):
+    request = urllib.request.Request(API + path, method=method, headers={"xi-api-key": api_key()},
+                                     data=None if body is None else json.dumps(body).encode())
+    if body is not None:
+        request.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            data = response.read()
+            return json.loads(data) if response.headers.get_content_type() == "application/json" else data
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs refused {method} {path.split('?')[0]}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
+
+
+def config():
+    return json.loads(CONFIG.read_text())
+
+
+def save_config(cfg):
+    CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
+
+
+def credits_left():
+    sub = call("GET", "/v1/user/subscription")
+    return sub["character_limit"] - sub["character_count"], sub
+
+
+def show_credits():
+    left, sub = credits_left()
+    print(f"{sub['tier']} plan: {sub['character_count']} of {sub['character_limit']} credits used, {left} left; "
+          f"{sub.get('voice_slots_used', '?')} of {sub.get('voice_limit', '?')} voice slots used")
+
+
+def to_mp3(source, target):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), str(target)], check=True)
+
+
+def design(names):
+    cfg = config()
+    folder = SAMPLES / "design"
+    folder.mkdir(parents=True, exist_ok=True)
+    for who in names:
+        v = cfg["voices"][who]
+        result = call("POST", "/v1/text-to-voice/design?output_format=mp3_44100_128", {
+            "voice_description": v["description"], "text": v["preview"], "model_id": cfg["design_model_id"]})
+        ids = []
+        for n, preview in enumerate(result["previews"], 1):
+            (folder / f"{who}-{n}.mp3").write_bytes(base64.b64decode(preview["audio_base_64"]))
+            ids.append(preview["generated_voice_id"])
+        (folder / f"{who}.json").write_text(json.dumps(ids))
+        print(f"{who}: {len(ids)} candidates in voice-samples/design/{who}-1..{len(ids)}.mp3")
+
+
+def keep(who, n):
+    cfg = config()
+    v = cfg["voices"][who]
+    ids = json.loads((SAMPLES / "design" / f"{who}.json").read_text())
+    chosen = ids[n - 1]
+    made = call("POST", "/v1/text-to-voice", {
+        "voice_name": v["name"], "voice_description": v["description"], "generated_voice_id": chosen,
+        "played_not_selected_voice_ids": [i for i in ids if i != chosen]})
+    v["voice_id"] = made["voice_id"]
+    save_config(cfg)
+    print(f"{who}: saved candidate {n} as '{v['name']}', voice id written to tools/voices.json")
+
+
+def settings(cfg, who):
+    v = cfg["voices"][who]
+    return {"model_id": v.get("model_id", cfg["model_id"]), **cfg["settings"], **v.get("settings", {})}
+
+
+def fingerprint(cfg, who):
+    """Changes whenever a speaker's voice or settings change, so their lines are spoken again."""
+    v = cfg["voices"][who]
+    data = json.dumps([v["voice_id"], settings(cfg, who), v.get("pitch", 0)], sort_keys=True)
+    return hashlib.sha1(data.encode()).hexdigest()[:12]
+
+
+def tts(cfg, who, text, target):
+    """Speak one line into a trimmed mono WAV and return its length in seconds."""
+    v, s = cfg["voices"][who], settings(cfg, who)
+    model = s.pop("model_id")
+    pcm = call("POST", f"/v1/text-to-speech/{v['voice_id']}?output_format=pcm_{RATE}", {
+        "text": pronounceable(text), "model_id": model, "voice_settings": s, "seed": 7})
+    raw = target.with_suffix(".raw")
+    raw.write_bytes(pcm)
+    trim = "silenceremove=start_periods=1:start_threshold=-50dB"
+    filters = [trim, "areverse", trim, "areverse", "apad=pad_dur=0.05"]
+    if v.get("pitch"):  # semitones; keeps the length
+        ratio = 2 ** (v["pitch"] / 12)
+        filters = [f"asetrate={RATE * ratio:.0f}", f"aresample={RATE}", f"atempo={1 / ratio:.5f}"] + filters
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", str(raw),
+                    "-af", ",".join(filters), str(target)], check=True)
+    raw.unlink()
+    with wave.open(str(target)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+def ready(cfg, names):
+    missing = [w for w in names if not cfg["voices"][w]["voice_id"]]
+    if missing:
+        sys.exit(f"No voice chosen yet for: {', '.join(missing)} (use design and keep first)")
+
+
+def spend(jobs, go):
+    """jobs: list of (who, text, wav_path, done_callback). Asks for --go before spending credits."""
+    needed = sum(len(pronounceable(text)) for _, text, _, _ in jobs)
+    left, _ = credits_left()
+    print(f"{len(jobs)} lines, about {needed} credits; {left} credits left")
+    if not jobs or not go:
+        if jobs:
+            print("Nothing spoken yet: add --go to generate them.")
+        return
+    if needed > left:
+        sys.exit("Not enough credits for all of them.")
+    cfg = config()
+    for n, (who, text, path, done) in enumerate(jobs, 1):
+        seconds = tts(cfg, who, text, path)
+        done(seconds)
+        print(f"{n}/{len(jobs)} {who} {seconds:.1f}s", flush=True)
+
+
+def speakers(cfg, args):
+    return [a for a in args if a in cfg["voices"]] or list(cfg["voices"])
+
+
+def sample(work, args):
+    cfg = config()
+    names = speakers(cfg, args)
+    ready(cfg, names)
+    lines = json.loads((work / "lines.json").read_text())
+    folder = SAMPLES / "lines"
+    folder.mkdir(parents=True, exist_ok=True)
+    jobs = []
+    for who in names:
+        theirs = sorted((t for w, t in lines if w == who), key=len)
+        # A short, a middling and a long line, to hear the voice in different moods.
+        picks = sorted({theirs[0], theirs[len(theirs) // 2], theirs[-1]}, key=len) if theirs else []
+        for n, text in enumerate(picks, 1):
+            wav = folder / f"{who}-{n}.wav"
+            jobs.append((who, text, wav, lambda _, wav=wav: (to_mp3(wav, wav.with_suffix(".mp3")), wav.unlink())))
+    spend(jobs, "--go" in args)
+    if "--go" in args:
+        print("Samples in voice-samples/lines/")
+
+
+def speak(work, args):
+    cfg = config()
+    names = speakers(cfg, args)
+    lines = [(w, t) for w, t in json.loads((work / "lines.json").read_text()) if w in names]
+    ready(cfg, sorted({w for w, _ in lines}))
+    jobs = []
+    for who, text in lines:
+        name, mark = line_id(who, text), fingerprint(cfg, who)
+        meta = work / f"{name}.json"
+        if meta.exists() and json.loads(meta.read_text()).get("voice") == mark:
+            continue
+
+        def done(seconds, meta=meta, who=who, mark=mark):
+            meta.write_text(json.dumps({"who": who, "engine": "elevenlabs", "voice": mark, "seconds": round(seconds, 2)}))
+        jobs.append((who, text, work / f"{name}.wav", done))
+    spend(jobs, "--go" in args)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    command, rest = sys.argv[1], sys.argv[2:]
+    if command == "credits":
+        show_credits()
+    elif command == "design":
+        design(rest or sys.exit("Name the speakers to design, e.g. P hard barn"))
+    elif command == "keep":
+        keep(rest[0], int(rest[1]))
+    elif command in ("sample", "speak"):
+        work = Path(rest[0])
+        (sample if command == "sample" else speak)(work, rest[1:])
+    else:
+        sys.exit(__doc__)

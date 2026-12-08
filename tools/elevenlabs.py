@@ -7,8 +7,8 @@ Clips go to the same work folder as the Chatterbox generator, so `generate_voice
 
 Usage:
   python tools/elevenlabs.py credits                      # credits used and left
-  python tools/elevenlabs.py design WHO...                # three candidate voices each, in voice-samples/design/
-  python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice
+  python tools/elevenlabs.py design WHO... [--describe TEXT]   # three more candidate voices each, in voice-samples/design/
+  python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice, replacing the old one
   python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
   python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
 `sample` and `speak` only report what they would cost unless given --go. Prints no dialogue.
@@ -81,33 +81,43 @@ def to_mp3(source, target):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), str(target)], check=True)
 
 
-def design(names):
+def design(names, description=None):
+    """Adds three candidates per speaker, numbered after any already made."""
     cfg = config()
     folder = SAMPLES / "design"
     folder.mkdir(parents=True, exist_ok=True)
     for who in names:
         v = cfg["voices"][who]
+        described = description or v["description"]
         result = call("POST", "/v1/text-to-voice/design?output_format=mp3_44100_128", {
-            "voice_description": v["description"], "text": v["preview"], "model_id": cfg["design_model_id"]})
-        ids = []
-        for n, preview in enumerate(result["previews"], 1):
-            (folder / f"{who}-{n}.mp3").write_bytes(base64.b64decode(preview["audio_base_64"]))
-            ids.append(preview["generated_voice_id"])
-        (folder / f"{who}.json").write_text(json.dumps(ids))
-        print(f"{who}: {len(ids)} candidates in voice-samples/design/{who}-1..{len(ids)}.mp3")
+            "voice_description": described, "text": v["preview"], "model_id": cfg["design_model_id"]})
+        listing = folder / f"{who}.json"
+        made = json.loads(listing.read_text()) if listing.exists() else []
+        made = [m if isinstance(m, dict) else {"id": m, "description": v["description"]} for m in made]
+        first = len(made) + 1
+        for preview in result["previews"]:
+            made.append({"id": preview["generated_voice_id"], "description": described})
+            (folder / f"{who}-{len(made)}.mp3").write_bytes(base64.b64decode(preview["audio_base_64"]))
+        listing.write_text(json.dumps(made, indent=1))
+        print(f"{who}: candidates {first}..{len(made)} in voice-samples/design/")
 
 
 def keep(who, n):
+    """Saves candidate n as the speaker's voice, deleting the voice it replaces from the account."""
     cfg = config()
     v = cfg["voices"][who]
-    ids = json.loads((SAMPLES / "design" / f"{who}.json").read_text())
-    chosen = ids[n - 1]
-    made = call("POST", "/v1/text-to-voice", {
-        "voice_name": v["name"], "voice_description": v["description"], "generated_voice_id": chosen,
-        "played_not_selected_voice_ids": [i for i in ids if i != chosen]})
-    v["voice_id"] = made["voice_id"]
+    made = json.loads((SAMPLES / "design" / f"{who}.json").read_text())
+    made = [m if isinstance(m, dict) else {"id": m, "description": v["description"]} for m in made]
+    chosen = made[n - 1]
+    saved = call("POST", "/v1/text-to-voice", {
+        "voice_name": v["name"], "voice_description": chosen["description"], "generated_voice_id": chosen["id"],
+        "played_not_selected_voice_ids": [m["id"] for m in made if m is not chosen]})
+    old = v["voice_id"]
+    v["voice_id"], v["description"] = saved["voice_id"], chosen["description"]
     save_config(cfg)
-    print(f"{who}: saved candidate {n} as '{v['name']}', voice id written to tools/voices.json")
+    if old:
+        call("DELETE", f"/v1/voices/{old}")
+    print(f"{who}: saved candidate {n} as '{v['name']}'" + (", old voice deleted" if old else ""))
 
 
 def directions():
@@ -238,7 +248,11 @@ if __name__ == "__main__":
     if command == "credits":
         show_credits()
     elif command == "design":
-        design(rest or sys.exit("Name the speakers to design, e.g. P hard barn"))
+        if "--describe" in rest:  # try a different description: design WHO --describe "..."
+            i = rest.index("--describe")
+            design(rest[:i], rest[i + 1])
+        else:
+            design(rest or sys.exit("Name the speakers to design, e.g. P hard barn"))
     elif command == "keep":
         keep(rest[0], int(rest[1]))
     elif command in ("sample", "speak"):

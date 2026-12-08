@@ -5,7 +5,7 @@ function drawBeach(now){
   nightSky(now,40,['#0a0834','#2c28a0']);
   grad('#2c28a0','#d474bc',34,50,true);grad('#d474bc','#ffac30',50,59,true);
   // setting sun and long clouds
-  light(64,56,18,'255,150,80',0.3);circ(64,57,11,'#ffcc40');circ(64,57,8,'#fff290');
+  circ(64,57,11,'#ffcc40');circ(64,57,8,'#fff290');
   for(const [s,o,y,w,c] of [[0.002,40,20,70,'#2e1660'],[0.0014,230,31,96,'#46207a'],[0.0026,350,44,60,'#8a3a98']]){
     const x=drift(now,s,o,440);poly(c,x,y,x+w*0.2,y-4,x+w*0.45,y-3,x+w*0.6,y-7,x+w*0.8,y-2,x+w,y,x+w*0.7,y+3,x+w*0.25,y+3);
     R(x+w*0.2,y+3,w*0.5,1,'#eca0d8');

@@ -14,7 +14,7 @@ async function tryLaunch(){
   P.hidden=true;f.launched=true;f.boatT=performance.now();
   await wait(4600);
   ended=true;try{localStorage.removeItem(SAVE);}catch(e){}
-  $('end').style.display='flex';
+  $('end').style.display='flex';Voice.play('narrator',narrationText('end'));
 }
 async function buyBiscuit(){
   if(!has('coin'))return say('quib',"No doubloon, no biscuit.");

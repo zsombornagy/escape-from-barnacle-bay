@@ -59,6 +59,6 @@ def collect(executable_path=None):
         page = browser.new_page()
         page.goto((ROOT / "index.html").as_uri())
         lines = page.evaluate(EXPLORE)
-        card = page.evaluate("()=>narrationText()")
+        cards = {("narrator", page.evaluate(f"()=>narrationText('{card}')")) for card in ("title", "end")}
         browser.close()
-    return sorted({tuple(line) for line in lines} | set(written_lines()) | {("narrator", card)})
+    return sorted({tuple(line) for line in lines} | set(written_lines()) | cards)

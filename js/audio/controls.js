@@ -15,9 +15,10 @@ function renderSound(){
 }
 $('voice').onclick=()=>{Voice.toggle();renderSound();
 $('version').textContent='v'+VERSION;};
-// the title card, read aloud on request (browsers won't play sound before a click)
-const narrationText=()=>[...document.querySelectorAll('#title .panel p:not(.how)')].map(p=>p.textContent.trim()).join(' ');
-$('narrate').onclick=()=>Voice.play('narrator',narrationText());
+// The story cards, read by the narrator. The title card is read on request (browsers won't play
+// sound before a click); the ending reads itself when it appears.
+const narrationText=card=>[...document.querySelectorAll('#'+card+' .panel p:not(.how)')].map(p=>p.textContent.trim()).join(' ')+(card==='end'?' The end... or is it?':'');
+$('narrate').onclick=()=>Voice.play('narrator',narrationText('title'));
 $('mute').onclick=()=>{Sound.toggle();renderSound();
 $('version').textContent='v'+VERSION;};
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();

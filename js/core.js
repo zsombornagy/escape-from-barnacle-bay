@@ -8,6 +8,8 @@ let S=null,verb='walk',item1=null,busy=false,hover='',speech=null,fade=0,ended=f
 const P={x:112,y:134,tx:112,ty:134,face:1,frame:0,walking:false,arrive:null,hidden:false};
 function rnd(a){return a[Math.floor(Math.random()*a.length)];}
 const F=()=>S.f;
+// Lines for repeat visits: each call gives the next line, then they start over. Counts live in the save.
+function nth(key,lines){S.seen=S.seen||{};const n=S.seen[key]||0;S.seen[key]=n+1;return lines[n%lines.length];}
 const has=id=>S.inv.includes(id);
 function add(id){if(!has(id)){S.inv.push(id);Sound.sfx('pickup');}renderInv();}
 function del(id){S.inv=S.inv.filter(i=>i!==id);if(item1===id)item1=null;renderInv();}

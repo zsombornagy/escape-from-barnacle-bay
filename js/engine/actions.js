@@ -20,7 +20,7 @@ async function perform(v,h,it){
   if(v==='use'&&it){const f=h.use&&h.use[it];if(!f)return say('P',rnd(NO_USE));return typeof f==='string'?say('P',f):f();}
   if(v==='give'){if(!it)return say('P',"Give what? I should pick something from my pockets first.");const f=h.give&&h.give[it];if(!f)return say('P',h.person?rnd(NO_GIVE_P):"I'd rather keep it.");return typeof f==='string'?say('P',f):f();}
   if(v==='use'){const f=h.use1;if(!f)return say('P',rnd(NO_USE1));return typeof f==='string'?say('P',f):f();}
-  const f=h[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);
+  const f=h[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);if(Array.isArray(f))return say('P',nth(S.room+'/'+h.name+'/'+v,f));
   return say('P',rnd(DEF[v]));
 }
 function act(h,x,y,v){
@@ -44,7 +44,7 @@ function invClick(id){
     item1=id;renderInv();updSentence();return;
   }
   const v=verb==='walk'?'look':verb;resetVerb();
-  run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);return say('P',rnd(INVDEF[v]||DEF[v]));});
+  run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);if(Array.isArray(f))return say('P',nth('inv/'+id+'/'+v,f));return say('P',rnd(INVDEF[v]||DEF[v]));});
 }
 // Double-clicking an item uses it on its own.
 function invDbl(id){if(busy||speech||ended)return;const d=INV[id];resetVerb();run(()=>d.use1?(typeof d.use1==='string'?say('P',d.use1):d.use1()):(d.open?(typeof d.open==='string'?say('P',d.open):d.open()):say('P',rnd(NO_USE1))));}

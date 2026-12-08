@@ -13,7 +13,8 @@ function nth(key,lines){S.seen=S.seen||{};const n=S.seen[key]||0;S.seen[key]=n+1
 // A greeting: the first line on meeting someone, then the others in turn on later visits.
 function greet(who,key,lines){S.seen=S.seen||{};const n=S.seen[key]||0;S.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
 const has=id=>S.inv.includes(id);
-function add(id){if(!has(id)){S.inv.push(id);Sound.sfx('pickup');}renderInv();}
+// quiet: no jingle, for items handed over in the middle of a conversation
+function add(id,quiet){if(!has(id)){S.inv.push(id);if(!quiet)Sound.sfx('pickup');}renderInv();}
 function del(id){S.inv=S.inv.filter(i=>i!==id);if(item1===id)item1=null;renderInv();}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}

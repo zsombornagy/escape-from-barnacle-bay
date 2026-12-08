@@ -15,7 +15,7 @@ function talkPruitt(){const f=F();return dialog(()=>[
   ["Who are you?",async()=>{await say('pru',"Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork.");}],
   ["I need to leave this island.",async()=>{
     if(f.keyGiven)return say('pru',"You have your key and your oars. Off you go. Shoo.");
-    if(!f.gotForm){await say('pru',"Leaving? Then you'll need Form 7-B: Application for Departure.");f.gotForm=true;add('form');
+    if(!f.gotForm){await say('pru',"Leaving? Then you'll need Form 7-B: Application for Departure.");f.gotForm=true;add('form',true);
       await say('pru',"Here. It must be countersigned by the island's most senior resident. Bring it back to me and I'll stamp it.");return;}
     await say('pru',"Bring me Form 7-B, signed by the senior resident. Regulations are regulations.");}],
   f.gotForm&&!f.keyGiven?["Who's the most senior resident?",async()=>{await say('pru',"Old Barnaby. Lives in the jungle up past the beach. He's ninety-seven. Or possibly a very old goat. Records are unclear.");}]:null,
@@ -87,10 +87,10 @@ async function duel(){
     }
     await say('hard',b.r);
   }
-  F().won=true;dueling=false;Sound.sfx('fanfare');
+  F().won=true;dueling=false;
   await say('hard',"Impossible... beaten... by a COOK?!");
   await say('molly',"Ha! About time someone took you down a peg, Horatio.");
   await say('hard',"Bah! A deal's a deal. Take the compass. May it point you far, FAR away from me.");
-  add('compass');
+  add('compass',true);
   await say('P',"Got the compass!");
 }

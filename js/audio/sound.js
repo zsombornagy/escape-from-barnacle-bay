@@ -136,7 +136,6 @@ const Sound=(()=>{
     talk:t=>tone(master,'triangle',300,t,0.05,0.06),
     door:t=>{hiss(master,t,0.18,0.2,'lowpass',700);tone(master,'sine',110,t,0.16,0.2,60);},
     pickup:t=>['e5','a5','c#6'].forEach((n,i)=>tone(master,'square',freq(n),t+i*0.07,0.12,0.08)),
-    fanfare:t=>['c5','e5','g5','c6'].forEach((n,i)=>tone(master,'square',freq(n),t+i*0.13,i===3?0.5:0.14,0.1)),
   };
 
   function apply(){

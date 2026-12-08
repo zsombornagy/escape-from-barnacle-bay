@@ -25,6 +25,9 @@ Progress is saved automatically in the browser.
 Plain HTML, CSS and JavaScript with no runtime dependencies:
 
 - All art is drawn in code on a 320×150 `<canvas>` with hard pixel edges, snapped to a fixed palette (dithered only where a scene asks for a smooth blend, like the skies) and scaled up.
+- Each room shows that palette through its own colour grade, so shadows and highlights lean towards the room's mood (sunset purple on the beach, candlelight in the tavern).
+- Lamps and windows light the scene by moving colours up their palette ramps rather than blending glows; lamps flicker in held steps, as old games cycled their palettes.
+- Textures come from small brushes (`js/gfx/paint.js`): foliage, ferns, boulders, masonry, floorboards, wall planking and weathered plaster. Each takes a seed, so no two clumps or stones are alike, and still scenery is painted once and reused every frame.
 - The pixel font is original; `tools/make_font.py` rebuilds the web font from `js/gfx/font.js`.
 - Music, ambience and sound effects are synthesised live with the Web Audio API: original modal themes with drones, concertina, lute and frame drum, in a generated reverb.
 - The voice-over is pre-generated with the open [Chatterbox](https://github.com/resemble-ai/chatterbox) speech model (MIT), imitating synthetic reference voices made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). No real person's voice is used. The clips carry Chatterbox's inaudible watermark.

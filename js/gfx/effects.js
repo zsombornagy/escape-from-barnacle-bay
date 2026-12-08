@@ -58,9 +58,10 @@ const ATMOSPHERE={
   },
   jungle(now){
     for(let i=0;i<14;i++){
-      const x=(noise(i)*W+Math.sin(now/800+i*2)*16+W)%W,y=35+noise(i+20)*90+Math.cos(now/650+i)*7;
+      // up among the trees and bushes, so their glow stays a small halo and never pools on the ground
+      const x=(noise(i)*W+Math.sin(now/800+i*2)*16+W)%W,y=32+noise(i+20)*55+Math.cos(now/650+i)*6;
       const a=Math.max(0,Math.sin(now/420+i*1.7));
-      if(a>0.15){light(x,y,6,'200,255,110',0.4*a);R(x,y,1,1,'rgba(240,255,170,'+a+')');}
+      if(a>0.15){light(x,y,4,'200,255,110',0.25*a);R(x,y,1,1,a>0.6?'#d4ec84':'#a4d458');}
     }
     light(222,70,36,'255,160,50',0.28*flicker(now,3));
   },

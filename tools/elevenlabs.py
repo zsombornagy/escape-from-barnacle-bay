@@ -7,7 +7,7 @@ Clips go to the same work folder as the Chatterbox generator, so `generate_voice
 
 Usage:
   python tools/elevenlabs.py credits                      # credits used and left
-  python tools/elevenlabs.py design WHO... [--describe TEXT]   # three more candidate voices each, in voice-samples/design/
+  python tools/elevenlabs.py design WHO... [--describe TEXT] [--model ID] # three more candidate voices each, in voice-samples/design/
   python tools/elevenlabs.py keep WHO N                   # save candidate N as WHO's voice, replacing the old one
   python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
   python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
@@ -81,7 +81,7 @@ def to_mp3(source, target):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), str(target)], check=True)
 
 
-def design(names, description=None):
+def design(names, description=None, model=None):
     """Adds three candidates per speaker, numbered after any already made."""
     cfg = config()
     folder = SAMPLES / "design"
@@ -90,7 +90,7 @@ def design(names, description=None):
         v = cfg["voices"][who]
         described = description or v["description"]
         result = call("POST", "/v1/text-to-voice/design?output_format=mp3_44100_128", {
-            "voice_description": described, "text": v["preview"], "model_id": cfg["design_model_id"]})
+            "voice_description": described, "text": v["preview"], "model_id": model or cfg["design_model_id"]})
         listing = folder / f"{who}.json"
         made = json.loads(listing.read_text()) if listing.exists() else []
         made = [m if isinstance(m, dict) else {"id": m, "description": v["description"]} for m in made]
@@ -248,11 +248,10 @@ if __name__ == "__main__":
     if command == "credits":
         show_credits()
     elif command == "design":
-        if "--describe" in rest:  # try a different description: design WHO --describe "..."
-            i = rest.index("--describe")
-            design(rest[:i], rest[i + 1])
-        else:
-            design(rest or sys.exit("Name the speakers to design, e.g. P hard barn"))
+        # Optional: --describe "a different description", --model eleven_multilingual_ttv_v2
+        opts = {k: rest[rest.index("--" + k) + 1] for k in ("describe", "model") if "--" + k in rest}
+        names = [a for a in rest if not a.startswith("--") and a not in opts.values()]
+        design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"))
     elif command == "keep":
         keep(rest[0], int(rest[1]))
     elif command in ("sample", "speak"):

@@ -106,25 +106,41 @@ def split(before, after):
 
 
 def palette_chart(page):
-    """The palette's ramps as the scenes paint with them, then as each room's grade shows them."""
+    """The palette's ramps, as the scenes paint with them."""
     ramps = page.evaluate("Screen.ramps")
-    rooms = page.evaluate("Object.keys(ROOMS)")
-    blocks = [("painted", [c for r in ramps for c in r])] + [(r, page.evaluate("r=>Screen.graded(ROOMS[r].mood)", r)) for r in rooms]
-    sw, gap, top = 12, 14, 16
-    longest = max(len(r) for r in ramps)
-    bw = longest * sw
-    img = Image.new("RGB", (len(blocks) * (bw + gap) - gap, top + len(ramps) * sw), (24, 20, 31))
+    sw = 24
+    img = Image.new("RGB", (max(len(r) for r in ramps) * sw, len(ramps) * sw), (24, 20, 31))
     d = ImageDraw.Draw(img)
-    for k, (name, colours) in enumerate(blocks):
-        x0 = k * (bw + gap)
-        d.text((x0, 2), name, fill=(210, 210, 220))
-        i = 0
-        for y, ramp in enumerate(ramps):
-            for x in range(len(ramp)):
-                c = tuple(colours[i])
-                i += 1
-                d.rectangle([x0 + x * sw, top + y * sw, x0 + x * sw + sw - 1, top + y * sw + sw - 1], fill=c)
-    save(bigger(img, 2), "palette.png")
+    for y, ramp in enumerate(ramps):
+        for x, c in enumerate(ramp):
+            d.rectangle([x * sw, y * sw, x * sw + sw - 1, y * sw + sw - 1], fill=tuple(c))
+    save(img, "palette.png")
+
+
+def grades_chart(page):
+    """Each room's grade, shown on the grey ramp, where a tint is easiest to see: the greys as
+    painted, then as the room shows them, and the hues the room's shadows and highlights lean to."""
+    rooms = page.evaluate("Object.keys(ROOMS)")
+    grey = page.evaluate("Screen.ramps[0]")
+    sw, gap, label, chip = 32, 6, 70, 56
+    rows = [("painted", grey, None)] + [(r, page.evaluate("r=>Screen.graded(ROOMS[r].mood).slice(0,%d)" % len(grey), r),
+                                         page.evaluate("r=>ROOMS[r].mood", r)) for r in rooms]
+    width = label + len(grey) * sw + 2 * (gap * 2 + chip)
+    img = Image.new("RGB", (width, 20 + len(rows) * (sw + gap)), (24, 20, 31))
+    d = ImageDraw.Draw(img)
+    x_chips = label + len(grey) * sw + gap * 2
+    d.text((x_chips, 4), "shadows", fill=(200, 200, 210))
+    d.text((x_chips + chip + gap * 2, 4), "highlights", fill=(200, 200, 210))
+    for k, (name, colours, mood) in enumerate(rows):
+        y = 20 + k * (sw + gap)
+        d.text((4, y + sw // 2 - 6), name, fill=(220, 220, 230))
+        for x, c in enumerate(colours):
+            d.rectangle([label + x * sw, y, label + x * sw + sw - 1, y + sw - 1], fill=tuple(c))
+        if mood:
+            for n, key in enumerate(("shadow", "light")):
+                cx = x_chips + n * (chip + gap * 2)
+                d.rectangle([cx, y, cx + chip - 1, y + sw - 1], fill=tuple(mood[key]))
+    save(img, "grades.png")
 
 
 def interface_shots(browser):
@@ -224,6 +240,7 @@ def main():
         icons = [bigger(image(u).convert("RGBA").convert("RGB"), 5) for _, u in page.evaluate("Shot.icons()")]
         save(strip(icons, 6, (54, 50, 62)), "items.png")
         palette_chart(page)
+        grades_chart(page)
         page.close()
         interface_shots(browser)
         browser.close()

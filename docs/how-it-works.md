@@ -125,7 +125,16 @@ the game shows it: the shadows lean towards deep blue, the lit wood stays warm.
 
 ![The dock, ungraded on the left and graded on the right](images/grade-split.png)
 
-![The palette's ramps, and how each room grades them](images/palette.png)
+The whole palette, as the scenes paint with it: 11 ramps, 94 colours.
+
+![The palette's ramps](images/palette.png)
+
+Each room's grade, shown on the grey ramp, where a tint is easiest to see. The top row is the grey
+ramp as painted; below it, the same greys as each room shows them, then the hues the room's
+shadows and highlights lean towards. Darker greys take on more of the shadow hue, brighter ones
+more of the highlight.
+
+![Each room's grade on the grey ramp](images/grades.png)
 
 ### Light
 

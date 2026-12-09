@@ -34,14 +34,16 @@ const Screen=(()=>{
      shadows, warm highlights) as hand-made palettes do. Scenes, lighting and ramps all work on
      the shared palette; only the colours finally shown change. A room gives its grade as its
      mood: {shadow:[r,g,b], dark, light:[r,g,b], bright}. */
+  // the palette's colours as graded for mood m, as [r,g,b]
+  const graded=m=>PAL.map(([r,g,b])=>{
+    if(!m)return [r,g,b];
+    const L=(0.299*r+0.587*g+0.114*b)/255,s=m.dark*(1-L)*(1-L),h=m.bright*L*L,k=1-s-h;
+    return [0,1,2].map(i=>Math.round([r,g,b][i]*k+m.shadow[i]*s+m.light[i]*h));
+  });
   let shown=COL,mood=null;
   function grade(m){
     if(m===mood)return;mood=m;
-    shown=!m?COL:new Uint32Array(PAL.map(([r,g,b])=>{
-      const L=(0.299*r+0.587*g+0.114*b)/255,s=m.dark*(1-L)*(1-L),h=m.bright*L*L,k=1-s-h;
-      const [R,G,B]=[0,1,2].map(i=>Math.round([r,g,b][i]*k+m.shadow[i]*s+m.light[i]*h));
-      return (0xff000000|B<<16|G<<8|R)>>>0;
-    }));
+    shown=!m?COL:new Uint32Array(graded(m).map(([R,G,B])=>(0xff000000|B<<16|G<<8|R)>>>0));
   }
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
@@ -136,6 +138,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,light,grade};
+  return {ctx:lc,out,present,ditherGrad,light,grade,ramps:RAMPS.map(r=>r.map(p=>PAL[p])),graded};
 })();
 ctx=Screen.ctx;

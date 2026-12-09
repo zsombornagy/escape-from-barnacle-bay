@@ -7,8 +7,6 @@ const Sound=(()=>{
   try{Object.assign(prefs,JSON.parse(localStorage.getItem(PREFS)));}catch(e){}
   const SEMITONE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
   // looping surf and wind (volume), plus occasional sounds (average seconds between them)
-  const AMBIENCE={title:{surf:0.09,wind:0.025},beach:{surf:0.14,wind:0.02,gull:11},dock:{surf:0.07,creak:6,buoy:13},
-    tavern:{creak:9},shop:{creak:12},jungle:{wind:0.02,cricket:1.4,bird:9},battle:{},ending:{surf:0.11,gull:7}};
   let ac=null,master,musicBus,hall,noiseBuf,track=null,wanted=null;
 
   function freq(n){
@@ -99,7 +97,7 @@ const Sound=(()=>{
     out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.4);
     out.connect(musicBus);out.connect(wet);wet.gain.value=song.reverb;wet.connect(hall);
     const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.15,loops:[],sounds:[]};
-    const amb=AMBIENCE[name]||{};
+    const amb=song.ambience||{};
     if(amb.surf)loopNoise(tr,out,'lowpass',520,amb.surf,0.11);
     if(amb.wind)loopNoise(tr,out,'bandpass',340,amb.wind,0.047);
     for(const k in SOUNDS)if(amb[k])tr.sounds.push({play:SOUNDS[k],every:amb[k],at:t+amb[k]*(0.3+Math.random())});

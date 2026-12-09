@@ -72,23 +72,18 @@ function paintPerson(x,y,o,frame,mouth,blink){
 }
 
 /* Characters are painted off-screen first, so they can be mirrored. */
-const buffer=()=>{const c=document.createElement('canvas');c.width=48;c.height=70;return c;};
-const SPRITE=buffer();crisp(SPRITE.getContext('2d'));
-function drawPerson(x,y,o,frame,face){
-  x=Math.round(x);y=Math.round(y);face=face||1;
+const SPRITE=document.createElement('canvas');SPRITE.width=48;SPRITE.height=70;crisp(SPRITE.getContext('2d'));
+// Draw character who standing at x,y (between the feet). opts: frame (0 standing, 1-4 walking),
+// face (1 right, -1 left), look (changes to their usual look). Their mouth moves while they speak,
+// and their speech will be shown above them.
+function drawPerson(who,x,y,opts){
+  const c=CAST[who],o=opts&&opts.look?Object.assign({},c.look,opts.look):c.look,frame=opts&&opts.frame||0,face=opts&&opts.face||1;
+  x=Math.round(x);y=Math.round(y);c.at=[x,y-c.speechHeight];
   const main=ctx,sc=SPRITE.getContext('2d'),now=performance.now();
-  const talking=speech&&CAST[speech.who]===o&&Math.floor(now/140)%3!==0;
+  const talking=speech&&speech.who===who&&Math.floor(now/140)%3!==0;
   sc.setTransform(1,0,0,1,0,0);sc.clearRect(0,0,48,70);
   if(face<0)sc.setTransform(-1,0,0,1,48,0);
   ctx=sc;paintPerson(24,66,o,frame,talking,(now+(o.shirt.length+x)*97)%3700<140);ctx=main;
   shadow(x,y,12,0.35);
   ctx.drawImage(SPRITE,x-24,y-66);
 }
-
-const FENN={skin:'#f0ba90',hair:'#ae682e',shirt:'#3838bc',stripes:'#5a6ee0',apron:true,pants:'#85653c',hat:'toque'};
-const HARD={skin:'#de9a70',hair:'#18141f',shirt:'#e4e2e8',coat:'#ae2818',sleeve:'#ae2818',pants:'#26222e',beard:'#18141f',beardLen:11,patch:true,hat:'tricorn',girth:5};
-const MOLLY={skin:'#f0ba90',hair:'#945224',shirt:'#efdcae',dress:'#15481e',vest:'#2e7c32',hat:'bun',girth:2};
-const QUIB={skin:'#fcd8b4',shirt:'#e4e2e8',vest:'#642a8c',sleeve:'#e4e2e8',pants:'#36323e',stockings:'#8a3a98',specs:true,hat:'bald',mous:'#807d88'};
-const PRU={skin:'#f0ba90',hair:'#4a2412',shirt:'#4650d0',pants:'#26222e',mous:'#4a2412',hat:'cap',girth:2};
-const BARN={skin:'#c47a54',hair:'#c4c2ca',shirt:'#85653c',pants:'#524436',beard:'#e4e2e8',beardLen:17,boots:'#4a2412'};
-const CAST={fennimore:FENN,hardtack:HARD,molly:MOLLY,quibble:QUIB,pruitt:PRU,barnaby:BARN}; // who moves their mouth

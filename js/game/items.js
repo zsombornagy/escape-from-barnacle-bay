@@ -1,0 +1,47 @@
+"use strict";
+
+/* ---------- the things Fennimore can carry: name, 14x14 icon ([x,y,w,h,colour] boxes), and what the verbs do ---------- */
+defineItem('stick',{name:'driftwood stick',
+  icon:[[2,11,3,2,'#8a6a3a'],[4,9,3,2,'#a07c46'],[6,7,3,2,'#8a6a3a'],[8,5,3,2,'#a07c46'],[10,2,2,3,'#8a6a3a'],[10,8,3,1,'#8a6a3a']],
+  look:["A sturdy piece of driftwood. Good for reaching things. And poking things.","Still a stick. I've grown rather fond of it.","If I ever open a restaurant, this stick gets a table by the window."]});
+defineItem('coconut',{name:'coconut',
+  icon:[[4,3,6,9,'#5a3a1a'],[3,5,8,5,'#5a3a1a'],[5,4,3,2,'#8a5f34'],[6,7,1,1,'#1a0e06'],[8,7,1,1,'#1a0e06'],[7,9,1,1,'#1a0e06']],
+  look:["A hard, hairy coconut.","It's like a tiny, furious cannonball.","Somewhere on this island, someone wants this more than I do."],open:"Without a machete? I'd break a tooth. Or a hand.",useAlone:"I'm not hungry enough to fight a coconut."});
+defineItem('bottle',{name:'bottle',
+  icon:[[6,1,2,2,'#c89a5a'],[6,3,2,2,'#3f9a62'],[4,5,6,8,'#2f7a4a'],[5,7,4,3,'#e8e0c8'],[5,5,1,2,'#8fe0b0']],
+  look:["A green bottle, corked tight. There's a rolled-up note inside!","The note's still in there, waving at me through the glass.","A message in a bottle. Either a treasure map or someone's shopping list."],open:openBottle,useAlone:openBottle});
+defineItem('cork',{name:'cork',
+  icon:[[4,4,6,3,'#d8ae6c'],[5,7,4,4,'#b8884c'],[6,5,1,1,'#8a6030'],[8,8,1,1,'#8a6030']],
+  look:["A chunky cork. Good for plugging things up.","It smells faintly of vinegar. Somebody's wine went off.","A cork without a bottle. Like a lid without a pan. Tragic, really."]});
+defineItem('note',{name:'soggy note',
+  icon:[[3,2,8,10,'#e8dcb8'],[4,4,6,1,'#6a5a4a'],[4,6,5,1,'#6a5a4a'],[4,8,6,1,'#6a5a4a'],[9,10,2,2,'#b8a880']],
+  look:async()=>{await say('fennimore',"It's a torn page: 'BOASTING FOR BEGINNERS, Lesson 3.'");await say('fennimore',"'Should a braggart crow about how fast his ship is, simply reply: Pity it spends all its time running away.'");flags().know_c3=true;await say('fennimore',"The rest of the book is presumably fish food.");},useAlone:"It's a note. I read it, I don't use it.",open:"It's already unrolled."});
+defineItem('rod',{name:'fishing rod',
+  icon:[[2,11,3,2,'#555'],[4,9,2,2,'#a07a40'],[6,7,2,2,'#a07a40'],[8,5,2,2,'#a07a40'],[10,3,1,2,'#a07a40'],[11,1,1,2,'#a07a40'],[12,3,1,7,'#ddd'],[11,10,2,1,'#ddd']],
+  look:["A fishing rod. Never caught a fish, apparently. Only junk.","The line's tangled, the hook's rusty and the reel squeaks. Perfect.","Thirty years of junk. Maybe I'll be the one to land a fish. Or more junk."],useAlone:"I need to use it WITH some water."});
+defineItem('boot',{name:'soggy boot',
+  icon:[[4,2,5,8,'#5a3a24'],[4,9,9,3,'#5a3a24'],[4,2,5,2,'#8a6238'],[4,12,9,1,'#24140a']],
+  look:()=>say('fennimore',flags().bootEmpty?inTurn('boot-empty',["A soggy, empty old boot. A left one, if that matters to anyone.","It squelches. I'd rather it didn't.","Somewhere out there is a cold right foot that misses this."]):inTurn('boot',["A soggy old left boot. Something rattles around inside it.","It rattles again when I shake it. Either treasure or a very small crab.","Still rattling. Curiosity is getting the better of me."])),open:openBoot,useAlone:openBoot});
+defineItem('coin',{name:'gold doubloon',
+  icon:[[4,3,6,8,'#e8b830'],[3,4,8,6,'#e8b830'],[5,4,4,6,'#ffd860'],[6,5,2,4,'#b88a18'],[4,4,1,2,'#fff4b0']],
+  look:["A gold doubloon. My entire fortune.","I bit it. Definitely gold. Definitely tasted of boot.","One doubloon. Enough for a very small treat. Or one very hard biscuit."],useAlone:"There's nothing to spend it on in my pocket."});
+defineItem('biscuit',{name:"ship's biscuit",
+  icon:[[3,4,8,7,'#d9b46a'],[4,3,6,9,'#d9b46a'],[5,5,1,1,'#8a6a3a'],[8,5,1,1,'#8a6a3a'],[6,7,1,1,'#8a6a3a'],[5,9,1,1,'#8a6a3a'],[8,9,1,1,'#8a6a3a']],
+  look:["A ship's biscuit. Hard enough to stop a cannonball.","I tapped it on my head. My head lost.","No human could eat this. A beak, on the other hand..."],useAlone:"I'd break my teeth. And I have standards."});
+defineItem('form',{name:'Form 7-B',
+  icon:[[3,1,8,12,'#f0f0e8'],[4,3,6,1,'#555'],[4,5,6,1,'#999'],[4,7,4,1,'#999'],[4,11,6,1,'#555']],
+  look:["Form 7-B: Application for Departure. Requires the signature of the island's most senior resident.","There's a box for 'reason for leaving'. I'd write 'everything', but it's a very small box.","'Most senior resident.' Someone very old, then. Probably somewhere out of the way."]});
+defineItem('sform',{name:'signed Form 7-B',
+  icon:[[3,1,8,12,'#f0f0e8'],[4,3,6,1,'#555'],[4,5,6,1,'#999'],[4,7,4,1,'#999'],[4,11,6,1,'#555'],[5,9,4,2,'#6a4a2a'],[8,7,3,3,'#c03020']],
+  look:["Form 7-B, signed by old Barnaby. It's mostly a muddy thumbprint, but it counts.","I hold it up to the light. Yes. Still mostly thumb.","A signed form! Pruitt is going to be thrilled. Or as thrilled as Pruitt gets."]});
+defineItem('key',{name:'brass key',
+  icon:[[2,4,5,6,'#d9b43a'],[4,6,1,2,'#20141c'],[7,6,6,2,'#d9b43a'],[10,8,1,3,'#d9b43a'],[12,8,1,2,'#d9b43a']],
+  look:["A brass key. For the padlock on the rowboat.","It smells of Pruitt's booth. Ink and disappointment.","Small key, big freedom. Like the key to the larder."]});
+defineItem('oars',{name:'oars',
+  icon:[[2,2,3,4,'#c89a5a'],[4,5,2,2,'#8a6a3a'],[6,7,2,2,'#8a6a3a'],[8,9,2,2,'#8a6a3a'],[10,11,2,2,'#8a6a3a'],[9,2,3,4,'#c89a5a'],[8,5,2,2,'#8a6a3a'],[4,9,2,2,'#8a6a3a'],[2,11,2,2,'#8a6a3a']],
+  look:["A pair of oars. Essential rowing equipment, I'm told.","Two oars. One for each side, if I've got this right.","How they fit in my pocket, I'll never know. Best not to ask."]});
+defineItem('compass',{name:'compass',
+  icon:[[4,2,6,10,'#c9a43a'],[2,4,10,6,'#c9a43a'],[4,4,6,6,'#e8f4ff'],[6,4,2,3,'#d02818'],[6,7,2,3,'#33405a']],
+  look:["Captain Hardtack's enchanted compass. It glows faintly and points straight through any fog.","It's humming. Or I'm humming. I'm very happy, so it's hard to tell.","It points out to sea, and the sea points home. Roughly."],useAlone:"It points... that way. Out to sea. Where the boat is."});
+async function openBottle(){drop('bottle');take('cork');take('note');await say('fennimore',"I pull out the cork and shake the note free.");}
+async function openBoot(){if(flags().bootEmpty)return say('fennimore',"Empty. Just seawater and regret.");flags().bootEmpty=true;take('coin');await say('fennimore',"I tip the boot upside down. Out falls a gold doubloon! The ocean pays dividends.");}

@@ -28,7 +28,7 @@
   </div>
 </div>
 
-<div class="overlay" id="end" style="display:none">
+<div class="overlay" id="end" style="display:none" data-narration-end="The end... or is it?">
   <div class="panel">
     <h1>THE END</h1>
     <h2>...or is it?</h2>
@@ -39,35 +39,48 @@
   </div>
 </div>
 
+<!-- Plain scripts, not modules, so the game also runs straight from disk. Order matters:
+     the engine first, then the game's content (which registers itself with the engine),
+     and last the interface and the main loop. -->
 <script src="js/version.js"></script>
-<script src="js/core.js"></script>
-<script src="js/audio/songs.js"></script>
+<script src="js/engine/core.js"></script>
+<script src="js/engine/world.js"></script>
+<script src="js/engine/state.js"></script>
 <script src="js/audio/sound.js"></script>
 <script src="js/audio/voice-manifest.js"></script>
 <script src="js/audio/voice.js"></script>
 <script src="js/gfx/font.js"></script>
 <script src="js/gfx/crisp.js"></script>
 <script src="js/gfx/screen.js"></script>
-<script src="js/gfx/helpers.js"></script>
+<script src="js/gfx/draw.js"></script>
 <script src="js/gfx/effects.js"></script>
-<script src="js/gfx/characters.js"></script>
-<script src="js/gfx/paint.js"></script>
-<script src="js/gfx/icons.js"></script>
-<script src="js/engine/world.js"></script>
-<script src="js/game/rooms/beach/art.js"></script>
-<script src="js/game/rooms/dock/art.js"></script>
-<script src="js/game/rooms/tavern/art.js"></script>
-<script src="js/game/rooms/shop/art.js"></script>
-<script src="js/game/rooms/jungle/art.js"></script>
-<script src="js/story/puzzles.js"></script>
-<script src="js/story/dialogue.js"></script>
-<script src="js/story/items.js"></script>
-<script src="js/story/rooms.js"></script>
+<script src="js/gfx/brushes.js"></script>
+<script src="js/gfx/people.js"></script>
 <script src="js/engine/speech.js"></script>
 <script src="js/engine/actions.js"></script>
-<script src="js/engine/ui.js"></script>
-<script src="js/engine/save.js"></script>
-<script src="js/audio/controls.js"></script>
-<script src="js/main.js"></script>
+<script src="js/game/setup.js"></script>
+<script src="js/game/replies.js"></script>
+<script src="js/game/music.js"></script>
+<script src="js/game/items.js"></script>
+<script src="js/game/cast/fennimore.js"></script>
+<script src="js/game/cast/pruitt.js"></script>
+<script src="js/game/cast/molly.js"></script>
+<script src="js/game/cast/hardtack.js"></script>
+<script src="js/game/cast/parrot.js"></script>
+<script src="js/game/cast/quibble.js"></script>
+<script src="js/game/cast/barnaby.js"></script>
+<script src="js/game/boast-battle.js"></script>
+<script src="js/game/rooms/beach/art.js"></script>
+<script src="js/game/rooms/beach/room.js"></script>
+<script src="js/game/rooms/dock/art.js"></script>
+<script src="js/game/rooms/dock/room.js"></script>
+<script src="js/game/rooms/tavern/art.js"></script>
+<script src="js/game/rooms/tavern/room.js"></script>
+<script src="js/game/rooms/shop/art.js"></script>
+<script src="js/game/rooms/shop/room.js"></script>
+<script src="js/game/rooms/jungle/art.js"></script>
+<script src="js/game/rooms/jungle/room.js"></script>
+<script src="js/engine/interface.js"></script>
+<script src="js/engine/game.js"></script>
 </body>
 </html>

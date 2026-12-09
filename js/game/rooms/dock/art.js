@@ -3,7 +3,7 @@
 /* ---------- dock: the harbour at night: the Rusty Anchor, Quibble's and the dockmaster's booth ---------- */
 {
   function drawDock(now){
-    const f=F();
+    const f=flags();
     nightSky(now,96,['#05041c','#2c28a0']);
     light(292,20,30,'170,190,255',0.18);// a crescent: the pixels inside the moon but outside the shadow's disc, so no dark disc shows against the sky
     for(let y=10;y<31;y++)for(let x=282;x<303;x++){
@@ -57,7 +57,7 @@
     poly('#181468',218,54,232,42,286,42,300,54);line(218,54,232,42,'#5a6ee0');R(232,42,54,1,'#4650d0');R(218,53,82,2,'#05041c');
     R(238,60,42,26,'#24100a');
     boothWindow();
-    drawPerson(257,114,PRU,0,-1);
+    drawPerson('pruitt',257,114,{face:-1});
     still('dock-booth-counter',()=>stones(228,84,62,18,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],23));
     R(234,83,50,4,'#ae682e');R(234,83,50,1,'#dc9e50');
     R(233,89,52,9,'#18141f');text('DOCKMASTER',259,96,'#ffcc40');

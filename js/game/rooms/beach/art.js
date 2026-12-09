@@ -3,7 +3,7 @@
 /* ---------- beach: the beach at sunset, where Fennimore wakes up ---------- */
 {
   function drawBeach(now){
-    const f=F();
+    const f=flags();
     nightSky(now,40,['#0a0834','#2c28a0']);
     grad('#2c28a0','#d474bc',34,50,true);grad('#d474bc','#ffac30',50,59,true);
     // setting sun and long clouds
@@ -74,7 +74,7 @@
       for(let i=0;i<=16;i++){const t=i/16,x=tx+dx*t+sway*t,y=ty+dy*t*t-12*t*(1-t),len=7*Math.sin(Math.PI*Math.min(0.95,t*0.8+0.1));
         line(x,y,x+(dx>0?2:-2),y+len,c);if(i%2===0)R(x,y-1,3,2,'#70b848');}
     }
-    if(!F().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');}
+    if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');}
   }
   function drawCrab(x,y,now){
     const c=Math.floor(now/350)%2;
@@ -84,7 +84,7 @@
     for(const [s,l] of [[-1,c],[1,1-c]]){const px=x+s*10;rock(px,y-9-l,3.5,3,'#861a10','#d24024','#ff8a28');R(px+(s<0?-1:0),y-12-l,1,3,'#18141f');}
   }
   function drawBoat(now){
-    const f=F();let bx=18,by=100,k=0;
+    const f=flags();let bx=18,by=100,k=0;
     if(f.launched){k=Math.min(1,(now-f.boatT)/4200);bx=18+k*60;by=100-k*44;}
     if(f.launched){const o=Math.round(Math.sin(now/200)*3);paintRower(bx+42,by+5,o);}
     poly('#4a2412',bx-6,by+3,bx+86,by+3,bx+78,by+17,bx+66,by+21,bx+14,by+21,bx+4,by+16);

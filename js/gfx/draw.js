@@ -21,7 +21,19 @@ function grad(a,b,y0,y1,dither){
   const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),B=[1,3,5].map(i=>parseInt(b.substr(i,2),16)),h=y1-y0;
   for(let y=0;y<h;y++){const f=h>1?y/(h-1):0;ctx.fillStyle='rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*f))+')';ctx.fillRect(0,y0+y,W,1);}
 }
+function poly(c,...p){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill();}
+function line(x0,y0,x1,y1,c,w){const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)R(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,w||1,w||1,c);}
+function beam(x0,y0,x1,y1,w,c,lit){line(x0,y0,x1,y1,c,w);line(x0,y0,x1,y1,lit);}
 function text(t,x,y,c){Pixel.tiny(ctx,t,x,y,c);}
-let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const STARS=Array.from({length:60},()=>[rand()*W,rand()*70,rand()]);
-function stars(now,maxY){for(const [x,y,b] of STARS){if(y>maxY)continue;const tw=Math.sin(now/600+b*20)>0.6;R(x,y,1,1,tw?'#fff':'#8890c0');}}
+
+/* ---------- still scenery ----------
+   Parts of a scene that never move are painted once into their own layer and reused. */
+const STILL={};
+function still(key,paint){
+  let c=STILL[key];
+  if(!c){
+    c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
+    const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
+  }
+  ctx.drawImage(c,0,0);
+}

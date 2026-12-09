@@ -1,0 +1,57 @@
+"use strict";
+
+/* ---------- beach: what's here, and what happens ---------- */
+defineRoom('beach',{
+  floor:[98,145],
+  entrances:{dock:[296,126],jungle:[204,100],default:[112,134]},
+  hotspots:[
+    {name:'sea',box:[0,58,172,36],stand:[110,100],look:["The sea. Past the reef sits a wall of fog so thick you could spread it on toast. Out there I'd row in circles without something to steer by.","Waves. More waves. The sea isn't big on variety.","Somewhere past that fog, my ship is sailing off with my chowder recipe."],pick:"I tried carrying the sea once. Very damp. Zero stars.",talk:"'Hello, sea.' The sea says 'shhhhh'. Rude.",use:{rod:()=>say('fennimore',"Nothing bites in these shallows. I'd need deeper water.")}},
+    {name:'jungle path',box:[186,64,34,34],stand:[204,99],exit:'jungle',look:["A muddy path winding into the jungle. Something up there smells of old socks and grumpiness.","The sock smell is getting stronger. Or I'm getting braver.","Every jungle has a path. This one also has a smell."]},
+    {name:'palm tree',box:[240,28,40,112],stand:[234,136],
+      look:()=>say('fennimore',flags().cocoDown?inTurn('palm-bare',["A palm tree, now tragically coconut-free.","Without its coconut it looks a bit embarrassed.","I'll come back next season. With a hat."]):inTurn('palm',["A tall palm tree. A single coconut dangles at the top, well out of my reach.","That coconut is just hanging there. Smugly.","If only I had something long enough to give it a whack."])),
+      push:()=>say('fennimore',flags().cocoDown?"I shake it. Nothing else falls. Except my dignity.":"I shake the trunk. The coconut clings on, mocking me."),
+      pick:"I'm a cook, not a lumberjack.",talk:"'Nice tree.' It rustles. I'll take that as a thank you.",
+      useAlone:"I tried climbing it. My knees filed a formal complaint.",
+      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await say('fennimore',"I reach up and give the coconut a good whack with the stick...");flags().cocoDown=true;await wait(300);await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
+    {name:'rowboat',box:[14,98,88,24],stand:[108,124],
+      look:()=>{const f=flags();let s="A battered little rowboat.";s+=f.plugged?" The cork is jammed snugly in the hole.":" There's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":" It's chained to a rock with a padlock.";return say('fennimore',s);},
+      pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
+      push:()=>tryLaunch(),useAlone:()=>tryLaunch(),
+      use:{cork:plugHole,key:unlock,oars:()=>tryLaunch(),compass:()=>tryLaunch(),
+        stick:"Row with a stick? Bold. Stupid, but bold.",rod:"Fishing won't get me off this island."}},
+    {name:'padlock',box:[0,104,16,20],stand:[24,126],when:()=>!flags().unchained,
+      look:["A rusty padlock, chaining the rowboat to a rock. Someone's very attached to this boat.","Rust has been trying to open it for years. No luck so far.","A padlock only wants one thing in life. A key."],
+      open:"It's locked. Funnily enough, that's what padlocks do.",pick:"It's attached to a chain, attached to a rock. The rock wins.",
+      use:{key:unlock,stick:"I poke at the lock. The lock is unimpressed."}},
+    {name:'crab',box:[138,108,26,18],stand:[128,130],when:()=>!flags().crabGone,
+      look:["A big grumpy crab guarding that bottle like it's the crown jewels. It keeps glancing hungrily up at the palm tree.","It's still staring up at that palm tree. Dreaming of something round and hairy.","They say a crab can hold a grudge for a whole tide."],
+      talk:"'Excuse me, may I have that bottle?' The crab clacks its claws. That's crab for 'no'.",
+      pick:"And lose a finger? I need those for chopping onions.",push:"I nudge it with my shoe. It nudges my shoe with its claw. Hard.",
+      use:{stick:"I poke the crab. The crab pokes back. Harder."},
+      give:{coconut:async()=>{drop('coconut');await say('fennimore',"Here you go, little fellow. Coconut?");await wait(400);flags().crabGone=true;await say('fennimore',"Its eyes light up! It grabs the coconut and scuttles off sideways into the rocks.");await say('fennimore',"...leaving the bottle unguarded.");}}},
+    {name:'bottle',box:[157,113,10,14],stand:[140,130],when:()=>!flags().bottle,
+      look:["A green bottle, corked tight. There's something rolled up inside!","The note inside is rolled up tight. Secrets always are.","Just sitting there in the sand, like a prize at the fair."],
+      pick:async()=>{if(!flags().crabGone)return say('fennimore',"I reach for it and the crab snaps at my fingers. YEOWCH! Not while that thing's on guard.");flags().bottle=true;take('bottle');await say('fennimore',"Got it!");},
+      open:()=>say('fennimore',flags().crabGone?"I'd better pick it up first.":"Not with that crab watching.")},
+    {name:'driftwood stick',box:[188,131,28,9],stand:[200,142],when:()=>!flags().stick,look:["A long piece of driftwood. Sturdy, too.","Whatever tree it came from, it's had quite a journey.","It's practically begging to be picked up."],
+      pick:async()=>{flags().stick=true;take('stick');await say('fennimore',"A good stick. Every adventurer needs a good stick.");}},
+    {name:'coconut',box:[234,127,14,12],stand:[226,136],when:()=>flags().cocoDown&&!flags().coco,look:["A hard, hairy coconut.","It survived the fall better than my foot did.","Fresh coconut. If I had a kitchen, I'd make a curry."],
+      pick:async()=>{flags().coco=true;take('coconut');await say('fennimore',"One coconut, slightly dented by my foot.");}},
+    {name:'path to the docks',box:[296,95,24,55],stand:[314,128],exit:'dock',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
+  ],
+});
+
+async function plugHole(){if(flags().plugged)return say('fennimore',"It's already plugged.");drop('cork');flags().plugged=true;await say('fennimore',"I jam the cork into the hole. A perfect fit! Well... a fit.");}
+async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;await say('fennimore',"*click* The padlock pops open and the chain clatters to the sand.");}
+async function tryLaunch(){
+  const f=flags();
+  if(!f.plugged)return say('fennimore',"There's a hole in the hull. I'd sink before I got my socks wet.");
+  if(!f.unchained)return say('fennimore',"It's chained to that rock. Somebody really doesn't want this boat stolen.");
+  if(!has('oars'))return say('fennimore',"I can't row without oars. I tried paddling with my hands once. Never again.");
+  if(!has('compass'))return say('fennimore',"In that fog I'd just row in circles. I need some way to find my way.");
+  await say('fennimore',"Hole plugged. Chain off. Oars ready. Compass glowing.");
+  await say('fennimore',"Barnacle Bay... it's been damp.");
+  hero.hidden=true;f.launched=true;f.boatT=performance.now();
+  await wait(4600);
+  finish();
+}

@@ -29,16 +29,34 @@ def browser():
         b.close()
 
 
+def open_game(browser, frozen):
+    pg = browser.new_page(viewport={"width": 1100, "height": 800})
+    pg.errors = []
+    pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+    if frozen:
+        pg.add_init_script(CLOCK)
+    pg.goto(GAME)
+    return pg
+
+
 @pytest.fixture
 def page(browser):
-    pg = browser.new_page(viewport={"width": 1100, "height": 800})
-    errors = []
-    pg.on("pageerror", lambda e: errors.append(str(e)))
-    pg.add_init_script(CLOCK)
-    pg.goto(GAME)
+    """The game with time frozen (see CLOCK)."""
+    pg = open_game(browser, frozen=True)
     yield pg
     pg.close()
-    assert not errors, errors
+    assert not pg.errors, pg.errors
+
+
+@pytest.fixture
+def live(browser):
+    """The game running in real time, for playing it with the mouse and keyboard."""
+    pg = open_game(browser, frozen=False)
+    pg.evaluate("localStorage.clear()")
+    pg.reload()
+    yield pg
+    pg.close()
+    assert not pg.errors, pg.errors
 
 
 @pytest.fixture
@@ -74,11 +92,11 @@ class Game:
 
     @property
     def flags(self):
-        return self.state["f"]
+        return self.state["flags"]
 
     @property
     def inventory(self):
-        return self.state["inv"]
+        return self.state["items"]
 
     def lines(self):
         return self.page.evaluate("T.lines()")

@@ -1,0 +1,19 @@
+"use strict";
+
+/* ---------- Dockmaster Pruitt: keeps the harbour, and its paperwork ---------- */
+defineCharacter('pruitt',{
+  name:'Dockmaster Pruitt',colour:'#fff290',speechHeight:70,
+  look:{skin:'#f0ba90',hair:'#4a2412',shirt:'#4650d0',pants:'#26222e',mous:'#4a2412',hat:'cap',girth:2},
+  talk(){const f=flags();return conversation(()=>[
+    ["Who are you?",async()=>{await say('pruitt',"Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork.");}],
+    ["I need to leave this island.",async()=>{
+      if(f.keyGiven)return say('pruitt',"You have your key and your oars. Off you go. Shoo.");
+      if(!f.gotForm){await say('pruitt',"Leaving? Then you'll need Form 7-B: Application for Departure.");f.gotForm=true;take('form',true);
+        await say('pruitt',"Here. It must be countersigned by the island's most senior resident. Bring it back to me and I'll stamp it.");return;}
+      await say('pruitt',"Bring me Form 7-B, signed by the senior resident. Regulations are regulations.");}],
+    f.gotForm&&!f.keyGiven?["Who's the most senior resident?",async()=>{await say('pruitt',"Old Barnaby. Lives in the jungle up past the beach. He's ninety-seven. Or possibly a very old goat. Records are unclear.");}]:null,
+    ["Can I take that rowboat on the beach?",async()=>{if(f.keyGiven)return say('pruitt',"It's all yours. Please leave.");await say('pruitt',"That boat is impounded. The padlock key and the oars stay with me until I see a properly signed Form 7-B.");}],
+    !f.rod?["Is that your fishing rod?",async()=>{await say('pruitt',"It is. Thirty years, never caught a fish. Only junk. Help yourself.");}]:null,
+    ["Goodbye.",null]],
+    ()=>f.keyGiven?greet('pruitt','hi-pruitt-after',["You have your key. You have your oars. Why do you still have me?","Is this a complaint? Complaints need Form 12-C. We're out of 12-C.","Still here? The tide waits for no one. Neither do I, ideally."]):greet('pruitt','hi-pruitt',["Dockmaster's office. State your business. Clearly, and in order.","You again. Have you filled anything in since last time?","Back already? The queue starts here. You are the queue.","Dockmaster's office. Please keep your hands where my stamps can see them."]));},
+});

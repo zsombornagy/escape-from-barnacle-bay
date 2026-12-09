@@ -3,7 +3,7 @@
 /* ---------- jungle: Barnaby's hut in the moonlit jungle ---------- */
 {
   function drawJungle(now){
-    const f=F();
+    const f=flags();
     nightSky(now,98,['#05041c','#3838bc']);
     light(166,26,34,'150,180,255',0.18);circ(166,26,8,'#e4e2e8');circ(163,24,2,'#c4c2ca');
     // distant peak and canopy
@@ -54,7 +54,7 @@
     for(const [x,y,w] of [[192,113,6],[201,115,8],[210,113,5],[196,116,4]])R(x,y,w,1,'#36190e');
     ctx.fillStyle='#ae682e';ctx.beginPath();ctx.ellipse(218,114.5,3,4.5,0,0,Math.PI*2);ctx.fill(); // the sawn end, with rings
     ctx.fillStyle='#7a401c';ctx.beginPath();ctx.ellipse(218,114.5,2,3,0,0,Math.PI*2);ctx.fill();R(218,114,1,1,'#ae682e');
-    drawPerson(181,119,Object.assign({},BARN,{lboot:!!f.happy}),0,-1);
+    drawPerson('barnaby',181,119,{face:-1,look:{lboot:!!f.happy}});
     });
     layer(150,()=>{
     // mushrooms, ferns and foreground

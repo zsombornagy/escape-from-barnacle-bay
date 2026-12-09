@@ -1,8 +1,6 @@
 "use strict";
 
-/* ---------- scenery brushes ---------- */
-function poly(c,...p){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill();}
-function line(x0,y0,x1,y1,c,w){const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)R(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,w||1,w||1,c);}
+/* ---------- scenery brushes: textures painted from a few colours and a seed ---------- */
 // a boulder or cobble: dark body, lit top-left
 function rock(x,y,rx,ry,dark,mid,lit){
   const e=(cx,cy,a,b,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,Math.PI*2);ctx.fill();};
@@ -21,7 +19,6 @@ function lattice(x,y,w,h,arch,now,frame){
   for(let i=-h;i<w;i+=5){line(x+i,y,x+i+h,y+h,'#945224');line(x+i+h,y,x+i,y+h,'#945224');}
   ctx.restore();R(x+Math.floor(w/2),y,1,h,'#36190e');
 }
-function beam(x0,y0,x1,y1,w,c,lit){line(x0,y0,x1,y1,c,w);line(x0,y0,x1,y1,lit);}
 function sparkle(x,y,now,k){
   const a=(Math.sin(now/500+k*7)+1)/2;
   R(x,y,1,1,'#ffffff');
@@ -81,17 +78,6 @@ function foliage(cx,cy,rx,ry,cols,seed,lx,ly,dim){
   }
 }
 
-/* ---------- still scenery ----------
-   Parts of a scene that never move are painted once into their own layer and reused. */
-const STILL={};
-function still(key,paint){
-  let c=STILL[key];
-  if(!c){
-    c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
-    const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
-  }
-  ctx.drawImage(c,0,0);
-}
 
 /* ---------- boulders ----------
    An irregular lump with a flat base, shaded in facets: the outline wobbles, the surface

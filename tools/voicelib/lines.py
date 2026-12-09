@@ -17,38 +17,37 @@ def line_id(who, text):
 
 
 EXPLORE = r"""async()=>{
+  // Every action in every reachable state, with each conversation explored choice by choice.
+  // Lines picked at random or in turn from a list count as the whole list.
   const lines=new Set(), add=(w,t)=>{if(t)lines.add(JSON.stringify([w,t]));};
   let pool=[],prefix=[],pos=0; const STOP={};
   Math.random=()=>0.5; window.setTimeout=f=>{queueMicrotask(f)}; save=()=>{};
-  rnd=a=>{pool=a;return a[0];};
-  nth=(k,a)=>{pool=a;return a[0];};
+  oneOf=a=>{pool=a;return a[0];};
+  inTurn=(k,a)=>{pool=a;return a[0];};
   greet=async(w,k,a)=>{a.forEach(t=>add(w,t));};
   say=async(w,t)=>{if(pool.includes(t))pool.forEach(x=>add(w,x));pool=[];add(w,t);};
   choose=async list=>{if(pos<prefix.length)return prefix[pos++];throw {stop:STOP,n:list.length};};
-  LAME.forEach(t=>add('P',t));
+  LAME.forEach(t=>add(GAME.hero,t));
 
-  const key=s=>JSON.stringify([s.room,[...s.inv].sort(),Object.keys(s.f).filter(k=>s.f[k]&&k!=='boatT').sort()]);
-  const states=[newState()], seen=new Set([key(states[0])]);
-  const speak=(f,fallback)=>typeof f==='function'?f():say('P',typeof f==='string'?f:Array.isArray(f)?nth('',f):rnd(fallback));
-
-  S=newState(); start(S,true); await chain;
+  const key=s=>JSON.stringify([s.room,[...s.items].sort(),Object.keys(s.flags).filter(k=>s.flags[k]&&k!=='boatT').sort()]);
+  start(newState(),true); await scripts;
+  const states=[JSON.parse(JSON.stringify(newState()))], seen=new Set([key(states[0])]);
   for(let i=0;i<states.length;i++){
-    const base=JSON.stringify(states[i]); S=JSON.parse(base); if(S.f.launched)continue;
+    const base=JSON.stringify(states[i]); state=JSON.parse(base); if(state.flags.launched)continue;
     const acts=[];
-    ROOMS[S.room].hot.forEach(h=>{if(h.show&&!h.show())return;
-      for(const [v] of VERBS){acts.push(()=>perform(v,h,null));if(v==='use'||v==='give')S.inv.forEach(it=>acts.push(()=>perform(v,h,it)));}});
-    for(const id of S.inv){
-      const d=INV[id];
-      for(const v of ['look','pick','open','push','close','talk'])acts.push(()=>speak(d[v],INVDEF[v]||DEF[v]));
-      acts.push(()=>speak(d.use1||d.open,NO_USE1),()=>speak(null,NO_USE),()=>say('P',"Give it to my own pocket? I'm generous, but not that generous."));
+    room().hotspots.forEach(h=>{if(!visible(h))return;
+      for(const [v] of VERBS){acts.push(()=>perform(v,h,null));if(v==='use'||v==='give')state.items.forEach(it=>acts.push(()=>perform(v,h,it)));}});
+    for(const id of state.items){
+      for(const v of ['look','pick','open','push','close','talk','use'])acts.push(()=>performOnItem(v,id));
+      for(const o of state.items)if(o!==id)acts.push(()=>performOnItem('use',id,o),()=>performOnItem('give',id,o));
     }
     for(const act of acts){
       const queue=[[]];
       while(queue.length){
-        prefix=queue.pop();pos=0;S=JSON.parse(base);ended=false;pool=[];
+        prefix=queue.pop();pos=0;state=JSON.parse(base);ended=false;pool=[];
         try{await act();}
         catch(e){if(e.stop!==STOP)throw e;if(prefix.length<4)for(let c=0;c<e.n;c++)queue.push([...prefix,c]);}
-        const k=key(S);if(!seen.has(k)){seen.add(k);states.push(S);}
+        const k=key(state);if(!seen.has(k)){seen.add(k);states.push(state);}
       }
     }
   }

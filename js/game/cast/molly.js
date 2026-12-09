@@ -1,0 +1,15 @@
+"use strict";
+
+/* ---------- Molly: runs the Rusty Anchor ---------- */
+defineCharacter('molly',{
+  name:'Molly',colour:'#f4a8f4',speechHeight:60,
+  look:{skin:'#f0ba90',hair:'#945224',shirt:'#efdcae',dress:'#15481e',vest:'#2e7c32',hat:'bun',girth:2},
+  talk(){const f=flags();return conversation(()=>[
+    ["What's good here?",async()=>{await say('molly',"Grog. That's the menu. Grog.");}],
+    ["Who's the big fellow in the hat?",async()=>{f.mollyHard=true;await say('molly',"Captain Hardtack. Undefeated Boast Battle champion of Barnacle Bay.");await say('molly',"Well. ALMOST undefeated. Don't tell him I said that.");}],
+    f.mollyHard?["Almost undefeated?",async()=>{await say('molly',"Only one person ever beat him: old Barnaby, the hermit up in the jungle.");await say('molly',"Mind you, Barnaby's been in a foul mood ever since he lost his boot in the big storm.");}]:null,
+    ["Does your parrot talk?",async()=>{await say('molly',"Polly? Picked up every word ever said in this bar. But she won't say a thing on an empty stomach.");}],
+    ["I'm trying to get off this island.",async()=>{await say('molly',"Then you want Pruitt, out on the dock. Loves a bit of paperwork, that one. Loves it a bit too much.");}],
+    ["Goodbye.",null]],
+    ()=>greet('molly','hi-molly',["Evening, love. You look like something the tide dragged in.","Back again? Grog's still terrible, if that's what you're after.","What is it this time, sweetheart?","Pull up a stool. Mind the sticky bit. It's all the sticky bit."]));},
+});

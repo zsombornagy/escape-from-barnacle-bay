@@ -1,53 +1,92 @@
 "use strict";
 
-/* ---------- engine ---------- */
-let chain=Promise.resolve();
-function run(fn){chain=chain.then(async()=>{busy=true;updUI();try{await fn();}catch(e){console.error(e);}busy=false;save();updUI();});return chain;}
-function walkTo(x,y,cb){
-  const r=ROOMS[S.room];y=Math.max(r.floor[0],Math.min(r.floor[1],y));x=Math.max(4,Math.min(316,x));
-  P.tx=x;P.ty=y;P.arrive=cb||null;P.walking=true;
+/* ---------- scripts, walking, rooms, and what the verbs do ---------- */
+let busy=false; // a script is running: the player can't act until it ends
+
+// Scripts run one after another. While one runs the interface is locked; afterwards the game is saved.
+let scripts=Promise.resolve();
+function runScript(fn){
+  scripts=scripts.then(async()=>{busy=true;interfaceChanged();try{await fn();}catch(e){console.error(e);}busy=false;save();interfaceChanged();});
+  return scripts;
 }
-async function go(room){
-  if(ROOMS[room]!==ROOMS[S.room])Sound.sfx('door');
-  const from=S.room;S.room=room;const e=ENTRY[room][from]||ENTRY[room].def;
-  P.x=P.tx=e[0];P.y=P.ty=e[1];P.walking=false;
-  P.face=e[2]||(e[0]<W/2?1:-1); // into the room, unless the entrance says otherwise
-  P.arrive=null;fade=1;hover='';save();
-  if(ROOMS[room].onEnter){await wait(250);await ROOMS[room].onEnter();}
+
+// Walk the hero towards x,y (kept on the room's floor); arrive() runs on getting there.
+function walkTo(x,y,arrive){
+  const r=room();y=Math.max(r.floor[0],Math.min(r.floor[1],y));x=Math.max(4,Math.min(W-4,x));
+  hero.tx=x;hero.ty=y;hero.arrive=arrive||null;hero.walking=true;
 }
-function hotAt(x,y){const hs=ROOMS[S.room].hot;for(let i=hs.length-1;i>=0;i--){const h=hs[i];if(h.show&&!h.show())continue;const [a,b,c,d]=h.r;if(x>=a&&x<a+c&&y>=b&&y<b+d)return h;}return null;}
+let fade=0; // how dark the screen still is after entering a room, 1 to 0
+async function goTo(id){
+  if(ROOMS[id]!==room())Sound.sfx('door');
+  const from=state.room;state.room=id;
+  const r=room(),e=r.entrances[from]||r.entrances.default;
+  hero.x=hero.tx=e[0];hero.y=hero.ty=e[1];hero.walking=false;hero.arrive=null;
+  hero.face=e[2]||(e[0]<W/2?1:-1); // into the room, unless the entrance says otherwise
+  fade=1;hovered='';save();
+  if(r.onEnter){await wait(250);await r.onEnter();}
+}
+
+const visible=h=>!h.when||h.when();
+function hotspotAt(x,y){
+  const hs=room().hotspots;
+  for(let i=hs.length-1;i>=0;i--){const h=hs[i];if(!visible(h))continue;const [a,b,c,d]=h.box;if(x>=a&&x<a+c&&y>=b&&y<b+d)return h;}
+  return null;
+}
+
+// What a verb's answer does: a line for the hero, lines said in turn (counted under key), or a script.
+function respond(answer,key){
+  if(typeof answer==='function')return answer();
+  if(Array.isArray(answer))return heroSays(inTurn(key,answer));
+  return heroSays(answer);
+}
+// Do verb v to hotspot h in this room, with item it for Use and Give.
 async function perform(v,h,it){
-  if(h.exit&&(v==='walk'||v==='open'||v==='use')&&!it)return go(h.exit);
+  if(h.exit&&(v==='walk'||v==='open'||v==='use')&&!it)return goTo(h.exit);
   if(v==='walk')return;
-  if(v==='use'&&it){const f=h.use&&h.use[it];if(!f)return say('fennimore',rnd(NO_USE));return typeof f==='string'?say('fennimore',f):f();}
-  if(v==='give'){if(!it)return say('fennimore',"Give what? I should pick something from my pockets first.");const f=h.give&&h.give[it];if(!f)return say('fennimore',h.person?rnd(NO_GIVE_P):"I'd rather keep it.");return typeof f==='string'?say('fennimore',f):f();}
-  if(v==='use'){const f=h.use1;if(!f)return say('fennimore',rnd(NO_USE1));return typeof f==='string'?say('fennimore',f):f();}
-  const f=h[v];if(typeof f==='function')return f();if(typeof f==='string')return say('fennimore',f);if(Array.isArray(f))return say('fennimore',nth(S.room+'/'+h.name+'/'+v,f));
-  return say('fennimore',rnd(DEF[v]));
+  if(v==='give'&&!it)return heroSays(REPLIES.giveWhat);
+  if(it){
+    const answer=(v==='use'?h.use:h.give||{})?.[it];
+    if(answer)return respond(answer);
+    return heroSays(v==='use'?oneOf(REPLIES.cantUse):h.person?oneOf(REPLIES.unwanted):REPLIES.keepIt);
+  }
+  const answer=v==='use'?h.useAlone:v==='talk'&&h.person&&!h.talk?CAST[h.person].talk:h[v];
+  if(answer)return respond(answer,state.room+'/'+h.name+'/'+v);
+  return heroSays(oneOf(v==='use'?REPLIES.cantUseAlone:REPLIES[v]));
 }
+// Do verb v to item id in the pockets, with another item it for Use and Give.
+function performOnItem(v,id,it){
+  const d=ITEMS[id];
+  if(it){
+    if(v==='give')return heroSays(REPLIES.givePocket);
+    const answer=d.use?.[it]||ITEMS[it].use?.[id];
+    return answer?respond(answer):heroSays(oneOf(REPLIES.cantUse));
+  }
+  const answer=v==='use'?d.useAlone||d.open:d[v];
+  if(answer)return respond(answer,'item/'+id+'/'+v);
+  return heroSays(oneOf(v==='use'?REPLIES.cantUseAlone:REPLIES.item[v]||REPLIES[v]));
+}
+
+// The player clicked hotspot h (or the floor, if h is null) with verb v and the picked item:
+// walk over, face it, then do it. Looking needs no walk.
 function act(h,x,y,v){
-  const it=item1;doing=h&&v!=='walk'?sentence():'';resetVerb();
+  const it=picked;doing=h&&v!=='walk'?sentence():'';resetVerb();
   if(!h){walkTo(x,y);return;}
-  const cx=h.r[0]+h.r[2]/2;
-  const arrived=()=>{doing='';run(()=>perform(v,h,it));};
-  if(v==='look'){if(Math.abs(cx-P.x)>2)P.face=cx>P.x?1:-1;arrived();return;}
-  walkTo(h.at[0],h.at[1],()=>{P.face=h.face||(cx>P.x?1:-1);arrived();});
+  const cx=h.box[0]+h.box[2]/2;
+  const arrived=()=>{doing='';runScript(()=>perform(v,h,it));};
+  if(v==='look'){if(Math.abs(cx-hero.x)>2)hero.face=cx>hero.x?1:-1;arrived();return;}
+  walkTo(h.stand[0],h.stand[1],()=>{hero.face=h.face||(cx>hero.x?1:-1);arrived();});
 }
-function invClick(id){
+// The player clicked item id in the pockets: with Use or Give it is picked (or used on the one
+// already picked); with any other verb it is acted on, and with no verb it is looked at.
+function actOnItem(id){
   if(busy||speech||ended)return;
-  const d=INV[id];
-  if((verb==='use'||verb==='give')&&item1&&item1!==id){
-    const a=item1,v=verb;resetVerb();
-    if(v==='give')return run(()=>say('fennimore',"Give it to my own pocket? I'm generous, but not that generous."));
-    const f=(INV[a].with&&INV[a].with[id])||(d.with&&d.with[a]);
-    return run(()=>f?f():say('fennimore',rnd(NO_USE)));
+  if((verb==='use'||verb==='give')&&picked&&picked!==id){
+    const it=picked,v=verb;resetVerb();
+    return runScript(()=>performOnItem(v,it,id));
   }
-  if(verb==='use'||verb==='give'){
-    if(item1===id){item1=null;renderInv();updSentence();return;}
-    item1=id;renderInv();updSentence();return;
-  }
+  if(verb==='use'||verb==='give'){picked=picked===id?null:id;itemsChanged();return;}
   const v=verb==='walk'?'look':verb;resetVerb();
-  run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('fennimore',f);if(Array.isArray(f))return say('fennimore',nth('inv/'+id+'/'+v,f));return say('fennimore',rnd(INVDEF[v]||DEF[v]));});
+  runScript(()=>performOnItem(v,id));
 }
 // Double-clicking an item uses it on its own.
-function invDbl(id){if(busy||speech||ended)return;const d=INV[id];resetVerb();run(()=>d.use1?(typeof d.use1==='string'?say('fennimore',d.use1):d.use1()):(d.open?(typeof d.open==='string'?say('fennimore',d.open):d.open()):say('fennimore',rnd(NO_USE1))));}
+function useItem(id){if(busy||speech||ended)return;resetVerb();runScript(()=>performOnItem('use',id));}

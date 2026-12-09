@@ -1,0 +1,19 @@
+"use strict";
+
+/* ---------- shop: what's here, and what happens ---------- */
+defineRoom('shop',{
+  floor:[114,145],
+  entrances:{default:[30,120]},
+  hotspots:[
+    {name:'door',box:[12,44,32,66],stand:[30,118],exit:'dock',look:["The door back out to the dock.","Still a door. Still leads to the dock.","The way out. For when it all gets a bit much."]},
+    {name:'shelves',box:[60,14,130,62],stand:[120,118],look:["Shelves crammed with junk. Spoons, bent spoons, very bent spoons...","One spoon has a label: 'possibly cursed'. It's half price.","A rusty kettle, a teapot with no spout and a single wooden leg. Something for everyone."],pick:()=>say('quibble',"Ah ah ah! Touch it, you bought it.")},
+    {name:'shrunken head',box:[138,44,12,12],stand:[140,118],look:["A shrunken head. Did it just wink at me? I'm choosing not to think about that.","It definitely winked that time.","I've decided we're friends. It's safer that way."],talk:"'Hello?' ...Nothing. Thank goodness.",pick:()=>say('quibble',"That's not for sale. He's... family.")},
+    {name:'stuffed swordfish',box:[204,16,78,24],stand:[240,118],look:["A stuffed swordfish. The plaque says 'THE ONE THAT GOT AWAY... EVENTUALLY.'","It has the face of a fish who knew exactly what it was doing.","If it got away, how did it end up on the wall? I have questions."]},
+    {name:'Mr Quibble',box:[214,64,24,26],stand:[215,118],person:'quibble',face:1,look:["Mr Quibble, the shopkeeper. He's polishing a spoon with unsettling intensity.","He's moved on to a different spoon. The intensity remains.","He catches me looking and smiles. I check my pockets."],
+      give:{coin:buyBiscuit},pick:"I don't think he's for sale."},
+    {name:'biscuit jar',box:[169,68,20,20],stand:[180,118],look:["A jar of ship's biscuits. Hard as cannonballs, but they keep for decades.","Each biscuit has a date stamped on it. Some of them are older than me.","One doubloon a biscuit. Daylight robbery, in a jar."],
+      pick:()=>say('quibble',"One doubloon a biscuit, my good man. No doubloon, no biscuit."),open:()=>say('quibble',"Doubloon first, fingers second!")},
+    {name:'glass case',box:[238,70,46,18],stand:[255,118],look:["A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.","The needle doesn't wobble at all. It knows exactly where it's going. Lucky compass.","Five hundred doubloons. I have, at best, one."],
+      pick:"It's locked. And Quibble is watching me like a hawk.",open:"Locked. Of course it's locked."},
+  ],
+});

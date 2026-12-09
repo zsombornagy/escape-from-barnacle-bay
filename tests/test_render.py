@@ -12,15 +12,15 @@ LATE = {"cocoDown": True, "coco": True, "crabGone": True, "bottle": True, "stick
         "unchained": True, "rod": True, "boot": True, "happy": True, "fed": True, "won": True, "keyGiven": True}
 SHOTS = {
     "beach": ("beach", {}, 112, 134, None),
-    "beach-late": ("beach", LATE, 160, 130, ["P", "Hole plugged. Chain off. Oars ready. Compass glowing."]),
-    "dock": ("dock", {}, 60, 116, ["pru", "Dockmaster's office. State your business. Clearly, and in order."]),
+    "beach-late": ("beach", LATE, 160, 130, ["fennimore", "Hole plugged. Chain off. Oars ready. Compass glowing."]),
+    "dock": ("dock", {}, 60, 116, ["pruitt", "Dockmaster's office. State your business. Clearly, and in order."]),
     "dock-late": ("dock", LATE, 200, 118, None),
     "tavern": ("tavern", {}, 133, 118, None),
-    "tavern-late": ("tavern", LATE, 150, 130, ["hard", "...What rhymes with 'humiliated'?"]),
+    "tavern-late": ("tavern", LATE, 150, 130, ["hardtack", "...What rhymes with 'humiliated'?"]),
     "shop": ("shop", {}, 30, 120, None),
     "shop-late": ("shop", LATE, 150, 126, None),
     "jungle": ("jungle", {}, 18, 124, None),
-    "jungle-late": ("jungle", LATE, 140, 126, ["barn", "Me feet have never been warmer! What can I do for you, lad?"]),
+    "jungle-late": ("jungle", LATE, 140, 126, ["barnaby", "Me feet have never been warmer! What can I do for you, lad?"]),
 }
 # Different browsers smooth shapes slightly differently; allow a sliver of pixels to differ.
 TOLERANCE = 0.002

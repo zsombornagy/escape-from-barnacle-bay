@@ -91,4 +91,4 @@ const MOLLY={skin:'#f0ba90',hair:'#945224',shirt:'#efdcae',dress:'#15481e',vest:
 const QUIB={skin:'#fcd8b4',shirt:'#e4e2e8',vest:'#642a8c',sleeve:'#e4e2e8',pants:'#36323e',stockings:'#8a3a98',specs:true,hat:'bald',mous:'#807d88'};
 const PRU={skin:'#f0ba90',hair:'#4a2412',shirt:'#4650d0',pants:'#26222e',mous:'#4a2412',hat:'cap',girth:2};
 const BARN={skin:'#c47a54',hair:'#c4c2ca',shirt:'#85653c',pants:'#524436',beard:'#e4e2e8',beardLen:17,boots:'#4a2412'};
-const CAST={P:FENN,hard:HARD,molly:MOLLY,quib:QUIB,pru:PRU,barn:BARN}; // who moves their mouth
+const CAST={fennimore:FENN,hardtack:HARD,molly:MOLLY,quibble:QUIB,pruitt:PRU,barnaby:BARN}; // who moves their mouth

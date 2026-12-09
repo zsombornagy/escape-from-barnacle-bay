@@ -10,7 +10,7 @@ function start(state,intro){
   $('title').style.display='none';$('end').style.display='none';
   $('dialog').style.display='none';$('ui').style.display='flex';
   speech=null;Voice.stop();fade=1;doing='';resetVerb();renderInv();
-  if(intro)run(async()=>{await wait(700);await say('P',"Ugh... my head... where is everyone?");await say('P',"The Gilded Gull is GONE! They sailed off while I was napping in the flour barrel!");await say('P',"With my secret chowder recipe!");await say('P',"Right. I need to get off this island.");});
+  if(intro)run(async()=>{await wait(700);await say('fennimore',"Ugh... my head... where is everyone?");await say('fennimore',"The Gilded Gull is GONE! They sailed off while I was napping in the flour barrel!");await say('fennimore',"With my secret chowder recipe!");await say('fennimore',"Right. I need to get off this island.");});
 }
 function showTitle(){
   const b=$('titleBtns');b.innerHTML='';const sv=load();

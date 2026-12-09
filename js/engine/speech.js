@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- speech & choices ---------- */
-const SPK={P:()=>[P.x,P.y-62,'#ffffff'],pru:()=>[259,44,'#fff290'],molly:()=>[265,48,'#f4a8f4'],hard:()=>[70,58,'#ff8a6a'],parrot:()=>[176,36,'#a4ff8c'],quib:()=>[225,48,'#d8a0ff'],barn:()=>[180,60,'#8fd3ff']};
+const SPK={fennimore:()=>[P.x,P.y-62,'#ffffff'],pruitt:()=>[259,44,'#fff290'],molly:()=>[265,48,'#f4a8f4'],hardtack:()=>[70,58,'#ff8a6a'],parrot:()=>[176,36,'#a4ff8c'],quibble:()=>[225,48,'#d8a0ff'],barnaby:()=>[180,60,'#8fd3ff']};
 const textTime=t=>Math.max(1500,t.length*58);
 // A voiced line stays up until its clip ends (plus a beat), however late the clip started; the
 // generous deadline only matters if the clip stalls. Unvoiced lines are timed by their length.

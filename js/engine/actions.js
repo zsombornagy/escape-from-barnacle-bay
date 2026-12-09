@@ -19,11 +19,11 @@ function hotAt(x,y){const hs=ROOMS[S.room].hot;for(let i=hs.length-1;i>=0;i--){c
 async function perform(v,h,it){
   if(h.exit&&(v==='walk'||v==='open'||v==='use')&&!it)return go(h.exit);
   if(v==='walk')return;
-  if(v==='use'&&it){const f=h.use&&h.use[it];if(!f)return say('P',rnd(NO_USE));return typeof f==='string'?say('P',f):f();}
-  if(v==='give'){if(!it)return say('P',"Give what? I should pick something from my pockets first.");const f=h.give&&h.give[it];if(!f)return say('P',h.person?rnd(NO_GIVE_P):"I'd rather keep it.");return typeof f==='string'?say('P',f):f();}
-  if(v==='use'){const f=h.use1;if(!f)return say('P',rnd(NO_USE1));return typeof f==='string'?say('P',f):f();}
-  const f=h[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);if(Array.isArray(f))return say('P',nth(S.room+'/'+h.name+'/'+v,f));
-  return say('P',rnd(DEF[v]));
+  if(v==='use'&&it){const f=h.use&&h.use[it];if(!f)return say('fennimore',rnd(NO_USE));return typeof f==='string'?say('fennimore',f):f();}
+  if(v==='give'){if(!it)return say('fennimore',"Give what? I should pick something from my pockets first.");const f=h.give&&h.give[it];if(!f)return say('fennimore',h.person?rnd(NO_GIVE_P):"I'd rather keep it.");return typeof f==='string'?say('fennimore',f):f();}
+  if(v==='use'){const f=h.use1;if(!f)return say('fennimore',rnd(NO_USE1));return typeof f==='string'?say('fennimore',f):f();}
+  const f=h[v];if(typeof f==='function')return f();if(typeof f==='string')return say('fennimore',f);if(Array.isArray(f))return say('fennimore',nth(S.room+'/'+h.name+'/'+v,f));
+  return say('fennimore',rnd(DEF[v]));
 }
 function act(h,x,y,v){
   const it=item1;doing=h&&v!=='walk'?sentence():'';resetVerb();
@@ -38,16 +38,16 @@ function invClick(id){
   const d=INV[id];
   if((verb==='use'||verb==='give')&&item1&&item1!==id){
     const a=item1,v=verb;resetVerb();
-    if(v==='give')return run(()=>say('P',"Give it to my own pocket? I'm generous, but not that generous."));
+    if(v==='give')return run(()=>say('fennimore',"Give it to my own pocket? I'm generous, but not that generous."));
     const f=(INV[a].with&&INV[a].with[id])||(d.with&&d.with[a]);
-    return run(()=>f?f():say('P',rnd(NO_USE)));
+    return run(()=>f?f():say('fennimore',rnd(NO_USE)));
   }
   if(verb==='use'||verb==='give'){
     if(item1===id){item1=null;renderInv();updSentence();return;}
     item1=id;renderInv();updSentence();return;
   }
   const v=verb==='walk'?'look':verb;resetVerb();
-  run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('P',f);if(Array.isArray(f))return say('P',nth('inv/'+id+'/'+v,f));return say('P',rnd(INVDEF[v]||DEF[v]));});
+  run(()=>{const f=d[v];if(typeof f==='function')return f();if(typeof f==='string')return say('fennimore',f);if(Array.isArray(f))return say('fennimore',nth('inv/'+id+'/'+v,f));return say('fennimore',rnd(INVDEF[v]||DEF[v]));});
 }
 // Double-clicking an item uses it on its own.
-function invDbl(id){if(busy||speech||ended)return;const d=INV[id];resetVerb();run(()=>d.use1?(typeof d.use1==='string'?say('P',d.use1):d.use1()):(d.open?(typeof d.open==='string'?say('P',d.open):d.open()):say('P',rnd(NO_USE1))));}
+function invDbl(id){if(busy||speech||ended)return;const d=INV[id];resetVerb();run(()=>d.use1?(typeof d.use1==='string'?say('fennimore',d.use1):d.use1()):(d.open?(typeof d.open==='string'?say('fennimore',d.open):d.open()):say('fennimore',rnd(NO_USE1))));}

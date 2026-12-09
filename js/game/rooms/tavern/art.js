@@ -1,0 +1,88 @@
+"use strict";
+
+/* ---------- tavern: inside the Rusty Anchor ---------- */
+{
+  function drawTavern(now){
+    // plaster walls under a dark pitched ceiling
+    grad('#524436','#6c5c4a',24,108);R(0,0,W,26,'#24100a');
+    for(let y=3;y<24;y+=4)R(0,y,W,1,'#36190e');
+    for(let i=0;i<60;i++)R(noise(i)*W,2+noise(i+9)*22,9,1,'#140806');
+    still('tavern-plaster',()=>{
+      mottle(0,28,W,76,90,'#3c2e24',7);mottle(0,28,W,76,45,'#887664',70);
+      const bricks=['#2a2018','#5a2c22','#7c4030','#a05a40'];
+      brickPatch(25,88,12,8,'#2a2018','#887664',bricks,5);brickPatch(104,94,7,5,'#2a2018','#887664',bricks,9);
+    });
+    for(const [x,y] of [[8,70],[104,36],[196,78],[160,40]]){line(x,y,x+7,y+9,'#2a2018');line(x+7,y+9,x+5,y+17,'#2a2018');line(x+7,y+9,x+14,y+12,'#2a2018');}
+    beam(-2,28,322,24,6,'#4a2412','#ae682e');
+    beam(52,26,60,108,7,'#4a2412','#945224');beam(197,25,193,108,7,'#4a2412','#945224');
+    beam(2,0,56,28,5,'#36190e','#7a401c');beam(126,0,56,28,5,'#36190e','#7a401c');beam(250,0,198,26,5,'#36190e','#7a401c');
+    // round window high in the gable, and an arched one below
+    circ(158,13,12,'#945224');circ(158,13,10,'#24100a');circ(158,13,8,'#3838bc');for(let i=0;i<6;i++)line(158,13,158+Math.cos(i*1.05)*9,13+Math.sin(i*1.05)*9,'#945224');circ(158,13,2,'#dc9e50');
+    // (kept small and high, so its sill clears Hardtack's hat)
+    ctx.fillStyle='#945224';ctx.beginPath();ctx.moveTo(70,58);ctx.lineTo(70,45);ctx.arc(85,45,15,Math.PI,0);ctx.lineTo(100,58);ctx.fill();
+    ctx.fillStyle='#221c84';ctx.beginPath();ctx.moveTo(73,57);ctx.lineTo(73,45);ctx.arc(85,45,12,Math.PI,0);ctx.lineTo(97,57);ctx.fill();
+    for(let i=0;i<7;i++)R(74+noise(i)*19,47+noise(i+4)*9,4,1,'#4650d0');
+    R(90,37,3,1,'#e4e2e8');R(89,38,5,3,'#e4e2e8');R(90,41,3,1,'#e4e2e8');R(84,33,2,24,'#4a2412');R(73,45,24,2,'#4a2412');R(68,56,34,4,'#ae682e');R(68,60,34,1,'#36190e');
+    // dartboard
+    circ(41,46,11,'#18141f');circ(41,46,9,'#efdcae');circ(41,46,7,'#ae2818');circ(41,46,4,'#efdcae');circ(41,46,1.8,'#ae2818');
+    R(37,42,6,7,'#c4a468');R(38,43,4,2,'#18141f');R(39,45,2,3,'#18141f');line(43,44,49,39,'#c4c2ca');
+    // shelves of grog
+    for(const y of [40,60]){R(210,y,108,3,'#7a401c');R(210,y,108,1,'#c8823c');R(212,y+3,104,2,'#24100a');}
+    const cols=[['#2e7c32','#a4d458'],['#861a10','#ec6630'],['#ae682e','#ffe45c'],['#2c28a0','#a0bcf4'],['#642a8c','#eca0d8']];
+    for(let i=0;i<12;i++){const [c,l]=cols[i%5],x=215+i*8.3,h=8+(i*5)%4;R(x,40-h,5,h,c);R(x+1,40-h-3,2,3,c);R(x+1,40-h-4,2,1,'#dc9e50');R(x+1,40-h+1,1,h-3,l);}
+    for(let i=0;i<8;i++){const x=218+i*12;R(x,51,7,9,'#85653c');R(x,51,2,9,'#c4a468');R(x,53,7,1,'#4a4652');R(x+7,53,2,4,'#85653c');}
+    // door
+    ctx.fillStyle='#24100a';ctx.beginPath();ctx.moveTo(115,108);ctx.lineTo(115,60);ctx.arc(133,60,18,Math.PI,0);ctx.lineTo(151,108);ctx.fill();
+    ctx.fillStyle='#7a401c';ctx.beginPath();ctx.moveTo(119,108);ctx.lineTo(119,60);ctx.arc(133,60,14,Math.PI,0);ctx.lineTo(147,108);ctx.fill();
+    for(let x=124;x<147;x+=6)R(x,48,1,60,'#36190e');R(119,64,28,2,'#18141f');R(119,92,28,2,'#18141f');R(141,78,3,3,'#ffcc40');
+    // floor
+    R(0,104,W,4,'#24100a');still('tavern-floor',()=>boards(108,150,'#603016','#24100a','#7a401c',150,'#4a2412'));
+    ctx.fillStyle='#5e100a';ctx.beginPath();ctx.ellipse(152,135,64,11,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#c8823c';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(152,135,55,8,0,0,Math.PI*2);ctx.stroke();
+    // lanterns
+    for(const [x,y] of [[104,24],[290,17]]){R(x-1,0,1,y-5,'#000000');R(x-4,y-6,8,2,'#18141f');R(x-3,y-4,6,8,'#ffe45c');R(x-1,y-2,2,5,'#ffffff');R(x-4,y+4,8,2,'#18141f');}
+    // bar
+    drawPerson(264,108,MOLLY,0,-1);
+    poly('#4a2412',205,89,320,89,320,115,209,115);
+    for(let x=213;x<320;x+=22){R(x,94,16,17,'#603016');R(x,94,16,1,'#24100a');R(x+16,94,1,18,'#945224');}
+    poly('#ae682e',202,85,320,84,320,90,204,90);R(202,85,118,1,'#ecbc70');R(205,90,115,2,'#24100a');
+    R(224,79,5,6,'#a19ea8');R(224,79,1,6,'#ffffff');circ(302,81,4,'#945224');R(301,76,2,2,'#603016');
+    // parrot on a perch
+    R(176,58,3,53,'#7a401c');R(176,58,1,53,'#c8823c');R(165,57,25,3,'#945224');poly('#4a2412',168,111,177,105,187,111);
+    const bob=Math.floor(now/500)%2;
+    poly('#15481e',171,56,166,70,171,66,176,58);
+    poly('#2e7c32',171,47-bob,178,47-bob,180,52-bob,178,57,172,57);R(173,42-bob,7,6,'#489a3c');R(174,42-bob,4,1,'#a4d458');
+    poly('#ffcc40',180,43-bob,184,45-bob,182,49-bob,180,46-bob);R(177,44-bob,2,2,'#ffffff');R(178,44-bob,1,1,'#000000');
+    poly('#ae2818',171,49-bob,176,50-bob,174,58,171,55);R(171,55,2,4,'#4650d0');
+    layer(121,()=>{
+    // Hardtack and his table
+    R(40,96,3,14,'#36190e');R(46,92,18,3,'#36190e');
+    drawPerson(72,119,HARD,0,1);
+    shadow(65,122,40,0.4);
+    poly('#4a2412',55,110,72,110,76,122,52,122);R(62,108,6,12,'#36190e');
+    ctx.fillStyle='#4a2412';ctx.beginPath();ctx.ellipse(65,106,36,7,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#945224';ctx.beginPath();ctx.ellipse(65,104,35,5.5,0,0,Math.PI*2);ctx.fill();
+    // on the table: a candle stub, a bottle of grog and a foaming tankard
+    const flame=Math.floor(now/140)%3;
+    R(41,103,8,1,'#a19ea8');R(42,102,6,1,'#63606c');R(44,96,3,6,'#efdcae');R(44,96,1,6,'#ffffff');R(47,98,1,2,'#efdcae');R(45,95,1,1,'#18141f');
+    R(44+(flame===1?1:0),92,2,3,'#ffcc40');R(45,91-(flame===2?1:0),1,2,'#fff290');
+    R(55,96,5,8,'#1f6028');R(56,94,3,2,'#1f6028');R(56,91,3,3,'#2e7c32');R(56,90,3,1,'#dc9e50');R(55,97,1,5,'#70b848');R(55,99,5,3,'#efdcae');R(56,100,3,1,'#ae2818');
+    R(84,94,8,10,'#85653c');R(84,94,1,10,'#c4a468');R(91,94,1,10,'#4a2412');R(84,96,8,1,'#4a2412');R(84,101,8,1,'#4a2412');
+    R(83,91,10,3,'#efdcae');R(84,90,7,1,'#ffffff');R(86,94,1,2,'#efdcae');R(92,96,3,1,'#4a2412');R(94,97,1,4,'#4a2412');R(92,100,3,1,'#4a2412');
+    });
+    layer(150,()=>{
+    // foreground: a barrel in shadow
+    poly('#140806',0,150,0,128,6,124,16,126,21,150);R(0,133,19,2,'#2a1e12');
+    });
+  }
+
+  defineRoom('tavern',{
+    mood:{shadow:[64,14,22], dark:0.34,light:[255,222,150],bright:0.16}, // candlelight
+    draw:drawTavern,
+    atmosphere(now){ // drawn over the characters
+      light(45,93,20,'255,170,60',0.25*flicker(now,4)); // the candle on Hardtack's table
+      light(104,26,74,'255,150,50',0.2*flicker(now,2));light(290,20,60,'255,150,50',0.17*flicker(now,7));light(85,56,30,'80,100,255',0.12);
+      motes(now,16,50,26,260,80,'rgba(255,220,160,0.4)',0.002);
+    },
+  });
+}

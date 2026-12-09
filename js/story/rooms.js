@@ -1,7 +1,7 @@
 "use strict";
 
-const ROOMS={
-beach:{floor:[98,145],draw:drawBeach,hot:[
+const ROOM_SCRIPTS={
+beach:{floor:[98,145],hot:[
   {name:'sea',r:[0,58,172,36],at:[110,100],look:["The sea. Past the reef sits a wall of fog so thick you could spread it on toast. Out there I'd row in circles without something to steer by.","Waves. More waves. The sea isn't big on variety.","Somewhere past that fog, my ship is sailing off with my chowder recipe."],pick:"I tried carrying the sea once. Very damp. Zero stars.",talk:"'Hello, sea.' The sea says 'shhhhh'. Rude.",use:{rod:()=>say('fennimore',"Nothing bites in these shallows. I'd need deeper water.")}},
   {name:'jungle path',r:[186,64,34,34],at:[204,99],exit:'jungle',look:["A muddy path winding into the jungle. Something up there smells of old socks and grumpiness.","The sock smell is getting stronger. Or I'm getting braver.","Every jungle has a path. This one also has a smell."]},
   {name:'palm tree',r:[240,28,40,112],at:[234,136],
@@ -36,7 +36,7 @@ beach:{floor:[98,145],draw:drawBeach,hot:[
     pick:async()=>{F().coco=true;add('coconut');await say('fennimore',"One coconut, slightly dented by my foot.");}},
   {name:'path to the docks',r:[296,95,24,55],at:[314,128],exit:'dock',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
 ]},
-dock:{floor:[104,126],draw:drawDock,hot:[
+dock:{floor:[104,126],hot:[
   {name:'water',r:[0,128,320,22],at:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
     pick:"It slips through my fingers.",talk:"'Hello down there!' Nothing. Not even a mermaid.",
     use:{rod:async()=>{const f=F();if(f.boot)return say('fennimore',"I cast again... seaweed. More seaweed. I think the harbour's run out of junk.");await say('fennimore',"I cast the line into the harbour...");await wait(900);await say('fennimore',"Something's biting! It's heavy! It's...");f.boot=true;add('boot');await say('fennimore',"...a boot. A soggy old left boot. Thrilling.");}}},
@@ -55,7 +55,7 @@ dock:{floor:[104,126],draw:drawDock,hot:[
   {name:'seagull',r:[292,80,16,46],at:[286,116],look:["A seagull. It's looking at me like I owe it money.","It hasn't blinked once. I think it's planning something.","If I look away, I just know it'll steal something. Possibly my shoe."],talk:"'Hello, gull.' 'SKRAW!' Charming.",pick:"It's not that kind of bird.",push:"I'm not picking a fight with a seagull. They hold grudges."},
   {name:'path to the beach',r:[0,92,12,36],at:[3,114],exit:'beach',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
 ]},
-tavern:{floor:[114,145],draw:drawTavern,onEnter:async()=>{if(!F().seenTav){F().seenTav=true;await say('hardtack',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},hot:[
+tavern:{floor:[114,145],onEnter:async()=>{if(!F().seenTav){F().seenTav=true;await say('hardtack',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},hot:[
   {name:'door',r:[116,44,34,64],at:[133,116],exit:'dock',look:["The door back out to the dock.","Still a door. Still leads to the dock.","The way out. For when it all gets a bit much."]},
   {name:'dartboard',r:[30,35,22,22],at:[44,128],look:["A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.","Judging by the holes, the drawing gets more hits than the rest of the board.","Someone's been practising. A lot. With feeling."],pick:"Hardtack's sitting right there. Better not."},
   {name:'shelf of bottles',r:[212,26,104,38],at:[240,116],look:["Grog, grog, extra-strong grog, and something labelled 'DO NOT'.","I'm curious about the one labelled 'DO NOT'. Which is exactly how they get you.","That one bottle is bubbling. On its own. On a shelf."],pick:()=>say('molly',"Hands off the merchandise, sweetheart.")},
@@ -73,7 +73,7 @@ tavern:{floor:[114,145],draw:drawTavern,onEnter:async()=>{if(!F().seenTav){F().s
     give:{coin:()=>say('hardtack',"I don't take bribes, cook. I take VICTORIES! HAR!")}},
   {name:'table',r:[30,99,70,22],at:[112,122],look:["A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST' in his handwriting.","Underneath, someone has added 'AT TALKING' in very small letters.","Three knife marks, two burns and something that might be a tooth."]},
 ]},
-shop:{floor:[114,145],draw:drawShop,hot:[
+shop:{floor:[114,145],hot:[
   {name:'door',r:[12,44,32,66],at:[30,118],exit:'dock',look:["The door back out to the dock.","Still a door. Still leads to the dock.","The way out. For when it all gets a bit much."]},
   {name:'shelves',r:[60,14,130,62],at:[120,118],look:["Shelves crammed with junk. Spoons, bent spoons, very bent spoons...","One spoon has a label: 'possibly cursed'. It's half price.","A rusty kettle, a teapot with no spout and a single wooden leg. Something for everyone."],pick:()=>say('quibble',"Ah ah ah! Touch it, you bought it.")},
   {name:'shrunken head',r:[138,44,12,12],at:[140,118],look:["A shrunken head. Did it just wink at me? I'm choosing not to think about that.","It definitely winked that time.","I've decided we're friends. It's safer that way."],talk:"'Hello?' ...Nothing. Thank goodness.",pick:()=>say('quibble',"That's not for sale. He's... family.")},
@@ -85,7 +85,7 @@ shop:{floor:[114,145],draw:drawShop,hot:[
   {name:'glass case',r:[238,70,46,18],at:[255,118],look:["A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.","The needle doesn't wobble at all. It knows exactly where it's going. Lucky compass.","Five hundred doubloons. I have, at best, one."],
     pick:"It's locked. And Quibble is watching me like a hawk.",open:"Locked. Of course it's locked."},
 ]},
-jungle:{floor:[107,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().seenJun=true;await say('barnaby',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},hot:[
+jungle:{floor:[107,145],onEnter:async()=>{if(!F().seenJun){F().seenJun=true;await say('barnaby',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},hot:[
   {name:'hut',r:[200,22,104,82],at:[250,108],look:["A ramshackle hut made of driftwood and stubbornness.","There's a sock drying on the roof. Just the one.","Held together with vines, seaweed and sheer bad temper."],open:()=>say('barnaby',"Oi! Private property!"),push:"It wobbles alarmingly. I'd better stop."},
   {name:'sign',r:[64,64,44,42],at:[86,112],look:["The sign reads: KEEP OUT!! The second exclamation mark feels personal.","Underneath, in smaller letters: 'THIS MEANS YOU'.","Someone's added 'OR ELSE' in charcoal. Then crossed it out. Then written it again."]},
   {name:'old hermit',r:[168,72,24,48],at:[158,122],person:true,face:1,
@@ -97,4 +97,5 @@ jungle:{floor:[107,145],draw:drawJungle,onEnter:async()=>{if(!F().seenJun){F().s
   {name:'path to the beach',r:[0,92,14,58],at:[4,124],exit:'beach',look:["The path back down to the beach.","Downhill all the way. My favourite kind of path.","Back to the sand, the sea and the crab."]},
 ]},
 };
+for(const [id,r] of Object.entries(ROOM_SCRIPTS))defineRoom(id,r);
 const ENTRY={beach:{dock:[296,126],jungle:[204,100],def:[112,134]},dock:{beach:[14,116],tavern:[57,106],shop:[170,106],def:[60,116]},tavern:{def:[133,118,-1]},shop:{def:[30,120]},jungle:{def:[18,124]}};

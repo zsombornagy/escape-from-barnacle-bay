@@ -33,36 +33,3 @@ function motes(now,n,x,y,w,h,c,speed){
     R(px,py,1,1,c);
   }
 }
-
-/* ---------- foreground atmosphere, drawn over characters ---------- */
-const ATMOSPHERE={
-  beach(now){
-    for(let i=0;i<3;i++){
-      const x=drift(now,0.012+i*0.003,i*130,440),y=14+i*8+Math.sin(now/500+i)*2,u=Math.floor(now/260+i)%2;
-      R(x,y,2,1,'#05041c');R(x-3,y-1+u*2,3,1,'#05041c');R(x+2,y-1+u*2,3,1,'#05041c');
-    }
-  },
-  dock(now){
-    for(const [x,y,r] of [[24,56,22],[90,62,30]])light(x,y,r,'255,150,50',0.22*flicker(now,x));
-    light(259,72,40,'255,200,90',0.14);light(120,57,14,'255,200,90',0.28*flicker(now,9));
-    for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
-  },
-  tavern(now){
-    light(45,93,20,'255,170,60',0.25*flicker(now,4)); // the candle on Hardtack's table
-    light(104,26,74,'255,150,50',0.2*flicker(now,2));light(290,20,60,'255,150,50',0.17*flicker(now,7));light(85,56,30,'80,100,255',0.12);
-    motes(now,16,50,26,260,80,'rgba(255,220,160,0.4)',0.002);
-  },
-  shop(now){
-    light(100,20,82,'255,180,80',0.2*flicker(now,5));light(256,80,20,'255,215,110',0.22+Math.sin(now/500)*0.07);
-    motes(now,14,20,20,280,90,'rgba(190,255,240,0.35)',0.0015);
-  },
-  jungle(now){
-    for(let i=0;i<14;i++){
-      // up among the trees and bushes, so their glow stays a small halo and never pools on the ground
-      const x=(noise(i)*W+Math.sin(now/800+i*2)*16+W)%W,y=32+noise(i+20)*55+Math.cos(now/650+i)*6;
-      const a=Math.max(0,Math.sin(now/420+i*1.7));
-      if(a>0.15){light(x,y,4,'200,255,110',0.25*a);R(x,y,1,1,a>0.6?'#d4ec84':'#a4d458');}
-    }
-    light(222,70,36,'255,160,50',0.28*flicker(now,3));
-  },
-};

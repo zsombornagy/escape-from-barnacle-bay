@@ -32,17 +32,11 @@ const Screen=(()=>{
      towards the room's shadow hue and bright ones towards its highlight hue, the more so the
      darker or brighter they are, so every ramp shifts hue along its length (deep purple or blue
      shadows, warm highlights) as hand-made palettes do. Scenes, lighting and ramps all work on
-     the shared palette; only the colours finally shown change. */
-  const MOODS={
-    beach: {shadow:[52,20,96], dark:0.38,light:[255,196,140],bright:0.16}, // sunset
-    dock:  {shadow:[8,8,60],   dark:0.34,light:[255,214,150],bright:0.10}, // night, lamplit
-    tavern:{shadow:[64,14,22], dark:0.34,light:[255,222,150],bright:0.16}, // candlelight
-    shop:  {shadow:[4,34,46],  dark:0.34,light:[255,232,170],bright:0.10}, // sea-green, one lamp
-    jungle:{shadow:[6,22,56],  dark:0.38,light:[196,220,255],bright:0.14}, // moonlit
-  };
-  let shown=COL,mood='';
-  function grade(name){
-    if(name===mood)return;mood=name;const m=MOODS[name];
+     the shared palette; only the colours finally shown change. A room gives its grade as its
+     mood: {shadow:[r,g,b], dark, light:[r,g,b], bright}. */
+  let shown=COL,mood=null;
+  function grade(m){
+    if(m===mood)return;mood=m;
     shown=!m?COL:new Uint32Array(PAL.map(([r,g,b])=>{
       const L=(0.299*r+0.587*g+0.114*b)/255,s=m.dark*(1-L)*(1-L),h=m.bright*L*L,k=1-s-h;
       const [R,G,B]=[0,1,2].map(i=>Math.round([r,g,b][i]*k+m.shadow[i]*s+m.light[i]*h));

@@ -1,18 +1,9 @@
-"""Voice-over with ElevenLabs (https://elevenlabs.io): design voices, audition them, speak the script.
+"""ElevenLabs (https://elevenlabs.io): design voices, audition them and speak the script.
 
 Voices and settings live in tools/voices.json; tools/voice_directions.json can rewrite how a line is
-spoken (eleven_v3 tags like [laughs]) without changing the game text. The API key is read from ELEVENLABS_API_KEY or from
-.elevenlabs-key in the project folder (git-ignored). Needs only ffmpeg and the Python standard library.
-Clips go to the same work folder as the Chatterbox generator, so `generate_voices.py build` publishes them.
-
-Usage:
-  python tools/elevenlabs.py credits                      # credits used and left
-  python tools/elevenlabs.py design WHO... [--describe TEXT] [--model ID] [--preview TEXT] # three more candidate voices each, in voice-samples/design/
-  python tools/elevenlabs.py keep WHO N [--keep-old]      # save candidate N as WHO's voice, replacing (and deleting) the old one
-  python tools/elevenlabs.py sample WORK_DIR [WHO...] [--go]   # a few real lines per voice, in voice-samples/lines/
-  python tools/elevenlabs.py speak WORK_DIR [WHO...] [--go]    # every line that is new or changed
-  python tools/elevenlabs.py redo WORK_DIR ID... [--go]    # speak those clips again, with another seed
-`sample`, `speak` and `redo` only report what they would cost unless given --go. Prints no dialogue.
+spoken (eleven_v3 tags like [laughs]) without changing the game text. The API key is read from
+ELEVENLABS_API_KEY or from .elevenlabs-key in the project folder (git-ignored). Needs only ffmpeg and
+the Python standard library. Nothing here prints dialogue.
 """
 import base64
 import hashlib
@@ -26,11 +17,10 @@ import urllib.request
 import wave
 from pathlib import Path
 
-from generate_voices import line_id
+from .lines import ROOT, line_id
 
-ROOT = Path(__file__).resolve().parent.parent
-CONFIG = Path(__file__).resolve().parent / "voices.json"
-DIRECTIONS = Path(__file__).resolve().parent / "voice_directions.json"
+CONFIG = ROOT / "tools" / "voices.json"
+DIRECTIONS = ROOT / "tools" / "voice_directions.json"
 SAMPLES = ROOT / "voice-samples"
 API = "https://api.elevenlabs.io"
 RATE = 24000
@@ -259,24 +249,3 @@ def speak(work, args):
         jobs.append((who, said, work / f"{name}.wav", done))
     spend(jobs, "--go" in args)
 
-
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    command, rest = sys.argv[1], sys.argv[2:]
-    if command == "credits":
-        show_credits()
-    elif command == "design":
-        # Optional: --describe "a different description", --model eleven_multilingual_ttv_v2, --preview "text to read"
-        opts = {k: rest[rest.index("--" + k) + 1] for k in ("describe", "model", "preview") if "--" + k in rest}
-        names = [a for a in rest if not a.startswith("--") and a not in opts.values()]
-        design(names or sys.exit("Name the speakers to design, e.g. P hard barn"), opts.get("describe"), opts.get("model"), opts.get("preview"))
-    elif command == "keep":
-        keep(rest[0], int(rest[1]), "--keep-old" in rest)
-    elif command == "redo":
-        redo(Path(rest[0]), [a for a in rest[1:] if a != "--go"], "--go" in rest)
-    elif command in ("sample", "speak"):
-        work = Path(rest[0])
-        (sample if command == "sample" else speak)(work, rest[1:])
-    else:
-        sys.exit(__doc__)

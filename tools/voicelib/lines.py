@@ -1,9 +1,20 @@
-"""Find every line the game can speak by exploring all reachable states in a headless browser."""
+"""The script: every line the game can speak, found by exploring all reachable states in a headless
+browser, and the id that names each line's clip."""
+import os
 import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def line_id(who, text):
+    """32-bit FNV-1a over UTF-16 code units; must match lineId() in js/audio/voice.js."""
+    h = 0x811C9DC5
+    data = f"{who}|{text}".encode("utf-16-le")
+    for i in range(0, len(data), 2):
+        h = ((h ^ int.from_bytes(data[i:i + 2], "little")) * 0x01000193) & 0xFFFFFFFF
+    return f"{h:08x}"
+
 
 EXPLORE = r"""async()=>{
   const lines=new Set(), add=(w,t)=>{if(t)lines.add(JSON.stringify([w,t]));};
@@ -51,14 +62,16 @@ NARRATION = "card=>narrationText(card)"
 def written_lines():
     """Lines spelled out in the source, including rare ones the explorer may not reach."""
     found = []
-    for path in sorted(ROOT.glob("js/story/*.js")) + sorted(ROOT.glob("js/engine/*.js")):
+    for path in sorted(ROOT.glob("js/**/*.js")):
         found += re.findall(r"""say\('(\w+)',"([^"\\]*)"\)""", path.read_text())
     return found
 
 
-def collect(executable_path=None):
+def collect():
+    """Every (speaker, line) pair. Uses Playwright's Chromium, or the browser named by $CHROMIUM."""
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=executable_path)
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
         page = browser.new_page()
         page.goto((ROOT / "index.html").as_uri())
         lines = page.evaluate(EXPLORE)

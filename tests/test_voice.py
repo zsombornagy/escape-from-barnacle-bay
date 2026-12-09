@@ -8,8 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from generate_voices import line_id  # noqa: E402
-from collect_lines import EXPLORE, NARRATION  # noqa: E402
+from voicelib.lines import EXPLORE, NARRATION, line_id  # noqa: E402
 
 
 def manifest():

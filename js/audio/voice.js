@@ -17,7 +17,7 @@ const Voice=(()=>{
   }
   addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
 
-  // 32-bit FNV-1a; must match line_id() in tools/generate_voices.py.
+  // 32-bit FNV-1a; must match line_id() in tools/voicelib/lines.py.
   function lineId(who,text){
     const s=who+'|'+text;let h=0x811c9dc5;
     for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),0x01000193)>>>0;

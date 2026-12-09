@@ -1,0 +1,327 @@
+# How Escape from Barnacle Bay works
+
+A tour of the code: how a room is drawn, how a click becomes a line of dialogue, where the music
+and the voices come from, and how to add a room or a character. Every picture here is made from
+the game itself by `python tools/screenshots.py`, so they stay true as the game changes.
+
+![The dock, with the verb bar and the pockets](images/interface.png)
+
+**Contents:** [The big picture](#the-big-picture) · [Drawing a frame](#drawing-a-frame) ·
+[Rooms, characters and items](#rooms-characters-and-items) · [From a click to a line of dialogue](#from-a-click-to-a-line-of-dialogue) ·
+[Sound and music](#sound-and-music) · [The voice-over](#the-voice-over) · [Saving](#saving) ·
+[Tests](#tests) · [Adding to the game](#adding-to-the-game)
+
+## The big picture
+
+The game is plain HTML, CSS and JavaScript, with no build step and no libraries. The scripts are
+classic `<script>` tags rather than ES modules, because browsers refuse to load modules from a
+`file://` page, and the game should work when you double-click `index.html`.
+
+The code is split into a small **engine**, which knows nothing about pirates, and the **game**,
+which registers its rooms, characters and items with the engine:
+
+```mermaid
+flowchart LR
+  subgraph engine["js/engine — the adventure engine"]
+    world["world.js<br/>registries: ROOMS, CAST, ITEMS"]
+    state["state.js<br/>the saved game, the hero"]
+    actions["actions.js<br/>scripts, walking, verbs"]
+    speech["speech.js<br/>say, choose, conversation"]
+    iface["interface.js<br/>verbs, pockets, mouse, keys"]
+    loop["game.js<br/>start, finish, main loop"]
+  end
+  subgraph gfx["js/gfx — drawing"]
+    screen["screen.js<br/>palette, light, grade"]
+    draw["draw.js · brushes.js<br/>shapes and textures"]
+    people["people.js<br/>characters"]
+    font["font.js<br/>pixel font"]
+  end
+  subgraph audio["js/audio — sound"]
+    sound["sound.js<br/>synthesiser"]
+    voice["voice.js<br/>voice clips"]
+  end
+  subgraph game["js/game — Barnacle Bay"]
+    setup["setup.js · replies.js · music.js"]
+    rooms["rooms/&lt;room&gt;/art.js + room.js"]
+    cast["cast/&lt;character&gt;.js"]
+    items["items.js · boast-battle.js"]
+  end
+  game -- "defineRoom · defineCharacter · defineItem" --> world
+  loop --> screen
+  actions --> speech --> voice
+  loop --> sound
+```
+
+`index.html` loads the engine first, then the drawing and sound code, then the game's files
+(which only *register* things), and last the interface and the main loop, which starts the game.
+
+<!-- chart:code -->
+```mermaid
+xychart-beta
+  title "Code by part (KB)"
+  x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
+  y-axis "KB"
+  bar [19, 36, 13, 52, 10, 19]
+```
+<!-- /chart:code -->
+
+## Drawing a frame
+
+Everything is drawn at **320×150** pixels and shown three times larger, with hard pixel edges.
+Each frame (`drawRoom` in `js/engine/game.js`) goes through the same steps:
+
+```mermaid
+flowchart LR
+  A["room.draw(now)<br/>sky, buildings, props"] --> B["layers, back to front<br/>(people and props by where<br/>they touch the ground)"]
+  B --> C["room.atmosphere(now)<br/>lamps, fireflies, dust"]
+  C --> D["Screen.present<br/>snap to the palette,<br/>light by ramp steps,<br/>colour grade"]
+  D --> E["scale ×3<br/>onto the page"]
+  E --> F["speech text<br/>at full resolution"]
+```
+
+Here are those steps for the dock. Top left: the shapes as drawn, with any colour. Top right:
+every pixel snapped to the game's palette. Bottom left: the lamps' light added. Bottom right: the
+room's colour grade, which is what you see in the game.
+
+![The dock at each step of a frame](images/frame-steps.png)
+
+### Shapes
+
+The scenes are painted in code, with a few helpers (`js/gfx/draw.js`):
+
+- `R` fills a rectangle snapped to whole pixels, so no edge is ever half-covered and blurred.
+- `poly`, `line`, `circ` and `grad` draw polygons, pixel lines, circles and banded gradients.
+- `layer(y, paint)` queues something that can stand in front of or behind the hero. Everything in
+  a layer is painted in order of where it touches the ground, so the hero walks behind the palm
+  tree but in front of the boat.
+- `still(key, paint)` paints scenery that never moves once into its own canvas and reuses it on
+  every frame. The textured cliffs and walls are drawn only once.
+
+Textures come from **brushes** (`js/gfx/brushes.js`): foliage, ferns, broad leaves, boulders,
+masonry, floorboards, wall planks and mottled plaster. Each brush takes a few colours and a
+*seed*, so no two clumps or stones come out alike, but the same seed paints the same clump on
+every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
+
+### The palette
+
+`Screen` (`js/gfx/screen.js`) keeps the picture to a fixed palette of 94 colours in 11 **ramps**:
+runs of one hue from dark to light. Every pixel is snapped to its nearest palette colour through a
+32,768-entry lookup table, so snapping a whole frame is one table read per pixel.
+
+Dithering (the checkerboard blend of two colours) is not applied to the whole picture. It's only
+used where a scene asks for a smooth blend, like the skies (`grad(..., true)`), as a pixel artist
+would.
+
+Each room then shows the palette through its own **colour grade** (its `mood`). Dark colours lean
+towards the room's shadow hue and bright ones towards its highlight hue: purple dusk on the beach,
+deep blue night on the dock, candlelight in the tavern. The scenes and the lighting all work on
+the shared palette; only the colours finally shown change.
+
+![The palette's ramps, and how each room grades them](images/palette.png)
+
+### Light
+
+A lamp doesn't paint a glow over the picture. It moves each colour it reaches **up its own ramp**
+by a few steps, fewer the further away it is (`Screen.light`). Wood gets lighter wood, stone
+lighter stone. Only a narrow band where one step meets the next is dithered, like a hand-drawn
+pool of light. A light can also carry a tint, which warms or cools the fairly neutral colours it
+falls on. Lamps flicker in **held steps** (`flicker` in `effects.js`): the brightness jumps a few
+times a second and holds, the way old games cycled their palettes, rather than crawling every frame.
+
+Below, the dockmaster's booth: snapped to the palette, then lit, then graded.
+
+![The dockmaster's booth: palette, light, grade](images/lighting-closeup.png)
+
+### People
+
+Characters aren't bitmaps either. `paintPerson` (`js/gfx/people.js`) paints a slim
+three-quarter-view figure from a description in their character file: skin, hair, shirt, coat,
+hat, beard, girth and so on. Five poses make the walk. Each figure is painted facing right into an
+off-screen sprite and mirrored when needed, so the light falls on them the same way either way.
+Mouths move while a character speaks, and everyone blinks now and then.
+
+![The cast: Fennimore, Pruitt, Molly, Hardtack, Quibble and Barnaby](images/cast.png)
+
+Items in the pockets are 14×14 icons, written as lists of boxes in `js/game/items.js`:
+
+![The item icons](images/items.png)
+
+Speech is drawn last, at full resolution in the pixel font (`js/gfx/font.js`), over the head of
+whoever speaks. The same font is built into a web font for the interface by `tools/make_font.py`.
+
+## Rooms, characters and items
+
+The game describes itself to the engine with three calls (the full field list is at the top of
+`js/engine/world.js`):
+
+```js
+defineRoom('dock',{               // in js/game/rooms/dock/room.js
+  floor:[104,126],                // where the hero can walk (top and bottom)
+  entrances:{beach:[14,116],tavern:[57,106],default:[60,116]},
+  hotspots:[
+    {name:'Dockmaster Pruitt',box:[228,52,62,50],stand:[236,112],person:'pruitt',
+     look:["Dockmaster Pruitt. ...","He's lining up his rubber stamps by size. ..."],
+     give:{sform:async()=>{/* a script */},
+           coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!")}},
+    ...
+  ],
+});
+defineCharacter('pruitt',{name:'Dockmaster Pruitt',colour:'#fff290',look:{/* body */},talk(){/* conversation */}});
+defineItem('key',{name:'brass key',icon:[[2,4,5,6,'#d9b43a'],...],look:["A brass key. ..."]});
+```
+
+A room's **art** (`art.js`: `draw`, `atmosphere` and `mood`) and its **hotspots** (`room.js`) are
+two halves of the same room, kept in separate files. A hotspot answers each verb with:
+
+- a **string**: the hero says it;
+- a **list**: the hero says the next one each time, round and round, so looking twice doesn't repeat;
+- a **function**: a script, usually `async`, that can speak, wait, give and take items, set flags
+  and change rooms.
+
+Anything not covered falls back to the replies in `js/game/replies.js` ("That doesn't open.").
+Story progress is kept in **flags** (`flags().won`, `flags().plugged`, …), which scripts set and
+art reads: the coconut is drawn on the sand only while `flags().cocoDown && !flags().coco`.
+
+## From a click to a line of dialogue
+
+```mermaid
+sequenceDiagram
+  actor Player
+  participant UI as interface.js
+  participant A as actions.js
+  participant S as speech.js
+  participant V as voice.js
+  Player->>UI: clicks "Give", the signed form, then Pruitt
+  UI->>A: act(hotspot, verb, picked item)
+  A->>A: walkTo(hotspot.stand) — the main loop moves the hero
+  A->>A: runScript(perform('give', Pruitt, 'sform'))
+  Note over A: the interface is locked while a script runs
+  A->>S: say('pruitt', "*KA-CHUNK* Approved!")
+  S->>V: play the clip for this line
+  V-->>S: clip ended (or the player clicked to skip)
+  S-->>A: the line is over
+  A->>A: take('key'), take('oars'), save()
+```
+
+Scripts run one at a time, queued by `runScript`. While one runs, the verbs and pockets step aside,
+a click skips the current line, and when it ends the game is saved. Conversations
+(`conversation(options, greeting)` in `speech.js`) offer the player lines to pick until one without
+a follow-up, usually "Goodbye.", ends the talk. The options are rebuilt after every answer, so they
+can change as the talk goes on.
+
+![Talking to Pruitt](images/conversation.png)
+
+## Sound and music
+
+There are no audio files apart from the voice-over. The music, the ambience and the clicks are all
+synthesised live with the Web Audio API (`js/audio/sound.js`). The audio starts on the first click,
+because browsers don't allow sound before one.
+
+```mermaid
+flowchart LR
+  subgraph track["the current song (js/game/music.js)"]
+    I["instruments: drone, choir, squeeze-box,<br/>whistle, lute, bass, bell, marimba, frame drum"]
+    N["ambience: surf and wind (looping filtered noise),<br/>gulls, creaks, buoy bell, crickets, birds"]
+  end
+  I --> T[track gain] --> MB["music bus<br/>(dips while someone speaks)"]
+  N --> T
+  T --> RV["reverb<br/>(2.8 s of decaying noise)"] --> MB
+  MB --> M[master volume] --> L[limiter] --> OUT((speakers))
+  FX["effects: click, talk, door, pickup"] --> M
+  VO["voice clips<br/>(an audio element)"] --> OUT
+```
+
+A song is a few voices written as text, one token per step: a note (`a4`), a chord (`d3+f3+a3`),
+`.` to hold or `-` to rest. A scheduler looks a fifth of a second ahead and books each note on the
+audio clock, so timing stays exact even when the page is busy. Each room has its own theme, and
+`GAME.music()` switches to the battle theme during a Boast Battle and to the ending theme as the
+boat leaves. Songs fade into each other.
+
+## The voice-over
+
+Every line, about 28 minutes of speech in total, is voiced with [ElevenLabs](https://elevenlabs.io)
+text-to-speech, in voices designed for each character from a written description, so no real
+person's voice is used.
+
+```mermaid
+flowchart LR
+  G["the game's code"] -->|"tools/voice.py lines:<br/>play every reachable state"| L["voice-work/lines.json<br/>(speaker, line) pairs"]
+  L -->|"speak: only new or<br/>changed lines"| E["ElevenLabs"] --> W["voice-work/*.wav<br/>takes"]
+  W -->|"build: trim rumble, even out,<br/>one loudness (−18 LUFS), limit"| C["assets/voice/*.mp3"]
+  C --> M["js/audio/voice-manifest.js<br/>clip id → length"]
+  M --> P["voice.js plays a line's clip<br/>by its id"]
+```
+
+A clip is named after its line: a hash of the speaker and the exact text (`lineId` in `voice.js`,
+`line_id` in `tools/voicelib/lines.py`). Change a word and the line's id changes, so an edited line
+never plays stale audio. It just goes unvoiced until the next `tools/voice.py update --go`. To
+find every line, the collector plays the game in a headless browser: every verb on everything in
+every reachable state, every branch of every conversation.
+
+All lines play through one audio element, unlocked on the first click, because Safari only starts
+sound from inside a click and lines start later than that. A line stays on screen until its clip
+has finished playing, so a slow-loading clip isn't cut short.
+
+<!-- chart:voice -->
+```mermaid
+xychart-beta
+  title "Voice-over per speaker (minutes)"
+  x-axis ["fennimore", "barnaby", "hardtack", "pruitt", "quibble", "molly", "narrator", "parrot"]
+  y-axis "minutes"
+  bar [17.8, 2.4, 2.1, 2.1, 1.4, 1.1, 0.7, 0.3]
+```
+<!-- /chart:voice -->
+
+<!-- chart:lines -->
+```mermaid
+xychart-beta
+  title "Lines per speaker"
+  x-axis ["fennimore", "barnaby", "hardtack", "pruitt", "quibble", "molly", "narrator", "parrot"]
+  y-axis "lines"
+  bar [303, 30, 29, 24, 16, 15, 2, 5]
+```
+<!-- /chart:lines -->
+
+## Saving
+
+After every script the game saves `state` to the browser's `localStorage`: the room, the items
+carried, the flags, how often each repeatable line has been said, and where the hero stands.
+Nothing else needs saving, because everything on screen is drawn from that state. Saves from
+older versions of the game are converted when they're loaded.
+
+## Tests
+
+The tests play the real game in headless Chromium, through one helper file (`tests/harness.js`)
+that knows the engine's internals:
+
+| Test | What it checks |
+| --- | --- |
+| `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
+| `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
+| `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`. |
+| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets. |
+| `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; (`-m slow`) every line has a clip. |
+
+```sh
+pip install -r tests/requirements.txt && playwright install chromium
+pytest                  # about 20 seconds
+pytest -m slow          # also checks every line the game can say has a voice clip (minutes)
+pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
+```
+
+## Adding to the game
+
+**A room:** make `js/game/rooms/<id>/art.js` (`defineRoom` with `mood`, `draw` and `atmosphere`)
+and `room.js` (`floor`, `entrances` and `hotspots`), add both to `index.html`, add a way in from
+another room (a hotspot with `exit:'<id>'`), and give it a song in `js/game/music.js`.
+
+**A character:** make `js/game/cast/<id>.js` with `defineCharacter`: their `look`, speech `colour`
+and `talk()`. Draw them in a room with `drawPerson('<id>',x,y)`, and give them a hotspot with
+`person:'<id>'`. For their voice, add an entry to `tools/voices.json` (`tools/voice.py design` and
+`keep` cast one).
+
+**An item:** add a `defineItem` to `js/game/items.js`, and something that `take`s it.
+
+**After changing any text,** run `python tools/voice.py update` to see what voicing it costs, then
+`update --go`. Run `pytest` before publishing, and `python tools/screenshots.py` to refresh the
+pictures here.

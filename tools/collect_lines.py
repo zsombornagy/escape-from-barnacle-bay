@@ -45,6 +45,9 @@ EXPLORE = r"""async()=>{
 }"""
 
 
+NARRATION = "card=>narrationText(card)"
+
+
 def written_lines():
     """Lines spelled out in the source, including rare ones the explorer may not reach."""
     found = []
@@ -59,6 +62,6 @@ def collect(executable_path=None):
         page = browser.new_page()
         page.goto((ROOT / "index.html").as_uri())
         lines = page.evaluate(EXPLORE)
-        cards = {("narrator", page.evaluate(f"()=>narrationText('{card}')")) for card in ("title", "end")}
+        cards = {("narrator", page.evaluate(NARRATION, card)) for card in ("title", "end")}
         browser.close()
     return sorted({tuple(line) for line in lines} | set(written_lines()) | cards)

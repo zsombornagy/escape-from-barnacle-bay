@@ -4,3 +4,5 @@ voice-work/
 voice-samples/
 _inbox/
 .elevenlabs-key
+tests/failed-*.png
+.pytest_cache/

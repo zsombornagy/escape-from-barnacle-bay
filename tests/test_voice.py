@@ -1,0 +1,36 @@
+"""The voice-over: every line the game can speak has a clip, and the clips match the manifest."""
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from generate_voices import line_id  # noqa: E402
+from collect_lines import EXPLORE, NARRATION  # noqa: E402
+
+
+def manifest():
+    text = (ROOT / "js" / "audio" / "voice-manifest.js").read_text()
+    return json.loads(re.search(r"=(\{.*\});", text).group(1))
+
+
+@pytest.mark.parametrize("who,text", [("P", "Hello."), ("narrator", "Fennimore — “quoted” ... café"), ("hard", "HAR!")])
+def test_clip_names_agree_between_python_and_the_game(page, who, text):
+    assert page.evaluate("([w,t])=>Voice.lineId(w,t)", [who, text]) == line_id(who, text)
+
+
+def test_manifest_and_clip_files_match():
+    files = {p.stem for p in (ROOT / "assets" / "voice").glob("*.mp3")}
+    assert files == set(manifest())
+
+
+@pytest.mark.slow
+def test_every_line_has_a_clip(page):
+    lines = page.evaluate(EXPLORE) + [["narrator", page.evaluate(NARRATION, card)] for card in ("title", "end")]
+    clips = manifest()
+    missing = [(who, text) for who, text in lines if line_id(who, text) not in clips]
+    assert len(lines) > 400
+    assert not missing, f"{len(missing)} lines have no clip, e.g. {missing[:3]}"

@@ -1,0 +1,4 @@
+# For the tests and the tools: pip install -r tests/requirements.txt && playwright install chromium
+pytest
+playwright
+pillow

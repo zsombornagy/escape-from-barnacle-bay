@@ -1,0 +1,210 @@
+"""Make the pictures and charts in docs/how-it-works.md from the game itself.
+
+Usage: python tools/screenshots.py      (needs Playwright and Pillow; set CHROMIUM to use your own browser)
+
+Writes docs/images/*.png, and rewrites the charts between the <!-- chart:NAME --> markers in the doc.
+"""
+import base64
+import io
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from voicelib.lines import ROOT, line_id  # noqa: E402
+
+OUT = ROOT / "docs" / "images"
+DOC = ROOT / "docs" / "how-it-works.md"
+NOW = 123456  # every picture is drawn at this moment, so they come out the same each time
+CLOCK = f"window.__now={NOW};performance.now=()=>window.__now;window.requestAnimationFrame=cb=>1;"
+
+# Draws in the page, one step of the frame at a time (see drawRoom in js/engine/game.js).
+SHOT = r"""
+window.Shot={
+  setup(room,flags,x,y){
+    state=newState();state.room=room;Object.assign(state.flags,flags||{});
+    Object.assign(hero,{x,y,tx:x,ty:y,walking:false,face:1,hidden:false});fade=0;speech=null;
+  },
+  // upto: 'shapes' (drawn, before the palette), 'palette', 'lights', or 'final' (graded)
+  scene(room,flags,x,y,upto){
+    this.setup(room,flags,x,y);const r=ROOMS[room];
+    ctx.clearRect(0,0,W,H);r.draw(window.__now);
+    layer(hero.y,()=>drawPerson(GAME.hero,hero.x,hero.y,{face:1}));paintLayers();
+    if(upto==='shapes')return Screen.ctx.canvas.toDataURL();
+    if(upto!=='palette')r.atmosphere(window.__now);
+    Screen.grade(upto==='final'?r.mood:null);Screen.present(0);
+    return cv.toDataURL();
+  },
+  cast(ids){
+    this.setup('beach',{},0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#36323e';ctx.fillRect(0,0,W,H);
+    ids.forEach((id,i)=>drawPerson(id,28+i*48,110,{face:1}));
+    Screen.grade(null);Screen.present(0);return cv.toDataURL();
+  },
+  icons(){return Object.keys(ITEMS).map(id=>[ITEMS[id].name,icon(id).toDataURL()]);},
+};
+"""
+
+
+def image(url):
+    return Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB")
+
+
+def bigger(img, k=3):
+    return img.resize((img.width * k, img.height * k), Image.NEAREST)
+
+
+def save(img, name):
+    img.save(OUT / name, optimize=True)
+    print("wrote", (OUT / name).relative_to(ROOT))
+
+
+def strip(images, gap=8, background=(24, 20, 31)):
+    w = sum(i.width for i in images) + gap * (len(images) - 1)
+    out = Image.new("RGB", (w, max(i.height for i in images)), background)
+    x = 0
+    for i in images:
+        out.paste(i, (x, 0))
+        x += i.width + gap
+    return out
+
+
+def grid(images, columns, gap=8, background=(24, 20, 31)):
+    rows = [images[i:i + columns] for i in range(0, len(images), columns)]
+    lines = [strip(r, gap, background) for r in rows]
+    out = Image.new("RGB", (max(l.width for l in lines), sum(l.height for l in lines) + gap * (len(lines) - 1)), background)
+    y = 0
+    for l in lines:
+        out.paste(l, (0, y))
+        y += l.height + gap
+    return out
+
+
+def palette_chart(page):
+    """The palette's ramps as the scenes paint with them, then as each room's grade shows them."""
+    ramps = page.evaluate("Screen.ramps")
+    rooms = page.evaluate("Object.keys(ROOMS)")
+    blocks = [("painted", [c for r in ramps for c in r])] + [(r, page.evaluate("r=>Screen.graded(ROOMS[r].mood)", r)) for r in rooms]
+    sw, gap, top = 12, 14, 16
+    longest = max(len(r) for r in ramps)
+    bw = longest * sw
+    img = Image.new("RGB", (len(blocks) * (bw + gap) - gap, top + len(ramps) * sw), (24, 20, 31))
+    d = ImageDraw.Draw(img)
+    for k, (name, colours) in enumerate(blocks):
+        x0 = k * (bw + gap)
+        d.text((x0, 2), name, fill=(210, 210, 220))
+        i = 0
+        for y, ramp in enumerate(ramps):
+            for x in range(len(ramp)):
+                c = tuple(colours[i])
+                i += 1
+                d.rectangle([x0 + x * sw, top + y * sw, x0 + x * sw + sw - 1, top + y * sw + sw - 1], fill=c)
+    save(bigger(img, 2), "palette.png")
+
+
+def interface_shots(browser):
+    page = browser.new_page(viewport={"width": 1000, "height": 760})
+    page.goto((ROOT / "index.html").as_uri())
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.wait_for_timeout(300)
+    page.locator(".panel").first.screenshot(path=str(OUT / "title.png"))
+    print("wrote docs/images/title.png")
+    page.click("text=New Game")
+    page.wait_for_function("()=>{skipSpeech();return !busy&&!speech;}", polling=50)
+    page.evaluate("['stick','bottle','rod','coin'].forEach(i=>take(i,true));goTo('dock')")
+    page.wait_for_function("()=>{skipSpeech();return !busy&&!speech&&fade===0;}", polling=50)
+    box = page.locator("#c").bounding_box()
+    page.click("text=Use")
+    page.click("#inv .item >> text=fishing rod")
+    page.mouse.move(box["x"] + 150 / 320 * box["width"], box["y"] + 140 / 150 * box["height"])
+    page.wait_for_timeout(200)
+    page.locator("#wrap").screenshot(path=str(OUT / "interface.png"))
+    print("wrote docs/images/interface.png")
+    page.keyboard.press("Escape")
+    page.evaluate("resetVerb();const h=room().hotspots.find(h=>h.person==='pruitt');Object.assign(hero,{x:h.stand[0],y:h.stand[1],tx:h.stand[0],ty:h.stand[1],face:1});runScript(()=>perform('talk',h));0")
+    page.wait_for_selector("#dialog .opt")
+    page.locator("#wrap").screenshot(path=str(OUT / "conversation.png"))
+    print("wrote docs/images/conversation.png")
+    page.close()
+
+
+def chart(name, body):
+    """Replace the chart between <!-- chart:name --> and <!-- /chart:name --> in the doc."""
+    if not DOC.exists():
+        return
+    text = DOC.read_text()
+    new = f"<!-- chart:{name} -->\n```mermaid\n{body}\n```\n<!-- /chart:{name} -->"
+    text, n = re.subn(rf"<!-- chart:{name} -->.*?<!-- /chart:{name} -->", lambda _: new, text, flags=re.S)
+    if n:
+        DOC.write_text(text)
+        print("chart", name)
+
+
+def bars(title, labels, values, axis):
+    return ("xychart-beta\n" f'  title "{title}"\n' f"  x-axis [{', '.join(json.dumps(l) for l in labels)}]\n"
+            f'  y-axis "{axis}"\n' f"  bar [{', '.join(str(v) for v in values)}]")
+
+
+def charts():
+    # how much code each part of the game is
+    parts = {"engine": "js/engine", "graphics": "js/gfx", "audio": "js/audio", "rooms": "js/game/rooms",
+             "cast": "js/game/cast", "other game": "js/game"}
+    sizes = {}
+    for label, folder in parts.items():
+        files = [p for p in (ROOT / folder).rglob("*.js") if p.name != "voice-manifest.js"]
+        if label == "other game":
+            files = [p for p in files if p.parent == ROOT / folder]
+        sizes[label] = round(sum(p.stat().st_size for p in files) / 1024)
+    chart("code", bars("Code by part (KB)", list(sizes), list(sizes.values()), "KB"))
+    # the voice-over, per speaker (needs the script from tools/voice.py lines)
+    script = ROOT / "voice-work" / "lines.json"
+    manifest = json.loads(re.search(r"=(\{.*\});", (ROOT / "js/audio/voice-manifest.js").read_text()).group(1))
+    if script.exists():
+        seconds, count = {}, {}
+        for who, text in json.loads(script.read_text()):
+            s = manifest.get(line_id(who, text))
+            if s:
+                seconds[who] = seconds.get(who, 0) + s
+                count[who] = count.get(who, 0) + 1
+        order = sorted(seconds, key=seconds.get, reverse=True)
+        chart("voice", bars("Voice-over per speaker (minutes)", order, [round(seconds[w] / 60, 1) for w in order], "minutes"))
+        chart("lines", bars("Lines per speaker", order, [count[w] for w in order], "lines"))
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
+        page = browser.new_page()
+        page.add_init_script(CLOCK)
+        page.goto((ROOT / "index.html").as_uri())
+        page.add_script_tag(content=SHOT)
+        spots = {"beach": (112, 134), "dock": (180, 116), "tavern": (150, 130), "shop": (150, 126), "jungle": (140, 126)}
+        rooms = [image(page.evaluate("a=>Shot.scene(...a)", [r, {}, x, y, "final"])) for r, (x, y) in spots.items()]
+        for r, img in zip(spots, rooms):
+            save(img, f"room-{r}.png")
+        steps = [page.evaluate("s=>Shot.scene('dock',{},180,116,s)", s) for s in ("shapes", "palette", "lights", "final")]
+        steps = [bigger(image(steps[0]))] + [image(u) for u in steps[1:]]
+        save(grid([s.resize((480, 225), Image.NEAREST) for s in steps], 2), "frame-steps.png")
+        crop = (150, 20, 310, 110)  # the dockmaster's booth, close up
+        save(strip([s.crop(tuple(v * 3 for v in crop)).resize(((crop[2] - crop[0]) * 3, (crop[3] - crop[1]) * 3), Image.NEAREST)
+                    for s in steps[1:]]), "lighting-closeup.png")
+        ids = page.evaluate("Object.keys(CAST).filter(id=>CAST[id].look)")
+        cast = image(page.evaluate("ids=>Shot.cast(ids)", ids)).crop((0, 30 * 3, (len(ids) * 48 + 8) * 3, 118 * 3))
+        save(cast, "cast.png")
+        icons = [bigger(image(u).convert("RGBA").convert("RGB"), 5) for _, u in page.evaluate("Shot.icons()")]
+        save(strip(icons, 6, (54, 50, 62)), "items.png")
+        palette_chart(page)
+        page.close()
+        interface_shots(browser)
+        browser.close()
+    charts()
+
+
+if __name__ == "__main__":
+    main()

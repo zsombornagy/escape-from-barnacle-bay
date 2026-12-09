@@ -79,11 +79,9 @@ flowchart LR
   E --> F["speech text<br/>at full resolution"]
 ```
 
-Here are those steps for the dock. Top left: the shapes as drawn, with any colour. Top right:
-every pixel snapped to the game's palette. Bottom left: the lamps' light added. Bottom right: the
-room's colour grade, which is what you see in the game.
-
-![The dock at each step of a frame](images/frame-steps.png)
+Each of these steps is small on its own. The palette snap changes a few percent of the pixels,
+a lamp brightens its corner of the room, and the grade shifts every colour slightly. They add up to
+the look of the game. Close-ups of each step, before and after, follow in the sections below.
 
 ### Shapes
 
@@ -117,6 +115,16 @@ towards the room's shadow hue and bright ones towards its highlight hue: purple 
 deep blue night on the dock, candlelight in the tavern. The scenes and the lighting all work on
 the shared palette; only the colours finally shown change.
 
+Snapping to the palette, close up on the beach's sand: the drawn gradient (left) becomes clean
+bands of palette colours (right).
+
+![Sand on the beach, before and after snapping to the palette](images/step-palette.png)
+
+The grade is subtle by design. Here is the dock with the left half ungraded and the right half as
+the game shows it: the shadows lean towards deep blue, the lit wood stays warm.
+
+![The dock, ungraded on the left and graded on the right](images/grade-split.png)
+
 ![The palette's ramps, and how each room grades them](images/palette.png)
 
 ### Light
@@ -128,9 +136,10 @@ pool of light. A light can also carry a tint, which warms or cools the fairly ne
 falls on. Lamps flicker in **held steps** (`flicker` in `effects.js`): the brightness jumps a few
 times a second and holds, the way old games cycled their palettes, rather than crawling every frame.
 
-Below, the dockmaster's booth: snapped to the palette, then lit, then graded.
+Below, a lamp and the candle-lit wall in the tavern, before and after the light. The wall and the
+beams step up their ramps, with a dithered band at the edge of each step.
 
-![The dockmaster's booth: palette, light, grade](images/lighting-closeup.png)
+![A tavern lamp, before and after its light](images/step-light.png)
 
 ### People
 

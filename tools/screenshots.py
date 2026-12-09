@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,6 +81,27 @@ def grid(images, columns, gap=8, background=(24, 20, 31)):
     for l in lines:
         out.paste(l, (0, y))
         y += l.height + gap
+    return out
+
+
+def step_closeup(before, after, w=240, h=135, zoom=2):
+    """Before and after, side by side, for the w x h part of a 960 x 450 frame where the most
+    pixels change, shown zoom times larger."""
+    changed = ImageChops.difference(before, after).convert("L").point(lambda v: 255 if v > 2 else 0)
+    cells = changed.resize((changed.width // 15, changed.height // 15), Image.BOX)  # how much changes per 15 px cell
+    cw, ch = w // 15, h // 15
+    _, i, j = max((sum(cells.getpixel((i + u, j + v)) for u in range(cw) for v in range(ch)), i, j)
+                  for i in range(cells.width - cw + 1) for j in range(cells.height - ch + 1))
+    box = (i * 15, j * 15, i * 15 + w, j * 15 + h)
+    return strip([img.crop(box).resize((w * zoom, h * zoom), Image.NEAREST) for img in (before, after)], 10)
+
+
+def split(before, after):
+    """The left half of before beside the right half of after, with a thin line between them."""
+    out = before.copy()
+    half = before.width // 2
+    out.paste(after.crop((half, 0, after.width, after.height)), (half, 0))
+    ImageDraw.Draw(out).line([(half, 0), (half, out.height)], fill=(255, 255, 255), width=2)
     return out
 
 
@@ -188,12 +209,15 @@ def main():
         rooms = [image(page.evaluate("a=>Shot.scene(...a)", [r, {}, x, y, "final"])) for r, (x, y) in spots.items()]
         for r, img in zip(spots, rooms):
             save(img, f"room-{r}.png")
-        steps = [page.evaluate("s=>Shot.scene('dock',{},180,116,s)", s) for s in ("shapes", "palette", "lights", "final")]
-        steps = [bigger(image(steps[0]))] + [image(u) for u in steps[1:]]
-        save(grid([s.resize((480, 225), Image.NEAREST) for s in steps], 2), "frame-steps.png")
-        crop = (150, 20, 310, 110)  # the dockmaster's booth, close up
-        save(strip([s.crop(tuple(v * 3 for v in crop)).resize(((crop[2] - crop[0]) * 3, (crop[3] - crop[1]) * 3), Image.NEAREST)
-                    for s in steps[1:]]), "lighting-closeup.png")
+        # each step of a frame, close up where it changes the picture most
+        for name, room, (x, y), before, after in [("palette", "beach", spots["beach"], "shapes", "palette"),
+                                                  ("light", "tavern", spots["tavern"], "palette", "lights"),
+                                                  ("grade", "dock", spots["dock"], "lights", "final")]:
+            a, b = (image(page.evaluate("a=>Shot.scene(...a)", [room, {}, x, y, s])) for s in (before, after))
+            if name == "grade":  # too subtle for a close-up: show the whole room, half and half
+                save(split(a, b), "grade-split.png")
+            else:
+                save(step_closeup(bigger(a) if before == "shapes" else a, b), f"step-{name}.png")
         ids = page.evaluate("Object.keys(CAST).filter(id=>CAST[id].look)")
         cast = image(page.evaluate("ids=>Shot.cast(ids)", ids)).crop((0, 30 * 3, (len(ids) * 48 + 8) * 3, 118 * 3))
         save(cast, "cast.png")

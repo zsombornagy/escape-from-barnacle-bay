@@ -50,7 +50,10 @@
     // parrot on a perch
     speaksAt('parrot',176,36);
     R(176,58,3,53,'#7a401c');R(176,58,1,53,'#c8823c');R(165,57,25,3,'#945224');poly('#4a2412',168,111,177,105,187,111);
-    drawSprite('parrot',178,58-Math.floor(now/500)%2);
+    { // she stands still on her perch, and every few seconds bobs her head
+      const t=now%4200,dip=t<900&&Math.floor(t/150)%2?1:0;
+      drawSpritePart('parrot',178,58,[0,5,19,10],0,0);drawSpritePart('parrot',178,58,[0,0,19,5],dip,dip);
+    }
     layer(121,()=>{
     // Hardtack and his table
     R(40,96,3,14,'#36190e');R(46,92,18,3,'#36190e');

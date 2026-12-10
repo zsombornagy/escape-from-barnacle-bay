@@ -23,6 +23,13 @@ function spriteCanvas(id){
   return s.canvas;
 }
 
+// Draw part of sprite id (the box [sx,sy,w,h] of its pixels) where it would be if the whole sprite
+// stood at x,y, moved by dx,dy: so a head can bob or a claw lift while the rest stays put.
+function drawSpritePart(id,x,y,[sx,sy,w,h],dx,dy){
+  const s=SPRITES[id];
+  ctx.drawImage(spriteCanvas(id),sx,sy,w,h,Math.round(x-s.w/2)+sx+dx,Math.round(y-s.h)+sy+dy,w,h);
+}
+
 // Draw sprite id with its bottom middle at x,y, facing right (face 1) or mirrored (face -1).
 function drawSprite(id,x,y,face){
   const s=SPRITES[id],c=spriteCanvas(id),left=Math.round(x-s.w/2),top=Math.round(y-s.h);

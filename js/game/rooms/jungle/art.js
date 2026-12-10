@@ -56,13 +56,16 @@
     ctx.fillStyle='#7a401c';ctx.beginPath();ctx.ellipse(218,114.5,2,3,0,0,Math.PI*2);ctx.fill();R(218,114,1,1,'#ae682e');
     drawPerson('barnaby',181,119,{face:-1,sprite:f.happy?'barnaby-booted':'barnaby'});
     });
+    // mushrooms and ferns, each in front of whoever stands behind it
+    const far=['#04120a','#0e3216','#15481e','#1f6028'];
+    fern(100,104,11,far,3);layer(111,()=>fern(316,111,13,far,8));
+    for(const [x,y] of [[24,106],[30,108],[296,112],[118,144],[262,144]])
+      layer(y+4,()=>{R(x,y,2,4,'#efdcae');poly('#ae2818',x-3,y,x,y-4,x+2,y-4,x+5,y);R(x,y-2,1,1,'#ffffff');});
     layer(150,()=>{
-    // mushrooms, ferns and foreground
-    for(const [x,y] of [[24,106],[30,108],[296,112],[118,144],[262,144]]){R(x,y,2,4,'#efdcae');poly('#ae2818',x-3,y,x,y-4,x+2,y-4,x+5,y);R(x,y-2,1,1,'#ffffff');}
+    // the foreground, low enough to hide no more than the feet of someone on the path
     still('jungle-undergrowth',()=>{
-      const near=['#082010','#15481e','#2e7c32','#489a3c'],far=['#04120a','#0e3216','#15481e','#1f6028'];
-      fern(100,104,11,far,3);fern(316,111,13,far,8);
-      fern(6,152,40,near,21);broadleaf(68,152,30,near,5);fern(236,152,24,near,13);broadleaf(304,152,36,near,17);
+      const near=['#082010','#15481e','#2e7c32','#489a3c'];
+      fern(6,152,40,near,21);broadleaf(68,152,17,near,5);fern(236,152,14,near,13);broadleaf(304,152,24,near,17);
     });
     rock(292,153,30,12,'#05041c','#181468','#2c28a0');
     });

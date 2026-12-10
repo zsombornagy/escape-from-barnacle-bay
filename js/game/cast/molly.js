@@ -2,8 +2,8 @@
 
 /* ---------- Molly: runs the Rusty Anchor ---------- */
 defineCharacter('molly',{
-  name:'Molly',colour:'#f4a8f4',speechHeight:60,
-  look:{skin:'#f0ba90',hair:'#945224',shirt:'#efdcae',dress:'#15481e',vest:'#2e7c32',hat:'bun',girth:2},
+  name:'Molly',colour:'#f4a8f4',
+  eye:[14,8],mouth:[14,11,1],
   talk(){const f=flags();return conversation(()=>[
     ["What's good here?",async()=>{await say('molly',"Grog. That's the menu. Grog.");}],
     ["Who's the big fellow in the hat?",async()=>{f.mollyHard=true;await say('molly',"Captain Hardtack. Undefeated Boast Battle champion of Barnacle Bay.");await say('molly',"Well. ALMOST undefeated. Don't tell him I said that.");}],

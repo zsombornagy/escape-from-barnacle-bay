@@ -234,7 +234,7 @@ def main():
                 save(split(a, b), "grade-split.png")
             else:
                 save(step_closeup(bigger(a) if before == "shapes" else a, b), f"step-{name}.png")
-        ids = page.evaluate("Object.keys(CAST).filter(id=>CAST[id].look)")
+        ids = page.evaluate("Object.keys(CAST).filter(id=>SPRITES[id])")
         cast = image(page.evaluate("ids=>Shot.cast(ids)", ids)).crop((0, 30 * 3, (len(ids) * 48 + 8) * 3, 118 * 3))
         save(cast, "cast.png")
         icons = [bigger(image(u).convert("RGBA").convert("RGB"), 5) for _, u in page.evaluate("Shot.icons()")]

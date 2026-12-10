@@ -2,8 +2,8 @@
 
 /* ---------- Captain Hardtack: Boast Battle champion, owner of the compass ---------- */
 defineCharacter('hardtack',{
-  name:'Captain Hardtack',colour:'#ff8a6a',speechHeight:61,
-  look:{skin:'#de9a70',hair:'#18141f',shirt:'#e4e2e8',coat:'#ae2818',sleeve:'#ae2818',pants:'#26222e',beard:'#18141f',beardLen:11,patch:true,hat:'tricorn',girth:5},
+  name:'Captain Hardtack',colour:'#ff8a6a',
+  mouth:[19,13,2], // one eye, under the patch
   talk(){const f=flags();
     if(f.won)return (async()=>{await say('hardtack',"Leave me alone, cook. I'm composing new boasts.");await say('hardtack',"...What rhymes with 'humiliated'?");})();
     return conversation(()=>[

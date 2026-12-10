@@ -77,11 +77,7 @@
     if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');}
   }
   function drawCrab(x,y,now){
-    const c=Math.floor(now/350)%2;
-    for(let i=0;i<3;i++){line(x-6,y-4+i,x-11-i,y-1+i*2,'#861a10');line(x+5,y-4+i,x+10+i,y-1+i*2,'#861a10');}
-    rock(x,y-4,8,4.5,'#861a10','#d24024','#ec6630');
-    R(x-3,y-11,1,4,'#ae2818');R(x+2,y-11,1,4,'#ae2818');R(x-4,y-13,2,2,'#ffffff');R(x+2,y-13,2,2,'#ffffff');R(x-3,y-12,1,1,'#000000');R(x+2,y-12,1,1,'#000000');
-    for(const [s,l] of [[-1,c],[1,1-c]]){const px=x+s*10;rock(px,y-9-l,3.5,3,'#861a10','#d24024','#ff8a28');R(px+(s<0?-1:0),y-12-l,1,3,'#18141f');}
+    shadow(x,y,9,0.3);drawSprite('crab',x+Math.floor(now/350)%2,y);
   }
   function drawBoat(now){
     const f=flags();let bx=18,by=100,k=0;

@@ -3,7 +3,7 @@
 /* ---------- Dockmaster Pruitt: keeps the harbour, and its paperwork ---------- */
 defineCharacter('pruitt',{
   name:'Dockmaster Pruitt',colour:'#fff290',speechHeight:70,
-  look:{skin:'#f0ba90',hair:'#4a2412',shirt:'#4650d0',pants:'#26222e',mous:'#4a2412',hat:'cap',girth:2},
+  eye:[16,7],mouth:[16,12,2],
   talk(){const f=flags();return conversation(()=>[
     ["Who are you?",async()=>{await say('pruitt',"Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork.");}],
     ["I need to leave this island.",async()=>{

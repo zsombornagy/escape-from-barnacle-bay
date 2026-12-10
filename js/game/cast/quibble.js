@@ -3,7 +3,7 @@
 /* ---------- Mr Quibble: sells curios on the dock ---------- */
 defineCharacter('quibble',{
   name:'Mr Quibble',colour:'#d8a0ff',
-  look:{skin:'#fcd8b4',shirt:'#e4e2e8',vest:'#642a8c',sleeve:'#e4e2e8',pants:'#36323e',stockings:'#8a3a98',specs:true,hat:'bald',mous:'#807d88'},
+  mouth:[17,9,2], // eyes behind his spectacles
   talk(){const f=flags();return conversation(()=>[
     ["What do you sell?",async()=>{await say('quibble',"Curios! Oddities! Necessities! Ship's biscuits, one doubloon each. And that magnificent compass: five hundred.");}],
     ["Five hundred doubloons for a compass?!",async()=>{await say('quibble',"It's a very good compass. If you're short, Captain Hardtack wagers his own compass on his Boast Battles.");await say('quibble',"Nobody's ever won it, of course. Ha!");}],

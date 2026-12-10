@@ -13,13 +13,15 @@
                  talks), and what each verb does: look, pick, open, close, push, talk, useAlone, and
                  use:{item:...}, give:{item:...}}. A verb's answer is a line for the hero to say, a
                  list of lines said in turn on each try, or a function (usually async) that runs a script.
-   A character: {name, colour (of their speech), look (body, see paintPerson), speechHeight (how far
-                 above the feet their speech is shown), talk() (what talking to them does)}.
+   A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth and walk
+                 (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
+                 the feet their speech is shown, if not just over their head), talk() (what talking
+                 to them does)}.
                  Their id is also their voice's name in tools/voices.json.
    An item:     {name, icon:[[x,y,w,h,colour],...] on 14x14, and verbs as for a hotspot; use:{otherItem:...}} */
 const ROOMS={},CAST={},ITEMS={};
 function defineRoom(id,parts){ROOMS[id]=Object.assign(ROOMS[id]||{id,hotspots:[]},parts);}
-function defineCharacter(id,def){CAST[id]=Object.assign({id,colour:'#ffffff',speechHeight:62},def);}
+function defineCharacter(id,def){CAST[id]=Object.assign({id,colour:'#ffffff'},def);}
 function defineItem(id,def){ITEMS[id]=Object.assign({id},def);}
 
 /* The game itself (js/game/setup.js) sets GAME: {saveKey, hero (character id), start:{room,x,y},

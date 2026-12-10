@@ -83,8 +83,7 @@
     layer(132,()=>{
     // gull on its post
     R(297,92,7,40,'#36190e');R(297,92,2,40,'#945224');R(296,91,9,2,'#c8823c');
-    const b=Math.floor(now/900)%3===0?1:0;
-    poly('#e4e2e8',292,87-b,297,84-b,305,85-b,306,89-b,298,91-b);R(303,80-b,5,6,'#ffffff');R(307,82-b,3,2,'#ffac30');R(305,82-b,1,1,'#000000');poly('#807d88',290,85-b,301,86-b,298,89-b,293,89-b);R(299,90-b,1,2,'#ffac30');
+    drawSprite('seagull',300,91+(Math.floor(now/900)%3===0?1:0));
     });
     // lamp post, standing out on the quay
     layer(113,()=>{

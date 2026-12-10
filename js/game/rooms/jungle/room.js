@@ -8,7 +8,7 @@ defineRoom('jungle',{
   hotspots:[
     {name:'hut',box:[200,22,104,82],stand:[250,108],look:["A ramshackle hut made of driftwood and stubbornness.","There's a sock drying on the roof. Just the one.","Held together with vines, seaweed and sheer bad temper."],open:()=>say('barnaby',"Oi! Private property!"),push:"It wobbles alarmingly. I'd better stop."},
     {name:'sign',box:[64,64,44,42],stand:[86,112],look:["The sign reads: KEEP OUT!! The second exclamation mark feels personal.","Underneath, in smaller letters: 'THIS MEANS YOU'.","Someone's added 'OR ELSE' in charcoal. Then crossed it out. Then written it again."]},
-    {name:'old hermit',box:[168,72,24,48],stand:[158,122],person:'barnaby',face:1,
+    {name:'old hermit',box:[169,69,24,51],stand:[150,122],person:'barnaby',face:1,
       look:()=>say('fennimore',flags().happy?inTurn('barn-happy',["Old Barnaby, happily wiggling his toes inside both boots.","He's dancing a little jig. Slowly. Very slowly.","He keeps looking down at his boots and grinning. Three teeth, all very happy."]):inTurn('barn',["An old hermit with a beard down to his belt. He's only wearing one boot. His other foot looks very cold.","He keeps rubbing his bare foot and sighing at the sea.","He's grumbling to a beetle about the cold. The beetle seems sympathetic."])),
       pick:"He's ninety-seven. I'm not carrying him anywhere.",
       give:{boot:giveBoot,form:signForm,sform:()=>say('barnaby',"Already signed it, didn't I? Me memory's not THAT bad. Who are you again?"),

@@ -4,7 +4,7 @@
    A character is a sprite (js/gfx/sprites.js), drawn facing right and mirrored when needed, with
    x,y the point between the feet. Over it go the things that move: the eye blinks, the mouth opens
    while they speak, and a character who walks swings their legs. Where these are is part of the
-   character (see defineCharacter in js/engine/world.js): eye [x,y,height] and mouth [x,y,width], in the
+   character (see defineCharacter in js/engine/world.js): eye [x,y,height] and mouth [x,y,width,colour], in the
    sprite's pixels, and walk {hip, split}: the row the legs start at, and the column between them. */
 
 // [front foot, back foot] offsets for standing and the four walking frames
@@ -37,7 +37,8 @@ function drawPerson(who,x,y,opts){
   g.drawImage(frame?stride(c,id,frame):spriteCanvas(id),0,0);
   if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1]=c.eye;g.fillStyle=spritePixel(id,ex,ey+eh)||'#000';g.fillRect(pad+ex,ey,1,eh);}
   if(c.mouth&&speech&&speech.who===who&&Math.floor(now/140)%3!==0){
-    const [mx,my,mw]=c.mouth;g.fillStyle='#3c0806';g.fillRect(pad+mx,my,mw,Math.floor(now/140)%3===1?2:1);
+    const [mx,my,mw,colour='#3c0806']=c.mouth;g.fillStyle=colour;g.fillRect(pad+mx,my,mw,1);
+    if(Math.floor(now/140)%3===1){g.fillStyle='#3c0806';g.fillRect(pad+mx,my+1,mw,1);}
   }
   const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h-bob;
   shadow(x,y,Math.max(10,s.w*0.6),0.35);

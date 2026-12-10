@@ -160,9 +160,11 @@ writes them into `js/game/sprites.js` (a script rather than image files, so the 
 from disk, where a canvas that has drawn an image file can't be read back for the palette).
 
 `drawPerson` (`js/gfx/people.js`) draws a sprite facing right, or mirrored, and paints what moves
-over it: the eye closes now and then, the mouth opens while they speak, and the hero's legs lean
-from the hip through four walking frames. Where the eye, mouth and hip are is given in each
-character's file, in the sprite's own pixels.
+over it: the eye closes now and then, and the mouth opens while they speak. Where the eye and
+mouth are is given in each character's file, in the sprite's own pixels. A character who walks
+has their legs drawn by hand in four frames (stride, pass, stride, pass), side by side in one
+sprite such as `art/sprites/fennimore-legs.png`; their body goes on top, a pixel lower while both
+feet are down.
 
 ![The cast: Fennimore, Pruitt, Molly, Hardtack, Polly, Quibble and Barnaby](images/cast.png)
 

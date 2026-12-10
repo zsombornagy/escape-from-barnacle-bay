@@ -61,7 +61,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [19, 36, 13, 52, 10, 19]
+  bar [19, 35, 13, 51, 10, 32]
 ```
 <!-- /chart:code -->
 
@@ -152,13 +152,19 @@ beams step up their ramps, with a dithered band at the edge of each step.
 
 ### People
 
-Characters aren't bitmaps either. `paintPerson` (`js/gfx/people.js`) paints a slim
-three-quarter-view figure from a description in their character file: skin, hair, shirt, coat,
-hat, beard, girth and so on. Five poses make the walk. Each figure is painted facing right into an
-off-screen sprite and mirrored when needed, so the light falls on them the same way either way.
-Mouths move while a character speaks, and everyone blinks now and then.
+Characters, unlike the rooms, are pixel sprites. They began as the concept sheet in
+`art/concept/characters.png`; each figure was scaled down to game size, reduced to a few palette
+colours and touched up by hand into `art/sprites/<id>.png`, at one pixel per game pixel. Those
+pictures are the source: edit them in any pixel editor, then run `python tools/sprites.py`, which
+writes them into `js/game/sprites.js` (a script rather than image files, so the game still runs
+from disk, where a canvas that has drawn an image file can't be read back for the palette).
 
-![The cast: Fennimore, Pruitt, Molly, Hardtack, Quibble and Barnaby](images/cast.png)
+`drawPerson` (`js/gfx/people.js`) draws a sprite facing right, or mirrored, and paints what moves
+over it: the eye closes now and then, the mouth opens while they speak, and the hero's legs lean
+from the hip through four walking frames. Where the eye, mouth and hip are is given in each
+character's file, in the sprite's own pixels.
+
+![The cast: Fennimore, Pruitt, Molly, Hardtack, Polly, Quibble and Barnaby](images/cast.png)
 
 Items in the pockets are 14×14 icons, written as lists of boxes in `js/game/items.js`:
 
@@ -333,8 +339,9 @@ pytest --update-golden  # after a deliberate change to the art: rewrite the pict
 and `room.js` (`floor`, `entrances` and `hotspots`), add both to `index.html`, add a way in from
 another room (a hotspot with `exit:'<id>'`), and give it a song in `js/game/music.js`.
 
-**A character:** make `js/game/cast/<id>.js` with `defineCharacter`: their `look`, speech `colour`
-and `talk()`. Draw them in a room with `drawPerson('<id>',x,y)`, and give them a hotspot with
+**A character:** draw them into `art/sprites/<id>.png` and run `python tools/sprites.py`;
+make `js/game/cast/<id>.js` with `defineCharacter`: speech `colour`, where their `eye` and `mouth`
+are in the sprite, and `talk()`. Draw them in a room with `drawPerson('<id>',x,y)`, and give them a hotspot with
 `person:'<id>'`. For their voice, add an entry to `tools/voices.json` (`tools/voice.py design` and
 `keep` cast one).
 

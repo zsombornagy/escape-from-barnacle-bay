@@ -42,7 +42,7 @@ window.Shot={
   },
   cast(ids){
     this.setup('beach',{},0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#36323e';ctx.fillRect(0,0,W,H);
-    ids.forEach((id,i)=>drawPerson(id,28+i*48,110,{face:1}));
+    ids.forEach((id,i)=>drawPerson(id,22+i*44,110,{face:1}));
     Screen.grade(null);Screen.present(0);return cv.toDataURL();
   },
   icons(){return Object.keys(ITEMS).map(id=>[ITEMS[id].name,icon(id).toDataURL()]);},
@@ -235,7 +235,7 @@ def main():
             else:
                 save(step_closeup(bigger(a) if before == "shapes" else a, b), f"step-{name}.png")
         ids = page.evaluate("Object.keys(CAST).filter(id=>SPRITES[id])")
-        cast = image(page.evaluate("ids=>Shot.cast(ids)", ids)).crop((0, 30 * 3, (len(ids) * 48 + 8) * 3, 118 * 3))
+        cast = image(page.evaluate("ids=>Shot.cast(ids)", ids)).crop((0, 30 * 3, (len(ids) * 44 + 4) * 3, 118 * 3))
         save(cast, "cast.png")
         icons = [bigger(image(u).convert("RGBA").convert("RGB"), 5) for _, u in page.evaluate("Shot.icons()")]
         save(strip(icons, 6, (54, 50, 62)), "items.png")

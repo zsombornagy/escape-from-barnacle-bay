@@ -28,7 +28,7 @@ Progress is saved automatically in the browser.
 Plain HTML, CSS and JavaScript with no runtime dependencies. **[How it works](docs/how-it-works.md)** explains it all with pictures; in short:
 
 - All art is drawn in code at 320×150 with hard pixel edges, snapped to a fixed palette of 94 colours and scaled up. Each room shows the palette through its own colour grade; lamps light the scene by moving colours up their palette ramps and flicker in held steps.
-- Textures come from seeded brushes (foliage, ferns, boulders, masonry, planks), and characters are painted from a description of their looks, so nothing is a bitmap.
+- Room textures come from seeded brushes (foliage, ferns, boulders, masonry, planks). Characters are hand-finished pixel sprites made from concept art, with blinking, talking and walking painted over them.
 - Music, ambience and sound effects are synthesised live with the Web Audio API.
 - Every line is voiced, with [ElevenLabs](https://elevenlabs.io) voices designed for each character from a written description, so no real person's voice is used. Clips are named after their text, so an edited line never plays stale audio.
 - Classic scripts rather than ES modules, so the game also works straight from disk.
@@ -41,10 +41,14 @@ js/engine/           the adventure engine: rooms, items and characters, verbs an
 js/gfx/              screen and palette, lighting, shapes, brushes, characters, font
 js/audio/            synthesiser, voice clip player and manifest
 js/game/             the game itself (spoilers!): setup, items, replies, music, Boast Battle,
-  cast/              one file per character: looks, speech colour, conversation
+  cast/              one file per character: speech colour, face, conversation
+  sprites.js         the sprites, made by tools/sprites.py (don't edit)
   rooms/<room>/      art.js (how it looks) and room.js (hotspots and puzzles)
+art/sprites/         the character sprites, one pixel per game pixel (the source to edit)
+art/concept/         concept art
 assets/voice/        the voice clips
 tools/voice.py       voice-over: collect the lines, speak new ones, build the clips
+tools/sprites.py     turns art/sprites/*.png into js/game/sprites.js
 tools/screenshots.py the pictures and charts in docs/
 tools/make_font.py   builds the web font from js/gfx/font.js
 tests/               the game played in a headless browser
@@ -56,6 +60,7 @@ tests/               the game played in a headless browser
 pip install -r tests/requirements.txt && playwright install chromium
 pytest                              # story, every action, room pictures, interface, voice clips
 python tools/voice.py update        # after changing text: what voicing it costs (--go to do it)
+python tools/sprites.py             # after editing art/sprites/: rebuild the sprites
 python tools/screenshots.py         # refresh the pictures in docs/
 ```
 

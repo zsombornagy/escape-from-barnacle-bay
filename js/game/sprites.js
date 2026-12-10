@@ -254,7 +254,7 @@ defineSprite('molly',['#36190e','#603016','#0c0a14','#de9a70','#c47a54','#a05a40
   '...hhcaaeefddeide.....',
   '...hh.aaeffeddddd.....',
   '......aaaeffedde......',
-  '......haaeeefeje......',
+  '......haaeeefjje......',
   '........aaffefee......',
   '.........feeeff.......',
   '.......hheeeeh........',

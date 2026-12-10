@@ -3,5 +3,5 @@
 /* ---------- Fennimore Pike: the hero, ship's cook of the Gilded Gull, left behind ---------- */
 defineCharacter('fennimore',{
   name:'Fennimore Pike',colour:'#ffffff',
-  eye:[11,15],mouth:[11,18,2],walk:{hip:47,split:10},
+  eye:[11,15],mouth:[11,18,2],walk:{hip:47,legs:'fennimore-legs'},
 });

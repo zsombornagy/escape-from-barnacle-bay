@@ -5,31 +5,25 @@
    x,y the point between the feet. Over it go the things that move: the eye blinks, the mouth opens
    while they speak, and a character who walks swings their legs. Where these are is part of the
    character (see defineCharacter in js/engine/world.js), in the sprite's pixels: eye [x,y,height],
-   mouth [x,y,width,colour,how many rows it opens], and walk {hip, split}: the row the legs start
-   at, and the column between them. */
+   mouth [x,y,width,colour,how many rows it opens], and walk {hip, legs}: the row the legs start
+   at, and the sprite with their walking legs. */
 
-/* The walk, in four frames: both feet down with the front leg ahead, the back leg swinging through
-   with its foot lifted, both down with the back leg ahead, then the front leg swinging through.
-   Each: [front foot moved, front foot lifted, back foot moved, back foot lifted, body lowered]. */
-const STRIDES=[[0,0,0,0,0],[3,0,-3,0,1],[-1,0,2,2,0],[-5,0,5,0,1],[1,2,-1,0,0]];
+/* The walk, in four frames: the near leg ahead, the far leg swinging through, the far leg ahead,
+   the near leg swinging through. The legs are drawn by hand for each frame, side by side in their
+   own sprite (walk.legs), each frame as wide as the character's sprite plus 4 on each side; the
+   body goes on top, a pixel lower while both feet are down. */
+const DIPS=[0,1,0,1,0];
 
 const SCRATCH=document.createElement('canvas');SCRATCH.width=64;SCRATCH.height=96;crisp(SCRATCH.getContext('2d'));
 
-// The character's sprite in walking frame `frame`: each leg leans from the hip, the foot furthest,
-// and a lifted foot rises below the knee; then the body goes on top, lowered while both feet are down.
+// The character's sprite in walking frame `frame`.
 function stride(c,id,frame){
   const s=SPRITES[id],key='walk'+frame;
   if(s[key])return s[key];
-  const out=document.createElement('canvas');out.width=s.w+8;out.height=s.h;
-  const g=out.getContext('2d'),{hip,split}=c.walk,[front,frontLift,back,backLift,dip]=STRIDES[frame];
-  for(const [x0,x1,move,lift] of [[0,split,back,backLift],[split,s.w,front,frontLift]]){   // the back leg first
-    for(let y=hip;y<s.h;y++){
-      const t=(y-hip)/(s.h-1-hip),dx=Math.round(move*t),dy=t>0.4?Math.round(lift*(t-0.4)/0.6):0;
-      g.drawImage(spriteCanvas(id),x0,y,x1-x0,1,4+x0+dx,y-dy,x1-x0,1);
-    }
-    if(x0===0){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(0,0,out.width,out.height);g.globalCompositeOperation='source-over';} // the far leg, in shadow, so crossed legs still read as two
-  }
-  g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,dip,s.w,hip);
+  const out=document.createElement('canvas'),w=s.w+8;out.width=w;out.height=s.h;
+  const g=out.getContext('2d'),{hip,legs}=c.walk;
+  g.drawImage(spriteCanvas(legs),(frame-1)*w,0,w,s.h-hip,0,hip,w,s.h-hip);
+  g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,DIPS[frame],s.w,hip);
   return s[key]=out;
 }
 

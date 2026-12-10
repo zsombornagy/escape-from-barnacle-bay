@@ -77,7 +77,13 @@
     if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');}
   }
   function drawCrab(x,y,now){
-    shadow(x,y,9,0.3);drawSprite('crab',x+Math.floor(now/350)%2,y);
+    // it sits, snaps its claws now and then, and every few seconds shuffles two pixels sideways
+    const t=now%6000,there=t<3000,step=Math.floor(t%3000/75),moving=step<4,dx=there?(moving?step-2:2):(moving?2-step:-2);
+    const snap=!moving&&(t%3000>1200&&t%3000<1500)?1:0,lift=moving&&step%2?1:0;x+=dx;
+    shadow(x,y,9,0.3);
+    drawSpritePart('crab',x,y,[0,6,19,7],0,-lift);
+    drawSpritePart('crab',x,y,[5,0,9,6],0,-lift);
+    drawSpritePart('crab',x,y,[0,0,5,6],0,-lift-snap);drawSpritePart('crab',x,y,[14,0,5,6],0,-lift-snap);
   }
   function drawBoat(now){
     const f=flags();let bx=18,by=100,k=0;

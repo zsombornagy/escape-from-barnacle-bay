@@ -6,7 +6,7 @@ defineCharacter('quibble',{
   mouth:[17,9,2], // eyes behind his spectacles
   talk(){const f=flags();return conversation(()=>[
     ["What do you sell?",async()=>{await say('quibble',"Curios! Oddities! Necessities! Ship's biscuits, one doubloon each. And that magnificent compass: five hundred.");}],
-    ["Five hundred doubloons for a compass?!",async()=>{await say('quibble',"It's a very good compass. If you're short, Captain Hardtack wagers his own compass on his Boast Battles.");await say('quibble',"Nobody's ever won it, of course. Ha!");}],
+    ["Five hundred doubloons for a compass?!",async()=>{f.heardBattle=true;await say('quibble',"It's a very good compass. If you're short, Captain Hardtack wagers his own compass on his Boast Battles.");await say('quibble',"Nobody's ever won it, of course. Ha!");}],
     !f.bought?["Can I have a biscuit?",async()=>{if(has('coin')){await say('fennimore',"Here's a doubloon.");return buyBiscuit();}await say('quibble',"Free biscuits? Ha! One doubloon.");await say('quibble',"People are always dropping valuables off that dock. Maybe the sea will make you rich.");}]:null,
     ["Do you buy things?",async()=>{await say('quibble',"Only treasure. And nothing you're carrying is treasure. I can tell by the smell.");}],
     ["Goodbye.",null]],

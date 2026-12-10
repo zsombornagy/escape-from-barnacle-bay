@@ -38,7 +38,7 @@ def learn_comebacks(game):
 def test_the_whole_game_can_be_won(game):
     learn_comebacks(game)
     assert {game.flags.get(k) for k in ("know_c1", "know_c2", "know_c3")} == {True}
-    game.talk("Captain Hardtack", "What's a Boast Battle?", "I challenge you", "garden hose",
+    game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", "garden hose",
               "trying so hard not to laugh", "running away", GOODBYE)
     assert "compass" in game.inventory
     game.go("door")
@@ -59,16 +59,33 @@ def test_the_boat_needs_everything(game):
 
 def test_a_wrong_comeback_loses_the_battle(game):
     game("goTo('tavern')")
-    game.talk("Captain Hardtack", "What's a Boast Battle?", "I challenge you", {"not": ["garden hose"]}, GOODBYE)
+    game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", {"not": ["garden hose"]}, GOODBYE)
     assert not game.flags.get("won")
     assert "compass" not in game.inventory
 
 
-def test_no_challenge_before_the_rules_are_explained(game):
+def hardtack_options(game, flags):
+    """What you can ask Hardtack, knowing what the flags say."""
+    return game("""async flags=>{Object.assign(state.flags,flags);let seen;const c=choose;
+        choose=async l=>{seen=l;return l.length-1;};await T.act('talk','Captain Hardtack');choose=c;return seen;}""", flags)
+
+
+def test_the_boast_battle_is_asked_about_only_once_heard_of(game):
     game("goTo('tavern')")
-    options = game("""async()=>{let seen;const c=choose;choose=async l=>{seen=l;return l.length-1;};
-        await T.act('talk','Captain Hardtack');choose=c;return seen;}""")
-    assert not any("challenge" in o for o in options)
+    first = " ".join(hardtack_options(game, {}))
+    assert "Boast Battle" not in first and "win" not in first
+    heard = " ".join(hardtack_options(game, {"heardBattle": True}))
+    assert "What's a Boast Battle?" in heard and "win" not in heard and "challenge" not in heard
+    known = " ".join(hardtack_options(game, {"knowBattle": True}))
+    assert "What do I get if I win?" in known and "challenge" in known
+
+
+def test_each_way_of_hearing_of_the_boast_battle(game):
+    for room, who, ask in [("tavern", "Captain Hardtack", "Who are you?"), ("tavern", "Molly", "Who's the big fellow in the hat?"),
+                           ("shop", "Mr Quibble", "Five hundred doubloons for a compass?!")]:
+        game(f"state.flags.heardBattle=false;goTo('{room}')")
+        game.talk(who, ask, GOODBYE)
+        assert game.flags.get("heardBattle"), who
 
 
 def test_the_form_needs_a_happy_barnaby(game):

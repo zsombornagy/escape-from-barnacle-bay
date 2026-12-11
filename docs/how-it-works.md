@@ -258,18 +258,21 @@ flowchart LR
   N --> T
   T --> RV["reverb<br/>(2.8 s of decaying noise)"] --> MB
   MB --> M[master volume] --> L[limiter] --> OUT((speakers))
-  FX["effects (recorded): door, the seagull's scream"] --> M
+  FX["effects (recorded): door, the seagull's scream,<br/>coconut, fishing, padlock, stamp, the boat leaving"] --> M
   VO["voice clips<br/>(an audio element)"] --> OUT
 ```
 
 The sounds of the world are recordings rather than synthesised: surf, wind, crickets, gulls,
-creaks, the buoy bell, jungle birds, the door and the seagull's scream. They're made with
+creaks, the buoy bell, jungle birds, the door, the seagull's scream, and the sounds of the
+puzzles: the coconut falling, the fishing line, the padlock, Pruitt's stamp and the boat
+pushing off. They're made with
 [ElevenLabs](https://elevenlabs.io) sound effects from a description in `tools/sounds.json`:
 `tools/sfx.py takes NAME --go` makes a few takes to listen to, and `tools/sfx.py keep NAME N`
 trims, fades and evens out the chosen one into `assets/sfx/NAME.mp3` and writes them all, as
 base64, into `js/audio/sfx-data.js`, so the game can decode them while running from disk. A looping sound has its end crossfaded into its start,
 so it repeats without a seam. Sounds heard often play a little faster or slower each time. A
-sound without a recording is synthesised instead, as they all once were.
+sound without a recording is synthesised instead, as they all once were (the puzzle sounds have
+no stand-in: without their recording they're silent).
 
 A song is a few voices written as text, one token per step: a note (`a4`), a chord (`d3+f3+a3`),
 `.` to hold or `-` to rest. A scheduler looks a fifth of a second ahead and books each note on the

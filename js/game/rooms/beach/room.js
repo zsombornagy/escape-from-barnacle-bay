@@ -12,7 +12,7 @@ defineRoom('beach',{
       push:()=>say('fennimore',flags().cocoDown?"I shake it. Nothing else falls. Except my dignity.":"I shake the trunk. The coconut clings on, mocking me."),
       pick:"I'm a cook, not a lumberjack.",talk:"'Nice tree.' It rustles. I'll take that as a thank you.",
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
-      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await say('fennimore',"I reach up and give the coconut a good whack with the stick...");flags().cocoDown=true;await wait(300);await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
+      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await say('fennimore',"I reach up and give the coconut a good whack with the stick...");Sound.sfx('coconut');flags().cocoDown=true;await wait(300);await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
     {name:'rowboat',box:[14,98,88,24],stand:[108,124],
       look:()=>{const f=flags();let s="A battered little rowboat.";s+=f.plugged?" The cork is jammed snugly in the hole.":" There's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":" It's chained to a rock with a padlock.";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
@@ -42,7 +42,7 @@ defineRoom('beach',{
 });
 
 async function plugHole(){if(flags().plugged)return say('fennimore',"It's already plugged.");drop('cork');flags().plugged=true;await say('fennimore',"I jam the cork into the hole. A perfect fit! Well... a fit.");}
-async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;await say('fennimore',"*click* The padlock pops open and the chain clatters to the sand.");}
+async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;Sound.sfx('padlock');await wait(500);await say('fennimore',"*click* The padlock pops open and the chain clatters to the sand.");}
 async function tryLaunch(){
   const f=flags();
   if(!f.plugged)return say('fennimore',"There's a hole in the hull. I'd sink before I got my socks wet.");
@@ -51,7 +51,7 @@ async function tryLaunch(){
   if(!has('compass'))return say('fennimore',"In that fog I'd just row in circles. I need some way to find my way.");
   await say('fennimore',"Hole plugged. Chain off. Oars ready. Compass glowing.");
   await say('fennimore',"Barnacle Bay... it's been damp.");
-  hero.hidden=true;f.launched=true;f.boatT=performance.now();
+  hero.hidden=true;f.launched=true;f.boatT=performance.now();Sound.sfx('launch');
   await wait(4600);
   finish();
 }

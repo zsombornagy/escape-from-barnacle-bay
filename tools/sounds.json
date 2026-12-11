@@ -46,5 +46,35 @@
     "text": "An old wooden door opening with a short creak and closing with a soft wooden thud, no footsteps, no other sounds",
     "seconds": 1.5,
     "use": "going from one room to another"
+  },
+  "coconut": {
+    "text": "A wooden stick whacking a coconut once, then the heavy coconut dropping and thudding onto soft sand, no voices, no other sounds",
+    "seconds": 2,
+    "use": "Fennimore knocks the coconut down on the beach"
+  },
+  "cast": {
+    "text": "A fishing rod being cast: a quick whoosh of the line through the air, then the small plop of a hook and sinker landing in calm water, no other sounds",
+    "seconds": 1.5,
+    "use": "Fennimore casts the rod into the harbour"
+  },
+  "splash": {
+    "text": "Something heavy and waterlogged yanked up out of water on a fishing line, a sloshing splash and dripping water, no other sounds",
+    "seconds": 1.5,
+    "use": "the boot comes out of the harbour"
+  },
+  "padlock": {
+    "text": "An old rusty padlock clicking open, then a heavy iron chain sliding off and clattering onto sand, no other sounds",
+    "seconds": 2.5,
+    "use": "the boat's padlock opens on the beach"
+  },
+  "launch": {
+    "text": "A small wooden rowboat pushed off a sandy beach: the hull scraping over sand, a splash as it slides into the water, then a few slow wooden oar strokes in calm water, no voices, no music",
+    "seconds": 5,
+    "use": "the boat leaves at the end"
+  },
+  "stamp": {
+    "text": "Loud close-up foley of an official rubber stamp being thumped down hard on a document on a wooden counter: a sharp, punchy wooden thunk",
+    "seconds": 1.5,
+    "use": "Pruitt stamps the signed form"
   }
 }

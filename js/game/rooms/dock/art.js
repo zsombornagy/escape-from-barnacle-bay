@@ -20,10 +20,10 @@
     poly('#221c84',6,102,10,28,110,26,106,102);
     still('dock-anchor-siding',()=>{ctx.save();ctx.beginPath();ctx.moveTo(6,102);ctx.lineTo(10,28);ctx.lineTo(110,26);ctx.lineTo(106,102);ctx.closePath();ctx.clip();
       planks(0,26,112,76,['#05041c','#0a0834','#100e4e','#181468','#221c84','#2c28a0'],41,true);ctx.restore();});
-    poly('#181468',-4,31,22,6,66,13,96,3,118,30,110,33,60,22,10,33);
-    line(-4,31,22,6,'#5a6ee0');line(22,6,66,13,'#4650d0');line(66,13,96,3,'#5a6ee0');line(96,3,118,30,'#4650d0');
-    for(let i=0;i<44;i++){const x=10+noise(i)*98;R(x,16+noise(i+3)*13,5,1,'#0a0834');}
-    R(88,0,8,12,'#181468');R(87,0,10,2,'#4650d0');
+    // a brick chimney, then the shingled roof in front of its foot
+    R(86,-2,10,14,'#100e4e');for(let y=0;y<12;y+=3)for(let x=86+(y%6?0:2);x<96;x+=5)R(x,y,1,3,'#05041c');for(let y=2;y<12;y+=3)R(86,y,10,1,'#05041c');
+    R(86,-2,2,14,'#221c84');R(85,-1,12,2,'#2c28a0');
+    still('dock-anchor-roof',()=>roof(16,100,7,-5,119,31,3,['#05041c','#0a0834','#181468','#221c84','#3838bc','#4650d0'],5));
     for(let i=0;i<4;i++){const t=(now/2600+i/4)%1;circ(92+t*18,-1+(1-t)*2-t*3,1.5+t*3,'rgba(160,165,215,'+(0.4*(1-t))+')');}
     for(const [a,b,c,d] of [[9,28,7,102],[38,28,39,102],[74,27,73,102],[109,26,105,102],[10,46,108,44],[9,66,43,66],[71,65,107,66],[11,28,38,46],[108,27,74,44]])beam(a,b,c,d,3,'#0a0834','#3838bc');
     // the same wall as seen from inside the tavern, mirrored: a tall door, an arched window
@@ -39,7 +39,7 @@
     poly('#100e4e',124,102,128,40,202,36,200,102);
     still('dock-quibble-siding',()=>{ctx.save();ctx.beginPath();ctx.moveTo(124,102);ctx.lineTo(128,40);ctx.lineTo(202,36);ctx.lineTo(200,102);ctx.closePath();ctx.clip();
       planks(122,36,82,66,['#05041c','#0a0834','#100e4e','#181468','#221c84'],57,true);ctx.restore();});
-    poly('#0a0834',118,43,150,19,170,25,210,38,206,42,164,31,124,45);line(118,43,150,19,'#3838bc');line(150,19,210,38,'#2c28a0');
+    still('dock-quibble-roof',()=>roof(138,184,21,117,211,41,-2,['#05041c','#0a0834','#181468','#221c84','#3838bc','#4650d0'],17));   // crooked: it bows up in the middle
     for(const [a,b,c,d] of [[127,40,125,102],[154,36,154,102],[201,36,199,102],[155,56,200,54]])beam(a,b,c,d,3,'#05041c','#2c28a0');
     // the shop window: curios on a shelf, dark against the glow inside
     R(130,57,22,22,'#05041c');R(132,59,18,18,'#1c849c');R(132,59,18,8,'#34aab4');R(132,70,18,1,'#0c405a');
@@ -54,7 +54,7 @@
     poly('#05041c',134,43,195,41,194,53,135,54);text("QUIBBLE'S",164,50,'#6cccca');
     // harbour master's booth, stone
     still('dock-booth-wall',()=>stones(226,52,66,50,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],11));
-    poly('#181468',218,54,232,42,259,45,286,41,300,54);line(218,54,232,42,'#5a6ee0');line(232,42,259,45,'#4650d0');line(259,45,286,41,'#4650d0');R(218,53,82,2,'#05041c');   // the roof sags in the middle
+    still('dock-booth-roof',()=>roof(234,284,42,217,301,53,2,['#05041c','#0a0834','#181468','#221c84','#3838bc','#4650d0'],29));   // the roof sags in the middle
     R(238,60,42,26,'#24100a');
     boothWindow();
     drawPerson('pruitt',257,110,{face:-1});

@@ -188,6 +188,33 @@ function broadleaf(x,y,s,cols,seed){
   }
 }
 
+/* ---------- shingle roof ----------
+   A pitched roof seen from the eaves: rows of shingles from the ridge down, each row
+   staggered against the one above and casting a thin shadow on it, the odd shingle a
+   different tone or slipped; a ridge cap along the top; at the eaves the fascia board and
+   the overhang's shadow on the wall. The ridge and eaves can sag in the middle, as old
+   roofs do. Top edge from rl to rr at y top; eaves from el to er at y eave.
+   cols run dark→light: shadow, joint, two shingle tones, lit edge, ridge. */
+function roof(rl,rr,top,el,er,eave,sag,cols,seed){
+  const [shade,joint,c0,c1,lit,cap]=cols,H=3,SW=7;
+  const sagAt=x=>{const u=(x-el)/(er-el);return sag*4*u*(1-u);};
+  for(let y=Math.floor(top);y<eave+Math.ceil(sag)+1;y++){
+    for(let x=Math.floor(el);x<er;x++){
+      const yt=top+sagAt(x),ye=eave+sagAt(x);if(y<yt||y>=ye)continue;
+      const t=(y-yt)/(ye-yt),xl=rl+(el-rl)*t,xr=rr+(er-rr)*t;if(x<xl||x>=xr)continue;
+      const d=y-yt,k=Math.floor(d/H),r=d-k*H,shift=(k%2)*2.5+noise(seed+k)*2,si=Math.floor((x+shift)/SW),key=seed+k*37+si;
+      let c=noise(key)<0.8?c0:c1;
+      if(noise(key*1.3)>0.97)c=joint;                                    // a dark gap where one has slipped
+      if(r===H-1)c=shade;else if(Math.floor((x+1+shift)/SW)!==si)c=joint;else if(r===0)c=c1;
+      if(x<xl+1||x>=xr-1)c=lit;                                          // the verge
+      if(d<2)c=d<1?cap:shade;                                            // the ridge cap
+      R(x,y,1,1,c);
+    }
+  }
+  for(let x=Math.floor(el);x<er;x++){const ye=Math.floor(eave+sagAt(x));
+    R(x,ye,1,2,joint);R(x,ye,1,1,shade);R(x,ye+2,1,2,'rgba(0,0,20,0.45)');}  // fascia, and the overhang's shadow
+}
+
 /* ---------- planking ----------
    Wall boards of uneven width, each lit along its leading edge with a dark seam on the other,
    a tone of its own, short connected grain streaks, the odd joint and knot.

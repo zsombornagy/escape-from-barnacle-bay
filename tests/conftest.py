@@ -59,6 +59,18 @@ def live(browser):
     assert not pg.errors, pg.errors
 
 
+@pytest.fixture(scope="session")
+def explored(browser):
+    """The whole game played through, every action in every reachable state (tools/explore.js),
+    once for all the tests that look at it."""
+    pg = open_game(browser, frozen=True)
+    result = pg.evaluate((ROOT / "tools" / "explore.js").read_text())
+    result["narration"] = [["narrator", pg.evaluate("card=>narrationText(card)", card)] for card in ("title", "end")]
+    pg.close()
+    assert not pg.errors, pg.errors
+    return result
+
+
 @pytest.fixture
 def game(page):
     """The page with tests/harness.js loaded and a new game started; T is the helper object."""

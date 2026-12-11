@@ -8,7 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from voicelib.lines import EXPLORE, NARRATION, line_id  # noqa: E402
+from voicelib.lines import line_id  # noqa: E402
 
 
 def voiced():
@@ -31,9 +31,8 @@ def test_manifest_and_clip_files_match():
     assert files == set(manifest())
 
 
-@pytest.mark.slow
-def test_every_line_has_a_clip(page):
-    lines = page.evaluate(EXPLORE) + [["narrator", page.evaluate(NARRATION, card)] for card in ("title", "end")]
+def test_every_line_has_a_clip(explored):
+    lines = explored["lines"] + explored["narration"]
     clips = manifest()
     missing = [(who, text) for who, text in lines if who in voiced() and line_id(who, text) not in clips]
     assert len(lines) > 400

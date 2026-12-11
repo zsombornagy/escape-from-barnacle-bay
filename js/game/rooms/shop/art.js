@@ -25,12 +25,53 @@
     // each board bows under its load, the lowest (and heaviest) most
     const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*Math.max(0,Math.min(1,(x-59)/133))));
     for(let r=0;r<3;r++)for(let x=59;x<192;x++){const y=34+r*20+bow(x,r);R(x,y,1,3,'#7a401c');R(x,y,1,1,'#c8823c');if(x>60&&x<190)R(x,y+3,1,2,'#04141c');}
-    const pot=(x,y,c,l,w,h)=>{poly(c,x,y,x,y-h+3,x+2,y-h,x+w-2,y-h,x+w,y-h+3,x+w,y);R(x+1,y-h+2,1,h-3,l);R(x+2,y-h-2,w-4,2,'#dc9e50');};
-    const urn=(x,y)=>{circ(x+4,y-4,4,'#ae682e');R(x+2,y-10,4,3,'#945224');R(x+2,y-6,1,2,'#ffe45c');};
-    const book=(x,y)=>{R(x,y-9,3,9,'#861a10');R(x+3,y-8,3,8,'#2e7c32');R(x+6,y-10,2,10,'#3838bc');R(x,y-7,8,1,'#ffcc40');};
-    const skull=(x,y)=>{circ(x+4,y-5,4,'#efdcae');R(x+2,y-3,5,3,'#c4a468');R(x+2,y-6,2,2,'#18141f');R(x+5,y-6,2,2,'#18141f');};
-    const things=[urn,(x,y)=>pot(x,y,'#642a8c','#eca0d8',7,11),book,(x,y)=>pot(x,y,'#2e7c32','#a4d458',8,8),skull,(x,y)=>pot(x,y,'#3838bc','#a0bcf4',6,12)];
-    for(let r=0;r<3;r++)for(let i=0;i<8;i++){if(r===0&&(i===5||i===6))continue;if(r===1&&i===5)continue;things[(i*5+r*2)%6](65+i*15.5,34+r*20+bow(69+i*15.5,r));}
+    // crammed with oddments, each shelf laid out by hand, everything sitting on the bow of its board
+    const base=(x,r)=>34+r*20+bow(x,r);
+    const bottle=(x,y,w,h,c,l)=>{R(x,y-h+4,w,h-4,c);R(x+1,y-h+5,1,h-6,l);R(x+(w>>1)-1,y-h+1,2,3,c);R(x+(w>>1)-1,y-h,2,1,'#dc9e50');};
+    const flask=(x,y,c,l)=>{circ(x+4,y-4,4,c);R(x+3,y-12,3,5,c);R(x+3,y-13,3,1,'#dc9e50');R(x+2,y-6,1,2,l);};
+    const books=(x,y,spec)=>{for(const [w,h,c] of spec){R(x,y-h,w,h,c);R(x,y-h+2,w,1,'#ffcc40');R(x,y-h,1,h,'#04141c');x+=w;}return x;};
+    const skull=(x,y)=>{circ(x+4,y-5,4,'#efdcae');R(x+2,y-3,5,3,'#c4a468');R(x+2,y-6,2,2,'#18141f');R(x+5,y-6,2,2,'#18141f');R(x+4,y-3,1,1,'#18141f');};
+    const urn=(x,y)=>{circ(x+4,y-4,4,'#ae682e');R(x+2,y-10,4,3,'#945224');R(x+2,y-6,1,2,'#ecbc70');R(x+1,y-11,6,1,'#7a401c');};
+    const shelf=(r,items)=>{for(const [f,x,...a] of items)f(x,base(x+4,r),...a);};
+    shelf(0,[
+      [(x,y)=>{R(x,y-6,13,2,'#861a10');R(x+1,y-4,12,2,'#2e7c32');R(x,y-2,13,2,'#3838bc');R(x+1,y-6,11,1,'#ffcc40');   // books lying in a pile,
+        R(x+5,y-10,3,4,'#efdcae');R(x+5,y-10,1,4,'#ffffff');R(x+8,y-7,1,1,'#efdcae');R(x+6,y-11,1,1,'#24100a');},63], // a candle stub on top
+      [(x,y)=>bottle(x,y,5,14,'#3838bc','#a0bcf4'),78],
+      [(x,y)=>bottle(x,y,4,8,'#2e7c32','#a4d458'),84],
+      [(x,y)=>{R(x,y-2,18,2,'#603016');R(x+2,y-2,1,2,'#24100a');R(x+15,y-2,1,2,'#24100a');           // a ship in a bottle
+        R(x,y-9,15,7,'#6cccca');R(x+1,y-8,13,5,'#08283a');R(x+15,y-7,2,3,'#6cccca');R(x+15,y-6,2,1,'#08283a');R(x+17,y-7,1,3,'#dc9e50');R(x+2,y-8,9,1,'#b0ece4');
+        R(x+4,y-4,7,1,'#7a401c');R(x+5,y-3,5,1,'#4a2412');R(x+7,y-8,1,4,'#4a2412');poly('#efdcae',x+5,y-5,x+7,y-8,x+7,y-5);poly('#efdcae',x+8,y-7,x+10,y-5,x+8,y-5);},110],
+      [(x,y)=>{poly('#de9a70',x,y,x+3,y-7,x+10,y-3,x+10,y);poly('#fcd8b4',x+1,y-1,x+3,y-6,x+6,y-1);   // a conch shell
+        for(let i=0;i<3;i++)R(x+3+i*2,y-5+i,1,1,'#a05a40');R(x+8,y-2,2,2,'#eca0d8');},131],
+      [(x,y)=>{R(x,y-4,7,4,'#ae682e');R(x+7,y-3,5,3,'#dc9e50');R(x+12,y-3,4,2,'#ae682e');R(x,y-4,7,1,'#ecbc70');R(x+7,y-3,5,1,'#f6da9c');R(x-1,y-4,1,4,'#603016');},147], // a brass telescope
+      [(x,y)=>{skull(x,y);R(x+3,y-12,3,4,'#efdcae');R(x+3,y-12,1,4,'#ffffff');R(x+4,y-13,1,1,'#24100a');R(x+6,y-9,1,1,'#efdcae');},166],
+      [urn,178],
+    ]);
+    shelf(1,[
+      [(x,y)=>{const e=books(x,y,[[3,10,'#861a10'],[2,12,'#4a2412'],[3,9,'#2e7c32'],[2,11,'#3838bc']]);poly('#642a8c',e,y,e+2,y,e+7,y-9,e+5,y-10);line(e+1,y-1,e+6,y-9,'#ffcc40');},62],   // books, the last one leaning
+      [(x,y)=>{R(x,y-11,10,11,'#0e3216');R(x+1,y-10,8,9,'#489a3c');R(x+1,y-10,1,9,'#a4d458');R(x-1,y-12,12,2,'#7a401c');   // an eye in a jar
+        circ(x+5,y-5,2.6,'#efdcae');R(x+5,y-6,2,2,'#2c28a0');R(x+5,y-5,1,1,'#000000');R(x+3,y-3,1,2,'#d24024');},82],
+      [(x,y)=>{R(x,y-7,12,7,'#4a2412');R(x,y-8,12,2,'#7a401c');R(x,y-8,12,1,'#ae682e');R(x+5,y-6,2,3,'#dc9e50');R(x+2,y-7,1,7,'#24100a');R(x+9,y-7,1,7,'#24100a');},96],   // a little chest
+      [(x,y)=>flask(x,y,'#642a8c','#eca0d8'),112],
+      [(x,y)=>{R(x,y-11,7,1,'#7a401c');R(x,y-1,7,1,'#7a401c');R(x,y-10,1,9,'#4a2412');R(x+6,y-10,1,9,'#4a2412');   // an hourglass
+        poly('#b0ece4',x+1,y-10,x+6,y-10,x+4,y-6,x+3,y-6);poly('#b0ece4',x+3,y-6,x+4,y-6,x+6,y-2,x+1,y-2);R(x+2,y-3,3,1,'#dcc288');R(x+3,y-8,1,2,'#dcc288');},124],
+      [(x,y)=>{for(const [dx,dy] of [[0,-4],[4,-8],[2,-12]]){R(x+dx,y+dy,14,4,'#efdcae');R(x+dx,y+dy,14,1,'#ffffff');R(x+dx+13,y+dy,2,4,'#c4a468');R(x+dx+6,y+dy,1,4,'#861a10');}},158],   // rolled scrolls, tied
+      [(x,y)=>bottle(x,y,5,13,'#2e7c32','#a4d458'),178],
+      [(x,y)=>{circ(x+3,y-3,3,'#7a401c');R(x+2,y-8,2,3,'#603016');R(x+4,y-7,2,1,'#603016');R(x+1,y-4,1,2,'#c8823c');},184],
+    ]);
+    shelf(2,[
+      [skull,62],
+      [(x,y)=>{poly('#46207a',x,y,x,y-8,x+2,y-11,x+8,y-11,x+10,y-8,x+10,y);R(x+1,y-9,1,8,'#b050a4');R(x+2,y-13,6,2,'#dc9e50');R(x+4,y-14,2,1,'#ffcc40');},72],   // a lidded pot
+      [(x,y)=>books(x,y,[[2,11,'#3838bc'],[3,9,'#861a10'],[2,10,'#ae682e'],[3,12,'#2e7c32']]),86],
+      [(x,y)=>{bottle(x,y,3,7,'#861a10','#ec6630');bottle(x+4,y,4,11,'#12607c','#6cccca');bottle(x+9,y,3,8,'#7a401c','#dc9e50');},99],
+      [(x,y)=>{R(x,y-13,7,13,'#603016');R(x+1,y-12,5,1,'#945224');R(x+1,y-10,2,2,'#ffcc40');R(x+4,y-10,2,2,'#ffcc40');   // a carved idol
+        R(x+2,y-7,3,2,'#24100a');R(x+3,y-6,1,1,'#efdcae');R(x+1,y-4,5,1,'#24100a');R(x,y-13,1,13,'#945224');},114],
+      [(x,y)=>{for(let i=0;i<3;i++){R(x+i,y-2-i*2,11-i*2,2,i%2?'#a68450':'#c4a468');R(x+i,y-2-i*2,11-i*2,1,'#dcc288');}R(x+9,y-2,4,1,'#a68450');},126],   // a coil of rope
+      [(x,y)=>{poly('#63606c',x,y-6,x+9,y-6,x+7,y,x+2,y);R(x+1,y-6,7,1,'#a19ea8');line(x+6,y-6,x+10,y-11,'#c4c2ca');line(x+7,y-6,x+11,y-11,'#807d88');},141],   // a mortar and pestle
+      [(x,y)=>bottle(x,y,5,13,'#642a8c','#eca0d8'),155],
+    ]);
+    // a cobweb in the top corner of the middle shelf
+    for(let i=0;i<6;i++){line(62,38,62+i*1.6,38+(6-i)*1.4,'rgba(200,240,240,0.35)');}line(62,41,64,38,'rgba(200,240,240,0.35)');line(62,43,67,38,'rgba(200,240,240,0.35)');
     // shrunken head
     line(146,34,146,45,'#c4a468');circ(146,51,5,'#85653c');R(141,45,11,3,'#18141f');R(140,47,2,6,'#18141f');R(143,49,2,1,'#000000');R(148,49,2,1,Math.floor(now/2200)%5===0?'#85653c':'#000000');R(145,50,2,3,'#a68450');R(143,54,6,1,'#2a1e12');R(144,53,1,3,'#efdcae');R(147,53,1,3,'#efdcae');
     // swordfish on its board

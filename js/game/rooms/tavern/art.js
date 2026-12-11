@@ -35,8 +35,7 @@
     for(let x=124;x<147;x+=6)R(x,48,1,60,'#36190e');R(119,64,28,2,'#18141f');R(119,92,28,2,'#18141f');R(141,78,3,3,'#ffcc40');
     // floor
     R(0,104,W,4,'#24100a');still('tavern-floor',()=>boards(108,150,'#603016','#24100a','#7a401c',150,'#4a2412'));
-    ctx.fillStyle='#5e100a';ctx.beginPath();ctx.ellipse(152,135,64,11,0,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle='#c8823c';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(152,135,55,8,0,0,Math.PI*2);ctx.stroke();
+    still('tavern-rug',braidedRug);
     // lanterns
     for(const [x,y] of [[104,24],[290,17]]){R(x-1,0,1,y-5,'#000000');R(x-4,y-6,8,2,'#18141f');R(x-3,y-4,6,8,'#ffe45c');R(x-1,y-2,2,5,'#ffffff');R(x-4,y+4,8,2,'#18141f');}
     // bar
@@ -110,6 +109,16 @@
     tankard(265,'#85653c','#c4a468',8);
     for(let i=0;i<4;i++){const w=8-i;R(277+i/2,59-i*3,w,3,'#a19ea8');R(277+i/2,59-i*3,w,1,'#e4e2e8');}   // upturned cups, stacked
     tankard(289,'#807d88','#c4c2ca',9);tankard(300,'#85653c','#c4a468',7);
+  }
+  // A braided rag rug: rings of plaited cloth round and round, in reds, ochre and a dark
+  // brown, each ring's braid showing as little slanted stitches.
+  function braidedRug(){
+    const cx=152,cy=135,rx=64,ry=11,ring=['#5e100a','#861a10','#ae682e','#5e100a','#4a2412','#861a10','#c8823c','#5e100a','#ae2818'];
+    for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++){
+      const dx=(x+0.5-cx)/rx,dy=(y+0.5-cy)/ry,d=Math.hypot(dx,dy);if(d>1)continue;
+      const k=Math.floor((1-d)*10),c=ring[Math.min(k,ring.length-1)];
+      R(x,y,1,1,(k%2===0&&(x+y*2+k)%6===0)?'#24100a':c);                                      // the braid's stitches
+    }
   }
 
   defineRoom('tavern',{

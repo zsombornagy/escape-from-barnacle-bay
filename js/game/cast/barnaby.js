@@ -3,7 +3,7 @@
 /* ---------- Old Barnaby: the hermit in the jungle, senior resident ---------- */
 defineCharacter('barnaby',{
   name:'Old Barnaby',colour:'#8fd3ff',
-  eye:[17,4,2],mouth:[17,8,2], // sprite barnaby-booted once he has his boot back
+  eye:[17,4,2],mouth:[18,9,2], // sprite barnaby-booted once he has his boot back
   talk(){const f=flags();return conversation(()=>[
     ["Who are you?",async()=>{await say('barnaby',"Barnaby. Hermit. Senior resident of this island, ninety-seven years and countin'.");if(!f.happy)await say('barnaby',"Now go away.");}],
     ["Why so glum?",async()=>{if(f.happy)return say('barnaby',"Glum? Me? Not since I got me boot back!");await say('barnaby',"Lost me left boot, didn't I. Blew clean off me foot into the harbour during the great storm.");await say('barnaby',"Best boot I ever had. Me foot's been cold for three years.");}],

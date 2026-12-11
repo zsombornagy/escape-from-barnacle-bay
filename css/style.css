@@ -11,6 +11,7 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 
 #ui,#dialog{min-height:168px;}
 #ui{display:flex;gap:20px;padding:0 8px;}
+#ui,#dialog,canvas{-webkit-user-select:none;user-select:none;} /* clicking and right-clicking the verbs, pockets and lines never selects their text */
 #verbs{display:grid;grid-template-columns:repeat(3,auto);grid-auto-rows:40px;column-gap:6px;flex:0 0 44%;align-content:start;justify-content:space-between;}
 .verb{color:#20c020;text-align:left;font-size:30px;line-height:30px;padding:2px 0;white-space:nowrap;}
 .verb:hover{color:#a4ff8c;}

@@ -16,8 +16,16 @@ const Sound=(()=>{
   // or slower varies a sound heard often). False if there's no such recording.
   function sample(out,name,t,vol,rate){
     const b=SAMPLES[name];if(!b)return false;
-    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);   // never a click as it starts
     s.connect(g);g.connect(out);s.start(t);return true;
+  }
+  // Loop recorded sound name for track tr (see SFX_LOOPS), from a random point in it. False if
+  // there's no such recording.
+  function loopSample(tr,out,name,vol){
+    const b=SAMPLES[name],[a,z]=(typeof SFX_LOOPS!=='undefined'&&SFX_LOOPS[name])||[0,0];if(!b||!z)return false;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=a;s.loopEnd=z;g.gain.value=vol;
+    s.connect(g);g.connect(out);s.start(ac.currentTime,a+Math.random()*(z-a));tr.loops.push(s);return true;
   }
 
   function freq(n){
@@ -88,14 +96,14 @@ const Sound=(()=>{
 
   // Sounds of the place, scattered at random.
   const SOUNDS={
-    cricket:(o,t)=>{for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},
+    cricket:(o,t)=>{if(SAMPLES.crickets)return;for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},   // the recording loops instead
     gull:(o,t)=>sample(o,'gull',t,0.3,0.9+Math.random()*0.2)||(()=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}})(),
     // timber or rope taking the strain: wood sticks and slips, so a run of small dry ticks,
     // closer together in the middle, rising a little as it goes; not a low tone, which hums
-    creak:(o,t)=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
-      for(let i=0;i<n;i++){hiss(o,s,0.016,0.045,'bandpass',f+i*30);tone(o,'triangle',f*0.55+i*10,s,0.025,0.008);s+=0.07-0.035*Math.sin(Math.PI*i/(n-1));}},
-    buoy:(o,t)=>{INSTRUMENTS.bell(o,392,t,1,0.022);INSTRUMENTS.bell(o,370,t+0.9,1,0.014);},
-    bird:(o,t)=>{tone(o,'sine',900,t,0.18,0.03,1500);tone(o,'sine',1500,t+0.22,0.3,0.025,700);},
+    creak:(o,t)=>sample(o,'creak',t,0.22,0.85+Math.random()*0.3)||(()=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
+      for(let i=0;i<n;i++){hiss(o,s,0.016,0.045,'bandpass',f+i*30);tone(o,'triangle',f*0.55+i*10,s,0.025,0.008);s+=0.07-0.035*Math.sin(Math.PI*i/(n-1));}})(),
+    buoy:(o,t)=>sample(o,'buoy',t,0.25,0.95+Math.random()*0.1)||(INSTRUMENTS.bell(o,392,t,1,0.022),INSTRUMENTS.bell(o,370,t+0.9,1,0.014)),
+    bird:(o,t)=>sample(o,'bird',t,0.2,0.9+Math.random()*0.2)||(tone(o,'sine',900,t,0.18,0.03,1500),tone(o,'sine',1500,t+0.22,0.3,0.025,700)),
   };
   function loopNoise(tr,out,type,f,level,rate){
     const s=ac.createBufferSource(),flt=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
@@ -112,8 +120,9 @@ const Sound=(()=>{
     out.connect(musicBus);out.connect(wet);wet.gain.value=song.reverb;wet.connect(hall);
     const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.15,loops:[],sounds:[]};
     const amb=song.ambience||{};
-    if(amb.surf)loopNoise(tr,out,'lowpass',520,amb.surf,0.11);
-    if(amb.wind)loopNoise(tr,out,'bandpass',340,amb.wind,0.047);
+    if(amb.surf&&!loopSample(tr,out,'surf',amb.surf*1.3))loopNoise(tr,out,'lowpass',520,amb.surf,0.11);
+    if(amb.wind&&!loopSample(tr,out,'wind',amb.wind*3))loopNoise(tr,out,'bandpass',340,amb.wind,0.047);
+    if(amb.cricket)loopSample(tr,out,'crickets',0.07);
     for(const k in SOUNDS)if(amb[k])tr.sounds.push({play:SOUNDS[k],every:amb[k],at:t+amb[k]*(0.3+Math.random())});
     return tr;
   }
@@ -144,7 +153,7 @@ const Sound=(()=>{
   }
 
   const EFFECTS={
-    door:t=>{hiss(master,t,0.18,0.2,'lowpass',700);tone(master,'sine',110,t,0.16,0.2,60);},
+    door:t=>sample(master,'door',t,0.45)||(hiss(master,t,0.18,0.2,'lowpass',700),tone(master,'sine',110,t,0.16,0.2,60)),
     skraw:t=>sample(master,'skraw',t,0.9)||(tone(master,'sawtooth',1350,t,0.12,0.05),tone(master,'triangle',1700,t+0.04,0.4,0.13,780),tone(master,'square',950,t+0.06,0.3,0.03,560)), // a gull, right in your face
   };
 
@@ -166,11 +175,12 @@ const Sound=(()=>{
       hall.buffer=tail;const level=ac.createGain();level.gain.value=0.55;hall.connect(level);level.connect(musicBus);
       noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);
       const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-      if(typeof SFX_DATA!=='undefined')for(const k in SFX_DATA){
-        const bin=atob(SFX_DATA[k]),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        ac.decodeAudioData(bytes.buffer).then(b=>{SAMPLES[k]=b;},()=>{});
-      }
-      apply();setInterval(schedule,40);
+      // decode the recordings first, so the first room's sounds aren't synthesised stand-ins
+      const decoding=typeof SFX_DATA==='undefined'?[]:Object.entries(SFX_DATA).map(([k,data])=>{
+        const bin=atob(data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        return ac.decodeAudioData(bytes.buffer).then(b=>{SAMPLES[k]=b;},()=>{});
+      });
+      apply();Promise.all(decoding).then(()=>setInterval(schedule,40));
     }
     if(ac.state==='suspended'&&!document.hidden)ac.resume();
   }

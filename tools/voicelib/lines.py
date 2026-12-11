@@ -29,7 +29,10 @@ EXPLORE = r"""async()=>{
   choose=async list=>{if(pos<prefix.length)return prefix[pos++];throw {stop:STOP,n:list.length};};
   LAME.forEach(t=>add(GAME.hero,t));
 
-  const key=s=>JSON.stringify([s.room,[...s.items].sort(),Object.keys(s.flags).filter(k=>s.flags[k]&&k!=='boatT').sort()]);
+  // a state is its room, items and flags, less those that only time a picture (boatT) or change
+  // wording that's reached another way too (heardImpound: Pruitt giving the key does the same)
+  const IGNORE=['boatT','heardImpound'];
+  const key=s=>JSON.stringify([s.room,[...s.items].sort(),Object.keys(s.flags).filter(k=>s.flags[k]&&!IGNORE.includes(k)).sort()]);
   start(newState(),true); await scripts;
   const states=[JSON.parse(JSON.stringify(newState()))], seen=new Set([key(states[0])]);
   for(let i=0;i<states.length;i++){

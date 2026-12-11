@@ -13,7 +13,7 @@ defineCharacter('pruitt',{
       await say('pruitt',"Bring me Form 7-B, signed by the senior resident. Regulations are regulations.");}],
     f.gotForm&&!f.keyGiven?["Who's the most senior resident?",async()=>{await say('pruitt',"Old Barnaby. Lives in the jungle up past the beach. He's ninety-seven. Or possibly a very old goat. Records are unclear.");}]:null,
     ["That's my dinghy on the beach! I want it back.",async()=>{if(f.keyGiven)return say('pruitt',"It's all yours. Please leave.");
-      await say('pruitt',"Unregistered vessel. Landed without a permit at three in the morning. Impounded.");
+      await say('pruitt',"Unregistered vessel. Landed without a permit at three in the morning. Impounded.");f.heardImpound=true;
       await heroSays("I was ASLEEP at three in the morning!");
       await say('pruitt',"Sleeping at the oars. That's a separate form.");
       await say('pruitt',"The padlock key and the oars stay with me until I see a properly signed Form 7-B.");}],

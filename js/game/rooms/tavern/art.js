@@ -69,7 +69,7 @@
     });
     layer(150,()=>{
     // foreground: a barrel in shadow
-    poly('#140806',0,150,0,128,6,124,16,126,21,150);R(0,133,19,2,'#2a1e12');
+    barrel();
     });
   }
 
@@ -119,6 +119,15 @@
       const k=Math.floor((1-d)*10),c=ring[Math.min(k,ring.length-1)];
       R(x,y,1,1,(k%2===0&&(x+y*2+k)%6===0)?'#24100a':c);                                      // the braid's stitches
     }
+  }
+  // A barrel close to us in the corner, partly out of the picture: staves, iron hoops, its lid.
+  function barrel(){
+    for(let x=-6;x<22;x++){const u=(x+6)/28,bulge=Math.round(2*Math.sin(Math.PI*u));
+      const c=['#36190e','#4a2412','#603016','#4a2412','#36190e'][Math.min(4,Math.floor(u*5))];
+      R(x,128-bulge+2,1,24,(x+60)%5===0?'#24100a':c);}
+    for(const y of [133,145]){for(let x=-6;x<22;x++){const u=(x+6)/28,b=Math.round(2*Math.sin(Math.PI*u));R(x,y-b+2,1,2,'#18141f');R(x,y-b+2,1,1,'#4a4652');}}
+    ctx.fillStyle='#24100a';ctx.beginPath();ctx.ellipse(8,129,15,3,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#4a2412';ctx.beginPath();ctx.ellipse(8,129,13,2,0,0,Math.PI*2);ctx.fill();R(0,129,16,1,'#36190e');
   }
 
   defineRoom('tavern',{

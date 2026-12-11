@@ -11,6 +11,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from voicelib.lines import EXPLORE, NARRATION, line_id  # noqa: E402
 
 
+def voiced():
+    """The speakers who have a voice; the seagull only screams (a sound effect, see js/audio/sound.js)."""
+    return set(json.loads((ROOT / "tools" / "voices.json").read_text())["voices"])
+
+
 def manifest():
     text = (ROOT / "js" / "audio" / "voice-manifest.js").read_text()
     return json.loads(re.search(r"=(\{.*\});", text).group(1))
@@ -30,6 +35,6 @@ def test_manifest_and_clip_files_match():
 def test_every_line_has_a_clip(page):
     lines = page.evaluate(EXPLORE) + [["narrator", page.evaluate(NARRATION, card)] for card in ("title", "end")]
     clips = manifest()
-    missing = [(who, text) for who, text in lines if line_id(who, text) not in clips]
+    missing = [(who, text) for who, text in lines if who in voiced() and line_id(who, text) not in clips]
     assert len(lines) > 400
     assert not missing, f"{len(missing)} lines have no clip, e.g. {missing[:3]}"

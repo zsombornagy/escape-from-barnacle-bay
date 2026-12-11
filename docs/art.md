@@ -147,11 +147,11 @@ Each character is a sprite: a small picture drawn by hand in `art/sprites/<id>.p
 
 ## The walk cycle
 
-Only Fennimore walks. The walk has four frames, each shown for 130 ms: the near leg ahead, the far leg swinging through, the far leg ahead, and the near leg swinging through. The legs are drawn by hand, side by side in `art/sprites/fennimore-legs.png`; the body goes on top, a pixel lower in frames 1 and 3. The red line is the point the game moves along.
+Only Fennimore walks. The walk has 8 frames, four per step: contact (the front heel lands), down, passing (the other foot swings by) and up, first for one leg and then the other. The legs are drawn by hand, side by side in `art/sprites/fennimore-legs.png`; the body goes on top, a pixel lower just after each foot lands. The frame follows the distance walked: a new one every 3.5 pixels, which at his speed of 50 pixels a second is every 70 ms. In each frame the foot on the ground moves back exactly as far as the body moves on, so it stays put. The red line is the point the game moves along.
 
-![Standing and the four walking frames](art/walk-frames.png)
+![Standing and the walking frames](art/walk-frames.png)
 
-The legs sprite, all four frames side by side:
+The legs sprite, all 8 frames side by side:
 
 ![The legs](art/walk-legs.png)
 
@@ -159,7 +159,7 @@ The legs sprite, all four frames side by side:
 |---|---|
 | ![The walk in place](art/walk.gif) | ![The walk moving](art/walk-moving.gif) |
 
-The same, frame by frame (the ticks on the ground are 10 pixels apart). A foot on the ground should stay at the same tick while it's down:
+One cycle frame by frame (the ticks on the ground are 2 pixels apart, the bright ones 10). A foot on the ground stays at the same tick while it's down:
 
 ![The walk, frame by frame](art/walk-film.png)
 

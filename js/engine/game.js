@@ -39,7 +39,7 @@ $('narrate').onclick=()=>Voice.play('narrator',narrationText('title'));
 function drawRoom(r,now){
   ctx.clearRect(0,0,W,H);
   r.draw(now);
-  if(state&&!hero.hidden)layer(hero.y,()=>drawPerson(GAME.hero,hero.x,hero.y,{frame:hero.walking?Math.floor(now/130)%4+1:0,face:hero.face}));
+  if(state&&!hero.hidden)layer(hero.y,()=>drawPerson(GAME.hero,hero.x,hero.y,{frame:hero.walking?walkFrame(hero.walked):0,face:hero.face}));
   paintLayers();
   r.atmosphere(now);
   Screen.grade(r.mood);Screen.present(state?fade:0);
@@ -50,9 +50,9 @@ function frame(now){
   Sound.music(state?GAME.music():'title');
   if(state){
     if(hero.walking){
-      const dx=hero.tx-hero.x,dy=hero.ty-hero.y,d=Math.hypot(dx,dy),step=0.075*dt;
+      const dx=hero.tx-hero.x,dy=hero.ty-hero.y,d=Math.hypot(dx,dy),step=WALK_SPEED*dt;
       if(d<=step){hero.x=hero.tx;hero.y=hero.ty;hero.walking=false;const a=hero.arrive;hero.arrive=null;if(a)a();}
-      else{hero.x+=dx/d*step;hero.y+=dy/d*step;if(Math.abs(dx)>0.3)hero.face=dx>0?1:-1;}
+      else{hero.x+=dx/d*step;hero.y+=dy/d*step;hero.walked+=step;if(Math.abs(dx)>0.3)hero.face=dx>0?1:-1;}
     }
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);

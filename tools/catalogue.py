@@ -23,7 +23,6 @@ LATE = {"cocoDown": True, "coco": True, "crabGone": True, "bottle": True, "stick
         "unchained": True, "rod": True, "boot": True, "happy": True, "fed": True, "won": True, "keyGiven": True}
 ROOM_NAMES = {"beach": "The beach", "dock": "The dock", "tavern": "The tavern", "shop": "Quibble's shop",
               "jungle": "Barnaby's clearing in the jungle"}
-WALK_MS, WALK_SPEED = 130, 0.075  # as in js/engine/game.js: a walking frame lasts 130 ms; 0.075 px per ms
 
 # In the page: a room without Fennimore, its hotspots, and one character on a plain background.
 ART = r"""
@@ -184,47 +183,50 @@ def characters_section(page, md):
 
 
 def walk_section(page, md):
+    n, step_px, speed = page.evaluate("[WALK_FRAMES,WALK_STEP,WALK_SPEED]")
+    step = step_px / 4                # how far the body moves in one frame
+    ms = round(step / speed)          # how long a frame lasts at walking speed
     md.append("## The walk cycle\n")
-    md.append("Only Fennimore walks. The walk has four frames, each shown for "
-              f"{WALK_MS} ms: the near leg ahead, the far leg swinging through, the far leg ahead, and the near leg "
-              "swinging through. The legs are drawn by hand, side by side in `art/sprites/fennimore-legs.png`; "
-              "the body goes on top, a pixel lower in frames 1 and 3. The red line is the point the game "
-              "moves along.\n")
+    md.append(f"Only Fennimore walks. The walk has {n} frames, four per step: contact (the front heel lands), "
+              "down, passing (the other foot swings by) and up, first for one leg and then the other. The "
+              "legs are drawn by hand, side by side in `art/sprites/fennimore-legs.png`; the body goes on "
+              "top, a pixel lower just after each foot lands. The frame follows the distance walked: a "
+              f"new one every {step:g} pixels, which at his speed of {speed * 1000:g} pixels a second is every "
+              f"{ms} ms. In each frame the foot on the ground moves back exactly as far as the body moves "
+              "on, so it stays put. The red line is the point the game moves along.\n")
     frames = []
-    for f in range(5):
+    for f in range(n + 1):
         page.evaluate(f"window.__now={NOW}")
         frames.append(small(page.evaluate("a=>Art.person(...a)", ["fennimore", {"face": 1, "frame": f}, False])).crop((20, 30, 60, 104)))
     tiles = []
     for i, fr in enumerate(frames):
-        t = big(fr, 6)
-        ImageDraw.Draw(t).line([(20 * 6 + 3, 0), (20 * 6 + 3, t.height)], fill=(255, 80, 80))
+        t = big(fr, 5)
+        ImageDraw.Draw(t).line([(20 * 5 + 2, 0), (20 * 5 + 2, t.height)], fill=(255, 80, 80))
         tiles.append(labelled(t, "standing" if i == 0 else f"frame {i}"))
-    md.append(f"![Standing and the four walking frames]({save(strip(tiles, 8), 'walk-frames.png')})\n")
+    md.append(f"![Standing and the walking frames]({save(grid(tiles, 5), 'walk-frames.png')})\n")
     legs = Image.open(ROOT / "art" / "sprites" / "fennimore-legs.png").convert("RGBA")
     flat = Image.new("RGBA", legs.size, BG + (255,))
     flat.alpha_composite(legs)
-    md.append(f"The legs sprite, all four frames side by side:\n\n![The legs]({save(big(flat.convert('RGB'), 6), 'walk-legs.png')})\n")
-    # in place, at the game's speed
-    gif([big(f, 4) for f in frames[1:]], "walk.gif", WALK_MS)
-    # moving, as in the game: the figure moves WALK_SPEED px per ms while the frames change
-    step = WALK_SPEED * WALK_MS
-    n = 8
-    width = int(40 + step * n)
+    md.append(f"The legs sprite, all {n} frames side by side:\n\n![The legs]({save(big(flat.convert('RGB'), 5), 'walk-legs.png')})\n")
+    gif([big(f, 4) for f in frames[1:]], "walk.gif", ms)
+    # moving, as in the game
+    count = 2 * n
+    width = int(40 + step * count)
     moving = []
-    for i in range(n):
+    for i in range(count):
         c = Image.new("RGB", (width, frames[0].height), BG)
-        c.paste(frames[i % 4 + 1], (round(step * i), 0))
+        c.paste(frames[i % n + 1], (round(step * i), 0))
         d = ImageDraw.Draw(c)
-        for gx in range(0, width, 10):
-            d.point((gx, frames[0].height - 1), fill=(150, 150, 170))
+        for gx in range(0, width, 2):
+            d.point((gx, frames[0].height - 1), fill=(150, 150, 170) if gx % 10 == 0 else (90, 90, 110))
         moving.append(big(c, 3))
-    gif(moving, "walk-moving.gif", WALK_MS)
+    gif(moving, "walk-moving.gif", ms)
     md.append("| In place | Moving, at the game's speed |\n|---|---|\n"
               "| ![The walk in place](art/walk.gif) | ![The walk moving](art/walk-moving.gif) |\n")
-    film = [labelled(m, f"{i * WALK_MS} ms, frame {i % 4 + 1}") for i, m in enumerate(moving)]
-    md.append("The same, frame by frame (the ticks on the ground are 10 pixels apart). A foot on the "
-              "ground should stay at the same tick while it's down:\n")
-    md.append(f"![The walk, frame by frame]({save(grid(film, 2), 'walk-film.png')})\n")
+    film = [labelled(m, f"frame {i % n + 1}, {step * i:g} px on") for i, m in enumerate(moving[:n + 1])]
+    md.append("One cycle frame by frame (the ticks on the ground are 2 pixels apart, the bright ones 10). "
+              "A foot on the ground stays at the same tick while it's down:\n")
+    md.append(f"![The walk, frame by frame]({save(grid(film, 3), 'walk-film.png')})\n")
 
 
 def animals_section(page, md):

@@ -8,11 +8,14 @@
    mouth [x,y,width,colour,how many rows it opens], and walk {hip, legs}: the row the legs start
    at, and the sprite with their walking legs. */
 
-/* The walk, in four frames: the near leg ahead, the far leg swinging through, the far leg ahead,
-   the near leg swinging through. The legs are drawn by hand for each frame, side by side in their
+/* The walk, in eight frames: for each leg, contact (the leg ahead, heel down), down, passing (the
+   other foot swinging by) and up. The legs are drawn by hand for each frame, side by side in their
    own sprite (walk.legs), each frame as wide as the character's sprite plus 4 on each side; the
-   body goes on top, a pixel lower while both feet are down. */
-const DIPS=[0,1,0,1,0];
+   body goes on top, a pixel lower just after each foot lands. The frame follows the distance walked,
+   not the clock: a step is WALK_STEP pixels, and in each frame the foot on the ground moves back
+   as far as the body moves on, so it stays put on the ground. */
+const DIPS=[0,0,1,0,0,0,1,0,0],WALK_FRAMES=8,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
+const walkFrame=walked=>Math.floor(walked/(WALK_STEP/4))%WALK_FRAMES+1;
 
 const SCRATCH=document.createElement('canvas');SCRATCH.width=64;SCRATCH.height=96;crisp(SCRATCH.getContext('2d'));
 

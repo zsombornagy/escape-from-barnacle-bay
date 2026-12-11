@@ -8,17 +8,18 @@ const Sound=(()=>{
   const prefs={muted:false,volume:0.6};
   try{Object.assign(prefs,JSON.parse(localStorage.getItem(PREFS)));}catch(e){}
   const SEMITONE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
-  // looping surf and wind (volume), plus occasional sounds (average seconds between them)
   let ac=null,master,musicBus,hall,noiseBuf,track=null,wanted=null;
   const SAMPLES={}; // recorded sounds, decoded once audio starts
 
-  // Play recorded sound name at time t, at volume vol and playback rate rate (a little faster
-  // or slower varies a sound heard often). False if there's no such recording.
-  function sample(out,name,t,vol,rate){
-    const b=SAMPLES[name];if(!b)return false;
-    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;
+  // How loud each recording plays, and how much faster or slower it may play each time, so one
+  // heard often doesn't sound the same every time.
+  const RECORDED={gull:[0.3,0.2],creak:[0.22,0.3],buoy:[0.25,0.1],bird:[0.2,0.2],door:[0.45,0],skraw:[0.9,0]};
+  // Play sound name into out at time t: its recording if there is one, otherwise synth(out,t).
+  function play(out,name,t,synth){
+    const b=SAMPLES[name],[vol,vary]=RECORDED[name];if(!b){synth(out,t);return;}
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()-0.5)*vary;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);   // never a click as it starts
-    s.connect(g);g.connect(out);s.start(t);return true;
+    s.connect(g);g.connect(out);s.start(t);
   }
   // Loop recorded sound name for track tr (see SFX_LOOPS), from a random point in it. False if
   // there's no such recording.
@@ -94,16 +95,16 @@ const Sound=(()=>{
     else hiss(out,t,0.09,vol*0.35,'highpass',5200);
   }
 
-  // Sounds of the place, scattered at random.
+  // Sounds of the place, scattered at random: the synthesised stand-ins for their recordings.
   const SOUNDS={
-    cricket:(o,t)=>{if(SAMPLES.crickets)return;for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},   // the recording loops instead
-    gull:(o,t)=>sample(o,'gull',t,0.3,0.9+Math.random()*0.2)||(()=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}})(),
+    cricket:(o,t)=>{for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},
+    gull:(o,t)=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}},
     // timber or rope taking the strain: wood sticks and slips, so a run of small dry ticks,
     // closer together in the middle, rising a little as it goes; not a low tone, which hums
-    creak:(o,t)=>sample(o,'creak',t,0.22,0.85+Math.random()*0.3)||(()=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
-      for(let i=0;i<n;i++){hiss(o,s,0.016,0.045,'bandpass',f+i*30);tone(o,'triangle',f*0.55+i*10,s,0.025,0.008);s+=0.07-0.035*Math.sin(Math.PI*i/(n-1));}})(),
-    buoy:(o,t)=>sample(o,'buoy',t,0.25,0.95+Math.random()*0.1)||(INSTRUMENTS.bell(o,392,t,1,0.022),INSTRUMENTS.bell(o,370,t+0.9,1,0.014)),
-    bird:(o,t)=>sample(o,'bird',t,0.2,0.9+Math.random()*0.2)||(tone(o,'sine',900,t,0.18,0.03,1500),tone(o,'sine',1500,t+0.22,0.3,0.025,700)),
+    creak:(o,t)=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
+      for(let i=0;i<n;i++){hiss(o,s,0.016,0.045,'bandpass',f+i*30);tone(o,'triangle',f*0.55+i*10,s,0.025,0.008);s+=0.07-0.035*Math.sin(Math.PI*i/(n-1));}},
+    buoy:(o,t)=>{INSTRUMENTS.bell(o,392,t,1,0.022);INSTRUMENTS.bell(o,370,t+0.9,1,0.014);},
+    bird:(o,t)=>{tone(o,'sine',900,t,0.18,0.03,1500);tone(o,'sine',1500,t+0.22,0.3,0.025,700);},
   };
   function loopNoise(tr,out,type,f,level,rate){
     const s=ac.createBufferSource(),flt=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain();
@@ -119,11 +120,14 @@ const Sound=(()=>{
     out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.4);
     out.connect(musicBus);out.connect(wet);wet.gain.value=song.reverb;wet.connect(hall);
     const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:parse(v.notes)})),i:0,next:t+0.15,loops:[],sounds:[]};
+    // the song's ambience: surf and wind loop (their volume), the rest come now and then (the
+    // average seconds between them); each is its recording, or synthesised if it has none
     const amb=song.ambience||{};
     if(amb.surf&&!loopSample(tr,out,'surf',amb.surf*1.3))loopNoise(tr,out,'lowpass',520,amb.surf,0.11);
     if(amb.wind&&!loopSample(tr,out,'wind',amb.wind*3))loopNoise(tr,out,'bandpass',340,amb.wind,0.047);
-    if(amb.cricket)loopSample(tr,out,'crickets',0.07);
-    for(const k in SOUNDS)if(amb[k])tr.sounds.push({play:SOUNDS[k],every:amb[k],at:t+amb[k]*(0.3+Math.random())});
+    const chirping=amb.cricket&&loopSample(tr,out,'crickets',0.07);   // recorded crickets loop, never stopping
+    for(const k in SOUNDS)if(amb[k]&&!(k==='cricket'&&chirping))
+      tr.sounds.push({play:(o,at)=>RECORDED[k]?play(o,k,at,SOUNDS[k]):SOUNDS[k](o,at),every:amb[k],at:t+amb[k]*(0.3+Math.random())});
     return tr;
   }
   function stopTrack(tr){
@@ -152,9 +156,10 @@ const Sound=(()=>{
     }
   }
 
+  // Sounds of things happening, played straight to the speakers: synthesised stand-ins again.
   const EFFECTS={
-    door:t=>sample(master,'door',t,0.45)||(hiss(master,t,0.18,0.2,'lowpass',700),tone(master,'sine',110,t,0.16,0.2,60)),
-    skraw:t=>sample(master,'skraw',t,0.9)||(tone(master,'sawtooth',1350,t,0.12,0.05),tone(master,'triangle',1700,t+0.04,0.4,0.13,780),tone(master,'square',950,t+0.06,0.3,0.03,560)), // a gull, right in your face
+    door:(o,t)=>{hiss(o,t,0.18,0.2,'lowpass',700);tone(o,'sine',110,t,0.16,0.2,60);},
+    skraw:(o,t)=>{tone(o,'sawtooth',1350,t,0.12,0.05);tone(o,'triangle',1700,t+0.04,0.4,0.13,780);tone(o,'square',950,t+0.06,0.3,0.03,560);}, // a gull, right in your face
   };
 
   function apply(){
@@ -192,7 +197,7 @@ const Sound=(()=>{
     prefs,
     music(name){wanted=name;},
     duck(quiet){if(ac)musicBus.gain.setTargetAtTime(quiet?0.3:1,ac.currentTime,0.12);}, // make room for speech
-    sfx(name){if(ac&&ac.state==='running')EFFECTS[name](ac.currentTime+0.01);},
+    sfx(name){if(ac&&ac.state==='running')play(master,name,ac.currentTime+0.01,EFFECTS[name]);},
     toggle(){prefs.muted=!prefs.muted;apply();},
     setVolume(v){prefs.volume=v;prefs.muted=false;apply();},
     debug:{parse,freq,samples:SAMPLES,get context(){return ac;},get output(){return master;}},

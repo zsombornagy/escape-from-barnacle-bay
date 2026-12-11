@@ -38,7 +38,7 @@ flowchart LR
     font["font.js<br/>pixel font"]
   end
   subgraph audio["js/audio — sound"]
-    sound["sound.js<br/>synthesiser"]
+    sound["sound.js<br/>synthesiser, recorded sounds"]
     voice["voice.js<br/>voice clips"]
   end
   subgraph game["js/game — Barnacle Bay"]
@@ -89,15 +89,16 @@ the look of the game. Close-ups of each step, before and after, follow in the se
 The scenes are painted in code, with a few helpers (`js/gfx/draw.js`):
 
 - `R` fills a rectangle snapped to whole pixels, so no edge is ever half-covered and blurred.
-- `poly`, `line`, `circ` and `grad` draw polygons, pixel lines, circles and banded gradients.
+- `poly`, `line`, `circ`, `oval` and `grad` draw polygons, pixel lines, circles, ellipses and
+  banded gradients.
 - `layer(y, paint)` queues something that can stand in front of or behind the hero. Everything in
   a layer is painted in order of where it touches the ground, so the hero walks behind the palm
   tree but in front of the boat.
 - `still(key, paint)` paints scenery that never moves once into its own canvas and reuses it on
   every frame. The textured cliffs and walls are drawn only once.
 
-Textures come from **brushes** (`js/gfx/brushes.js`): foliage, ferns, broad leaves, boulders,
-masonry, floorboards, wall planks and mottled plaster. Each brush takes a few colours and a
+Textures come from **brushes** (`js/gfx/brushes.js`): foliage, ferns, broad leaves, toadstools,
+boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. Each brush takes a few colours and a
 *seed*, so no two clumps or stones come out alike, but the same seed paints the same clump on
 every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
 
@@ -243,8 +244,8 @@ can change as the talk goes on.
 
 ## Sound and music
 
-There are no audio files apart from the voice-over. The music, the ambience and the clicks are all
-synthesised live with the Web Audio API (`js/audio/sound.js`). The audio starts on the first click,
+The music is synthesised live with the Web Audio API (`js/audio/sound.js`); the sounds of the
+world are short recordings, and the voice-over is clips. The audio starts on the first click,
 because browsers don't allow sound before one.
 
 ```mermaid
@@ -262,11 +263,11 @@ flowchart LR
 ```
 
 The sounds of the world are recordings rather than synthesised: surf, wind, crickets, gulls,
-creaks, the buoy bell, jungle birds, the door and the seagull's scream. They're made with [ElevenLabs](https://elevenlabs.io) sound effects
-from a description in `tools/sounds.json`: `tools/sfx.py takes NAME --go` makes a few takes to
-listen to, and `tools/sfx.py keep NAME N` trims, fades and evens out the chosen one into
-`assets/sfx/NAME.mp3` and writes them all, as base64, into `js/audio/sfx-data.js`, so the game
-can decode them while running from disk. A looping sound has its end crossfaded into its start,
+creaks, the buoy bell, jungle birds, the door and the seagull's scream. They're made with
+[ElevenLabs](https://elevenlabs.io) sound effects from a description in `tools/sounds.json`:
+`tools/sfx.py takes NAME --go` makes a few takes to listen to, and `tools/sfx.py keep NAME N`
+trims, fades and evens out the chosen one into `assets/sfx/NAME.mp3` and writes them all, as
+base64, into `js/audio/sfx-data.js`, so the game can decode them while running from disk. A looping sound has its end crossfaded into its start,
 so it repeats without a seam. Sounds heard often play a little faster or slower each time. A
 sound without a recording is synthesised instead, as they all once were.
 
@@ -348,12 +349,13 @@ that knows the engine's internals:
 | `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
 | `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
 | `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`. |
-| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets. |
+| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation. |
+| `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
 | `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; (`-m slow`) every line has a clip. |
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about 20 seconds
+pytest                  # about 35 seconds
 pytest -m slow          # also checks every line the game can say has a voice clip (minutes)
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
@@ -372,6 +374,12 @@ are in the sprite, and `talk()`. Draw them in a room with `drawPerson('<id>',x,y
 
 **An item:** add a `defineItem` to `js/game/items.js`, and something that `take`s it.
 
+**A sound:** describe it in `tools/sounds.json` (`"loop": true` for one that repeats), make takes
+with `python tools/sfx.py takes <name> --go`, listen to them in `sfx-work/` and keep one with
+`python tools/sfx.py keep <name> <take>`. Give it a volume in `RECORDED` in `js/audio/sound.js`,
+and a synthesised stand-in in `SOUNDS` (now and then in a room's `ambience`) or `EFFECTS`
+(`Sound.sfx('<name>')`).
+
 **After changing any text,** run `python tools/voice.py update` to see what voicing it costs, then
-`update --go`. Run `pytest` before publishing, and `python tools/screenshots.py` to refresh the
-pictures here.
+`update --go`. Run `pytest` before publishing, then `python tools/screenshots.py` and
+`python tools/catalogue.py` to refresh the pictures here and in [the art catalogue](art.md).

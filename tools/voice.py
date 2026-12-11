@@ -7,6 +7,7 @@ Or step by step:
   python tools/voice.py lines           # collect the script from the game (needs Playwright)
   python tools/voice.py speak [WHO...] [--go]   # speak every line that is new or changed
   python tools/voice.py build           # master the takes into assets/voice/ and write the manifest
+  python tools/voice.py mouths          # measure the clips for the speakers' mouths (build does this too)
 
 Casting and auditioning:
   python tools/voice.py credits                    # credits used and left
@@ -22,7 +23,7 @@ unless given --go. Nothing prints dialogue, so running these spoils nothing.
 import json
 import sys
 
-from voicelib import elevenlabs
+from voicelib import elevenlabs, mouths
 from voicelib.lines import ROOT, collect
 from voicelib.mastering import build
 
@@ -44,11 +45,15 @@ def main(command, rest):
         elevenlabs.speak(WORK, rest)
     elif command == "build":
         build(WORK)
+        mouths.build()
+    elif command == "mouths":
+        mouths.build()
     elif command == "update":
         lines()
         elevenlabs.speak(WORK, rest)
         if go:
             build(WORK)
+            mouths.build()
     elif command == "credits":
         elevenlabs.show_credits()
     elif command == "design":

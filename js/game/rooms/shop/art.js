@@ -63,11 +63,23 @@
     for(let x=0;x<78;x++)R(x,netTop(x)-1,1,2,'#140806');                                      // the rope it hangs from
     for(const x of [6,20,34,50,64]){const y=netBot(x);R(x-2,y,5,3,'#603016');R(x-2,y,5,1,'#ae682e');R(x+2,y+1,1,2,'#24100a');}   // cork floats
     // foreground: sea chest and globe in shadow
-    poly('#140806',0,150,0,134,34,132,40,150);R(0,138,37,2,'#7a401c');R(16,136,4,5,'#c8823c');
+    seaChest();
     circ(309,134,13,'#04141c');circ(305,130,6,'#0c405a');line(296,150,309,147,'#140806',2);line(320,150,309,147,'#140806',2);
     });
   }
 
+  // A sea chest close to us in the corner, partly out of the picture: planked, with a rounded
+  // lid, iron bands and a brass latch, in shadow but its edges catching a little light.
+  function seaChest(){
+    for(let x=-4;x<44;x++){const u=(x+4)/48,lid=Math.round(128+4*(2*u-1)**2*1.4);         // the rounded lid
+      R(x,lid,1,139-lid,'#36190e');R(x,lid,1,1,'#7a401c');if(lid<132)R(x,lid+1,1,1,'#4a2412');}
+    R(-4,139,48,2,'#140806');R(-4,138,48,1,'#603016');                                     // where lid meets body
+    R(-2,141,44,9,'#24100a');for(const y of [144,147])R(-2,y,44,1,'#140806');              // the planked body
+    R(-2,141,44,1,'#4a2412');
+    for(const x of [6,30]){for(let y=128;y<150;y++){const u=(x+4)/48;if(y>=Math.round(128+4*(2*u-1)**2*1.4))R(x,y,3,1,y===139||y===140?'#26222e':'#18141f');}
+      R(x+1,131,1,1,'#63606c');R(x+1,136,1,1,'#63606c');R(x+1,143,1,1,'#63606c');R(x+1,147,1,1,'#63606c');R(x+2,129,1,21,'#36323e');}
+    R(18,137,5,6,'#603016');R(18,137,5,1,'#dc9e50');R(19,139,3,3,'#ae682e');R(20,140,1,1,'#24100a');   // the brass latch
+  }
   defineRoom('shop',{
     mood:{shadow:[4,34,46],  dark:0.34,light:[255,232,170],bright:0.10}, // sea-green, one lamp
     draw:drawShop,

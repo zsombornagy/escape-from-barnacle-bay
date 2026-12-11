@@ -110,14 +110,14 @@
     for(let i=0;i<4;i++){const w=8-i;R(277+i/2,59-i*3,w,3,'#a19ea8');R(277+i/2,59-i*3,w,1,'#e4e2e8');}   // upturned cups, stacked
     tankard(289,'#807d88','#c4c2ca',9);tankard(300,'#85653c','#c4a468',7);
   }
-  // A braided rag rug: rings of plaited cloth round and round, in reds, ochre and a dark
-  // brown, each ring's braid showing as little slanted stitches.
+  // A braided rag rug: a few wide rings of plaited cloth round and round, in reds, ochre and a
+  // dark brown; where one ring meets the next, the braid shows as an edge of alternating pixels.
   function braidedRug(){
-    const cx=152,cy=135,rx=64,ry=11,ring=['#5e100a','#861a10','#ae682e','#5e100a','#4a2412','#861a10','#c8823c','#5e100a','#ae2818'];
+    const cx=152,cy=135,rx=64,ry=11,ring=['#5e100a','#861a10','#ae682e','#5e100a','#861a10','#ae2818'],n=ring.length;
     for(let y=cy-ry;y<=cy+ry;y++)for(let x=cx-rx;x<=cx+rx;x++){
       const dx=(x+0.5-cx)/rx,dy=(y+0.5-cy)/ry,d=Math.hypot(dx,dy);if(d>1)continue;
-      const k=Math.floor((1-d)*10),c=ring[Math.min(k,ring.length-1)];
-      R(x,y,1,1,(k%2===0&&(x+y*2+k)%6===0)?'#24100a':c);                                      // the braid's stitches
+      const f=(1-d)*n*1.3,k=Math.min(n-1,Math.floor(f)),edge=f-k<0.18&&k>0&&k<n-1;
+      R(x,y,1,1,edge&&(x+y)%2?ring[k-1]:ring[k]);
     }
   }
   // A barrel close to us in the corner, partly out of the picture: staves, iron hoops, its lid.

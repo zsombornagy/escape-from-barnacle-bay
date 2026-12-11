@@ -11,8 +11,9 @@
 /* The walk, in six frames, three a step: contact (the front heel lands, the back heel lifts),
    passing (the back leg swings by, knee forward) and reaching (its toe up, about to land). The
    arms swing against the legs. Each frame is drawn by hand in two sprites, side by side, each
-   frame as wide as the character's sprite plus 4 on each side: the legs (walk.legs) and the body
-   above them with its arms (walk.body); the body is a pixel lower as each foot lands. The frame
+   frame as wide as the character's sprite plus 4 on each side: the legs (walk.legs, from the hip,
+   row walk.top) and over them the body down to row walk.hip, with its arms (walk.body); the body
+   is a pixel lower as each foot lands. The frame
    follows the distance walked, not the clock: a step is WALK_STEP pixels, and in each frame the
    foot on the ground moves back as far as the body moves on, so it stays put on the ground. */
 const DIPS=[0,1,0,0,1,0,0],WALK_FRAMES=6,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
@@ -25,8 +26,8 @@ function stride(c,id,frame){
   const s=SPRITES[id],key='walk'+frame;
   if(s[key])return s[key];
   const out=document.createElement('canvas'),w=s.w+8;out.width=w;out.height=s.h;
-  const g=out.getContext('2d'),{hip,legs,body}=c.walk;
-  g.drawImage(spriteCanvas(legs),(frame-1)*w,0,w,s.h-hip,0,hip,w,s.h-hip);
+  const g=out.getContext('2d'),{hip,legs,body}=c.walk,top=c.walk.top||hip;
+  g.drawImage(spriteCanvas(legs),(frame-1)*w,0,w,s.h-top,0,top,w,s.h-top);
   if(body)g.drawImage(spriteCanvas(body),(frame-1)*w,0,w,hip,0,DIPS[frame],w,hip);
   else g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,DIPS[frame],s.w,hip);
   return s[key]=out;

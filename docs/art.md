@@ -147,11 +147,11 @@ Each character is a sprite: a small picture drawn by hand in `art/sprites/<id>.p
 
 ## The walk cycle
 
-Only Fennimore walks. The walk has 6 frames, three a step: contact (the front heel lands, the back heel lifts), passing (the back leg swings by, knee forward) and reaching (its toe up, about to land), first for one leg and then the other. The arms swing against the legs. Each frame is drawn in two sprites: the legs in `art/sprites/fennimore-legs.png` and the body above them, arms and all, in `art/sprites/fennimore-walk.png`; the body is a pixel lower as each foot lands. The frame follows the distance walked: a new one every 4.66667 pixels, which at his speed of 50 pixels a second is every 93 ms. In each frame the foot on the ground moves back exactly as far as the body moves on, so it stays put. The red line is the point the game moves along.
+Only Fennimore walks. The walk has 6 frames, three a step: contact (the front heel lands, the back heel lifts), passing (the back leg swings by, knee forward) and reaching (its toe up, about to land), first for one leg and then the other. The arms swing against the legs. Each frame is drawn in two sprites: the legs, whole from the hip, in `art/sprites/fennimore-legs.png`, and over them the body, apron and arms, in `art/sprites/fennimore-walk.png`; the body is a pixel lower as each foot lands. The frame follows the distance walked: a new one every 4.66667 pixels, which at his speed of 50 pixels a second is every 93 ms. In each frame the foot on the ground moves back exactly as far as the body moves on, so it stays put. The red line is the point the game moves along.
 
 ![Standing and the walking frames](art/walk-frames.png)
 
-The two sprites, all 6 frames side by side, the body above the legs:
+The two sprites, all 6 frames side by side: the body, and below it the legs (which start at the hip, behind the apron):
 
 ![The walking sprites](art/walk-legs.png)
 

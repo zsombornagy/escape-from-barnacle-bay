@@ -164,9 +164,9 @@ from disk, where a canvas that has drawn an image file can't be read back for th
 over it: the eye closes now and then, and the mouth opens while they speak. Where the eye and
 mouth are is given in each character's file, in the sprite's own pixels. Fennimore, who walks,
 does it in six frames, three a step (contact, passing, reaching), with the arms swinging against
-the legs. Each frame is drawn by hand in two sprites, side by side: the legs
-(`art/sprites/fennimore-legs.png`) and the body above them (`art/sprites/fennimore-walk.png`),
-a pixel lower as each foot lands. The frame follows the distance walked rather than the clock, and
+the legs. Each frame is drawn by hand in two sprites, side by side: the legs, whole from the hip
+(`art/sprites/fennimore-legs.png`), and over them the body, apron and all
+(`art/sprites/fennimore-walk.png`), a pixel lower as each foot lands. The frame follows the distance walked rather than the clock, and
 in each frame the foot on the ground moves back as far as the body moves on, so it never slides.
 Every frame is in [art.md](art.md#the-walk-cycle).
 

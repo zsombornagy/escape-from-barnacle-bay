@@ -190,9 +190,9 @@ def walk_section(page, md):
     md.append(f"Only Fennimore walks. The walk has {n} frames, three a step: contact (the front heel lands, "
               "the back heel lifts), passing (the back leg swings by, knee forward) and reaching (its toe up, "
               "about to land), first for one leg and then the other. The arms swing against the legs. Each "
-              "frame is drawn in two sprites: the legs in `art/sprites/fennimore-legs.png` and the body above "
-              "them, arms and all, in `art/sprites/fennimore-walk.png`; the body is a pixel lower as each foot "
-              "lands. The frame follows the distance walked: a "
+              "frame is drawn in two sprites: the legs, whole from the hip, in `art/sprites/fennimore-legs.png`, "
+              "and over them the body, apron and arms, in `art/sprites/fennimore-walk.png`; the body is a pixel "
+              "lower as each foot lands. The frame follows the distance walked: a "
               f"new one every {step:g} pixels, which at his speed of {speed * 1000:g} pixels a second is every "
               f"{ms} ms. In each frame the foot on the ground moves back exactly as far as the body moves "
               "on, so it stays put. The red line is the point the game moves along.\n")
@@ -210,10 +210,10 @@ def walk_section(page, md):
     flat = Image.new("RGBA", legs.size, BG + (255,))
     flat.alpha_composite(legs)
     body = Image.open(ROOT / "art" / "sprites" / "fennimore-walk.png").convert("RGBA")
-    both = Image.new("RGBA", (body.width, body.height + legs.height), BG + (255,))
+    both = Image.new("RGBA", (body.width, body.height + legs.height + 4), BG + (255,))
     both.alpha_composite(body)
-    both.alpha_composite(legs, (0, body.height))
-    md.append(f"The two sprites, all {n} frames side by side, the body above the legs:\n\n![The walking sprites]({save(big(both.convert('RGB'), 5), 'walk-legs.png')})\n")
+    both.alpha_composite(legs, (0, body.height + 4))
+    md.append(f"The two sprites, all {n} frames side by side: the body, and below it the legs (which start at the hip, behind the apron):\n\n![The walking sprites]({save(big(both.convert('RGB'), 5), 'walk-legs.png')})\n")
     gif([big(f, 4) for f in frames[1:]], "walk.gif", ms)
     # moving, as in the game
     count = 2 * n

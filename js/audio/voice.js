@@ -3,7 +3,7 @@
 /* ---------- voice-over: plays the pre-generated clip for a line, if there is one ---------- */
 const Voice=(()=>{
   const PREF='barnacle_bay_voice_v1';
-  let on=true,playing=0; // playing: the number of the clip now playing, 0 if none
+  let on=true,playing=0,clip=''; // playing: the number of the clip now playing, 0 if none; clip: its id
   try{on=localStorage.getItem(PREF)!=='off';}catch(e){}
 
   // One audio element for every line. Some browsers (Safari) only let a page start sound inside a
@@ -35,13 +35,16 @@ const Voice=(()=>{
     stop();
     const id=lineId(who,text),seconds=VOICE_CLIPS[id];
     if(!on||!seconds||!level())return 0;
-    const n=playing=++count;finish=ended||null;
+    const n=playing=++count;finish=ended||null;clip=id;
     el.src='assets/voice/'+id+'.mp3';el.volume=level();Sound.duck(true);
     el.play().catch(()=>{if(playing!==n)return;const f=finish;stop();if(f)f(false);});
     return seconds*1000;
   }
+  // How open the speaker's mouth is at this point of the clip now playing: 0 shut, 1 open, 2 wide
+  // (measured from the clips by tools/voice.py mouths). 0 once the clip is over.
+  function mouth(){const m=playing&&VOICE_MOUTHS[clip];return m?+(m[Math.floor(el.currentTime/0.04)]||0):0;}
   return {
-    play,stop,lineId,
+    play,stop,lineId,mouth,
     get on(){return on;},
     toggle(){on=!on;if(!on)stop();try{localStorage.setItem(PREF,on?'on':'off');}catch(e){}},
     refresh(){el.volume=level();},

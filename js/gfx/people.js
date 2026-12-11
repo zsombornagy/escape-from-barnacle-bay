@@ -42,9 +42,10 @@ function drawPerson(who,x,y,opts){
   g.clearRect(0,0,SCRATCH.width,SCRATCH.height);
   g.drawImage(frame?stride(c,id,frame):spriteCanvas(id),0,0);
   if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1]=c.eye;g.fillStyle=spritePixel(id,ex,ey+eh)||'#000';g.fillRect(pad+ex,ey+dip,1,eh);}
-  if(c.mouth&&speech&&speech.who===who&&Math.floor(now/140)%3!==0){
+  const open=c.mouth?mouthOpen(who):0;   // see speech.js: it follows the voice clip, or the text
+  if(open){
     const [mx,my,mw,colour='#3c0806',tall=2]=c.mouth;g.fillStyle=colour;g.fillRect(pad+mx,my+dip,mw,1);
-    if(tall>1&&Math.floor(now/140)%3===1){g.fillStyle='#3c0806';g.fillRect(pad+mx,my+dip+1,mw,1);}
+    if(tall>1&&open>1){g.fillStyle='#3c0806';g.fillRect(pad+mx,my+dip+1,mw,1);}
   }
   const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h;
   shadow(x,y,Math.max(10,s.w*0.6),0.35);

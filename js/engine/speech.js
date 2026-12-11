@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- speech, choices and conversations ---------- */
-let speech=null; // the line being said: {who, t (text), res (resolves say's promise), until (time it ends)}
+let speech=null; // the line being said: {who, t (text), res (resolves say's promise), until (time it ends), start, voiced}
 
 const textTime=t=>Math.max(1500,t.length*58);
 // Show a line over the speaker's head, play its voice clip, and resolve when it's over (or skipped).
@@ -9,12 +9,24 @@ const textTime=t=>Math.max(1500,t.length*58);
 // generous deadline only matters if the clip stalls. Unvoiced lines are timed by their length.
 function say(who,t){return new Promise(res=>{
   if(!t){res();return;}
-  const s={who,t,res,until:Infinity};speech=s;
-  const spoken=Voice.play(who,t,played=>{if(speech===s)s.until=Math.min(s.until,performance.now()+(played?350:textTime(t)));});
-  s.until=Math.min(s.until,performance.now()+(spoken?spoken+5000:textTime(t)));
+  const s={who,t,res,until:Infinity,start:performance.now()};speech=s;
+  const spoken=Voice.play(who,t,played=>{if(speech!==s)return;s.until=Math.min(s.until,performance.now()+(played?350:textTime(t)));if(!played){s.voiced=false;s.start=performance.now();}});
+  s.voiced=spoken>0;s.until=Math.min(s.until,performance.now()+(spoken?spoken+5000:textTime(t)));
 });}
 const heroSays=t=>say(GAME.hero,t);
 function skipSpeech(){if(speech){Voice.stop();const r=speech.res;speech=null;r();}}
+
+// How open who's mouth is now: 0 shut, 1 open, 2 wide. A voiced line follows its clip; an
+// unvoiced one follows its text as it's read, a letter every so often: open on vowels, wide
+// on a and o, shut on m, b and p (the lips meet), between words and at punctuation.
+function mouthOpen(who){
+  if(!speech||speech.who!==who)return 0;
+  if(speech.voiced)return Voice.mouth();
+  const t=speech.t,step=80,at=Math.floor((performance.now()-speech.start)/step)*step,i=Math.floor(at/textTime(t)*t.length);
+  if(!(i>=0&&i<t.length))return 0;
+  const ch=t[i].toLowerCase();
+  return 'ao'.includes(ch)?2:'eiuy'.includes(ch)?1:'mbp'.includes(ch)||!/[a-z]/.test(ch)?0:1;
+}
 
 // Where a character's speech goes: above where they were last drawn (see drawPerson), or where
 // the scene says they are (speaksAt), for characters drawn some other way.

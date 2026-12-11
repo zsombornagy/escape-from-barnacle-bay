@@ -193,7 +193,7 @@ def charts():
              "cast": "js/game/cast", "other game": "js/game"}
     sizes = {}
     for label, folder in parts.items():
-        files = [p for p in (ROOT / folder).rglob("*.js") if p.name != "voice-manifest.js"]
+        files = [p for p in (ROOT / folder).rglob("*.js") if p.name not in ("voice-manifest.js", "voice-mouths.js")]
         if label == "other game":
             files = [p for p in files if p.parent == ROOT / folder]
         sizes[label] = round(sum(p.stat().st_size for p in files) / 1024)

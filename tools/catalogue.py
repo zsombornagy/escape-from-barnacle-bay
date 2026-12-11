@@ -36,10 +36,10 @@ window.Art={
     Shot.setup(room,flags,0,0);
     return ROOMS[room].hotspots.filter(h=>!h.when||h.when()).map(h=>({name:h.name,box:h.box,exit:h.exit||null}));
   },
-  person(id,opts,talking){
-    Shot.setup('beach',{},0,0);speech=talking?{who:id,t:'',until:Infinity}:null;
+  person(id,opts,open){ // open: how far the mouth is open, 0-2, as if they were speaking
+    Shot.setup('beach',{},0,0);const mouth=window.mouthOpen;window.mouthOpen=()=>open||0;
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#36323e';ctx.fillRect(0,0,W,H);
-    drawPerson(id,40,100,opts);speech=null;Screen.grade(null);Screen.present(0);return cv.toDataURL();
+    drawPerson(id,40,100,opts);window.mouthOpen=mouth;Screen.grade(null);Screen.present(0);return cv.toDataURL();
   },
   cast(){return Object.keys(CAST).filter(id=>SPRITES[id]).map(id=>[id,CAST[id].name,!!CAST[id].walk]);},
   items(){return Object.keys(ITEMS).map(id=>[id,ITEMS[id].name,icon(id).toDataURL()]);},
@@ -163,21 +163,21 @@ def characters_section(page, md):
               "the concept art in `art/concept/characters.png`.\n")
     md.append("| Character | Facing right | Facing left | Blinking | Talking |\n|---|---|---|---|---|")
     for id, name, _ in page.evaluate("Art.cast()"):
-        def person(opts, talking=False, now=NOW):
+        def person(opts, open=0, now=NOW):
             page.evaluate(f"window.__now={now}")
-            return small(page.evaluate("a=>Art.person(...a)", [id, opts, talking])).crop((12, 24, 68, 104))
+            return small(page.evaluate("a=>Art.person(...a)", [id, opts, open])).crop((12, 24, 68, 104))
         right = person({"face": 1})
         left = person({"face": -1})
         # a moment when the eye is closed: drawPerson blinks while (now+x*97)%3700 < 140, at x=40
         blink = person({"face": 1}, now=3700 * 40 - 40 * 97 + 50)
-        talk = [big(person({"face": 1}, True, now=140 * i), 3) for i in range(3)]
+        talk = [big(person({"face": 1}, open), 3) for open in (0, 2, 1)]   # shut, wide, a little
         gif(talk, f"talk-{id}.gif", 140)
         md.append(f"| **{name}** (`{id}`) | ![{name}]({save(big(right, 3), f'char-{id}.png')}) "
                   f"| ![{name} facing left]({save(big(left, 3), f'char-{id}-left.png')}) "
                   f"| ![{name} blinking]({save(big(blink, 3), f'char-{id}-blink.png')}) "
                   f"| ![{name} talking](art/talk-{id}.gif) |")
     page.evaluate(f"window.__now={NOW}")
-    booted = small(page.evaluate("a=>Art.person(...a)", ["barnaby", {"face": 1, "sprite": "barnaby-booted"}, False])).crop((12, 24, 68, 104))
+    booted = small(page.evaluate("a=>Art.person(...a)", ["barnaby", {"face": 1, "sprite": "barnaby-booted"}, 0])).crop((12, 24, 68, 104))
     md.append(f"| **Old Barnaby, with the boot** (`barnaby-booted`) | ![Barnaby with the boot]({save(big(booted, 3), 'char-barnaby-booted.png')}) | | | |")
     md.append("")
 

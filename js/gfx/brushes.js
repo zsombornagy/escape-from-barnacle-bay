@@ -175,6 +175,24 @@ function fern(x,y,s,cols,seed){
     R(px,py,1,1,tip);
   }
 }
+// A toadstool standing on (x,y), size s from 0 (a button) to 3: a dome lit on the
+// side facing the light (lit=1 right, -1 left), dark at the rim, gills under it, a few pale spots;
+// the stem shaded on its far side, swelling at the foot. lean tips the cap a pixel to one side.
+function mushroom(x,y,s,seed,lit,lean){
+  const r=Math.round(s*0.8)+2,h=s+2,sh=s+3,top=y-sh-h,cx=x+(lean||0);
+  R(x-r+1,y,2*r-1,1,'#04120a');                                                        // its shadow
+  R(x-(s>2?1:0),y-sh,s>2?3:2,sh,'#efdcae');R(lit>0?x-(s>2?1:0):x+(s>2?1:1),y-sh,1,sh,'#c4a468');
+  R(x-(s>2?2:1),y-1,s>2?5:4,1,'#dcc288');                                              // the bulb at its foot
+  R(cx-r+1,top+h,2*r-1,1,'#64492c');                                                   // gills, in the cap's shadow
+  for(let dy=0;dy<h;dy++){
+    const half=Math.round(r*Math.sqrt(1-Math.pow((h-1-dy)/h,2))+0.2),y0=top+dy;
+    R(cx-half,y0,2*half+1,1,dy===h-1?'#861a10':'#ae2818');
+    if(dy<h-1){const lw=Math.max(1,Math.round(half*0.6));R(lit>0?cx+half-lw+1:cx-half,y0,lw,1,'#d24024');}
+  }
+  R(lit>0?cx+1:cx-1-(s>1?1:0),top,s>1?2:1,1,'#ec6630');                               // the highlight on the crown
+  for(let i=0;i<1+s;i++){const sx=cx+Math.round((noise(seed+i)-0.5)*(2*r-3)),sy=top+1+Math.floor(noise(seed+i*7)*(h-1));
+    R(sx,sy,1,1,noise(seed*3+i)>0.4?'#efdcae':'#ffffff');}
+}
 // A broadleaf plant: a few long pointed leaves, each lit on one side of its midrib.
 function broadleaf(x,y,s,cols,seed){
   const n=3+Math.floor(noise(seed)*3);

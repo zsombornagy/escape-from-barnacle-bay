@@ -104,8 +104,9 @@
     // mushrooms and ferns, each in front of whoever stands behind it
     const far=['#04120a','#0e3216','#15481e','#1f6028'];
     fern(100,104,11,far,3);layer(111,()=>fern(316,111,13,far,8));
-    for(const [x,y] of [[24,106],[30,108],[296,112],[118,144],[262,144]])
-      layer(y+4,()=>{R(x,y,2,4,'#efdcae');poly('#ae2818',x-3,y,x,y-4,x+2,y-4,x+5,y);R(x,y-2,1,1,'#ffffff');});
+    // toadstools in little families, bigger nearer to us, lit from the moon's side
+    for(const [x,y,s,seed] of [[20,109,1,3],[28,111,2,5],[35,108,0,9],[290,113,1,13],[298,115,2,17],[112,147,3,21],[123,145,1,25],[255,146,2,29],[265,148,3,33],[274,145,0,37]])
+      layer(y,()=>mushroom(x,y,s,seed,x<166?1:-1,noise(seed)>0.7?1:noise(seed)<0.25?-1:0));
     layer(150,()=>{
     // the foreground, low enough to hide no more than the feet of someone on the path
     still('jungle-undergrowth',()=>{

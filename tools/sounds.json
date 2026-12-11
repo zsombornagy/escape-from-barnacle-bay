@@ -8,5 +8,43 @@
     "text": "Distant herring gulls calling over the sea, a few calls, outdoors on a quiet beach, no waves, no music",
     "seconds": 4,
     "use": "now and then on the beach and at the end"
+  },
+  "surf": {
+    "text": "Gentle waves lapping on a sandy beach in the evening, steady soft surf, continuous ambience, no gulls, no wind gusts, no music",
+    "seconds": 15,
+    "loop": true,
+    "use": "looping on the beach, the dock, the title and the ending"
+  },
+  "wind": {
+    "text": "Soft steady sea breeze rustling through palm leaves, gentle continuous wind ambience, no waves, no birds, no music",
+    "seconds": 15,
+    "loop": true,
+    "use": "looping on the beach, in the jungle and the title"
+  },
+  "crickets": {
+    "text": "Tropical jungle at night, crickets and small insects chirping steadily, continuous ambience, no birds, no frogs, no music",
+    "seconds": 12,
+    "loop": true,
+    "use": "looping in the jungle"
+  },
+  "creak": {
+    "text": "A single slow creak of an old wooden ship's timber straining, a dry wooden creak, close up, no other sounds",
+    "seconds": 2,
+    "use": "now and then on the dock, in the tavern and the shop"
+  },
+  "buoy": {
+    "text": "A distant harbour buoy bell ringing twice gently across calm water at night, no other sounds",
+    "seconds": 4,
+    "use": "now and then on the dock"
+  },
+  "bird": {
+    "text": "A single exotic tropical bird call in a jungle at dusk, a short melodic whistle, no other sounds",
+    "seconds": 2.5,
+    "use": "now and then in the jungle"
+  },
+  "door": {
+    "text": "An old wooden door opening with a short creak and closing with a soft wooden thud, no footsteps, no other sounds",
+    "seconds": 1.5,
+    "use": "going from one room to another"
   }
 }

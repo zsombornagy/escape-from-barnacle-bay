@@ -8,7 +8,7 @@ defineCharacter('pruitt',{
     ["Who are you?",async()=>{await say('pruitt',"Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork.");}],
     ["I need to leave this island.",async()=>{
       if(f.keyGiven)return say('pruitt',"You have your key and your oars. Off you go. Shoo.");
-      if(!f.gotForm){await say('pruitt',"Leaving? Then you'll need Form 7-B: Application for Departure.");f.gotForm=true;take('form',true);
+      if(!f.gotForm){await say('pruitt',"Leaving? Then you'll need Form 7-B: Application for Departure.");f.gotForm=true;take('form');
         await say('pruitt',"Here. It must be countersigned by the island's most senior resident. Bring it back to me and I'll stamp it.");return;}
       await say('pruitt',"Bring me Form 7-B, signed by the senior resident. Regulations are regulations.");}],
     f.gotForm&&!f.keyGiven?["Who's the most senior resident?",async()=>{await say('pruitt',"Old Barnaby. Lives in the jungle up past the beach. He's ninety-seven. Or possibly a very old goat. Records are unclear.");}]:null,

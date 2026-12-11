@@ -34,6 +34,6 @@ async function duel(){
   await say('hardtack',"Impossible... beaten... by a COOK?!");
   await say('molly',"Ha! About time someone took you down a peg, Horatio.");
   await say('hardtack',"Bah! A deal's a deal. Take the compass. May it point you far, FAR away from me.");
-  take('compass',true);
+  take('compass');
   await say('fennimore',"Got the compass!");
 }

@@ -10,8 +10,7 @@ const flags=()=>state?state.flags:{}; // the title screen draws a room before an
 const room=()=>ROOMS[state.room];
 
 const has=id=>state.items.includes(id);
-// quiet: no jingle, for items handed over in the middle of a conversation
-function take(id,quiet){if(!has(id)){state.items.push(id);if(!quiet)Sound.sfx('pickup');}itemsChanged();}
+function take(id){if(!has(id))state.items.push(id);itemsChanged();}
 function drop(id){state.items=state.items.filter(i=>i!==id);itemsChanged();}
 
 // Lines for repeat visits: each call gives the next line, then they start over.

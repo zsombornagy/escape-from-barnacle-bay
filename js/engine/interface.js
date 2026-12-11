@@ -87,6 +87,5 @@ function renderSound(){
 $('voice').onclick=()=>{Voice.toggle();renderSound();};
 $('mute').onclick=()=>{Sound.toggle();renderSound();};
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
-document.addEventListener('click',e=>{if(e.target.closest('button'))Sound.sfx(e.target.closest('.opt')?'talk':'click');});
 renderSound();
 $('version').textContent='v'+VERSION;

@@ -133,10 +133,7 @@ const Sound=(()=>{
   }
 
   const EFFECTS={
-    click:t=>tone(master,'square',520,t,0.04,0.05),
-    talk:t=>tone(master,'triangle',300,t,0.05,0.06),
     door:t=>{hiss(master,t,0.18,0.2,'lowpass',700);tone(master,'sine',110,t,0.16,0.2,60);},
-    pickup:t=>['e5','a5','c#6'].forEach((n,i)=>tone(master,'square',freq(n),t+i*0.07,0.12,0.08)),
     skraw:t=>{tone(master,'sawtooth',1350,t,0.12,0.05);tone(master,'triangle',1700,t+0.04,0.4,0.13,780);tone(master,'square',950,t+0.06,0.3,0.03,560);}, // a gull, right in your face
   };
 

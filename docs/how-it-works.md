@@ -257,7 +257,7 @@ flowchart LR
   N --> T
   T --> RV["reverb<br/>(2.8 s of decaying noise)"] --> MB
   MB --> M[master volume] --> L[limiter] --> OUT((speakers))
-  FX["effects: click, talk, door, pickup"] --> M
+  FX["effects: door, the seagull's scream"] --> M
   VO["voice clips<br/>(an audio element)"] --> OUT
 ```
 

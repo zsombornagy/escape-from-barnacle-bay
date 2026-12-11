@@ -8,14 +8,15 @@
    mouth [x,y,width,colour,how many rows it opens], and walk {hip, legs}: the row the legs start
    at, and the sprite with their walking legs. */
 
-/* The walk, in eight frames: for each leg, contact (the leg ahead, heel down), down, passing (the
-   other foot swinging by) and up. The legs are drawn by hand for each frame, side by side in their
-   own sprite (walk.legs), each frame as wide as the character's sprite plus 4 on each side; the
-   body goes on top, a pixel lower just after each foot lands. The frame follows the distance walked,
-   not the clock: a step is WALK_STEP pixels, and in each frame the foot on the ground moves back
-   as far as the body moves on, so it stays put on the ground. */
-const DIPS=[0,0,1,0,0,0,1,0,0],WALK_FRAMES=8,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
-const walkFrame=walked=>Math.floor(walked/(WALK_STEP/4))%WALK_FRAMES+1;
+/* The walk, in six frames, three a step: contact (the front heel lands, the back heel lifts),
+   passing (the back leg swings by, knee forward) and reaching (its toe up, about to land). The
+   arms swing against the legs. Each frame is drawn by hand in two sprites, side by side, each
+   frame as wide as the character's sprite plus 4 on each side: the legs (walk.legs) and the body
+   above them with its arms (walk.body); the body is a pixel lower as each foot lands. The frame
+   follows the distance walked, not the clock: a step is WALK_STEP pixels, and in each frame the
+   foot on the ground moves back as far as the body moves on, so it stays put on the ground. */
+const DIPS=[0,1,0,0,1,0,0],WALK_FRAMES=6,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
+const walkFrame=walked=>Math.floor(walked/(WALK_STEP/3))%WALK_FRAMES+1;
 
 const SCRATCH=document.createElement('canvas');SCRATCH.width=64;SCRATCH.height=96;crisp(SCRATCH.getContext('2d'));
 
@@ -24,24 +25,25 @@ function stride(c,id,frame){
   const s=SPRITES[id],key='walk'+frame;
   if(s[key])return s[key];
   const out=document.createElement('canvas'),w=s.w+8;out.width=w;out.height=s.h;
-  const g=out.getContext('2d'),{hip,legs}=c.walk;
+  const g=out.getContext('2d'),{hip,legs,body}=c.walk;
   g.drawImage(spriteCanvas(legs),(frame-1)*w,0,w,s.h-hip,0,hip,w,s.h-hip);
-  g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,DIPS[frame],s.w,hip);
+  if(body)g.drawImage(spriteCanvas(body),(frame-1)*w,0,w,hip,0,DIPS[frame],w,hip);
+  else g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,DIPS[frame],s.w,hip);
   return s[key]=out;
 }
 
-// Draw character who standing at x,y. opts: frame (0 standing, 1-4 walking), face (1 right,
+// Draw character who standing at x,y. opts: frame (0 standing, 1-6 walking), face (1 right,
 // -1 left), sprite (to draw them with another of their sprites). Their speech will be shown above them.
 function drawPerson(who,x,y,opts){
   const c=CAST[who],o=opts||{},id=o.sprite||c.sprite||who,s=SPRITES[id],frame=c.walk&&o.frame||0;
   x=Math.round(x);y=Math.round(y);c.at=[x,y-(c.speechHeight||s.h+4)];
-  const now=performance.now(),g=SCRATCH.getContext('2d'),pad=frame?4:0;
+  const now=performance.now(),g=SCRATCH.getContext('2d'),pad=frame?4:0,dip=frame?DIPS[frame]:0;
   g.clearRect(0,0,SCRATCH.width,SCRATCH.height);
   g.drawImage(frame?stride(c,id,frame):spriteCanvas(id),0,0);
-  if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1]=c.eye;g.fillStyle=spritePixel(id,ex,ey+eh)||'#000';g.fillRect(pad+ex,ey,1,eh);}
+  if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1]=c.eye;g.fillStyle=spritePixel(id,ex,ey+eh)||'#000';g.fillRect(pad+ex,ey+dip,1,eh);}
   if(c.mouth&&speech&&speech.who===who&&Math.floor(now/140)%3!==0){
-    const [mx,my,mw,colour='#3c0806',tall=2]=c.mouth;g.fillStyle=colour;g.fillRect(pad+mx,my,mw,1);
-    if(tall>1&&Math.floor(now/140)%3===1){g.fillStyle='#3c0806';g.fillRect(pad+mx,my+1,mw,1);}
+    const [mx,my,mw,colour='#3c0806',tall=2]=c.mouth;g.fillStyle=colour;g.fillRect(pad+mx,my+dip,mw,1);
+    if(tall>1&&Math.floor(now/140)%3===1){g.fillStyle='#3c0806';g.fillRect(pad+mx,my+dip+1,mw,1);}
   }
   const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h;
   shadow(x,y,Math.max(10,s.w*0.6),0.35);

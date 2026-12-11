@@ -162,10 +162,11 @@ from disk, where a canvas that has drawn an image file can't be read back for th
 
 `drawPerson` (`js/gfx/people.js`) draws a sprite facing right, or mirrored, and paints what moves
 over it: the eye closes now and then, and the mouth opens while they speak. Where the eye and
-mouth are is given in each character's file, in the sprite's own pixels. A character who walks
-has their legs drawn by hand in eight frames (contact, down, passing and up, for each leg), side
-by side in one sprite such as `art/sprites/fennimore-legs.png`; their body goes on top, a pixel
-lower just after each foot lands. The frame follows the distance walked rather than the clock, and
+mouth are is given in each character's file, in the sprite's own pixels. Fennimore, who walks,
+does it in six frames, three a step (contact, passing, reaching), with the arms swinging against
+the legs. Each frame is drawn by hand in two sprites, side by side: the legs
+(`art/sprites/fennimore-legs.png`) and the body above them (`art/sprites/fennimore-walk.png`),
+a pixel lower as each foot lands. The frame follows the distance walked rather than the clock, and
 in each frame the foot on the ground moves back as far as the body moves on, so it never slides.
 Every frame is in [art.md](art.md#the-walk-cycle).
 

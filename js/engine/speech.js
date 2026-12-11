@@ -56,10 +56,10 @@ function choose(list,leave){return new Promise(res=>{
 // A greeting: the first line on meeting someone, then the others in turn on later visits.
 function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
 
-// A conversation: the player picks from options() until one without a script (usually
-// "Goodbye.") ends it, after the greeting, if there is one. Clicking away picks that one. options() is asked again each time,
-// so the choices can change as the talk goes on: each is [what the hero says, async script],
-// and null entries are left out.
+// A conversation: after the greeting, if there is one, the player picks from options() until
+// one without a script (usually "Goodbye.") ends it; clicking away from the lines picks that one.
+// options() is asked again each time, so the choices can change as the talk goes on: each is
+// [what the hero says, async script], and null entries are left out.
 async function conversation(options,greeting){
   if(greeting)await greeting();
   while(true){

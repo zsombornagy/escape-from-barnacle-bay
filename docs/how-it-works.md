@@ -3,6 +3,7 @@
 A tour of the code: how a room is drawn, how a click becomes a line of dialogue, where the music
 and the voices come from, and how to add a room or a character. Every picture here is made from
 the game itself by `python tools/screenshots.py`, so they stay true as the game changes.
+Everything the game draws, each piece named, is in [art.md](art.md).
 
 ![The dock, with the verb bar and the pockets](images/interface.png)
 

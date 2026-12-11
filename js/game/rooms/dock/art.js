@@ -88,7 +88,10 @@
       R(299,72,22,3,'#36190e');R(300,72,20,1,'#7a401c');
       for(let i=0;i<4;i++){const y=108+i*3;R(298,y,22,2,'#453320');R(298,y,22,1,'#a68450');R(298,y,2,2,'#85653c');}
       for(let k=0;k<=20;k++){const u=k/20,x=298-u*42,y=113+u*14+Math.sin(u*Math.PI)*8;R(x,y,2,1,k%2?'#c4a468':'#85653c');}
-      drawSprite('seagull',310,72+(Math.floor(now/900)%3===0?1:0));   // the gull, keeping watch from the top
+      // the gull, keeping watch from the top; it opens its beak to scream
+      const open=mouthOpen('seagull'),gy=72+(Math.floor(now/900)%3===0?1:0),gl=Math.round(310-SPRITES.seagull.w/2),gt=gy-SPRITES.seagull.h;
+      drawSprite('seagull',310,gy);speaksAt('seagull',310,gt-2);
+      if(open){R(gl+1,gt+3,3,open,'#3c0806');R(gl+1,gt+3+open,2,1,'#ff8a28');}
     });
     layer(106,()=>{
     // barrel and rod

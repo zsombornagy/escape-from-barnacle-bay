@@ -14,8 +14,7 @@
     line(292,8,292,40,'#05041c');circ(292,47,7,'#ae682e');circ(290,45,4,'#dc9e50');for(let i=0;i<8;i++)line(292,47,292+Math.cos(i*0.8)*11,47+Math.sin(i*0.8)*11,'#7a401c');
     // floor
     still('shop-floor',()=>boards(110,150,'#453320','#18141f','#64492c',175,'#2a1e12'));R(0,106,W,5,'#04141c');
-    poly('#2e1660',78,123,214,123,232,143,62,143);poly('#642a8c',84,126,209,126,221,140,73,140);
-    for(let x=78;x<224;x+=8){R(x,143,1,3,'#ffcc40');}R(90,133,114,1,'#ffac30');
+    still('shop-rug',rug);
     // door
     R(10,42,36,68,'#24100a');R(14,46,28,64,'#7a401c');R(17,50,22,24,'#05041c');R(19,52,18,20,'#181468');R(27,52,1,20,'#4a2412');R(19,61,18,1,'#4a2412');R(23,55,1,1,'#ffffff');
     R(17,80,22,26,'#603016');R(35,80,3,3,'#ffcc40');R(14,46,2,64,'#ae682e');
@@ -80,6 +79,32 @@
       R(x+1,131,1,1,'#63606c');R(x+1,136,1,1,'#63606c');R(x+1,143,1,1,'#63606c');R(x+1,147,1,1,'#63606c');R(x+2,129,1,21,'#36323e');}
     R(18,137,5,6,'#603016');R(18,137,5,1,'#dc9e50');R(19,139,3,3,'#ae682e');R(20,140,1,1,'#24100a');   // the brass latch
   }
+  // An old rug in perspective, lying a little askew: a dark border with a band of gold
+  // diamonds, a red field with small motifs and a medallion in the middle, worn pale where
+  // people stand at the counter, fringes at both ends, and the near left corner flipped up.
+  function rug(){
+    const y0=122,y1=144,at=(y)=>{const v=(y-y0)/(y1-y0);return [80-18*v+4*v,212+20*v+4*v,v];};
+    for(const x of [0,1])for(let i=0;i<34;i++){const [xl,xr]=at(y0),fx=xl+3+i*(xr-xl-6)/33;R(fx,y0-2,1,2,i%2?'#c4a468':'#dcc288');}   // far fringe
+    for(let y=y0;y<y1;y++){const [xl,xr,v]=at(y);
+      for(let x=Math.floor(xl);x<xr;x++){const u=(x-xl)/(xr-xl),du=Math.min(u,1-u)*7,dv=Math.min(v,1-v);
+        let c;
+        if(du<0.18||dv<0.07)c='#1c0e44';                                         // the outer border
+        else if(du<0.5||dv<0.2){const k=Math.floor(u*28)+Math.floor(v*6);c=((Math.floor(u*56)+Math.floor(v*12))%4===0)?'#dc9e50':(k%2?'#2e1660':'#46207a');}   // a band of gold diamonds
+        else if(du<0.58||dv<0.24)c='#ae682e';                                    // a thin gold line
+        else{const mu=(u-0.5)*2.6,mv=(v-0.5)*2,md=Math.abs(mu)+Math.abs(mv);
+          if(md<0.42)c=md<0.18?'#dc9e50':(md<0.3?'#642a8c':'#2e1660');          // the medallion
+          else if(md<0.5)c='#ae682e';
+          else c=((Math.floor(u*20)+Math.floor(v*5))%3===0&&(x+y)%3===0)?'#ae2818':'#861a10';   // the field, with small motifs
+        }
+        if(u>0.56&&u<0.9&&v<0.6&&noise(x*13+y*7)>0.55){c=c==='#861a10'?'#ae2818':c==='#1c0e44'?'#2e1660':c;}   // worn in front of the counter
+        R(x,y,1,1,c);
+      }
+    }
+    for(let i=0;i<40;i++){const [xl,xr]=at(y1),fx=xl+2+i*(xr-xl-4)/39;R(fx,y1,1,2+(i%3===0?1:0),i%2?'#c4a468':'#dcc288');}   // near fringe
+    // the near left corner, flipped up: its plain underside showing, a fold catching the light
+    poly('#24100a',62,144,77,144,64,133);poly('#3c3024',63,143,75,143,64,135);line(64,134,77,143,'#c4a468');
+  }
+
   defineRoom('shop',{
     mood:{shadow:[4,34,46],  dark:0.34,light:[255,232,170],bright:0.10}, // sea-green, one lamp
     draw:drawShop,

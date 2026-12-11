@@ -96,12 +96,14 @@
     poly('#7a401c',199,90,211,90,213,94,213,102,211,106,199,106,197,102,197,94);R(200,90,3,16,'#ae682e');R(197,93,16,2,'#26222e');R(197,101,16,2,'#26222e');R(199,89,12,2,'#c4c2ca');
     });
     if(!f.rod)layer(108,()=>{line(214,108,224,68,'#c8823c');line(215,108,225,68,'#603016');circ(214,101,2,'#a19ea8');line(224,68,226,92,'#c4c2ca');});
-    // lamp post, standing out on the quay
-    layer(113,()=>{
-      shadow(120,113,8,0.4);
-      R(119,52,2,60,'#05041c');R(121,60,1,52,'#4650d0');R(116,111,8,3,'#05041c');R(117,111,6,1,'#2c28a0');
-      R(116,50,8,3,'#05041c');R(117,53,6,7,'#ffe45c');R(116,60,8,2,'#05041c');
-    });
+    // an oil lantern hanging from an iron bracket on the tavern's corner, and its light on the quay
+    poly('rgba(255,190,80,0.16)',108,102,122,102,134,125,96,125);
+    R(105,48,14,2,'#05041c');R(105,48,14,1,'#3838bc');line(106,56,112,50,'#05041c');      // the iron bracket
+    R(115,50,2,3,'#05041c');
+    R(111,53,10,2,'#05041c');R(113,52,6,1,'#05041c');                                     // the lantern's cap
+    R(111,55,10,10,'#05041c');R(112,56,8,8,'#ffac30');R(113,57,6,6,'#ffcc40');R(114,58,4,4,'#fff290');   // its glass
+    const fl=Math.floor(now/170)%3;R(115,59-(fl===1?1:0),2,2+(fl===2?1:0),'#ffffff');     // the flame, flickering
+    R(112,65,8,1,'#05041c');R(114,66,4,1,'#05041c');
   }
   // the lit window behind the dockmaster
   function boothWindow(){
@@ -114,7 +116,7 @@
     draw:drawDock,
     atmosphere(now){ // drawn over the characters
       for(const [x,y,r] of [[24,56,22],[90,62,30]])light(x,y,r,'255,150,50',0.22*flicker(now,x));
-      light(259,72,40,'255,200,90',0.14);light(120,57,14,'255,200,90',0.28*flicker(now,9));
+      light(259,72,40,'255,200,90',0.14);light(116,59,30,'255,180,80',0.4*flicker(now,9));light(116,112,26,'255,180,80',0.12*flicker(now,9));
       for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
     },
   });

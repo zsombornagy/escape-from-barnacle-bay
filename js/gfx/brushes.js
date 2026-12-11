@@ -3,8 +3,7 @@
 /* ---------- scenery brushes: textures painted from a few colours and a seed ---------- */
 // a boulder or cobble: dark body, lit top-left
 function rock(x,y,rx,ry,dark,mid,lit){
-  const e=(cx,cy,a,b,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,Math.PI*2);ctx.fill();};
-  e(x,y,rx,ry,dark);e(x-rx*0.15,y-ry*0.2,rx*0.75,ry*0.65,mid);e(x-rx*0.35,y-ry*0.45,rx*0.35,ry*0.25,lit);
+  oval(x,y,rx,ry,dark);oval(x-rx*0.15,y-ry*0.2,rx*0.75,ry*0.65,mid);oval(x-rx*0.35,y-ry*0.45,rx*0.35,ry*0.25,lit);
 }
 // leaded window glowing from inside, optionally arched
 function lattice(x,y,w,h,arch,now,frame){
@@ -65,7 +64,7 @@ function leaf(x,y,c,under,shine){
 }
 function foliage(cx,cy,rx,ry,cols,seed,lx,ly,dim){
   lx=lx===undefined?-0.75:lx;ly=ly===undefined?-0.65:ly;
-  ctx.fillStyle=cols[0];ctx.beginPath();ctx.ellipse(cx,cy+ry*0.1,rx*0.85,ry*0.8,0,0,Math.PI*2);ctx.fill();
+  oval(cx,cy+ry*0.1,rx*0.85,ry*0.8,cols[0]);
   const leaves=[],n=Math.round(rx*ry*0.3)+4,top=cols.length-1;
   for(let i=0;i<n;i++){
     const a=noise(seed+i*3)*Math.PI*2,d=Math.sqrt(noise(seed+i*3+1)),dx=Math.cos(a)*d,dy=Math.sin(a)*d;

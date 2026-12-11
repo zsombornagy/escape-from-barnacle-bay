@@ -62,8 +62,8 @@
     drawPerson('hardtack',72,119);
     shadow(65,122,40,0.4);
     poly('#4a2412',55,110,72,110,76,122,52,122);R(62,108,6,12,'#36190e');
-    ctx.fillStyle='#4a2412';ctx.beginPath();ctx.ellipse(65,106,36,7,0,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#945224';ctx.beginPath();ctx.ellipse(65,104,35,5.5,0,0,Math.PI*2);ctx.fill();
+    oval(65,106,36,7,'#4a2412');
+    oval(65,104,35,5.5,'#945224');
     // on the table: a candle stub, a bottle of grog and a foaming tankard
     const flame=Math.floor(now/140)%3;
     R(41,103,8,1,'#a19ea8');R(42,102,6,1,'#63606c');R(44,96,3,6,'#efdcae');R(44,96,1,6,'#ffffff');R(47,98,1,2,'#efdcae');R(45,95,1,1,'#18141f');
@@ -131,8 +131,8 @@
       const c=['#36190e','#4a2412','#603016','#4a2412','#36190e'][Math.min(4,Math.floor(u*5))];
       R(x,128-bulge+2,1,24,(x+60)%5===0?'#24100a':c);}
     for(const y of [133,145]){for(let x=-6;x<22;x++){const u=(x+6)/28,b=Math.round(2*Math.sin(Math.PI*u));R(x,y-b+2,1,2,'#18141f');R(x,y-b+2,1,1,'#4a4652');}}
-    ctx.fillStyle='#24100a';ctx.beginPath();ctx.ellipse(8,129,15,3,0,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#4a2412';ctx.beginPath();ctx.ellipse(8,129,13,2,0,0,Math.PI*2);ctx.fill();R(0,129,16,1,'#36190e');
+    oval(8,129,15,3,'#24100a');
+    oval(8,129,13,2,'#4a2412');R(0,129,16,1,'#36190e');
   }
 
   defineRoom('tavern',{

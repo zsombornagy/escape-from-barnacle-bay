@@ -97,8 +97,8 @@
     shadow(203,120,18,0.4);
     R(188,110,30,9,'#4a2412');R(188,110,30,2,'#7a401c');R(188,111,30,1,'#945224');R(188,117,30,2,'#24100a'); // bark, lit on top
     for(const [x,y,w] of [[192,113,6],[201,115,8],[210,113,5],[196,116,4]])R(x,y,w,1,'#36190e');
-    ctx.fillStyle='#ae682e';ctx.beginPath();ctx.ellipse(218,114.5,3,4.5,0,0,Math.PI*2);ctx.fill(); // the sawn end, with rings
-    ctx.fillStyle='#7a401c';ctx.beginPath();ctx.ellipse(218,114.5,2,3,0,0,Math.PI*2);ctx.fill();R(218,114,1,1,'#ae682e');
+    oval(218,114.5,3,4.5,'#ae682e'); // the sawn end, with rings
+    oval(218,114.5,2,3,'#7a401c');R(218,114,1,1,'#ae682e');
     drawPerson('barnaby',181,119,{face:-1,sprite:f.happy?'barnaby-booted':'barnaby'});
     });
     // mushrooms and ferns, each in front of whoever stands behind it

@@ -14,6 +14,7 @@ function R(x,y,w,h,c){
   const x0=Math.round(x),y0=Math.round(y),x1=Math.round(x+w),y1=Math.round(y+h);ctx.fillStyle=c;ctx.fillRect(x0,y0,Math.max(1,x1-x0),Math.max(1,y1-y0));
 }
 function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+function oval(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
 // pass dither to blend smoothly (skies, sea); otherwise the blend snaps to clean bands
 function grad(a,b,y0,y1,dither){
   if(dither){Screen.ditherGrad(a,b,y0,y1);return;}

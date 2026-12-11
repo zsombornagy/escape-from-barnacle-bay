@@ -12,15 +12,23 @@ Everything the game draws, named: rooms, the objects in them, characters, the wa
 
 ## Rooms
 
-Each room drawn without Fennimore, at the start of the game and near the end. On the map, each box is a hotspot: something with a name that can be looked at or used. Dashed boxes are ways out of the room. A box shows on the map if the hotspot is there at the start or near the end.
+Each room drawn without Fennimore, as it is at the start of the game; below it, close-ups of whatever looks different near the end. On the map, each box is a hotspot: something with a name that can be looked at or used. Dashed boxes are ways out of the room. A box shows on the map if the hotspot is there at the start or near the end.
 
 ### The beach (`beach`)
 
 Drawn in `js/game/rooms/beach/art.js`; its hotspots are in `js/game/rooms/beach/room.js`.
 
-| At the start | Near the end |
-|---|---|
-| ![The beach at the start](art/room-beach.png) | ![The beach near the end](art/room-beach-late.png) |
+![The beach at the start](art/room-beach.png)
+
+What looks different near the end:
+
+| | At the start | Near the end |
+|---|---|---|
+| padlock | ![padlock at the start](art/change-beach-1.png) | ![padlock near the end](art/change-beach-1-late.png) |
+| rowboat | ![rowboat at the start](art/change-beach-2.png) | ![rowboat near the end](art/change-beach-2-late.png) |
+| crab, bottle | ![crab, bottle at the start](art/change-beach-3.png) | ![crab, bottle near the end](art/change-beach-3-late.png) |
+| driftwood stick | ![driftwood stick at the start](art/change-beach-4.png) | ![driftwood stick near the end](art/change-beach-4-late.png) |
+| palm tree | ![palm tree at the start](art/change-beach-5.png) | ![palm tree near the end](art/change-beach-5-late.png) |
 
 ![The hotspots: The beach](art/map-beach.png)
 
@@ -28,9 +36,13 @@ Drawn in `js/game/rooms/beach/art.js`; its hotspots are in `js/game/rooms/beach/
 
 Drawn in `js/game/rooms/dock/art.js`; its hotspots are in `js/game/rooms/dock/room.js`.
 
-| At the start | Near the end |
-|---|---|
-| ![The dock at the start](art/room-dock.png) | ![The dock near the end](art/room-dock-late.png) |
+![The dock at the start](art/room-dock.png)
+
+What looks different near the end:
+
+| | At the start | Near the end |
+|---|---|---|
+| fishing rod | ![fishing rod at the start](art/change-dock-1.png) | ![fishing rod near the end](art/change-dock-1-late.png) |
 
 ![The hotspots: The dock](art/map-dock.png)
 
@@ -38,9 +50,9 @@ Drawn in `js/game/rooms/dock/art.js`; its hotspots are in `js/game/rooms/dock/ro
 
 Drawn in `js/game/rooms/tavern/art.js`; its hotspots are in `js/game/rooms/tavern/room.js`.
 
-| At the start | Near the end |
-|---|---|
-| ![The tavern at the start](art/room-tavern.png) | ![The tavern near the end](art/room-tavern-late.png) |
+![The tavern at the start](art/room-tavern.png)
+
+Nothing here looks different near the end.
 
 ![The hotspots: The tavern](art/map-tavern.png)
 
@@ -48,9 +60,9 @@ Drawn in `js/game/rooms/tavern/art.js`; its hotspots are in `js/game/rooms/taver
 
 Drawn in `js/game/rooms/shop/art.js`; its hotspots are in `js/game/rooms/shop/room.js`.
 
-| At the start | Near the end |
-|---|---|
-| ![Quibble's shop at the start](art/room-shop.png) | ![Quibble's shop near the end](art/room-shop-late.png) |
+![Quibble's shop at the start](art/room-shop.png)
+
+Nothing here looks different near the end.
 
 ![The hotspots: Quibble's shop](art/map-shop.png)
 
@@ -58,9 +70,13 @@ Drawn in `js/game/rooms/shop/art.js`; its hotspots are in `js/game/rooms/shop/ro
 
 Drawn in `js/game/rooms/jungle/art.js`; its hotspots are in `js/game/rooms/jungle/room.js`.
 
-| At the start | Near the end |
-|---|---|
-| ![Barnaby's clearing in the jungle at the start](art/room-jungle.png) | ![Barnaby's clearing in the jungle near the end](art/room-jungle-late.png) |
+![Barnaby's clearing in the jungle at the start](art/room-jungle.png)
+
+What looks different near the end:
+
+| | At the start | Near the end |
+|---|---|---|
+| old hermit | ![old hermit at the start](art/change-jungle-1.png) | ![old hermit near the end](art/change-jungle-1-late.png) |
 
 ![The hotspots: Barnaby's clearing in the jungle](art/map-jungle.png)
 

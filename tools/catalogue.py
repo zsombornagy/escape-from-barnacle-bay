@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,12 +81,40 @@ def flag_sets():
     return sets
 
 
+def changed_spots(start, late, spots):
+    """The places where two pictures of a room differ: each a box around one cluster of changed
+    pixels (with a margin), and the names of the hotspots that hold a good share of its changes."""
+    diff = ImageChops.difference(start.convert("RGB"), late.convert("RGB")).convert("L").point(lambda v: 255 if v > 24 else 0)
+    grown = diff.filter(ImageFilter.MaxFilter(9))   # changes close together count as one
+    w, h = grown.size
+    px, changed, seen, found = grown.load(), diff.load(), set(), []
+    for y in range(h):
+        for x in range(w):
+            if px[x, y] and (x, y) not in seen:
+                todo, xs, ys = [(x, y)], [], []
+                seen.add((x, y))
+                while todo:
+                    cx, cy = todo.pop()
+                    xs.append(cx); ys.append(cy)
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if 0 <= nx < w and 0 <= ny < h and px[nx, ny] and (nx, ny) not in seen:
+                            seen.add((nx, ny)); todo.append((nx, ny))
+                box = (max(min(xs) - 2, 0), max(min(ys) - 2, 0), min(max(xs) + 3, w), min(max(ys) + 3, h))
+                hits = [(cx, cy) for cx, cy in zip(xs, ys) if changed[cx, cy]]
+                def share(s):
+                    bx, by, bw, bh = s["box"]
+                    return sum(bx <= cx < bx + bw and by <= cy < by + bh for cx, cy in hits) / max(len(hits), 1)
+                names = [s["name"] for s in sorted(spots, key=share, reverse=True) if share(s) >= 0.2]
+                found.append((", ".join(names) or "elsewhere", box))
+    return sorted(found, key=lambda f: (f[1][0], f[1][1]))
+
+
 def rooms_section(page, md):
     md.append("## Rooms\n")
-    md.append("Each room drawn without Fennimore, at the start of the game and near the end. On the map, "
-              "each box is a hotspot: something with a name that can be looked at or used. Dashed boxes "
-              "are ways out of the room. A box shows on the map if the hotspot is there at the start or "
-              "near the end.\n")
+    md.append("Each room drawn without Fennimore, as it is at the start of the game; below it, close-ups of "
+              "whatever looks different near the end. On the map, each box is a hotspot: something with a "
+              "name that can be looked at or used. Dashed boxes are ways out of the room. A box shows on the "
+              "map if the hotspot is there at the start or near the end.\n")
     objects = []
     for room, title in ROOM_NAMES.items():
         start, late = (small(page.evaluate("a=>Art.room(...a)", [room, f])) for f in ({}, LATE))
@@ -115,9 +143,16 @@ def rooms_section(page, md):
             d.text((tx + 2, ty), s["name"], fill=colour)
         md.append(f"### {title} (`{room}`)\n")
         md.append(f"Drawn in `js/game/rooms/{room}/art.js`; its hotspots are in `js/game/rooms/{room}/room.js`.\n")
-        md.append(f"| At the start | Near the end |\n|---|---|\n"
-                  f"| ![{title} at the start]({save(big(start, 2), f'room-{room}.png')}) "
-                  f"| ![{title} near the end]({save(big(late, 2), f'room-{room}-late.png')}) |\n")
+        md.append(f"![{title} at the start]({save(big(start, 2), f'room-{room}.png')})\n")
+        changes = changed_spots(start, late, list(spots.values()))
+        if changes:
+            md.append("What looks different near the end:\n\n| | At the start | Near the end |\n|---|---|---|")
+            for i, (name, box) in enumerate(changes, 1):
+                md.append(f"| {name} | ![{name} at the start]({save(big(start.crop(box), 4), f'change-{room}-{i}.png')}) "
+                          f"| ![{name} near the end]({save(big(late.crop(box), 4), f'change-{room}-{i}-late.png')}) |")
+            md.append("")
+        else:
+            md.append("Nothing here looks different near the end.\n")
         md.append(f"![The hotspots: {title}]({save(plan, f'map-{room}.png')})\n")
         # every hotspot, cut out of the room in a state where it's there
         for name in page.evaluate("r=>ROOMS[r].hotspots.map(h=>h.name)", room):

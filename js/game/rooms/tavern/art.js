@@ -28,9 +28,7 @@
     for(const [x,y,dx,dy] of [[44,43,5,-4],[37,49,4,-5],[42,50,6,-2]]){line(x,y,x+dx,y+dy,'#a19ea8');R(x+dx,y+dy-1,2,2,'#d24024');}   // three darts stuck in it
     // shelves of grog
     for(const y of [40,60]){R(210,y,108,3,'#7a401c');R(210,y,108,1,'#c8823c');R(212,y+3,104,2,'#24100a');}
-    const cols=[['#2e7c32','#a4d458'],['#861a10','#ec6630'],['#ae682e','#ffe45c'],['#2c28a0','#a0bcf4'],['#642a8c','#eca0d8']];
-    for(let i=0;i<12;i++){const [c,l]=cols[i%5],x=215+i*8.3,h=8+(i*5)%4;R(x,40-h,5,h,c);R(x+1,40-h-3,2,3,c);R(x+1,40-h-4,2,1,'#dc9e50');R(x+1,40-h+1,1,h-3,l);}
-    for(let i=0;i<8;i++){const x=218+i*12;R(x,51,7,9,'#85653c');R(x,51,2,9,'#c4a468');R(x,53,7,1,'#4a4652');R(x+7,53,2,4,'#85653c');}
+    barShelves();
     // door
     ctx.fillStyle='#24100a';ctx.beginPath();ctx.moveTo(115,108);ctx.lineTo(115,60);ctx.arc(133,60,18,Math.PI,0);ctx.lineTo(151,108);ctx.fill();
     ctx.fillStyle='#7a401c';ctx.beginPath();ctx.moveTo(119,108);ctx.lineTo(119,60);ctx.arc(133,60,14,Math.PI,0);ctx.lineTo(147,108);ctx.fill();
@@ -86,6 +84,32 @@
       R(x,y,1,1,c);
     }
     R(cx-7,cy-9,3,1,'#c4c2ca');                                                            // a glint on the wire
+  }
+  // The bar's shelves: bottles of every shape on top, below them mugs and tankards, a little
+  // keg on its side with a tap, a jar of pickled eggs and a stack of upturned cups.
+  function barShelves(){
+    let x=214;
+    for(const [w,h,neck,c,l] of [[5,10,4,'#2e7c32','#a4d458'],[7,7,2,'#7a401c','#dc9e50'],[4,12,5,'#861a10','#ec6630'],[6,9,3,'#2c28a0','#a0bcf4'],
+      [5,11,4,'#642a8c','#eca0d8'],[8,6,2,'#efdcae','#ffffff'],[4,9,5,'#2e7c32','#a4d458'],[5,12,3,'#ae682e','#ffe45c'],[6,8,4,'#1f6028','#70b848']]){
+      R(x,40-h,w,h,c);R(x+(w>>1)-1,40-h-neck,2,neck,c);R(x+(w>>1)-1,40-h-neck-1,2,1,'#dc9e50');R(x+1,40-h+1,1,h-3,l);
+      if(w>=6)R(x+1,40-h+3,w-2,3,'#efdcae');                                              // a label
+      x+=w+2+(x%3);
+    }
+    // a little keg on its side, on a cradle, with a tap
+    R(x+1,31,14,9,'#7a401c');R(x+1,31,14,1,'#c8823c');R(x+4,31,1,9,'#36323e');R(x+11,31,1,9,'#36323e');R(x,32,1,7,'#603016');
+    circ(x+8,35,1.5,'#dc9e50');R(x+15,34,3,2,'#a19ea8');R(x+17,36,1,2,'#a19ea8');R(x+2,39,12,1,'#36190e');
+    x+=21;
+    for(const [w,h,neck,c,l] of [[5,11,4,'#861a10','#ec6630']]){
+      R(x,40-h,w,h,c);R(x+(w>>1)-1,40-h-neck,2,neck,c);R(x+(w>>1)-1,40-h-neck-1,2,1,'#dc9e50');R(x+1,40-h+1,1,h-3,l);x+=w+3;}
+    // lower shelf: pewter tankards, wooden mugs, the egg jar, upturned cups
+    const tankard=(x,c,l,h)=>{R(x,60-h,7,h,c);R(x,60-h,2,h,l);R(x,62-h,7,1,'#36323e');R(x+7,62-h,2,h-4,c);R(x,60-h-1,7,1,l);};
+    tankard(216,'#807d88','#c4c2ca',9);tankard(227,'#85653c','#c4a468',8);tankard(238,'#807d88','#c4c2ca',10);
+    R(250,47,10,13,'#a68450');R(251,48,8,11,'#dcc288');R(249,46,12,2,'#603016');                  // pickled eggs in a jar
+    for(const [ex,ey] of [[252,56],[256,55],[253,52],[257,51],[252,49]]){R(ex,ey,3,3,'#efdcae');R(ex+1,ey+1,1,1,'#ffcc40');}
+    R(251,48,1,11,'#f6da9c');
+    tankard(265,'#85653c','#c4a468',8);
+    for(let i=0;i<4;i++){const w=8-i;R(277+i/2,59-i*3,w,3,'#a19ea8');R(277+i/2,59-i*3,w,1,'#e4e2e8');}   // upturned cups, stacked
+    tankard(289,'#807d88','#c4c2ca',9);tankard(300,'#85653c','#c4a468',7);
   }
 
   defineRoom('tavern',{

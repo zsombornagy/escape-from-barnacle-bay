@@ -10,7 +10,9 @@
     });
     poly('#24100a',0,0,320,0,320,7,200,11,110,6,0,10);beam(0,10,110,6,2,'#36190e','#945224');beam(110,6,320,8,2,'#36190e','#945224');
     // hanging curiosities
-    line(52,7,52,22,'#05041c');ctx.strokeStyle='#dc9e50';ctx.lineWidth=1;for(const rx of [7,3.5]){ctx.beginPath();ctx.ellipse(52,28,rx,7,0,0,Math.PI*2);ctx.stroke();}R(45,28,14,1,'#dc9e50');
+    // the shop bell over the door, on a curled iron bracket, to ring when someone comes in
+    R(46,30,2,4,'#05041c');line(47,31,40,31,'#05041c');R(39,31,1,2,'#05041c');R(41,30,1,1,'#05041c');
+    poly('#ae682e',36,40,37,36,38,34,41,34,42,36,43,40);R(37,36,1,4,'#dc9e50');R(38,34,1,1,'#ecbc70');R(35,40,9,1,'#7a401c');R(39,41,1,1,'#603016');R(39,33,1,1,'#7a401c');
     pufferfish(292,47);
     // floor
     still('shop-floor',()=>boards(110,150,'#453320','#18141f','#64492c',175,'#2a1e12'));R(0,106,W,5,'#04141c');

@@ -157,6 +157,7 @@ Each character is a sprite: a small picture drawn by hand in `art/sprites/<id>.p
 | **Molly** (`molly`) | ![Molly](art/char-molly.png) | ![Molly facing left](art/char-molly-left.png) | ![Molly blinking](art/char-molly-blink.png) | ![Molly talking](art/talk-molly.gif) |
 | **Captain Hardtack** (`hardtack`) | ![Captain Hardtack](art/char-hardtack.png) | ![Captain Hardtack facing left](art/char-hardtack-left.png) | ![Captain Hardtack blinking](art/char-hardtack-blink.png) | ![Captain Hardtack talking](art/talk-hardtack.gif) |
 | **Polly** (`parrot`) | ![Polly](art/char-parrot.png) | ![Polly facing left](art/char-parrot-left.png) | ![Polly blinking](art/char-parrot-blink.png) | ![Polly talking](art/talk-parrot.gif) |
+| **the seagull** (`seagull`) | ![the seagull](art/char-seagull.png) | | | |
 | **Mr Quibble** (`quibble`) | ![Mr Quibble](art/char-quibble.png) | ![Mr Quibble facing left](art/char-quibble-left.png) | ![Mr Quibble blinking](art/char-quibble-blink.png) | ![Mr Quibble talking](art/talk-quibble.gif) |
 | **Old Barnaby** (`barnaby`) | ![Old Barnaby](art/char-barnaby.png) | ![Old Barnaby facing left](art/char-barnaby-left.png) | ![Old Barnaby blinking](art/char-barnaby-blink.png) | ![Old Barnaby talking](art/talk-barnaby.gif) |
 | **Old Barnaby, with the boot** (`barnaby-booted`) | ![Barnaby with the boot](art/char-barnaby-booted.png) | | | |

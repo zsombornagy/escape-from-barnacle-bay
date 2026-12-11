@@ -202,6 +202,9 @@ def characters_section(page, md):
             page.evaluate(f"window.__now={now}")
             return small(page.evaluate("a=>Art.person(...a)", [id, opts, open])).crop((12, 24, 68, 104))
         right = person({"face": 1})
+        if id == "seagull":   # it only perches and screams, its beak drawn by the dock: no turning, blinking or mouth
+            md.append(f"| **{name}** (`{id}`) | ![{name}]({save(big(right, 3), f'char-{id}.png')}) | | | |")
+            continue
         left = person({"face": -1})
         # a moment when the eye is closed: drawPerson blinks while (now+x*97)%3700 < 140, at x=40
         blink = person({"face": 1}, now=3700 * 40 - 40 * 97 + 50)

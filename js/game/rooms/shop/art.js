@@ -21,13 +21,15 @@
     R(17,80,22,26,'#603016');R(35,80,3,3,'#ffcc40');R(14,46,2,64,'#ae682e');
     // shelves crammed with oddments
     for(const x of [58,189]){R(x,12,4,66,'#4a2412');R(x,12,1,66,'#945224');}
-    for(let r=0;r<3;r++){R(59,34+r*20,133,3,'#7a401c');R(59,34+r*20,133,1,'#c8823c');R(61,37+r*20,129,2,'#04141c');}
+    // each board bows under its load, the lowest (and heaviest) most
+    const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*Math.max(0,Math.min(1,(x-59)/133))));
+    for(let r=0;r<3;r++)for(let x=59;x<192;x++){const y=34+r*20+bow(x,r);R(x,y,1,3,'#7a401c');R(x,y,1,1,'#c8823c');if(x>60&&x<190)R(x,y+3,1,2,'#04141c');}
     const pot=(x,y,c,l,w,h)=>{poly(c,x,y,x,y-h+3,x+2,y-h,x+w-2,y-h,x+w,y-h+3,x+w,y);R(x+1,y-h+2,1,h-3,l);R(x+2,y-h-2,w-4,2,'#dc9e50');};
     const urn=(x,y)=>{circ(x+4,y-4,4,'#ae682e');R(x+2,y-10,4,3,'#945224');R(x+2,y-6,1,2,'#ffe45c');};
     const book=(x,y)=>{R(x,y-9,3,9,'#861a10');R(x+3,y-8,3,8,'#2e7c32');R(x+6,y-10,2,10,'#3838bc');R(x,y-7,8,1,'#ffcc40');};
     const skull=(x,y)=>{circ(x+4,y-5,4,'#efdcae');R(x+2,y-3,5,3,'#c4a468');R(x+2,y-6,2,2,'#18141f');R(x+5,y-6,2,2,'#18141f');};
     const things=[urn,(x,y)=>pot(x,y,'#642a8c','#eca0d8',7,11),book,(x,y)=>pot(x,y,'#2e7c32','#a4d458',8,8),skull,(x,y)=>pot(x,y,'#3838bc','#a0bcf4',6,12)];
-    for(let r=0;r<3;r++)for(let i=0;i<8;i++){if(r===0&&(i===5||i===6))continue;if(r===1&&i===5)continue;things[(i*5+r*2)%6](65+i*15.5,34+r*20);}
+    for(let r=0;r<3;r++)for(let i=0;i<8;i++){if(r===0&&(i===5||i===6))continue;if(r===1&&i===5)continue;things[(i*5+r*2)%6](65+i*15.5,34+r*20+bow(69+i*15.5,r));}
     // shrunken head
     line(146,34,146,45,'#c4a468');circ(146,51,5,'#85653c');R(141,45,11,3,'#18141f');R(140,47,2,6,'#18141f');R(143,49,2,1,'#000000');R(148,49,2,1,Math.floor(now/2200)%5===0?'#85653c':'#000000');R(145,50,2,3,'#a68450');R(143,54,6,1,'#2a1e12');R(144,53,1,3,'#efdcae');R(147,53,1,3,'#efdcae');
     // swordfish on its board
@@ -40,6 +42,9 @@
     poly('#4a2412',160,89,285,89,281,112,165,112);
     for(let x=168;x<278;x+=28){R(x,93,22,15,'#603016');R(x+3,96,16,9,'#4a2412');R(x,93,22,1,'#24100a');circ(x+11,100,2,'#dc9e50');}
     poly('#ae682e',156,86,290,85,288,90,159,90);R(156,86,134,1,'#ecbc70');
+    // a candle on the counter, by Quibble, in a brass holder
+    R(196,84,7,2,'#ae682e');R(196,84,7,1,'#ecbc70');R(198,77,3,7,'#efdcae');R(198,77,1,7,'#ffffff');R(199,76,1,1,'#24100a');
+    const cf=Math.floor(now/160)%3;R(199,73+(cf===0?1:0),1,3-(cf===0?1:0),'#ffcc40');R(199,75,1,1,'#ffffff');
     // biscuit jar
     R(171,72,16,15,'rgba(180,230,255,0.35)');R(170,69,18,3,'#945224');R(177,67,4,2,'#dc9e50');for(const [x,y] of [[173,81],[178,83],[182,80],[176,77],[181,75]]){circ(x+1,y,2.6,'#dcc288');R(x+1,y,1,1,'#85653c');}R(172,73,1,12,'#ffffff');
     // glass case with the compass
@@ -49,6 +54,14 @@
     // lantern
     R(100,6,1,8,'#000000');R(95,13,11,2,'#18141f');R(96,15,9,9,'#ffcc40');R(99,17,3,5,'#ffffff');R(95,24,11,2,'#18141f');
     layer(150,()=>{
+    // foreground: an old fishing net draped from the top-left corner, close to us, with cork floats
+    // a diamond mesh between the rope along the top and the net's sagging lower edge
+    const netTop=x=>Math.round(1+x*0.04),netBot=x=>Math.round(44-x*0.55+4*Math.sin(x/9));
+    for(let x=0;x<74;x++)for(let y=netTop(x)+1;y<netBot(x);y++){
+      const a=(x+y)%7,b=(x-y+70)%7;if(a===0||b===0)R(x,y,1,1,(a===0&&b===0)?'#85653c':(y%2?'#453320':'#2a1e12'));}
+    for(let x=0;x<74;x++){const y=netBot(x);R(x,y,1,1,'#2a1e12');}
+    for(let x=0;x<78;x++)R(x,netTop(x)-1,1,2,'#140806');                                      // the rope it hangs from
+    for(const x of [6,20,34,50,64]){const y=netBot(x);R(x-2,y,5,3,'#603016');R(x-2,y,5,1,'#ae682e');R(x+2,y+1,1,2,'#24100a');}   // cork floats
     // foreground: sea chest and globe in shadow
     poly('#140806',0,150,0,134,34,132,40,150);R(0,138,37,2,'#7a401c');R(16,136,4,5,'#c8823c');
     circ(309,134,13,'#04141c');circ(305,130,6,'#0c405a');line(296,150,309,147,'#140806',2);line(320,150,309,147,'#140806',2);
@@ -59,7 +72,7 @@
     mood:{shadow:[4,34,46],  dark:0.34,light:[255,232,170],bright:0.10}, // sea-green, one lamp
     draw:drawShop,
     atmosphere(now){ // drawn over the characters
-      light(100,20,82,'255,180,80',0.2*flicker(now,5));light(256,80,20,'255,215,110',0.22+Math.sin(now/500)*0.07);
+      light(100,20,82,'255,180,80',0.2*flicker(now,5));light(199,76,46,'255,170,70',0.26*flicker(now,11));light(256,80,20,'255,215,110',0.22+Math.sin(now/500)*0.07);
       motes(now,14,20,20,280,90,'rgba(190,255,240,0.35)',0.0015);
     },
   });

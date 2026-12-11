@@ -54,25 +54,41 @@
     poly('#05041c',134,43,195,41,194,53,135,54);text("QUIBBLE'S",164,50,'#6cccca');
     // harbour master's booth, stone
     still('dock-booth-wall',()=>stones(226,52,66,50,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],11));
-    poly('#181468',218,54,232,42,286,42,300,54);line(218,54,232,42,'#5a6ee0');R(232,42,54,1,'#4650d0');R(218,53,82,2,'#05041c');
+    poly('#181468',218,54,232,42,259,45,286,41,300,54);line(218,54,232,42,'#5a6ee0');line(232,42,259,45,'#4650d0');line(259,45,286,41,'#4650d0');R(218,53,82,2,'#05041c');   // the roof sags in the middle
     R(238,60,42,26,'#24100a');
     boothWindow();
     drawPerson('pruitt',257,110,{face:-1});
     still('dock-booth-counter',()=>stones(228,84,62,18,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],23));
     R(234,83,50,4,'#ae682e');R(234,83,50,1,'#dc9e50');
-    R(233,89,52,9,'#18141f');text('DOCKMASTER',259,96,'#ffcc40');
+    poly('#18141f',233,89,285,88,285,97,233,98);text('DOCKMASTER',259,96,'#ffcc40');
     // quay of worn planks
     still('dock-quay',()=>boards(101,128,'#64492c','#2a1e12','#85653c',160,'#453320'));
-    R(0,101,W,1,'#a68450');R(0,126,W,3,'#2a1e12');
+    R(0,101,W,1,'#a68450');
+    // the quay's front edge, sagging a little between the piles it rests on
+    for(let x=0;x<W;x++){const u=((x-11)%48+48)%48/48,e=126+Math.round(2*Math.sin(Math.PI*u));R(x,126,1,e-126,'#453320');R(x,e,1,3,'#2a1e12');R(x,e,1,1,'#64492c');}
     for(const x of [57,170,259])poly('rgba(255,190,80,0.2)',x-11,102,x+11,102,x+26,125,x-26,125);
     // water below
     grad('#100e4e','#05041c',128,150);
     for(let i=0;i<30;i++)R((noise(i+40)*340+now*0.01)%340-10,131+noise(i+2)*18,4+noise(i)*9,1,i%4?'#2c28a0':'#5a6ee0');
     for(const x of [57,259])for(let i=0;i<7;i++)R(x-5+Math.sin(now/260+i*2)*4,131+i*3,10-i,1,'#ff8a28');
-    // mooring posts and ropes at the water's edge
+    // mooring posts at the water's edge, old and uneven, of different heights and thicknesses, the
+    // ropes between them hanging slack, some more than others
+    const posts=[[9,120,7],[56,124,6],[106,118,8],[152,125,6],[201,121,7],[248,124,6]];
     layer(144,()=>{
-    for(let i=0;i<7;i++){const x=9+i*48;R(x,122,7,22,'#36190e');R(x,122,2,22,'#945224');R(x-1,121,9,2,'#c8823c');}
-    for(let x=14;x<290;x+=48)for(let i=0;i<=22;i++)R(x+2+i*2,127+Math.sin(i/22*Math.PI)*6,2,1,i%2?'#c4a468':'#85653c');
+    for(let i=0;i+1<posts.length;i++){const [x0,t0]=posts[i],[x1,t1]=posts[i+1],sag=4+noise(i+7)*6;
+      for(let k=0;k<=24;k++){const u=k/24,x=x0+4+(x1-x0-4)*u,y=t0+5+(t1-t0)*u+Math.sin(u*Math.PI)*sag;R(x,y,2,1,k%2?'#c4a468':'#85653c');}}
+    for(const [x,t,w] of posts){R(x,t,w,144-t,'#36190e');R(x,t,2,144-t,'#945224');R(x+w-1,t,1,144-t,'#24100a');R(x-1,t-1,w+2,2,'#c8823c');
+      for(let y=t+4;y<142;y+=5+(x%3))R(x+2,y,w-3,1,'#24100a');}
+    });
+    // close to us, in the corner: a thick old piling, the gull's lookout, standing up out of the water, its edge caught
+    // by the lamplight, with a rope wound round it and running off along the quay
+    layer(150,()=>{
+      R(300,74,20,76,'#24100a');R(300,74,3,76,'#603016');R(303,74,1,76,'#36190e');R(316,74,4,76,'#140806');
+      for(const y of [88,101,117,133])R(303,y,13,1,'#140806');
+      R(299,72,22,3,'#36190e');R(300,72,20,1,'#7a401c');
+      for(let i=0;i<4;i++){const y=108+i*3;R(298,y,22,2,'#453320');R(298,y,22,1,'#a68450');R(298,y,2,2,'#85653c');}
+      for(let k=0;k<=20;k++){const u=k/20,x=298-u*42,y=113+u*14+Math.sin(u*Math.PI)*8;R(x,y,2,1,k%2?'#c4a468':'#85653c');}
+      drawSprite('seagull',310,72+(Math.floor(now/900)%3===0?1:0));   // the gull, keeping watch from the top
     });
     layer(106,()=>{
     // barrel and rod
@@ -80,11 +96,6 @@
     poly('#7a401c',199,90,211,90,213,94,213,102,211,106,199,106,197,102,197,94);R(200,90,3,16,'#ae682e');R(197,93,16,2,'#26222e');R(197,101,16,2,'#26222e');R(199,89,12,2,'#c4c2ca');
     });
     if(!f.rod)layer(108,()=>{line(214,108,224,68,'#c8823c');line(215,108,225,68,'#603016');circ(214,101,2,'#a19ea8');line(224,68,226,92,'#c4c2ca');});
-    layer(132,()=>{
-    // gull on its post
-    R(297,92,7,40,'#36190e');R(297,92,2,40,'#945224');R(296,91,9,2,'#c8823c');
-    drawSprite('seagull',300,91+(Math.floor(now/900)%3===0?1:0));
-    });
     // lamp post, standing out on the quay
     layer(113,()=>{
       shadow(120,113,8,0.4);

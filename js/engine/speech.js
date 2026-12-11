@@ -42,10 +42,14 @@ function drawSpeech(){
   });
 }
 
-// Offer the player a list of things to say; resolves with the index of the one picked.
-function choose(list){return new Promise(res=>{
+// Offer the player a list of things to say; resolves with the index of the one picked. If leave
+// is given, clicking away from the lines (on the scene, or beside them) picks that one.
+function choose(list,leave){return new Promise(res=>{
   const d=$('dialog');d.innerHTML='';
-  list.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{d.style.display='none';$('ui').style.display='flex';res(i);};d.appendChild(b);});
+  const pick=i=>{removeEventListener('click',away,true);d.style.display='none';$('ui').style.display='flex';res(i);};
+  const away=e=>{if((e.target===cv||e.target.closest('#dialog'))&&!e.target.closest('.opt')){e.stopPropagation();pick(leave);}};
+  list.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(i);d.appendChild(b);});
+  if(leave>=0)addEventListener('click',away,true);
   $('ui').style.display='none';d.style.display='block';
 });}
 
@@ -53,14 +57,14 @@ function choose(list){return new Promise(res=>{
 function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
 
 // A conversation: the player picks from options() until one without a script (usually
-// "Goodbye.") ends it, after the greeting, if there is one. options() is asked again each time,
+// "Goodbye.") ends it, after the greeting, if there is one. Clicking away picks that one. options() is asked again each time,
 // so the choices can change as the talk goes on: each is [what the hero says, async script],
 // and null entries are left out.
 async function conversation(options,greeting){
   if(greeting)await greeting();
   while(true){
     const opts=options().filter(Boolean);
-    const i=await choose(opts.map(o=>o[0]));
+    const i=await choose(opts.map(o=>o[0]),opts.findIndex(o=>!o[1]));
     await heroSays(opts[i][0]);
     if(!opts[i][1])return;
     await opts[i][1]();

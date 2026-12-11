@@ -66,3 +66,14 @@ def test_using_one_item_on_another_from_the_pockets(playing):
     playing.click("text=Use")
     playing.click("#inv .item >> text=cork")
     assert playing.inner_text("#sentence").startswith("Use cork with")
+
+
+def test_clicking_away_from_the_choices_says_goodbye(playing):
+    playing.evaluate("goTo('dock')")
+    until_idle(playing)
+    x, y = centre(playing, "Dockmaster Pruitt")
+    playing.mouse.click(x, y, button="right")
+    playing.wait_for_selector("#dialog .opt")
+    playing.mouse.click(*at(playing, 60, 40))   # somewhere in the scene, away from the lines
+    playing.wait_for_function("()=>speech&&speech.t==='Goodbye.'", timeout=3000)
+    assert not playing.is_visible("#dialog .opt")

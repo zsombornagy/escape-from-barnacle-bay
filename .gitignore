@@ -7,3 +7,4 @@ _inbox/
 .openai-key
 tests/failed-*.png
 .pytest_cache/
+sfx-work/

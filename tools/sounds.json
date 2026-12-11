@@ -1,0 +1,12 @@
+{
+  "skraw": {
+    "text": "A single herring gull screaming loudly right into the microphone, very close up, one harsh piercing call, outdoors, no other sounds",
+    "seconds": 1.5,
+    "use": "the seagull on the dock screams at Fennimore"
+  },
+  "gull": {
+    "text": "Distant herring gulls calling over the sea, a few calls, outdoors on a quiet beach, no waves, no music",
+    "seconds": 4,
+    "use": "now and then on the beach and at the end"
+  }
+}

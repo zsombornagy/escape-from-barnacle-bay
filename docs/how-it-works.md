@@ -321,7 +321,7 @@ xychart-beta
   title "Voice-over per speaker (minutes)"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "narrator", "parrot"]
   y-axis "minutes"
-  bar [18.1, 2.4, 2.1, 2.1, 1.4, 1.1, 0.8, 0.3]
+  bar [18.7, 2.4, 2.1, 2.1, 1.4, 1.1, 0.8, 0.3]
 ```
 <!-- /chart:voice -->
 
@@ -331,7 +331,7 @@ xychart-beta
   title "Lines per speaker"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "narrator", "parrot"]
   y-axis "lines"
-  bar [305, 30, 26, 29, 16, 15, 2, 5]
+  bar [309, 30, 26, 29, 16, 15, 2, 5]
 ```
 <!-- /chart:lines -->
 

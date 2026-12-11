@@ -50,6 +50,11 @@
     { // she stands still on her perch, and every few seconds bobs her head
       const t=now%4200,dip=t<900&&Math.floor(t/150)%2?1:0;
       drawSpritePart('parrot',178,58,[0,5,19,10],0,0);drawSpritePart('parrot',178,58,[0,0,19,5],dip,dip);
+      // her eye blinks and her beak opens as she talks; wide open, its lower half drops a pixel
+      const left=Math.round(178-SPRITES.parrot.w/2),top=58-SPRITES.parrot.h,{eye:[ex,ey],mouth:[mx,my,mw,mc]}=CAST.parrot,open=mouthOpen('parrot');
+      if((now+178*97)%3700<140)R(left+ex+dip,top+ey+dip,1,1,spritePixel('parrot',ex,ey+1));
+      if(open)R(left+mx+dip,top+my+dip,mw,1,mc);
+      if(open>1)R(left+mx+dip,top+my+dip+1,1,1,'#945224');
     }
     layer(121,()=>{
     // Hardtack and his table

@@ -79,7 +79,10 @@ const Sound=(()=>{
   const SOUNDS={
     cricket:(o,t)=>{for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},
     gull:(o,t)=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}},
-    creak:(o,t)=>{const f=70+Math.random()*60;for(let i=0;i<9;i++)tone(o,'sawtooth',f+i*4,t+i*0.045,0.04,0.018+0.012*Math.sin(i/3));},
+    // timber or rope taking the strain: wood sticks and slips, so a run of small dry ticks,
+    // closer together in the middle, rising a little as it goes; not a low tone, which hums
+    creak:(o,t)=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
+      for(let i=0;i<n;i++){hiss(o,s,0.016,0.045,'bandpass',f+i*30);tone(o,'triangle',f*0.55+i*10,s,0.025,0.008);s+=0.07-0.035*Math.sin(Math.PI*i/(n-1));}},
     buoy:(o,t)=>{INSTRUMENTS.bell(o,392,t,1,0.022);INSTRUMENTS.bell(o,370,t+0.9,1,0.014);},
     bird:(o,t)=>{tone(o,'sine',900,t,0.18,0.03,1500);tone(o,'sine',1500,t+0.22,0.3,0.025,700);},
   };

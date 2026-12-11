@@ -31,23 +31,42 @@
       }
     });
     still('beach-boulders',()=>{for(const [x,y,w] of [[316,70,14],[290,84,22],[170,90,10],[224,86,13]])boulder(x,y,w,w*0.7,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],x);});
-    // the jungle trail: a ragged gap under the canopy, trunks inside, a muddy path winding up into it
-    poly('#04120a',187,98,188,84,191,74,196,68,201,66,205,63,210,65,215,70,218,78,220,88,221,98);
-    poly('#000000',193,98,194,86,197,77,202,72,207,72,211,77,214,87,215,98);
-    for(const [x,y,w,c,lit] of [[192,70,3,'#24100a','#4a2412'],[213,69,3,'#24100a','#4a2412'],[200,74,2,'#140806','#24100a'],[208,75,1,'#140806','#24100a']]){R(x,y,w,98-y,c);R(x,y,1,98-y,lit);}
-    for(let i=0;i<9;i++){const x=189+i*3.6,l=4+noise(i+40)*9;line(x,64+Math.abs(i-4)*0.8,x+(i%2?1:-1),68+l,i%3?'#15481e':'#1f6028');R(x,68+l,1,1,'#2e7c32');}
-    for(let y=103;y>=81;y--){ // row by row, narrowing and winding off behind the right-hand trunk
-      const t=(103-y)/22,c=203-3*Math.sin(t*3.4)+9*t*t,hw=1.5+18*Math.pow(1-t,1.4);
-      R(c-hw,y,hw*2,1,t<0.3?'#a68450':t<0.6?'#85653c':'#64492c');R(c-hw,y,1,1,'#453320');R(c+hw-1,y,1,1,'#453320');
+    // the jungle trail: an arch between two old trunks leaning together under a branch; inside, the
+    // dark goes back in layers to a glimmer of green far in, and the path winds towards it
+    poly('#04120a',184,98,185,82,188,71,194,64,202,60,210,61,216,66,220,75,222,86,223,98);
+    poly('#000000',189,98,190,84,193,75,198,69,204,67,210,69,214,75,216,84,217,98);
+    for(const [x,y,w,c] of [[200,80,5,'#0e3216'],[199,81,7,'#0e3216'],[201,81,3,'#1f6028'],[200,82,5,'#15481e'],[202,82,1,'#2e7c32']])R(x,y,w,1,c);   // a glimmer far in
+    for(let y=103;y>=80;y--){ // the path, row by row, narrowing and winding into the far light
+      const t=(103-y)/23,c=205-7*Math.sin(t*2.8)+3*t,hw=1.5+17*Math.pow(1-t,1.4);
+      R(c-hw,y,hw*2,1,t<0.45?'#a68450':t<0.75?'#85653c':'#64492c');
+      if(hw>2){R(c-hw,y,1,1,'#453320');R(c+hw-1,y,1,1,'#453320');}
     }
-    for(const [x,y] of [[200,100],[207,93],[204,88]])R(x,y,3,1,'#c4a468');
+    line(193,93,213,91,'#24100a');line(193,92,213,90,'#4a2412');               // a root across the path
+    for(const [x,y] of [[198,99],[209,96],[202,89]])R(x,y,3,1,'#c4a468');       // pebbles catching the light
+    // the two trunks, thick at the foot with flaring roots, upright low down and bending in towards
+    // each other above, lit on the side towards the sunset
+    for(const [x0,x1,w,dir] of [[186,197,6,1],[221,211,6,-1]]){
+      for(let y=98;y>=62;y--){const t=(98-y)/36,x=x0+(x1-x0)*Math.pow(t,2.4),ww=w-t*2.5;
+        R(x-ww/2,y,ww,1,'#24100a');R(x-ww/2,y,1,1,dir>0?'#7a401c':'#4a2412');if(dir<0)R(x+ww/2-1,y,1,1,'#140806');}
+      for(let i=0;i<3;i++)line(x0,94,x0+(i-1)*4-dir*1,99,'#24100a');           // roots
+    }
+    for(const [x,y,rx] of [[192,62,7],[204,58,8],[216,61,7]])                   // leaves hanging over the arch
+      foliage(x,y,rx,4,['#04120a','#082010','#0e3216','#15481e','#1f6028'],x*7,-0.75,-0.65,0.3);
+    // vines hanging at the sides of the arch, leaving it open
+    for(const [x,l] of [[189,24],[193,13],[196,7],[212,6],[215,15],[219,22]]){
+      for(let y=0;y<l;y++){const vx=x+Math.round(Math.sin(y/4+x)*0.8);R(vx,66+y,1,1,y%5===4?'#2e7c32':'#15481e');}
+      R(x-1,66+l,2,2,'#1f6028');
+    }
     // sand
     grad('#a68450','#64492c',94,150);
-    poly('#c4a468',0,96,176,95,150,112,96,120,40,150,0,150);
-    for(let x=0;x<176;x+=2){const t=Math.round(Math.sin(now/700+x/17)*1.8+Math.sin(x/9));R(x,94+t,2,1,'#e4e2e8');R(x,95+t,2,1,'#a0bcf4');if(x%6===0)R(x,98+t,3,1,'#dcc288');}
+    const shore=x=>101-10*Math.pow(x/176,1.3);   // the waterline: a bay, low on the left, sweeping up and away to the jungle
+    for(let x=0;x<176;x++){const y=shore(x);if(y>94)R(x,94,1,y-94,'#0a0834');}   // the shallows, down to the waterline
+    poly('#c4a468',0,shore(0)+1,44,shore(44)+1,88,shore(88)+1,132,shore(132)+1,176,shore(176)+1,150,112,96,120,40,150,0,150);
+    for(let x=0;x<176;x+=2){const y=Math.round(shore(x)),t=Math.round(Math.sin(now/700+x/17)*1.8+Math.sin(x/9));R(x,y-2+t,2,1,'#e4e2e8');R(x,y-1+t,2,1,'#a0bcf4');if(x%6===0)R(x,y+2+t,3,1,'#dcc288');}
     still('beach-sand',()=>{mottle(0,100,W,50,60,'#85653c',3);mottle(0,100,170,50,16,'#efdcae',80);});
     for(const [x,y] of [[46,141],[112,146],[214,112],[272,143],[120,104]]){R(x,y,3,2,'#efdcae');R(x+1,y-1,1,1,'#de9a70');R(x,y+2,4,1,'#453320');}
-    for(const [x,y] of [[180,99],[197,100],[281,98],[226,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
+    for(const [x,y] of [[281,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
+    still('beach-trail-ferns',()=>{const cols=['#0e3216','#1f6028','#2e7c32','#489a3c'];fern(181,100,11,cols,4);fern(227,100,12,cols,9);broadleaf(176,101,9,['#0e3216','#1f6028','#2e7c32'],6);});
     shadow(262,131,20,0.35);shadow(58,121,48,0.35);
     layer(133,()=>{
     // sign
@@ -62,19 +81,39 @@
     if(f.cocoDown&&!f.coco)layer(137,()=>{circ(241,134,3.5,'#4a2412');R(239,132,2,1,'#c8823c');R(242,134,1,1,'#140806');});
     layer(150,()=>{
     // foreground: wreck timbers and rocks
-    poly('#140806',0,150,0,136,9,131,13,141,17,127,22,141,30,138,34,150);
+    // a frame close to the camera: a big dark rock in the corner, and fronds of a palm out of the picture
+    still('beach-corner-rock',()=>boulder(8,158,30,20,['#000000','#05041c','#0c0a14','#18141f','#26222e','#36323e'],11,0.2,-0.9));
+    poly('#140806',22,150,26,140,31,136,35,142,40,150);
+    frameFronds(now);
     still('beach-foreground-rock',()=>boulder(312,152,26,13,['#000000','#0c0a14','#18141f','#26222e','#36323e','#4a4652'],7));
     });
   }
   function drawPalm(now){
     const sway=Math.sin(now/1100)*1.5;
-    for(let i=0;i<24;i++){const t=i/23,x=247+t*13+Math.sin(t*2.6)*4,y=134-i*3.9,w=8-t*3;R(x,y,w,4,'#603016');R(x,y,w*0.45,4,'#ae682e');R(x-1,y+3,w+2,1,'#24100a');}
+    // the trunk leans out hard from its foot and straightens towards the crown, ringed
+    const at=t=>244+19*(1-Math.pow(1-t,2.2));
+    for(let i=0;i<24;i++){const t=i/23,x=at(t),y=134-i*3.9,w=8-t*3;R(x,y,w,4,'#603016');R(x,y,w*0.45,4,'#ae682e');R(x-1,y+3,w+2,1,'#24100a');}
     const tx=263,ty=39;
-    for(const [dx,dy,c] of [[-36,14,'#15481e'],[34,20,'#15481e'],[-12,-20,'#15481e'],[-30,-4,'#2e7c32'],[30,-3,'#2e7c32'],[10,-19,'#1f6028'],[-20,20,'#1f6028'],[18,16,'#489a3c']]){
-      for(let i=0;i<=16;i++){const t=i/16,x=tx+dx*t+sway*t,y=ty+dy*t*t-12*t*(1-t),len=7*Math.sin(Math.PI*Math.min(0.95,t*0.8+0.1));
-        line(x,y,x+(dx>0?2:-2),y+len,c);if(i%2===0)R(x,y-1,3,2,'#70b848');}
+    // fronds: each arches out from the crown and droops, its leaflets hanging below, dark underneath
+    for(const [dx,dy,c,lit] of [[-12,-20,'#2e7c32','#489a3c'],[34,20,'#2e7c32','#489a3c'],[-36,14,'#2e7c32','#489a3c'],[10,-19,'#489a3c','#70b848'],
+                                [30,-3,'#489a3c','#a4d458'],[-30,-4,'#489a3c','#a4d458'],[-20,20,'#2e7c32','#70b848'],[18,16,'#489a3c','#a4d458']]){
+      const pt=t=>[tx+dx*t+sway*t,ty+dy*t*t-12*t*(1-t)];
+      for(let i=1;i<=16;i++){const t=i/16,[x,y]=pt(t),len=7*Math.sin(Math.PI*Math.min(0.95,t*0.8+0.1)),side=dx>0?2:-2;
+        line(x+side,y+len,x+side,y+len+1,'#0e3216');line(x,y,x+side,y+len,c);}
+      for(let i=0;i<=16;i++){const [x,y]=pt(i/16);R(x,y-1,2,1,lit);}
     }
-    if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');}
+    if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');R(260,44,1,2,'#140806');}
+  }
+  // Fronds of a palm that stands just out of the picture, top left: dark against the evening sky,
+  // a little light along their tops, swaying slowly. They frame the sunset without covering it.
+  function frameFronds(now){
+    const sway=Math.sin(now/1300)*1.2;
+    for(const [x0,y0,dx,dy,n] of [[-22,-14,96,26,34],[-20,0,66,38,24],[-12,-20,40,38,16]]){
+      const pt=t=>[x0+dx*t+sway*t*t,y0+dy*t*t-14*t*(1-t)];
+      for(let i=0;i<=n;i++){const t=i/n,[x,y]=pt(t),len=17*Math.sin(Math.PI*Math.min(0.97,t*0.85+0.12));
+        line(x,y,x+3,y+len,'#04120a',2);line(x,y,x-4,y+len*0.8,'#04120a',2);}
+      for(let i=0;i<=n;i++){const [x,y]=pt(i/n);R(x,y-1,3,2,'#04120a');R(x,y-1,2,1,'#15481e');}
+    }
   }
   function drawCrab(x,y,now){
     // it sits, snaps its claws now and then, and every few seconds shuffles two pixels sideways
@@ -89,11 +128,18 @@
     const f=flags();let bx=18,by=100,k=0;
     if(f.launched){k=Math.min(1,(now-f.boatT)/4200);bx=18+k*60;by=100-k*44;}
     if(f.launched){const o=Math.round(Math.sin(now/200)*3);paintRower(bx+42,by+5,o);}
-    poly('#4a2412',bx-6,by+3,bx+86,by+3,bx+78,by+17,bx+66,by+21,bx+14,by+21,bx+4,by+16);
-    poly('#7a401c',bx-4,by+7,bx+83,by+7,bx+80,by+11,bx+2,by+11);
-    poly('#603016',bx+2,by+12,bx+79,by+12,bx+76,by+16,bx+7,by+16);
-    poly('#ae682e',bx-6,by+3,bx+86,by+3,bx+85,by+6,bx-5,by+6);R(bx-5,by+3,90,1,'#dc9e50');
-    for(let i=1;i<5;i++){R(bx+i*17,by+7,1,12,'#24100a');R(bx+i*17+2,by+8,1,1,'#c4c2ca');}
+    // drawn column by column: the gunwale sags in the middle and rises to bow and stern
+    const keel=[[-6,3],[4,16],[14,21],[66,21],[78,17],[86,3]];
+    const bottom=u=>{for(let i=1;i<keel.length;i++)if(u<=keel[i][0]){const [a0,b0]=keel[i-1],[a1,b1]=keel[i];return b0+(b1-b0)*(u-a0)/(a1-a0);}return 3;};
+    for(let u=-6;u<=86;u++){
+      const m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2))-(u<-2||u>82?1:0),bot=by+bottom(u),x=bx+u;
+      R(x,top,1,bot-top,'#4a2412');
+      if(bot-top>4)R(x,top+4,1,Math.min(4,bot-top-4),'#7a401c');             // two strakes of planking
+      if(bot-top>9)R(x,top+9,1,Math.min(4,bot-top-9),'#603016');
+      R(x,top,1,3,'#ae682e');R(x,top,1,1,'#dc9e50');                       // the gunwale, lit
+    }
+    for(let i=1;i<5;i++){const u=i*17,m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2));R(bx+u,top+3,1,by+bottom(u)-top-4,'#24100a');R(bx+u+2,top+4,1,1,'#c4c2ca');}
+    R(bx+58,by+13,6,3,'#85653c');R(bx+58,by+13,6,1,'#a68450');R(bx+59,by+14,1,1,'#24100a');R(bx+62,by+14,1,1,'#24100a');   // a patch, nailed on
     R(bx+40,by+10,5,4,f.plugged?'#dc9e50':'#000000');if(f.plugged)R(bx+40,by+10,5,1,'#f6da9c');
     still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
     if(!f.unchained){for(let i=0;i<5;i++){R(10+i*2,109+(i%2),2,2,'#a19ea8');}R(5,112,7,6,'#ffac30');R(5,112,7,1,'#fff290');R(6,108,1,4,'#dc9e50');R(10,108,1,4,'#dc9e50');R(7,108,3,1,'#dc9e50');R(8,114,1,2,'#000000');}
@@ -107,7 +153,7 @@
   }
 
   defineRoom('beach',{
-    mood:{shadow:[52,20,96], dark:0.38,light:[255,196,140],bright:0.16}, // sunset
+    mood:{shadow:[48,18,100], dark:0.46,light:[255,196,140],bright:0.18}, // sunset: dusk purple, the warmth only in the light
     draw:drawBeach,
     atmosphere(now){ // drawn over the characters
       for(let i=0;i<3;i++){

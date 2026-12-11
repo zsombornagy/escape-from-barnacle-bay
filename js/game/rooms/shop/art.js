@@ -63,7 +63,7 @@
     for(const x of [6,20,34,50,64]){const y=netBot(x);R(x-2,y,5,3,'#603016');R(x-2,y,5,1,'#ae682e');R(x+2,y+1,1,2,'#24100a');}   // cork floats
     // foreground: sea chest and globe in shadow
     seaChest();
-    circ(309,134,13,'#04141c');circ(305,130,6,'#0c405a');line(296,150,309,147,'#140806',2);line(320,150,309,147,'#140806',2);
+    globe();
     });
   }
 
@@ -78,6 +78,23 @@
     for(const x of [6,30]){for(let y=128;y<150;y++){const u=(x+4)/48;if(y>=Math.round(128+4*(2*u-1)**2*1.4))R(x,y,3,1,y===139||y===140?'#26222e':'#18141f');}
       R(x+1,131,1,1,'#63606c');R(x+1,136,1,1,'#63606c');R(x+1,143,1,1,'#63606c');R(x+1,147,1,1,'#63606c');R(x+2,129,1,21,'#36323e');}
     R(18,137,5,6,'#603016');R(18,137,5,1,'#dc9e50');R(19,139,3,3,'#ae682e');R(20,140,1,1,'#24100a');   // the brass latch
+  }
+  // A globe on a wooden stand, close to us in the corner: the sea, continents, lit from the
+  // left where the candle is, inside a brass meridian ring with a pin at each pole.
+  function globe(){
+    const cx=306,cy=127,r=12;
+    line(296,150,303,141,'#24100a',2);line(316,150,309,141,'#24100a',2);line(306,150,306,141,'#36190e',2);   // the stand
+    R(301,140,11,2,'#36190e');R(301,140,11,1,'#7a401c');
+    for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){
+      const nx=(x+0.5-cx)/r,ny=(y+0.5-cy)/r,q=1-nx*nx-ny*ny;if(q<0)continue;
+      const nz=Math.sqrt(q),lon=Math.atan2(nx,nz)+0.7,lat=Math.asin(ny);
+      const land=Math.sin(lon*2+lat*3)*Math.cos(lat*2)+0.35*Math.sin(lon*5-lat*4)>0.38;
+      const l=-0.55*nx-0.45*ny+0.7*nz,k=l>0.75?3:l>0.45?2:l>0.1?1:0;
+      R(x,y,1,1,(land?['#2a1e12','#453320','#64492c','#85653c']:['#04141c','#08283a','#0c405a','#12607c'])[k]);
+    }
+    for(let a=-Math.PI*0.95;a<Math.PI*0.95;a+=0.02){const x=cx+Math.sin(a)*(r+2),y=cy-Math.cos(a)*(r+2);   // the brass ring, lit on the left
+      R(Math.round(x),Math.round(y),1,1,Math.sin(a)<-0.2&&Math.cos(a)>-0.3?'#dc9e50':'#7a401c');}
+    R(cx-1,cy-r-4,2,2,'#ae682e');R(cx-1,cy+r+2,2,2,'#7a401c');                            // the pins at the poles
   }
   // An old rug in perspective, lying a little askew: a dark border with a band of gold
   // diamonds, a red field with small motifs and a medallion in the middle, worn pale where

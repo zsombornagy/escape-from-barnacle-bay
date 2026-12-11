@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 
+from .elevenlabs import config
 from .lines import ROOT, line_id
 
 OUT = ROOT / "assets" / "voice"
@@ -30,10 +31,13 @@ def master(source, target):
 
 def build(work):
     """Master every take in the script into assets/voice/, drop clips no longer used, write the manifest.
-    A clip already built from the same take is left alone, so a build after one new line is quick."""
+    A clip already built from the same take is left alone, so a build after one new line is quick.
+    Lines of speakers without a voice (the seagull) have no takes, and go unvoiced."""
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    manifest, voiced = {}, set(config()["voices"])
     for who, text in json.loads((work / "lines.json").read_text()):
+        if who not in voiced:
+            continue
         name = line_id(who, text)
         assert name not in manifest, "hash collision"
         take, clip = work / f"{name}.wav", OUT / f"{name}.mp3"

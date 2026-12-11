@@ -71,11 +71,11 @@ def hardtack_options(game, flags):
 
 
 def test_the_boast_battle_is_asked_about_only_once_heard_of(game):
-    game("goTo('tavern')")
-    first = " ".join(hardtack_options(game, {}))
-    assert "Boast Battle" not in first and "win" not in first
-    heard = " ".join(hardtack_options(game, {"heardBattle": True}))
+    game("goTo('tavern')")   # Hardtack greets you with it on the way in
+    heard = " ".join(hardtack_options(game, {}))
     assert "What's a Boast Battle?" in heard and "win" not in heard and "challenge" not in heard
+    unheard = " ".join(hardtack_options(game, {"heardBattle": False}))
+    assert "Boast Battle" not in unheard and "win" not in unheard
     known = " ".join(hardtack_options(game, {"knowBattle": True}))
     assert "What do I get if I win?" in known and "challenge" in known
 

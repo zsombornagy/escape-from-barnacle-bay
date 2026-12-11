@@ -4,7 +4,7 @@
 defineRoom('tavern',{
   floor:[114,145],
   entrances:{default:[133,118,-1]},
-  onEnter:async()=>{if(!flags().seenTav){flags().seenTav=true;await say('hardtack',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},
+  onEnter:async()=>{if(!flags().seenTav){flags().seenTav=flags().heardBattle=true;await say('hardtack',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},
   hotspots:[
     {name:'door',box:[116,44,34,64],stand:[133,116],exit:'dock',look:["The door back out to the dock.","Still a door. Still leads to the dock.","The way out. For when it all gets a bit much."]},
     {name:'dartboard',box:[30,35,22,22],stand:[44,128],look:["A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.","Judging by the holes, the drawing gets more hits than the rest of the board.","Someone's been practising. A lot. With feeling."],pick:"Hardtack's sitting right there. Better not."},

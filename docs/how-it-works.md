@@ -349,19 +349,28 @@ that knows the engine's internals:
 
 | Test | What it checks |
 | --- | --- |
+| `test_explore.py` | The whole game played through: every action in every reachable state (about 13,000 of them), with every conversation explored. No action fails, none says or does nothing, and from every state the game can still be won. |
 | `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
 | `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
 | `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`. |
 | `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation. |
 | `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
-| `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; (`-m slow`) every line has a clip. |
+| `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; every line the explorer heard has a clip. |
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about 35 seconds
-pytest -m slow          # also checks every line the game can say has a voice clip (minutes)
+pytest                  # about 45 seconds
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
+
+The explorer (`tools/explore.js`) is also how `tools/voice.py` finds the lines to voice. It
+starts from a new game and tries every verb on every hotspot and item, every item on every
+other, following each conversation four choices deep; each new combination of room, items and
+flags is a new state to try everything in again. Thousands of states are reachable, but an
+action does the same thing in every state where the few flags and items it looks at are the
+same: so each run records what it read and what it changed, and where those match, the
+explorer reuses the outcome instead of running it again. Seventy thousand runs cover what would
+otherwise be nearly seven million, in about ten seconds.
 
 ## Adding to the game
 

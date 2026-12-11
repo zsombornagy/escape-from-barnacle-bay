@@ -62,7 +62,7 @@ tests/               the game played in a headless browser
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                              # story, every action, room pictures, interface, sound, voice clips
+pytest                              # every action in every state, story, room pictures, interface, sound, voice clips
 python tools/voice.py update        # after changing text: what voicing it costs (--go to do it)
 python tools/sprites.py             # after editing art/sprites/: rebuild the sprites
 python tools/sfx.py takes NAME      # a new sound effect: what takes cost (--go to make them)

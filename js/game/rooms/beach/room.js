@@ -14,13 +14,13 @@ defineRoom('beach',{
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
       use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await say('fennimore',"I reach up and give the coconut a good whack with the stick...");Sound.sfx('coconut');flags().cocoDown=true;await wait(300);await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
     {name:'rowboat',box:[14,98,88,24],stand:[108,124],
-      look:()=>{const f=flags();let s="A battered little rowboat.";s+=f.plugged?" The cork is jammed snugly in the hole.":" There's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":" It's chained to a rock with a padlock.";return say('fennimore',s);},
+      look:()=>{const f=flags();let s="The Gilded Gull's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":" Pruitt's chained it to a rock with a padlock.";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
       push:()=>tryLaunch(),useAlone:()=>tryLaunch(),
       use:{cork:plugHole,key:unlock,oars:()=>tryLaunch(),compass:()=>tryLaunch(),
         stick:"Row with a stick? Bold. Stupid, but bold.",rod:"Fishing won't get me off this island."}},
     {name:'padlock',box:[0,104,16,20],stand:[24,126],when:()=>!flags().unchained,
-      look:["A rusty padlock, chaining the rowboat to a rock. Someone's very attached to this boat.","Rust has been trying to open it for years. No luck so far.","A padlock only wants one thing in life. A key."],
+      look:["A rusty padlock, chaining my dinghy to a rock. Impounded, Pruitt calls it.","Rust has been trying to open it for years. No luck so far.","A padlock only wants one thing in life. A key."],
       open:"It's locked. Funnily enough, that's what padlocks do.",pick:"It's attached to a chain, attached to a rock. The rock wins.",
       use:{key:unlock,stick:"I poke at the lock. The lock is unimpressed."}},
     {name:'crab',box:[138,108,26,18],stand:[128,130],when:()=>!flags().crabGone,
@@ -46,7 +46,7 @@ async function unlock(){if(flags().unchained)return say('fennimore',"It's alread
 async function tryLaunch(){
   const f=flags();
   if(!f.plugged)return say('fennimore',"There's a hole in the hull. I'd sink before I got my socks wet.");
-  if(!f.unchained)return say('fennimore',"It's chained to that rock. Somebody really doesn't want this boat stolen.");
+  if(!f.unchained)return say('fennimore',"It's chained to that rock. Pruitt really doesn't want me stealing my own boat.");
   if(!has('oars'))return say('fennimore',"I can't row without oars. I tried paddling with my hands once. Never again.");
   if(!has('compass'))return say('fennimore',"In that fog I'd just row in circles. I need some way to find my way.");
   await say('fennimore',"Hole plugged. Chain off. Oars ready. Compass glowing.");

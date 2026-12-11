@@ -36,7 +36,7 @@ defineItem('sform',{name:'signed Form 7-B',
   look:["Form 7-B, signed by old Barnaby. It's mostly a muddy thumbprint, but it counts.","I hold it up to the light. Yes. Still mostly thumb.","A signed form! Pruitt is going to be thrilled. Or as thrilled as Pruitt gets."]});
 defineItem('key',{name:'brass key',
   icon:[[2,4,5,6,'#d9b43a'],[4,6,1,2,'#20141c'],[7,6,6,2,'#d9b43a'],[10,8,1,3,'#d9b43a'],[12,8,1,2,'#d9b43a']],
-  look:["A brass key. For the padlock on the rowboat.","It smells of Pruitt's booth. Ink and disappointment.","Small key, big freedom. Like the key to the larder."]});
+  look:["A brass key. For the padlock on my dinghy.","It smells of Pruitt's booth. Ink and disappointment.","Small key, big freedom. Like the key to the larder."]});
 defineItem('oars',{name:'oars',
   icon:[[2,2,3,4,'#c89a5a'],[4,5,2,2,'#8a6a3a'],[6,7,2,2,'#8a6a3a'],[8,9,2,2,'#8a6a3a'],[10,11,2,2,'#8a6a3a'],[9,2,3,4,'#c89a5a'],[8,5,2,2,'#8a6a3a'],[4,9,2,2,'#8a6a3a'],[2,11,2,2,'#8a6a3a']],
   look:["A pair of oars. Essential rowing equipment, I'm told.","Two oars. One for each side, if I've got this right.","How they fit in my pocket, I'll never know. Best not to ask."]});

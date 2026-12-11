@@ -2,7 +2,7 @@
 
 A short point-and-click pirate adventure that runs in the browser, in the style of the classic verb-menu adventure games.
 
-Fennimore Pike, ship's cook, wakes from a nap in a flour barrel to find his crew has sailed off with his secret chowder recipe. Help him get off the island.
+Fennimore Pike, ship's cook, dozes off in the dinghy his ship is towing, and wakes up washed ashore: the rope came loose in the night, and his crew has sailed on with his secret chowder recipe. Help him get off the island.
 
 ![The dock](docs/images/interface.png)
 

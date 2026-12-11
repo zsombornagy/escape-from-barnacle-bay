@@ -24,8 +24,8 @@
     for(let i=0;i<7;i++)R(74+noise(i)*19,47+noise(i+4)*9,4,1,'#4650d0');
     R(90,37,3,1,'#e4e2e8');R(89,38,5,3,'#e4e2e8');R(90,41,3,1,'#e4e2e8');R(84,33,2,24,'#4a2412');R(73,45,24,2,'#4a2412');R(68,56,34,4,'#ae682e');R(68,60,34,1,'#36190e');
     // dartboard
-    circ(41,46,11,'#18141f');circ(41,46,9,'#efdcae');circ(41,46,7,'#ae2818');circ(41,46,4,'#efdcae');circ(41,46,1.8,'#ae2818');
-    R(37,42,6,7,'#c4a468');R(38,43,4,2,'#18141f');R(39,45,2,3,'#18141f');line(43,44,49,39,'#c4c2ca');
+    still('tavern-dartboard',dartboard);
+    for(const [x,y,dx,dy] of [[44,43,5,-4],[37,49,4,-5],[42,50,6,-2]]){line(x,y,x+dx,y+dy,'#a19ea8');R(x+dx,y+dy-1,2,2,'#d24024');}   // three darts stuck in it
     // shelves of grog
     for(const y of [40,60]){R(210,y,108,3,'#7a401c');R(210,y,108,1,'#c8823c');R(212,y+3,104,2,'#24100a');}
     const cols=[['#2e7c32','#a4d458'],['#861a10','#ec6630'],['#ae682e','#ffe45c'],['#2c28a0','#a0bcf4'],['#642a8c','#eca0d8']];
@@ -74,6 +74,18 @@
     // foreground: a barrel in shadow
     poly('#140806',0,150,0,128,6,124,16,126,21,150);R(0,133,19,2,'#2a1e12');
     });
+  }
+
+  // A dartboard: black and cream segments, red and green rings, a bull in the middle.
+  function dartboard(){
+    const cx=41,cy=46;
+    for(let y=cy-11;y<=cy+11;y++)for(let x=cx-11;x<=cx+11;x++){
+      const dx=x+0.5-cx,dy=y+0.5-cy,d=Math.hypot(dx,dy);if(d>11)continue;
+      const seg=Math.floor((Math.atan2(dy,dx)+Math.PI)/(Math.PI*2)*20+0.5)%2;
+      let c=d>9.5?'#18141f':d>8.3?(seg?'#ae2818':'#2e7c32'):d>5?(seg?'#18141f':'#efdcae'):d>3.8?(seg?'#ae2818':'#2e7c32'):d>1.8?(seg?'#18141f':'#efdcae'):d>1?'#2e7c32':'#ae2818';
+      R(x,y,1,1,c);
+    }
+    R(cx-7,cy-9,3,1,'#c4c2ca');                                                            // a glint on the wire
   }
 
   defineRoom('tavern',{

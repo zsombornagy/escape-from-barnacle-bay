@@ -143,30 +143,38 @@ def grades_chart(page):
     save(img, "grades.png")
 
 
+def shot(page, selector, name):
+    """Screenshot selector at the same moment of the game's clock every time, so the waves, fireflies
+    and idle poses don't make the picture differ on every run; then let the clock run on."""
+    page.evaluate(f"""window.__real=window.__real||[performance.now.bind(performance),requestAnimationFrame.bind(window)];
+                     performance.now=()=>{NOW};requestAnimationFrame=cb=>window.__real[1](()=>cb({NOW}))""")
+    page.wait_for_timeout(150)   # a few frames, drawn at that moment
+    page.locator(selector).first.screenshot(path=str(OUT / name))
+    page.evaluate("[performance.now,requestAnimationFrame]=window.__real")
+    print(f"wrote docs/images/{name}")
+
+
 def interface_shots(browser):
     page = browser.new_page(viewport={"width": 1000, "height": 760})
     page.goto((ROOT / "index.html").as_uri())
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
-    page.locator(".panel").first.screenshot(path=str(OUT / "title.png"))
-    print("wrote docs/images/title.png")
+    shot(page, ".panel", "title.png")
     page.click("text=New Game")
     page.wait_for_function("()=>{skipSpeech();return !busy&&!speech;}", polling=50)
-    page.evaluate("['stick','bottle','rod','coin'].forEach(i=>take(i,true));goTo('dock')")
+    page.evaluate("['stick','bottle','rod','coin'].forEach(i=>take(i));flags().rod=true;goTo('dock')")  # as if picked up
     page.wait_for_function("()=>{skipSpeech();return !busy&&!speech&&fade===0;}", polling=50)
     box = page.locator("#c").bounding_box()
     page.click("text=Use")
     page.click("#inv .item >> text=fishing rod")
     page.mouse.move(box["x"] + 150 / 320 * box["width"], box["y"] + 140 / 150 * box["height"])
     page.wait_for_timeout(200)
-    page.locator("#wrap").screenshot(path=str(OUT / "interface.png"))
-    print("wrote docs/images/interface.png")
+    shot(page, "#wrap", "interface.png")
     page.keyboard.press("Escape")
     page.evaluate("resetVerb();const h=room().hotspots.find(h=>h.person==='pruitt');Object.assign(hero,{x:h.stand[0],y:h.stand[1],tx:h.stand[0],ty:h.stand[1],face:1});runScript(()=>perform('talk',h));0")
     page.wait_for_selector("#dialog .opt")
-    page.locator("#wrap").screenshot(path=str(OUT / "conversation.png"))
-    print("wrote docs/images/conversation.png")
+    shot(page, "#wrap", "conversation.png")
     page.close()
 
 

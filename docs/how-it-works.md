@@ -62,7 +62,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [19, 36, 13, 56, 10, 43]
+  bar [20, 38, 13, 72, 10, 43]
 ```
 <!-- /chart:code -->
 
@@ -161,8 +161,8 @@ writes them into `js/game/sprites.js` (a script rather than image files, so the 
 from disk, where a canvas that has drawn an image file can't be read back for the palette).
 
 `drawPerson` (`js/gfx/people.js`) draws a sprite facing right, or mirrored, and paints what moves
-over it: the eye closes now and then, and the mouth opens while they speak. Where the eye and
-mouth are is given in each character's file, in the sprite's own pixels. Fennimore, who walks,
+over it: the eye closes now and then, and the mouth opens while they speak, following the
+speech (see the voice-over, below). Where the eye and mouth are is given in each character's file, in the sprite's own pixels. Fennimore, who walks,
 does it in six frames, three a step (contact, passing, reaching), with the arms swinging against
 the legs. Each frame is drawn by hand in two sprites, side by side: the legs, whole from the hip
 (`art/sprites/fennimore-legs.png`), and over them the body, apron and all
@@ -279,7 +279,9 @@ flowchart LR
   L -->|"speak: only new or<br/>changed lines"| E["ElevenLabs"] --> W["voice-work/*.wav<br/>takes"]
   W -->|"build: trim rumble, even out,<br/>one loudness (−18 LUFS), limit"| C["assets/voice/*.mp3"]
   C --> M["js/audio/voice-manifest.js<br/>clip id → length"]
+  C -->|"mouths: loudness<br/>every 40 ms"| O["js/audio/voice-mouths.js<br/>clip id → mouth track"]
   M --> P["voice.js plays a line's clip<br/>by its id"]
+  O --> P
 ```
 
 A clip is named after its line: a hash of the speaker and the exact text (`lineId` in `voice.js`,
@@ -291,6 +293,14 @@ every reachable state, every branch of every conversation.
 All lines play through one audio element, unlocked on the first click, because Safari only starts
 sound from inside a click and lines start later than that. A line stays on screen until its clip
 has finished playing, so a slow-loading clip isn't cut short.
+
+The speaker's mouth follows the clip. `tools/voice.py mouths` (which `build` also runs) measures
+every clip in steps of 40 ms and compares each step's loudness with the loudest step nearby, so
+the mouth opens on each syllable, shuts in the dips between them and stays shut through pauses:
+0 shut, 1 open, 2 wide, one digit a step, in `js/audio/voice-mouths.js`. While a clip plays,
+`mouthOpen` (`js/engine/speech.js`) reads the digit for the point the clip has reached. A line
+without a clip (voices off, or a line not voiced yet) follows its text as it's read instead:
+open on vowels, wide on a and o, shut on m, b and p, between words and at punctuation.
 
 <!-- chart:voice -->
 ```mermaid

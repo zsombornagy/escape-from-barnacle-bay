@@ -140,6 +140,10 @@
     }
     for(let i=1;i<5;i++){const u=i*17,m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2));R(bx+u,top+3,1,by+bottom(u)-top-4,'#24100a');R(bx+u+2,top+4,1,1,'#c4c2ca');}
     R(bx+58,by+13,6,3,'#85653c');R(bx+58,by+13,6,1,'#a68450');R(bx+59,by+14,1,1,'#24100a');R(bx+62,by+14,1,1,'#24100a');   // a patch, nailed on
+    text('GULL',bx+60,by+12,'#c4a468');   // the Gilded Gull's dinghy, and her name says so
+    // the tow rope, snapped and frayed, trailing from the bow onto the sand
+    line(bx+84,by+4,bx+90,by+12,'#64492c');line(bx+90,by+12,bx+97,by+17,'#64492c');line(bx+97,by+17,bx+103,by+18,'#64492c');
+    line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
     R(bx+40,by+10,5,4,f.plugged?'#dc9e50':'#000000');if(f.plugged)R(bx+40,by+10,5,1,'#f6da9c');
     still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
     if(!f.unchained){for(let i=0;i<5;i++){R(10+i*2,109+(i%2),2,2,'#a19ea8');}R(5,112,7,6,'#ffac30');R(5,112,7,1,'#fff290');R(6,108,1,4,'#dc9e50');R(10,108,1,4,'#dc9e50');R(7,108,3,1,'#dc9e50');R(8,114,1,2,'#000000');}

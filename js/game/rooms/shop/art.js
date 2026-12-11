@@ -11,7 +11,7 @@
     poly('#24100a',0,0,320,0,320,7,200,11,110,6,0,10);beam(0,10,110,6,2,'#36190e','#945224');beam(110,6,320,8,2,'#36190e','#945224');
     // hanging curiosities
     line(52,7,52,22,'#05041c');ctx.strokeStyle='#dc9e50';ctx.lineWidth=1;for(const rx of [7,3.5]){ctx.beginPath();ctx.ellipse(52,28,rx,7,0,0,Math.PI*2);ctx.stroke();}R(45,28,14,1,'#dc9e50');
-    line(292,8,292,40,'#05041c');circ(292,47,7,'#ae682e');circ(290,45,4,'#dc9e50');for(let i=0;i<8;i++)line(292,47,292+Math.cos(i*0.8)*11,47+Math.sin(i*0.8)*11,'#7a401c');
+    pufferfish(292,47);
     // floor
     still('shop-floor',()=>boards(110,150,'#453320','#18141f','#64492c',175,'#2a1e12'));R(0,106,W,5,'#04141c');
     still('shop-rug',rug);
@@ -78,6 +78,26 @@
     for(const x of [6,30]){for(let y=128;y<150;y++){const u=(x+4)/48;if(y>=Math.round(128+4*(2*u-1)**2*1.4))R(x,y,3,1,y===139||y===140?'#26222e':'#18141f');}
       R(x+1,131,1,1,'#63606c');R(x+1,136,1,1,'#63606c');R(x+1,143,1,1,'#63606c');R(x+1,147,1,1,'#63606c');R(x+2,129,1,21,'#36323e');}
     R(18,137,5,6,'#603016');R(18,137,5,1,'#dc9e50');R(19,139,3,3,'#ae682e');R(20,140,1,1,'#24100a');   // the brass latch
+  }
+  // A dried pufferfish hanging on a string, blown up round and covered in short spines, with
+  // a pouting mouth, a glassy eye, a little fin and a tail; lit from the left.
+  function pufferfish(cx,cy){
+    line(cx,8,cx,cy-8,'#c4a468');R(cx-1,cy-9,3,1,'#85653c');
+    const rx=9,ry=7.5;
+    for(let a=0;a<Math.PI*2;a+=Math.PI/11){const x=cx+Math.cos(a)*(rx+1),y=cy+Math.sin(a)*(ry+1);   // the spines
+      line(x,y,x+Math.cos(a)*2,y+Math.sin(a)*2,'#453320');}
+    poly('#85653c',cx+rx-1,cy,cx+rx+5,cy-4,cx+rx+4,cy,cx+rx+5,cy+4);line(cx+rx+2,cy-1,cx+rx+4,cy-3,'#a68450');   // the tail
+    for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){
+      const nx=(x+0.5-cx)/rx,ny=(y+0.5-cy)/ry,q=nx*nx+ny*ny;if(q>1)continue;
+      const l=-0.6*nx-0.5*ny+0.6*Math.sqrt(1-q);
+      let c=ny>0.35?(l>0.3?'#efdcae':'#c4a468'):(l>0.55?'#dcc288':l>0.25?'#c4a468':l>-0.05?'#a68450':'#85653c');
+      if(ny<0.3&&noise(x*7+y*13)>0.8)c='#64492c';                                              // spots on its back
+      R(x,y,1,1,c);
+    }
+    for(const [x,y] of [[-5,-4],[-1,-6],[3,-5],[6,-2],[-7,1],[1,-2],[5,3]])R(cx+x,cy+y,1,1,'#453320');   // spine roots
+    R(cx-5,cy-3,3,3,'#efdcae');R(cx-5,cy-2,2,2,'#000000');R(cx-5,cy-3,1,1,'#ffffff');        // the glassy eye
+    R(cx-rx-1,cy,2,3,'#5e100a');R(cx-rx,cy+1,1,1,'#2a1e12');                                  // the pouting mouth
+    poly('#a68450',cx-1,cy+1,cx+3,cy-1,cx+3,cy+3);R(cx,cy+1,2,1,'#dcc288');                  // a little fin
   }
   // A globe on a wooden stand, close to us in the corner: the sea, continents, lit from the
   // left where the candle is, inside a brass meridian ring with a pin at each pole.

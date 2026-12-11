@@ -251,15 +251,22 @@ because browsers don't allow sound before one.
 flowchart LR
   subgraph track["the current song (js/game/music.js)"]
     I["instruments: drone, choir, squeeze-box,<br/>whistle, lute, bass, bell, marimba, frame drum"]
-    N["ambience: surf and wind (looping filtered noise),<br/>gulls, creaks, buoy bell, crickets, birds"]
+    N["ambience: surf and wind (looping filtered noise),<br/>gulls (recorded), creaks, buoy bell, crickets, birds"]
   end
   I --> T[track gain] --> MB["music bus<br/>(dips while someone speaks)"]
   N --> T
   T --> RV["reverb<br/>(2.8 s of decaying noise)"] --> MB
   MB --> M[master volume] --> L[limiter] --> OUT((speakers))
-  FX["effects: door, the seagull's scream"] --> M
+  FX["effects: door, the seagull's scream (recorded)"] --> M
   VO["voice clips<br/>(an audio element)"] --> OUT
 ```
+
+A few sounds of the world are recordings rather than synthesised: the beach's gulls and the
+seagull's scream on the dock. They're made with [ElevenLabs](https://elevenlabs.io) sound effects
+from a description in `tools/sounds.json`: `tools/sfx.py takes NAME --go` makes a few takes to
+listen to, and `tools/sfx.py keep NAME N` trims and evens out the chosen one into
+`assets/sfx/NAME.mp3` and writes them all, as base64, into `js/audio/sfx-data.js`, so the game
+can decode them while running from disk. A sound not recorded yet is synthesised as before.
 
 A song is a few voices written as text, one token per step: a note (`a4`), a chord (`d3+f3+a3`),
 `.` to hold or `-` to rest. A scheduler looks a fifth of a second ahead and books each note on the

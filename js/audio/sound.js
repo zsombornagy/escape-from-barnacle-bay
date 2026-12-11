@@ -1,6 +1,8 @@
 "use strict";
 
-/* ---------- music, ambience and effects, all synthesised with the Web Audio API ---------- */
+/* ---------- music, ambience and effects, synthesised with the Web Audio API ----------
+   Some sounds of the world are recordings made with ElevenLabs (js/audio/sfx-data.js, built by
+   tools/sfx.py); any not made yet are synthesised instead. */
 const Sound=(()=>{
   const PREFS='barnacle_bay_audio_v1';
   const prefs={muted:false,volume:0.6};
@@ -8,6 +10,15 @@ const Sound=(()=>{
   const SEMITONE={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
   // looping surf and wind (volume), plus occasional sounds (average seconds between them)
   let ac=null,master,musicBus,hall,noiseBuf,track=null,wanted=null;
+  const SAMPLES={}; // recorded sounds, decoded once audio starts
+
+  // Play recorded sound name at time t, at volume vol and playback rate rate (a little faster
+  // or slower varies a sound heard often). False if there's no such recording.
+  function sample(out,name,t,vol,rate){
+    const b=SAMPLES[name];if(!b)return false;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate||1;g.gain.value=vol;
+    s.connect(g);g.connect(out);s.start(t);return true;
+  }
 
   function freq(n){
     const m=/^([a-g])(#?)(\d)$/.exec(n);
@@ -78,7 +89,7 @@ const Sound=(()=>{
   // Sounds of the place, scattered at random.
   const SOUNDS={
     cricket:(o,t)=>{for(let i=0;i<4;i++)tone(o,'sine',4300,t+i*0.06,0.035,0.02);},
-    gull:(o,t)=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}},
+    gull:(o,t)=>sample(o,'gull',t,0.3,0.9+Math.random()*0.2)||(()=>{for(let i=0;i<3;i++){const s=t+i*0.34;tone(o,'sawtooth',1500-i*90,s,0.1,0.008);tone(o,'triangle',1750-i*90,s+0.05,0.22,0.022,950);}})(),
     // timber or rope taking the strain: wood sticks and slips, so a run of small dry ticks,
     // closer together in the middle, rising a little as it goes; not a low tone, which hums
     creak:(o,t)=>{const f=520+Math.random()*380,n=7+Math.floor(Math.random()*5);let s=t;
@@ -134,7 +145,7 @@ const Sound=(()=>{
 
   const EFFECTS={
     door:t=>{hiss(master,t,0.18,0.2,'lowpass',700);tone(master,'sine',110,t,0.16,0.2,60);},
-    skraw:t=>{tone(master,'sawtooth',1350,t,0.12,0.05);tone(master,'triangle',1700,t+0.04,0.4,0.13,780);tone(master,'square',950,t+0.06,0.3,0.03,560);}, // a gull, right in your face
+    skraw:t=>sample(master,'skraw',t,0.9)||(tone(master,'sawtooth',1350,t,0.12,0.05),tone(master,'triangle',1700,t+0.04,0.4,0.13,780),tone(master,'square',950,t+0.06,0.3,0.03,560)), // a gull, right in your face
   };
 
   function apply(){
@@ -155,6 +166,10 @@ const Sound=(()=>{
       hall.buffer=tail;const level=ac.createGain();level.gain.value=0.55;hall.connect(level);level.connect(musicBus);
       noiseBuf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);
       const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      if(typeof SFX_DATA!=='undefined')for(const k in SFX_DATA){
+        const bin=atob(SFX_DATA[k]),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        ac.decodeAudioData(bytes.buffer).then(b=>{SAMPLES[k]=b;},()=>{});
+      }
       apply();setInterval(schedule,40);
     }
     if(ac.state==='suspended'&&!document.hidden)ac.resume();
@@ -170,6 +185,6 @@ const Sound=(()=>{
     sfx(name){if(ac&&ac.state==='running')EFFECTS[name](ac.currentTime+0.01);},
     toggle(){prefs.muted=!prefs.muted;apply();},
     setVolume(v){prefs.volume=v;prefs.muted=false;apply();},
-    debug:{parse,freq,get context(){return ac;},get output(){return master;}},
+    debug:{parse,freq,samples:SAMPLES,get context(){return ac;},get output(){return master;}},
   };
 })();

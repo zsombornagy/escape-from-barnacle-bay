@@ -1,9 +1,10 @@
-"""On a phone held upright (js/engine/phone.js), played with real touches."""
+"""On a phone, upright and on its side (js/engine/phone.js), played with real touches."""
 import pytest
 
 from conftest import GAME
 
-SIZES = {"iphone": (390, 664, 3), "small iphone": (375, 553, 2), "android": (360, 640, 3), "big android": (412, 780, 2.625)}
+SIZES = {"iphone": (390, 664, 3), "small iphone": (375, 553, 2), "android": (360, 640, 3), "big android": (412, 780, 2.625),
+         "iphone sideways": (750, 342, 3), "small iphone sideways": (667, 331, 2), "android sideways": (740, 300, 3)}
 
 
 class Phone:
@@ -33,33 +34,20 @@ class Phone:
     def finger(self, kind, *points):
         self.touch.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": x, "y": y} for x, y in points]})
 
-    def drag(self, dx):
-        x = 195 - dx / 2
-        self.finger("touchStart", (x, 60))
-        for k in range(1, 6):
-            self.finger("touchMove", (x + dx * k / 5, 60))
-        self.finger("touchEnd")
-
-    def settled(self):
-        """Wait for the camera to come to rest."""
-        self.page.wait_for_function("camera.resting", timeout=5000)
-
     def where(self, name):
-        """Where the middle of a thing is on the page, and the columns in view."""
+        """Where the middle of a thing is on the page."""
         return self("""n=>{const b=cv.getBoundingClientRect(),h=room().hotspots.find(h=>h.name===n&&visible(h)).box;
-            return [b.left+(h[0]+h[2]/2-view.x)/view.w*b.width,b.top+(h[1]+h[3]/2)/H*b.height,b.width];}""", name)
-
-    def see(self, name):
-        for _ in range(8):
-            self.settled()
-            x, y, width = self.where(name)
-            if 4 < x < width - 4:
-                return x, y
-            self.drag(200 if x < 0 else -200)
-        raise AssertionError(f"{name} can't be brought into view")
+            return [b.left+(h[0]+h[2]/2)/W*b.width,b.top+(h[1]+h[3]/2)/H*b.height];}""", name)
 
     def tap(self, name):
-        self.page.touchscreen.tap(*self.see(name))
+        self.page.touchscreen.tap(*self.where(name))
+
+    def double_tap(self, name):
+        self.page.wait_for_timeout(400)   # no person taps so soon after the last one
+        x, y = self.where(name)
+        for _ in range(2):
+            self.finger("touchStart", (x, y))
+            self.finger("touchEnd")
 
     def verb(self, name):
         self.page.tap(f".verb >> text={name}")
@@ -70,9 +58,6 @@ class Phone:
     def do(self, *steps):
         for kind, name in steps:
             getattr(self, kind)(name)
-            self.page.wait_for_timeout(40)
-            if kind == "tap":   # let him get there before the next tap
-                self.page.evaluate("hero.x=hero.tx;hero.y=hero.ty;0")
         self.idle()
 
     def answer(self, *picks):
@@ -83,8 +68,7 @@ class Phone:
         self.idle()
 
     def talk(self, name, *picks):
-        self.tap(name)
-        self.verb("Talk to")
+        self.double_tap(name)
         self.page.evaluate("hero.x=hero.tx;hero.y=hero.ty;0")
         self.answer(*picks)
 
@@ -116,88 +100,88 @@ def test_everything_fits(browser, size):
     p("Object.keys(ITEMS).forEach(take)")
     assert p("document.documentElement.scrollWidth") <= w and p("document.documentElement.scrollHeight") <= h
     scene = p.page.locator("#c").bounding_box()
-    assert abs(scene["width"] - w) < 1
-    assert abs(p("cv.width") - scene["width"] * dpr) < 1 and p("cv.height%150") == 0   # whole pixels, not stretched
-    assert 140 < p("view.w") < 215
+    assert abs(scene["width"] / scene["height"] - 320 / 150) < 0.02
+    assert scene["width"] > (w * 0.55 if w > h else w - 1)
+    assert p("cv.width%320") == 0 and p("cv.width") >= scene["width"] * dpr - 1   # sharp
+    assert p("view.text/cv.width*cv.clientWidth") > 1.5                           # speech is readable
     for box in (b.bounding_box() for b in p.page.locator(".verb").all()):
         assert box["height"] >= 44 and box["width"] >= 44
     pockets = p.page.locator("#inv").bounding_box()
-    assert pockets["y"] + pockets["height"] <= h
+    assert pockets["height"] >= 90 and pockets["y"] + pockets["height"] <= h
     p.context.close()
     assert not p.errors, p.errors
 
 
-def test_tapping_a_thing_aims_at_it_and_a_verb_then_acts(phone):
-    phone.do(("tap", "driftwood stick"))
-    assert phone.sentence == "driftwood stick" and phone.items == []
-    phone.do(("verb", "Pick up"))
+def test_turning_the_phone_keeps_the_game_going(phone):
+    phone("take('cork')")
+    phone.page.set_viewport_size({"width": 750, "height": 342})
+    phone.page.wait_for_function("document.documentElement.classList.contains('sideways')")
+    phone.do(("verb", "Pick up"), ("tap", "driftwood stick"))
+    assert phone.items == ["cork", "stick"]
+    phone.page.set_viewport_size({"width": 390, "height": 664})
+    phone.page.wait_for_function("!document.documentElement.classList.contains('sideways')")
+    phone.tap("crab")
+    assert phone.sentence == "Walk to crab"
+
+
+def test_a_tap_walks_there(phone):
+    phone.tap("crab")
+    assert phone.sentence == "Walk to crab"
+    assert phone("hero.tx") == phone("room().hotspots.find(h=>h.name==='crab').stand[0]")
+    phone.idle()
+    assert phone.sentence == "" and phone.items == []
+
+
+def test_a_double_tap_looks_at_things_and_talks_to_people(phone):
+    phone.double_tap("crab")
+    phone.page.wait_for_function("speech&&speech.who==='fennimore'", timeout=3000)
+    phone("goTo('dock')")
+    phone.idle()
+    phone.double_tap("Dockmaster Pruitt")
+    phone("hero.x=hero.tx;hero.y=hero.ty;0")
+    phone.page.wait_for_function("speech&&speech.who==='pruitt'", timeout=3000)
+
+
+def test_a_double_tap_does_a_chosen_verb_once(phone):
+    phone.verb("Pick up")
+    phone.double_tap("driftwood stick")
+    phone.idle()
     assert phone.items == ["stick"]
-    assert phone.sentence == ""
 
 
-def test_giving_works_thing_first_too(phone):
-    phone("take('coconut')")
-    phone.do(("tap", "crab"), ("verb", "Give"))
-    assert phone.sentence == "Give ... to crab"
-    phone.do(("item", "coconut"))
-    assert phone("flags().crabGone") is True
+def test_sliding_a_finger_names_things_and_acts_where_it_lifts(phone):
+    phone.verb("Pick up")
+    phone.finger("touchStart", phone.where("crab"))
+    assert phone.sentence == "Pick up crab"
+    phone.finger("touchMove", phone.where("driftwood stick"))
+    assert phone.sentence == "Pick up driftwood stick"
+    phone.finger("touchEnd")
+    phone.idle()
+    assert phone.items == ["stick"]
 
 
-def test_using_an_item_twice_uses_it_on_its_own(phone):
+def test_items_take_one_tap_to_look_and_two_to_use(phone):
     phone("take('bottle')")
-    phone.do(("item", "bottle"))
-    assert phone.sentence == "bottle"
-    phone.do(("verb", "Use"), ("item", "bottle"))
+    phone.item("bottle")
+    phone.page.wait_for_function("speech", timeout=3000)
+    assert phone.items == ["bottle"]
+    phone.idle()
+    phone("for(let i=0;i<2;i++)document.querySelector('.item').click();0")
+    phone.idle()
     assert phone.items == ["cork", "note"]
 
 
-def test_the_same_verb_again_is_never_mind(phone):
-    phone.verb("Push")
-    assert phone("verb") == "push"
-    phone.verb("Push")
-    assert phone("verb") == "walk"
-
-
-def test_holding_a_thing_looks_at_it(phone):
-    x, y = phone.see("crab")
-    phone.finger("touchStart", (x, y))
-    phone.page.wait_for_timeout(700)
-    phone.finger("touchEnd")
-    phone.page.wait_for_timeout(100)
-    assert phone("speech&&speech.who") == "fennimore"   # he says what he sees, and letting go doesn't skip it
-
-
-def test_dragging_moves_the_camera_and_nothing_else(phone):
-    before = phone("[view.x,hero.tx]")
-    phone.drag(-120)
-    after = phone("[view.x,hero.tx]")
-    assert after[0] > before[0] + 30 and after[1] == before[1]
-    phone.page.wait_for_timeout(400)
-    assert abs(phone("view.x") - after[0]) < 1   # it stays where it was put
-    phone("walkTo(60,134)")
-    phone.page.wait_for_timeout(1200)
-    assert phone("view.x") < after[0]             # until he walks
-
-
 def test_a_near_miss_counts(phone):
-    assert phone("""()=>{const r=14*view.w/cv.clientWidth,h=room().hotspots.find(h=>h.name==='crab').box;
+    assert phone("""()=>{const r=6*W/cv.clientWidth,h=room().hotspots.find(h=>h.name==='crab').box;
         return touched(h[0]+h[2]/2,h[1]-r).name;}""") == "crab"
 
 
 def test_everything_can_be_touched_in_its_middle(phone):
     """The fingertip's reach never gives a thing's own middle to a neighbour."""
     wrong = phone("""()=>Object.keys(ROOMS).flatMap(r=>{state.room=r;return room().hotspots.filter(visible).flatMap(h=>{
-        const [x,y]=middle(h),exact=hotspotAt(x,y),got=touched(x,y);
+        const x=h.box[0]+h.box[2]/2,y=h.box[1]+h.box[3]/2,exact=hotspotAt(x,y),got=touched(x,y);
         return got===h||exact!==h?[]:[r+': '+h.name+' gives '+got.name];});})""")
     assert not wrong, wrong
-
-
-def test_the_camera_shows_whoever_speaks(phone):
-    phone("goTo('dock')")
-    phone.idle()
-    phone("hero.x=hero.tx=30;camera.drag(999);say('pruitt','Next!');0")
-    phone.page.wait_for_timeout(1500)
-    assert phone("view.x<CAST.pruitt.at[0]&&CAST.pruitt.at[0]<view.x+view.w")
 
 
 def test_skipping_a_line_does_not_choose_an_answer(phone):
@@ -217,27 +201,29 @@ def test_the_settings_open_and_close(phone):
     phone.page.tap("#menu")
     phone.page.tap("#mute")
     assert phone("Sound.prefs.muted") is True
-    phone.page.tap("#sentence", force=True)
+    phone.page.touchscreen.tap(195, 222)
     assert not phone.page.is_visible("#mute")
 
 
 def test_the_whole_game_can_be_won_by_touch(phone):
     p = phone
-    p.do(("tap", "driftwood stick"), ("verb", "Pick up"))
-    p.do(("item", "stick"), ("verb", "Use"), ("tap", "palm tree"))
+    p.do(("verb", "Pick up"), ("tap", "driftwood stick"))
+    p.do(("verb", "Use"), ("item", "stick"), ("tap", "palm tree"))
     p.do(("verb", "Pick up"), ("tap", "coconut"))
-    p.do(("tap", "crab"), ("verb", "Give"), ("item", "coconut"))
-    p.do(("tap", "bottle"), ("verb", "Pick up"))
-    p.do(("item", "bottle"), ("verb", "Open"))
+    p.do(("verb", "Give"), ("item", "coconut"), ("tap", "crab"))
+    p.do(("verb", "Pick up"), ("tap", "bottle"))
+    p.do(("verb", "Open"), ("item", "bottle"))
     p.do(("verb", "Look at"), ("item", "note"))
     p.do(("tap", "path to the docks"))
     p.do(("verb", "Pick up"), ("tap", "fishing rod"))
     p.do(("verb", "Use"), ("item", "rod"), ("tap", "water"))
     p.talk("Dockmaster Pruitt", "I need to leave", "Goodbye")
+    p.do(("tap", "Rusty Anchor tavern"))
+    p.do(("tap", "door"))
     p.do(("tap", "path to the beach"))
     p.do(("tap", "jungle path"))
-    p.do(("tap", "old hermit"), ("verb", "Give"), ("item", "boot"))
-    p.do(("tap", "old hermit"), ("verb", "Give"), ("item", "form"))
+    p.do(("verb", "Give"), ("item", "boot"), ("tap", "old hermit"))
+    p.do(("verb", "Give"), ("item", "form"), ("tap", "old hermit"))
     p.talk("old hermit", "Do you know Captain Hardtack?", "Goodbye")
     p.do(("tap", "path to the beach"))
     p.do(("tap", "path to the docks"))
@@ -250,26 +236,15 @@ def test_the_whole_game_can_be_won_by_touch(phone):
            "trying so hard not to laugh", "running away", "Goodbye")
     assert "compass" in p.items
     p.do(("tap", "door"))
-    p.do(("tap", "Dockmaster Pruitt"), ("verb", "Give"), ("item", "sform"))
+    p.do(("verb", "Give"), ("item", "sform"), ("tap", "Dockmaster Pruitt"))
     p.do(("tap", "path to the beach"))
-    p.do(("item", "cork"), ("verb", "Use"), ("tap", "rowboat"))
-    p.do(("tap", "padlock"), ("verb", "Use"), ("item", "key"))
-    p.tap("rowboat")
+    p.do(("verb", "Use"), ("item", "cork"), ("tap", "rowboat"))
+    p.do(("verb", "Use"), ("item", "key"), ("tap", "padlock"))
     p.verb("Push")
+    p.tap("rowboat")
     p.page.wait_for_function("()=>{hero.x=hero.tx;hero.y=hero.ty;if(!flags().launched)skipSpeech();return flags().launched;}", polling=30)
     p.page.wait_for_function("ended", timeout=10000)
     assert p.page.is_visible("#again")
-
-
-def test_a_press_counts_where_the_finger_came_down(phone):
-    """Even while the camera is still gliding across the room."""
-    phone("state.seen={};camera.enter()")   # the first look across
-    phone.page.wait_for_timeout(700)
-    was = phone("view.x")
-    phone.finger("touchStart", (195, 60))
-    phone.page.wait_for_timeout(300)
-    assert abs(phone("view.x") - was) < 25   # it stops under the finger
-    phone.finger("touchEnd")
 
 
 def test_tapping_beside_the_choices_says_goodbye(phone):

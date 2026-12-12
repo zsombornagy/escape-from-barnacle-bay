@@ -33,11 +33,14 @@ function mouthOpen(who){
 function speaksAt(who,x,y){CAST[who].at=[x,y];}
 function drawSpeech(){
   if(!speech)return;
-  const c=CAST[speech.who],[x,y]=c.at||[W/2,40];
-  const lines=Pixel.wrap(speech.t,Math.min(170,view.w-8)),lh=10,s=view.scale;
+  // everything here is measured in pixels of the letters, which on a phone are larger than the game's
+  const s=view.text,r=view.scale/s,wide=W*r;
+  const c=CAST[speech.who];let [x,y]=(c.at||[W/2,40]).map(v=>v*r);
+  const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=10;
+  if(phone){const half=Math.max(...lines.map(Pixel.width))/2+3;x=Math.min(Math.max(x,half),wide-half);} // near an edge, move them together
   let top=Math.round(y)-lines.length*lh;if(top<3)top=3;
   lines.forEach((ln,i)=>{
-    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-view.x-w/2,3),view.w-w-3));
+    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-w/2,3),wide-w-3));
     Pixel.outlined(Screen.out,ln,left*s,(top+i*lh)*s,s,c.colour);
   });
 }

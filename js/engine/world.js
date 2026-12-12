@@ -6,8 +6,7 @@
 
    A room:      {floor:[top,bottom] (where the hero may walk), entrances:{fromRoom:[x,y,face?],
                  default:[x,y]}, mood (colour grade, see Screen.grade), draw(now), atmosphere(now)
-                 (drawn over the characters), camera(now) (the x a phone's camera should follow instead
-                 of the hero, or null), onEnter(), music (song name, default the room id),
+                 (drawn over the characters), onEnter(), music (song name, default the room id),
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
                  when() (shown only while it returns true), exit (room id), person (true: right-click

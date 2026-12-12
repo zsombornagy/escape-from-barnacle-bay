@@ -54,32 +54,31 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 
 .touch,#menu{display:none;}
 
-/* ---------- a phone held upright (js/engine/phone.js sets the class and sizes the canvas) ---------- */
+/* ---------- a phone (js/engine/phone.js sets the classes, and the canvas's resolution) ---------- */
+.phone{--edge:max(8px,env(safe-area-inset-bottom));}
 .phone .touch{display:inline;}
 .phone .mouse{display:none;}
 .phone body{touch-action:manipulation;-webkit-touch-callout:none;overscroll-behavior:none;}
 .phone #wrap{width:100%;min-width:0;padding:0;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;}
-.phone canvas#c{flex:none;touch-action:none;}
+.phone canvas#c{flex:none;touch-action:none;image-rendering:auto;}
 .phone #line{flex:none;position:relative;padding:0 48px;}
 .phone #sentence{margin:0;min-height:36px;line-height:36px;overflow:hidden;text-overflow:ellipsis;}
 
-.phone #ui{flex:1;min-height:0;flex-direction:column;gap:8px;padding:0 8px max(8px,env(safe-area-inset-bottom));}
-.phone #verbs{flex:0 1 auto;min-height:0;gap:6px;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(44px,60px);justify-content:stretch;}
+.phone #ui{flex:1;min-height:0;flex-direction:column;gap:10px;padding:0 8px var(--edge);box-sizing:border-box;}
+.phone #verbs{flex:none;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:48px;justify-content:stretch;}
 .phone .verb{text-align:center;font-size:20px;line-height:20px;background:#0a0a1e;border:2px solid #221c84;}
 .phone .verb.sel{border-color:#fff290;}
-.phone #inv{flex:none;display:flex;gap:6px;height:52px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;}
-.phone .item{flex:0 0 52px;box-sizing:border-box;justify-content:center;border:2px solid #221c84;position:relative;}
-.phone .item.sel{border-color:#fff;}
-.phone .item span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} /* the sentence line names it */
+.phone #inv{min-height:0;overflow-y:auto;touch-action:pan-y;grid-auto-rows:44px;gap:4px 8px;}
+.phone .item{white-space:normal;line-height:20px;gap:6px;}
 .phone .icon{width:42px;height:42px;flex:none;}
 
-.phone #dialog{flex:1;min-height:0;overflow-y:auto;padding:0 8px max(8px,env(safe-area-inset-bottom));}
+.phone #dialog{flex:1;min-height:0;overflow-y:auto;padding:0 8px var(--edge);}
 .phone .opt{min-height:44px;padding:9px 8px;margin-bottom:6px;border:2px solid #221c84;}
 
 /* sound, voice and restart, behind a button */
 .phone #menu{display:block;position:absolute;right:0;top:0;width:48px;height:36px;padding:0;}
 .phone #menu::before{content:'';position:absolute;left:14px;top:10px;width:20px;height:2px;background:#807d88;box-shadow:0 7px #807d88,0 14px #807d88;}
-.phone #bar{display:none;position:absolute;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:4;margin:0;padding:12px;background:#05041c;border:2px solid #4650d0;flex-direction:column;gap:14px;}
+.phone #bar{display:none;position:absolute;left:8px;right:8px;bottom:var(--edge);z-index:4;margin:0;padding:12px;background:#05041c;border:2px solid #4650d0;flex-direction:column;gap:14px;}
 .phone.menu #bar{display:flex;}
 .phone #controls{flex-wrap:wrap;justify-content:center;}
 .phone #bar button{min-height:44px;padding:0 6px;color:#c4c2ca;}
@@ -92,3 +91,19 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 .phone #titleBtns,.phone #narrate{order:1;}
 @media(max-height:600px){.phone #title h2{display:none;}}
 .phone #title .how{order:2;margin-bottom:0;}
+
+/* on its side: the scene, with the verbs and pockets to its right */
+.sideways #wrap{display:grid;grid-template-columns:minmax(0,1fr) 272px;grid-template-rows:1fr auto auto 1fr;
+  box-sizing:border-box;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);}
+.sideways canvas#c{grid-row:2;justify-self:center;width:min(100%,calc((100vh - 36px)*2.1333));}
+.sideways #ui,.sideways #dialog{grid-column:2;grid-row:1/5;height:100vh;height:100dvh;padding-top:8px;}
+.sideways #line{grid-row:3;}
+.sideways #verbs{grid-auto-rows:44px;}
+.sideways .verb{padding:0;}
+.sideways #inv{grid-template-columns:repeat(5,1fr);}
+.sideways .item{font-size:0;} /* no room for the names: the icons alone */
+.sideways #bar{left:auto;width:228px;}
+.sideways .overlay{padding:4px;}
+.sideways .panel{max-width:none;padding:6px 16px;line-height:22px;}
+.sideways .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
+.sideways .panel p{margin:5px 0;}

@@ -159,7 +159,6 @@
   defineRoom('beach',{
     mood:{shadow:[48,18,100], dark:0.46,light:[255,196,140],bright:0.18}, // sunset: dusk purple, the warmth only in the light
     draw:drawBeach,
-    camera:now=>flags().launched?58+60*Math.min(1,(now-flags().boatT)/4200):null, // the boat, leaving
     atmosphere(now){ // drawn over the characters
       for(let i=0;i<3;i++){
         const x=drift(now,0.012+i*0.003,i*130,440),y=14+i*8+Math.sin(now/500+i)*2,u=Math.floor(now/260+i)%2;

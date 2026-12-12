@@ -9,13 +9,13 @@ let picked=null;   // the item picked for Use or Give
 let hovered='';    // the name of what the pointer is over
 let doing='';      // while walking over to do something, the sentence of what will be done there
 
-function chooseVerb(v){verb=v;picked=null;if(phone)aim(null);renderVerbs();itemsChanged();}
+function chooseVerb(v){verb=v;picked=null;renderVerbs();itemsChanged();}
 function resetVerb(){chooseVerb('walk');}
 function renderVerbs(){
   const bar=$('verbs');bar.innerHTML='';
   for(const [id,label] of VERBS){
     const b=document.createElement('button');b.className='verb'+(verb===id&&id!=='walk'?' sel':'');b.textContent=label;
-    b.onclick=()=>{if(!busy&&!ended)phone?verbTapped(id):chooseVerb(id);};
+    b.onclick=()=>{if(!busy&&!ended)chooseVerb(id);};
     bar.appendChild(b);
   }
 }
@@ -29,42 +29,40 @@ function icon(id){
 }
 function itemsChanged(){
   if(picked&&!has(picked))picked=null;
-  const box=$('inv'),scrolled=box.scrollLeft,before=box.children.length;box.innerHTML='';
+  const box=$('inv'),scrolled=box.scrollTop,before=box.children.length;box.innerHTML='';
   for(const id of state?state.items:[]){
-    const b=document.createElement('button');b.className='item'+(picked===id||aimed&&aimed.id===id?' sel':'');b.dataset.id=id;
-    const name=document.createElement('span');name.textContent=ITEMS[id].name;b.append(icon(id),name);
+    const b=document.createElement('button');b.className='item'+(picked===id?' sel':'');b.dataset.id=id;b.append(icon(id),ITEMS[id].name);
     b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>{if(!phone)useItem(id);};b.oncontextmenu=e=>itemRightClicked(e,id);
     b.onmouseenter=()=>{if(phone)return;hovered=ITEMS[id].name;updateSentence();};b.onmouseleave=()=>{if(phone)return;hovered='';updateSentence();};
     box.appendChild(b);
   }
-  box.scrollLeft=box.children.length>before?box.scrollWidth:scrolled; // a row to swipe on a phone: show what's new
+  box.scrollTop=box.children.length>before?box.scrollHeight:scrolled; // they may scroll on a phone: show what's new
   updateSentence();
 }
 // With no verb chosen a click on an item means "look", so wait a moment in case it's the start of a double-click ("use").
-let lookTimer=0;
+let lookTimer=0,lookAt=null;
 function itemClicked(e,id){
-  if(phone){itemTapped(id);return;}
   clearTimeout(lookTimer);
-  if(verb!=='walk')actOnItem(id);
-  else if(e.detail<2)lookTimer=setTimeout(()=>actOnItem(id),280);
+  if(verb!=='walk'){lookAt=null;actOnItem(id);}
+  else if(phone&&lookAt===id){lookAt=null;useItem(id);} // not every phone reports a double tap
+  else if(e.detail<2||phone){lookAt=id;lookTimer=setTimeout(()=>{lookAt=null;actOnItem(id);},280);}
 }
 // Right-clicking an item looks at it, as right-clicking a thing in the scene does.
 function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}if(busy||ended)return;resetVerb();actOnItem(id);}
 
 // The sentence the verb, item and hovered thing make, e.g. "Use brass key with padlock".
 function sentence(){
-  if(phone&&verb==='walk')return aimed?hovered:'';
-  if(phone&&aimed&&aimed.h&&!picked)return VERB_NAME[verb]+' ... '+(verb==='give'?'to ':'with ')+hovered;
+  if(phone&&verb==='walk'&&!hovered)return '';
   let s=VERB_NAME[verb];
   if(picked)s+=' '+ITEMS[picked].name+(verb==='give'?' to':' with');
   if(hovered&&hovered!==ITEMS[picked]?.name)s+=' '+hovered;
   return s;
 }
 function updateSentence(){$('sentence').textContent=busy||ended?'':doing||sentence();}
-function interfaceChanged(){if(phone&&!busy)aimCheck();$('ui').classList.toggle('busy',busy);updateSentence();}
+function interfaceChanged(){if(phone)hovered='';$('ui').classList.toggle('busy',busy);updateSentence();}
 
 // the scene: a click does the chosen verb; a right-click talks to people and looks at things
-function scenePoint(e){const b=cv.getBoundingClientRect();return [view.x+(e.clientX-b.left)/b.width*view.w,(e.clientY-b.top)/b.height*H];}
+function scenePoint(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H];}
 function lookOrTalk(h,x,y){const v=h.person?'talk':'look';chooseVerb(v);hovered=h.name;act(h,x,y,v);}
 cv.addEventListener('click',e=>{if(phone)return;if(speech){skipSpeech();return;}if(busy||ended||!state)return;const [x,y]=scenePoint(e);act(hotspotAt(x,y),x,y,verb);});
 cv.addEventListener('contextmenu',e=>{

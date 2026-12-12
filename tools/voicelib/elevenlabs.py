@@ -18,6 +18,7 @@ import wave
 from pathlib import Path
 
 from .lines import ROOT, line_id
+from .tails import tidy
 
 CONFIG = ROOT / "tools" / "voices.json"
 DIRECTIONS = ROOT / "tools" / "voice_directions.json"
@@ -156,6 +157,7 @@ def tts(cfg, who, said, target, seed=7):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", str(raw),
                     "-af", ",".join(filters), str(target)], check=True)
     raw.unlink()
+    tidy(target, said)
     with wave.open(str(target)) as w:
         return w.getnframes() / w.getframerate()
 

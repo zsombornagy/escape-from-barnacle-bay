@@ -51,7 +51,6 @@ function touched(x,y){
 
 let finger=false;      // a finger is on the scene
 let tap=null;          // the tap before this one: {h,v,t,x,y}
-let handled=false;     // the scene has dealt with this touch, so the browser's click for it is dropped
 function point(e){const h=touched(...scenePoint(e));hovered=h?h.name:'';updateSentence();}
 function tapped(e){
   if(speech){skipSpeech();tap=null;return;}
@@ -68,7 +67,7 @@ function tapped(e){
 }
 const choosing=()=>$('dialog').style.display==='block';   // then a tap on the scene leaves the conversation (see choose)
 addEventListener('pointerdown',e=>{
-  handled=false;if(e.target!==cv)tap=null;   // a verb or an item in between: no longer a double tap
+  if(e.target!==cv)tap=null;   // a verb or an item in between: no longer a double tap
   finger=phone&&e.isPrimary&&e.target===cv&&!choosing();
   if(finger&&state&&!busy&&!speech)point(e);
 },true);
@@ -81,8 +80,7 @@ addEventListener('pointerup',e=>{
   else{hovered='';updateSentence();}
 },true);
 addEventListener('pointercancel',()=>{finger=false;hovered='';updateSentence();},true);
-addEventListener('click',e=>{if(handled){handled=false;e.stopImmediatePropagation();e.preventDefault();}},true);
 
 // the settings, behind a button
 $('menu').onclick=()=>document.documentElement.classList.toggle('menu');
-addEventListener('click',e=>{if(!e.target.closest('#bar,#menu'))document.documentElement.classList.remove('menu');});
+addEventListener('pointerup',e=>{if(!e.target.closest('#bar,#menu'))document.documentElement.classList.remove('menu');});

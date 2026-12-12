@@ -214,7 +214,7 @@ def test_skipping_a_line_does_not_choose_an_answer(phone):
     phone.idle()
     phone("runScript(()=>CAST.pruitt.talk());0")
     phone.page.wait_for_function("speech")
-    phone.page.touchscreen.tap(195, 60)
+    phone.page.touchscreen.tap(195, 90)
     phone.page.wait_for_selector("#dialog .opt")
     phone.page.wait_for_timeout(200)
     assert phone.page.is_visible("#dialog .opt")
@@ -225,7 +225,7 @@ def test_the_settings_open_and_close(phone):
     phone.page.tap("#menu")
     phone.page.tap("#mute")
     assert phone("Sound.prefs.muted") is True
-    phone.page.touchscreen.tap(195, 222)
+    phone.page.touchscreen.tap(195, 245)
     assert not phone.page.is_visible("#mute")
 
 
@@ -276,5 +276,17 @@ def test_tapping_beside_the_choices_says_goodbye(phone):
     phone.idle()
     phone("runScript(()=>CAST.pruitt.talk());0")
     phone.page.wait_for_function("()=>{skipSpeech();return document.querySelector('#dialog .opt');}", polling=50)
-    phone.page.touchscreen.tap(195, 60)
+    phone.page.touchscreen.tap(195, 90)
     phone.page.wait_for_function("()=>speech&&speech.t==='Goodbye.'", timeout=3000)
+
+
+def test_a_tap_anywhere_skips_what_is_said_and_does_nothing_more(phone):
+    phone("take('cork')")
+    for spot in (".verb >> text=Push", ".item[data-id=cork]", "#sentence", "#top"):
+        phone("runScript(()=>heroSays('One thing after another.'));0")
+        phone.page.wait_for_function("speech")
+        box = phone.page.locator(spot).bounding_box()   # the verbs and items are still there, faded
+        phone.page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        phone.page.wait_for_function("!speech&&!busy", timeout=800)
+        phone.page.wait_for_timeout(350)
+        assert phone("[verb,speech]") == ["walk", None], spot

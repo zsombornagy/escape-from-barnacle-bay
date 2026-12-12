@@ -72,6 +72,13 @@ cv.addEventListener('contextmenu',e=>{
 });
 cv.addEventListener('mousemove',e=>{if(!state||phone)return;const [x,y]=scenePoint(e),h=hotspotAt(x,y),n=h?h.name:'';cv.classList.toggle('hot',!!h);if(n!==hovered){hovered=n;updateSentence();}});
 cv.addEventListener('mouseleave',()=>{if(phone)return;hovered='';updateSentence();});
+// Clicking anywhere else skips what's being said too, and does nothing more.
+let handled=false;     // this press has been dealt with, so the browser's click for it is dropped
+addEventListener('pointerdown',()=>{handled=false;},true);
+addEventListener('pointerup',e=>{
+  if(speech&&e.isPrimary&&!e.button&&e.target!==cv&&!e.target.closest('#bar,#menu,.overlay')){skipSpeech();handled=true;}
+},true);
+addEventListener('click',e=>{if(handled){handled=false;e.stopImmediatePropagation();e.preventDefault();}},true);
 $('ui').addEventListener('contextmenu',e=>e.preventDefault()); // no browser menu over the verbs either
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}

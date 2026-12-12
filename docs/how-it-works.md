@@ -29,6 +29,7 @@ flowchart LR
     actions["actions.js<br/>scripts, walking, verbs"]
     speech["speech.js<br/>say, choose, conversation"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
+    phone["phone.js<br/>upright phones: camera, touch"]
     loop["game.js<br/>start, finish, main loop"]
   end
   subgraph gfx["js/gfx — drawing"]
@@ -62,7 +63,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [20, 39, 16, 77, 11, 43]
+  bar [29, 39, 16, 78, 11, 43]
 ```
 <!-- /chart:code -->
 

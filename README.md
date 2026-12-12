@@ -54,6 +54,7 @@ tools/sfx.py         sound effects: make takes from tools/sounds.json, keep one,
 tools/sprites.py     turns art/sprites/*.png into js/game/sprites.js
 tools/screenshots.py the pictures and charts in docs/
 tools/catalogue.py   the art catalogue, docs/art.md
+tools/serve.py       serves the game on the local network, to try it on a phone
 tools/make_font.py   builds the web font from js/gfx/font.js
 tests/               the game played in a headless browser
 ```
@@ -68,6 +69,7 @@ python tools/sprites.py             # after editing art/sprites/: rebuild the sp
 python tools/sfx.py takes NAME      # a new sound effect: what takes cost (--go to make them)
 python tools/screenshots.py         # refresh the pictures in docs/
 python tools/catalogue.py           # refresh the art catalogue
+python tools/serve.py               # try it on a phone on the same Wi-Fi
 ```
 
 The voice and sound tools need an ElevenLabs API key in `.elevenlabs-key` (git-ignored) and `ffmpeg`. Before publishing, bump `VERSION` in `js/version.js`; it shows under the game.

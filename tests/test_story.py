@@ -21,6 +21,8 @@ def learn_comebacks(game):
     game.act("pick", "fishing rod")
     game.act("use", "water", "rod")
     game.talk("Dockmaster Pruitt", "I need to leave", GOODBYE)
+    game.go("Rusty Anchor tavern")   # to hear of Captain Hardtack, or there's nothing to ask Barnaby
+    game.go("door")
     game.go("path to the beach")
     game.go("jungle path")
     game.act("give", "old hermit", "boot")
@@ -86,6 +88,15 @@ def test_each_way_of_hearing_of_the_boast_battle(game):
         game(f"state.flags.heardBattle=false;goTo('{room}')")
         game.talk(who, ask, GOODBYE)
         assert game.flags.get("heardBattle"), who
+
+
+def test_barnaby_is_asked_about_hardtack_only_once_heard_of(game):
+    game("goTo('jungle')")
+    ask = """async()=>{let seen;const c=choose;choose=async l=>{seen=l;return l.length-1;};
+        await T.act('talk','old hermit');choose=c;return seen.join(' ');}"""
+    assert "Hardtack" not in game(ask)
+    game("state.flags.heardBattle=true")
+    assert "Do you know Captain Hardtack?" in game(ask)
 
 
 def test_the_form_needs_a_happy_barnaby(game):

@@ -34,11 +34,11 @@ function speaksAt(who,x,y){CAST[who].at=[x,y];}
 function drawSpeech(){
   if(!speech)return;
   const c=CAST[speech.who],[x,y]=c.at||[W/2,40];
-  const lines=Pixel.wrap(speech.t,170),lh=10;
+  const lines=Pixel.wrap(speech.t,Math.min(170,view.w-8)),lh=10,s=view.scale;
   let top=Math.round(y)-lines.length*lh;if(top<3)top=3;
   lines.forEach((ln,i)=>{
-    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-w/2,3),W-w-3));
-    Pixel.outlined(Screen.out,ln,left*K,(top+i*lh)*K,K,c.colour);
+    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-view.x-w/2,3),view.w-w-3));
+    Pixel.outlined(Screen.out,ln,left*s,(top+i*lh)*s,s,c.colour);
   });
 }
 

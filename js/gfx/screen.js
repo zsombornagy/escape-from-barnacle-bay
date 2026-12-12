@@ -100,7 +100,7 @@ const Screen=(()=>{
       px[i]=shown[p];
     }
     lc.putImageData(img,0,0);
-    out.imageSmoothingEnabled=false;out.drawImage(low,0,0,cv.width,cv.height);
+    out.imageSmoothingEnabled=false;out.drawImage(low,-view.x*view.scale,0,W*view.scale,H*view.scale);
     if(dim>0){out.fillStyle='rgba(0,0,0,'+dim+')';out.fillRect(0,0,cv.width,cv.height);}
   }
 

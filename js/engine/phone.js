@@ -30,6 +30,9 @@ function layout(){
 }
 addEventListener('resize',layout);
 layout();
+// An iPhone can report its old size while it's being turned, and say nothing once the new one is
+// right: so look again now and then.
+setInterval(layout,250);
 
 // The hotspot under a fingertip: the one touched, unless that's a big one with something much
 // smaller right beside the finger; or, if none was, the nearest within reach. A way out has to be

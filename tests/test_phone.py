@@ -4,7 +4,8 @@ import pytest
 from conftest import GAME
 
 SIZES = {"iphone": (390, 664, 3), "small iphone": (375, 553, 2), "android": (360, 640, 3), "big android": (412, 780, 2.625),
-         "iphone sideways": (750, 342, 3), "small iphone sideways": (667, 331, 2), "android sideways": (740, 300, 3)}
+         "iphone sideways": (750, 342, 3), "iphone sideways with tabs": (734, 283, 3),
+         "small iphone sideways": (667, 331, 2), "android sideways": (740, 300, 3)}
 
 
 class Phone:
@@ -122,6 +123,29 @@ def test_turning_the_phone_keeps_the_game_going(phone):
     phone.page.wait_for_function("!document.documentElement.classList.contains('sideways')")
     phone.tap("crab")
     assert phone.sentence == "Walk to crab"
+
+
+def test_turning_back_and_forth_always_gives_the_same_layout(browser):
+    """Even if the browser never says it was resized at the right moment, as an iPhone may not."""
+    p = Phone(browser)
+    p.page.add_init_script("addEventListener('resize',e=>e.stopImmediatePropagation(),true)")
+    p.page.reload()
+    p.new_game()
+    p("['cork','stick','form'].forEach(take)")
+    seen = {}
+    for _ in range(3):
+        for w, h in ((390, 664), (750, 342)):
+            p.page.set_viewport_size({"width": w, "height": h})
+            p.page.wait_for_timeout(600)
+            now = p("""()=>[document.documentElement.className,cv.width,view.text,...['#wrap','#c','#line','#ui','#inv'].map(s=>{
+                const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(Math.round).join();})]""")
+            assert now[3] == f"0,0,{w},{h}"
+            assert seen.setdefault(w, now) == now
+            p("scrollTo(50,200)")
+            assert p("[scrollX,scrollY]") == [0, 0]   # nowhere to slip to
+    assert "sideways" in seen[750][0] and "sideways" not in seen[390][0]
+    p.context.close()
+    assert not p.errors, p.errors
 
 
 def test_a_tap_walks_there(phone):

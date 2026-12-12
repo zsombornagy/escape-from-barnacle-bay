@@ -29,7 +29,7 @@ flowchart LR
     actions["actions.js<br/>scripts, walking, verbs"]
     speech["speech.js<br/>say, choose, conversation"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
-    phone["phone.js<br/>upright phones: camera, touch"]
+    phone["phone.js<br/>phones: layout, touch"]
     loop["game.js<br/>start, finish, main loop"]
   end
   subgraph gfx["js/gfx — drawing"]
@@ -63,7 +63,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [29, 39, 16, 78, 11, 43]
+  bar [25, 39, 16, 77, 11, 43]
 ```
 <!-- /chart:code -->
 
@@ -322,7 +322,7 @@ xychart-beta
   title "Voice-over per speaker (minutes)"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "narrator", "parrot"]
   y-axis "minutes"
-  bar [18.7, 2.4, 2.1, 2.1, 1.4, 1.1, 0.8, 0.3]
+  bar [18.6, 2.4, 2.1, 2.1, 1.4, 1.1, 0.8, 0.3]
 ```
 <!-- /chart:voice -->
 

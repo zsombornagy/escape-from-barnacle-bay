@@ -8,6 +8,7 @@ function start(saved,isNew){
   $('dialog').style.display='none';$('ui').style.display='flex';
   speech=null;Voice.stop();fade=1;doing='';hovered='';resetVerb();
   if(GAME.onStart)GAME.onStart();
+  if(phone)camera.enter();
   if(isNew)runScript(GAME.intro);
 }
 function showTitle(){
@@ -56,6 +57,7 @@ function frame(now){
     }
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);
+    camera.move(now,dt);
     drawRoom(room(),now);
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of a room behind the panel

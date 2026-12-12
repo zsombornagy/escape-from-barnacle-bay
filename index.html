@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Escape from Barnacle Bay</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/font.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="wrap">
   <canvas id="c" width="960" height="450"></canvas>
-  <div id="sentence"></div>
+  <div id="line"><div id="sentence"></div><button id="menu" aria-label="Settings"></button></div>
   <div id="ui"><div id="verbs"></div><div id="inv"></div></div>
   <div id="dialog"></div>
-  <div id="bar"><span>Right-click: talk or look · Click: skip · <span id="version"></span></span><span id="controls"><button id="voice">Voice: on</button><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
+  <div id="bar"><span><span class="mouse">Right-click: talk or look · Click: skip · </span><span class="touch">Hold: talk or look · Tap: skip · Drag: look around · </span><span id="version"></span></span><span id="controls"><button id="voice">Voice: on</button><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
 </div>
 
 <div class="overlay" id="title">
@@ -22,7 +22,7 @@
     <h2>A swashbuckling adventure in three soggy acts</h2>
     <p>Fennimore Pike, cook of the good ship <i>Gilded Gull</i>, dozed off in the dinghy she was towing. In the night the rope came loose, and when he woke up he had drifted ashore and the crew had sailed on without him &mdash; taking his secret chowder recipe with them.</p>
     <p>Now he's stranded on Barnacle Bay with nothing but an apron and his wits. Mostly the apron.</p>
-    <p class="how">Click a verb, then click something on screen.<br>For <b>Use</b> or <b>Give</b>: click the verb, then an item in your inventory, then the target.<br>Talk to everyone. Look at everything.</p>
+    <p class="how"><span class="mouse">Click a verb, then click something on screen.<br>For <b>Use</b> or <b>Give</b>: click the verb, then an item in your inventory, then the target.</span><span class="touch">Tap something, then a verb. Or the verb first.<br>Hold a thing to look, or a person to talk.<br>Drag the picture to look around.</span><br>Talk to everyone. Look at everything.</p>
     <div id="titleBtns"></div>
     <button id="narrate">&#9654; Read me the story</button>
   </div>
@@ -86,6 +86,7 @@
 <script src="js/game/rooms/jungle/art.js"></script>
 <script src="js/game/rooms/jungle/room.js"></script>
 <script src="js/engine/interface.js"></script>
+<script src="js/engine/phone.js"></script>
 <script src="js/engine/game.js"></script>
 </body>
 </html>

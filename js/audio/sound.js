@@ -193,6 +193,7 @@ const Sound=(()=>{
     if(ac.state==='suspended'&&!document.hidden)ac.resume();
   }
   document.addEventListener('pointerdown',unlock,true);
+  document.addEventListener('click',unlock,true); // a finger's press isn't enough, its tap is
   document.addEventListener('keydown',unlock,true);
   document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume();});
 

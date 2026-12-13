@@ -144,7 +144,8 @@
     // the tow rope, snapped and frayed, trailing from the bow onto the sand
     line(bx+84,by+4,bx+90,by+12,'#64492c');line(bx+90,by+12,bx+97,by+17,'#64492c');line(bx+97,by+17,bx+103,by+18,'#64492c');
     line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
-    R(bx+40,by+10,5,4,f.plugged?'#dc9e50':'#000000');if(f.plugged)R(bx+40,by+10,5,1,'#f6da9c');
+    {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
+    if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
     still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
     if(!f.unchained){for(let i=0;i<5;i++){R(10+i*2,109+(i%2),2,2,'#a19ea8');}R(5,112,7,6,'#ffac30');R(5,112,7,1,'#fff290');R(6,108,1,4,'#dc9e50');R(10,108,1,4,'#dc9e50');R(7,108,3,1,'#dc9e50');R(8,114,1,2,'#000000');}
     else for(let i=0;i<6;i++)R(3+i*3,124+(i%2),2,1,'#a19ea8');

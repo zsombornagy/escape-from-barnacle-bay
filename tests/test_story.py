@@ -149,7 +149,7 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
     game("goTo('tavern')")
     again = game("CAST.molly.again")
     first = ask("Molly", "What's good here?")
-    assert [ask("Molly", "What's good here?") for _ in range(4)] == [[a] + first for a in again + again[:1]]
+    assert [ask("Molly", "What's good here?") for _ in range(4)] == [[a] + first for a in (again * 2)[:4]]
     other = ask("Molly", "Does your parrot talk?")   # a first time for this one
     assert other[0] not in again
     game("goTo('jungle')")

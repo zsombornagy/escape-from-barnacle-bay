@@ -4,7 +4,7 @@
 defineCharacter('molly',{
   name:'Molly',colour:'#f4a8f4',
   eye:[14,8],mouth:[13,11,2,'#3c0806',2],
-  again:["You weren't listening, were you, love?","Same answer as last time, sweetheart.","One more time, then."],
+  again:["You weren't listening, were you, love?","Same answer as last time, sweetheart.","One more time, then.","Didn't stick the first time, love?","I'll go slow. Grog does that to people.","You're worse than the regulars, sweetheart."],
   talk(){const f=flags();return conversation(()=>[
     ["What's good here?",async()=>{await say('molly',"Grog. That's the menu. Grog.");}],
     ["Who's the big fellow in the hat?",async()=>{f.mollyHard=f.heardBattle=true;await say('molly',"Captain Hardtack. Undefeated Boast Battle champion of Barnacle Bay.");await say('molly',"Well. ALMOST undefeated. Don't tell him I said that.");}],

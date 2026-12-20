@@ -80,6 +80,16 @@ What looks different near the end:
 
 ![The hotspots: Barnaby's clearing in the jungle](art/map-jungle.png)
 
+### The map of the island (`island`)
+
+Drawn in `js/game/rooms/island/art.js`; its hotspots are in `js/game/rooms/island/room.js`.
+
+![The map of the island at the start](art/room-island.png)
+
+Nothing here looks different near the end.
+
+![The hotspots: The map of the island](art/map-island.png)
+
 ## Objects
 
 Every hotspot, cut out of its room. A few only appear partway through the game; they are shown at a moment when they're there.
@@ -89,7 +99,7 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | Name | Picture | Kind |
 |---|---|---|
 | sea | ![sea](art/object-beach-sea.png) | object |
-| jungle path | ![jungle path](art/object-beach-jungle-path.png) | way to Barnaby's clearing in the jungle |
+| jungle path | ![jungle path](art/object-beach-jungle-path.png) | way to the map of the island |
 | palm tree | ![palm tree](art/object-beach-palm-tree.png) | object |
 | rowboat | ![rowboat](art/object-beach-rowboat.png) | object |
 | padlock | ![padlock](art/object-beach-padlock.png) | object |
@@ -97,7 +107,7 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | bottle | ![bottle](art/object-beach-bottle.png) | object |
 | driftwood stick | ![driftwood stick](art/object-beach-driftwood-stick.png) | object |
 | coconut | ![coconut](art/object-beach-coconut.png) | object |
-| path to the docks | ![path to the docks](art/object-beach-path-to-the-docks.png) | way to the dock |
+| path to the docks | ![path to the docks](art/object-beach-path-to-the-docks.png) | way to the map of the island |
 
 ### The dock
 
@@ -110,7 +120,7 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | barrel | ![barrel](art/object-dock-barrel.png) | object |
 | fishing rod | ![fishing rod](art/object-dock-fishing-rod.png) | object |
 | seagull | ![seagull](art/object-dock-seagull.png) | object |
-| path to the beach | ![path to the beach](art/object-dock-path-to-the-beach.png) | way to the beach |
+| path to the beach | ![path to the beach](art/object-dock-path-to-the-beach.png) | way to the map of the island |
 
 ### The tavern
 
@@ -143,7 +153,15 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | hut | ![hut](art/object-jungle-hut.png) | object |
 | sign | ![sign](art/object-jungle-sign.png) | object |
 | old hermit | ![old hermit](art/object-jungle-old-hermit.png) | object |
-| path to the beach | ![path to the beach](art/object-jungle-path-to-the-beach.png) | way to the beach |
+| path to the beach | ![path to the beach](art/object-jungle-path-to-the-beach.png) | way to the map of the island |
+
+### The map of the island
+
+| Name | Picture | Kind |
+|---|---|---|
+| the beach | ![the beach](art/object-island-the-beach.png) | way to the beach |
+| the docks | ![the docks](art/object-island-the-docks.png) | way to the dock |
+| the jungle | ![the jungle](art/object-island-the-jungle.png) | way to Barnaby's clearing in the jungle |
 
 ## Characters
 

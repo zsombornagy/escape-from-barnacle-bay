@@ -268,7 +268,7 @@ def test_the_whole_game_can_be_won_by_touch(phone):
     p.do(("tap", "Rusty Anchor tavern"))
     p.do(("verb", "Give"), ("item", "biscuit"), ("tap", "parrot"))
     p.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", "garden hose",
-           "trying so hard not to laugh", "running away", "Goodbye")
+           "trying so hard not to laugh", "running away")
     assert "compass" in p.items
     p.do(("tap", "door"))
     p.do(("verb", "Give"), ("item", "sform"), ("tap", "Dockmaster Pruitt"))

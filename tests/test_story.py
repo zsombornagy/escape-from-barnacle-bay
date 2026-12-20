@@ -41,7 +41,7 @@ def test_the_whole_game_can_be_won(game):
     learn_comebacks(game)
     assert {game.flags.get(k) for k in ("know_c1", "know_c2", "know_c3")} == {True}
     game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", "garden hose",
-              "trying so hard not to laugh", "running away", GOODBYE)
+              "trying so hard not to laugh", "running away")   # with nothing left to ask, the goodbye says itself
     assert "compass" in game.inventory
     game.go("door")
     game.act("give", "Dockmaster Pruitt", "sform")
@@ -97,6 +97,20 @@ def test_barnaby_is_asked_about_hardtack_only_once_heard_of(game):
     assert "Hardtack" not in game(ask)
     game("state.flags.heardBattle=true")
     assert "Do you know Captain Hardtack?" in game(ask)
+
+
+def test_a_question_is_asked_once_in_a_conversation(game):
+    """Then it's gone until the next one; and when only the goodbye is left, it says itself."""
+    game("goTo('tavern')")
+    game.lines()
+    seen = """async pick=>{const seen=[],c=choose;choose=async l=>{seen.push(l);return pick?0:l.length-1;};
+        await T.act('talk','Molly');choose=c;return seen;}"""
+    offered = game(seen, True)   # always the first question, until there are none
+    for n, (before, after) in enumerate(zip(offered, offered[1:])):
+        assert before[0] not in [q for later in offered[n + 1:] for q in later]
+    assert offered[-1] != [GOODBYE] and len(offered[-1]) == 2
+    assert game.lines()[-1] == ["fennimore", GOODBYE]
+    assert offered[0][0] in game(seen, False)[0]   # back again next time
 
 
 def test_the_form_needs_a_happy_barnaby(game):

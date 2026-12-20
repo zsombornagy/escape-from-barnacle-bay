@@ -62,13 +62,15 @@ function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;ret
 // A conversation: after the greeting, if there is one, the player picks from options() until
 // one without a script (usually "Goodbye.") ends it; clicking away from the lines picks that one.
 // options() is asked again each time, so the choices can change as the talk goes on: each is
-// [what the hero says, async script], and null entries are left out.
+// [what the hero says, async script], and null entries are left out. What has been said isn't
+// offered again until the next conversation, and once only the goodbye is left it says itself.
 async function conversation(options,greeting){
+  const said=new Set();
   if(greeting)await greeting();
   while(true){
-    const opts=options().filter(Boolean);
-    const i=await choose(opts.map(o=>o[0]),opts.findIndex(o=>!o[1]));
-    await heroSays(opts[i][0]);
+    const opts=options().filter(o=>o&&!said.has(o[0]));
+    const i=opts.length>1?await choose(opts.map(o=>o[0]),opts.findIndex(o=>!o[1])):0;
+    said.add(opts[i][0]);await heroSays(opts[i][0]);
     if(!opts[i][1])return;
     await opts[i][1]();
   }

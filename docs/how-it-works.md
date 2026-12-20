@@ -239,7 +239,8 @@ Scripts run one at a time, queued by `runScript`. While one runs, the verbs and 
 a click skips the current line, and when it ends the game is saved. Conversations
 (`conversation(options, greeting)` in `speech.js`) offer the player lines to pick until one without
 a follow-up, usually "Goodbye.", ends the talk. The options are rebuilt after every answer, so they
-can change as the talk goes on.
+can change as the talk goes on. A question already asked isn't offered again in the same
+conversation, and when only the goodbye is left the hero says it himself.
 
 ![Talking to Pruitt](images/conversation.png)
 

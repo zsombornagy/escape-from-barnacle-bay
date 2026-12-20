@@ -2,6 +2,23 @@
 
 /* ---------- dock: the harbour at night: the Rusty Anchor, Quibble's and the dockmaster's booth ---------- */
 {
+  // The shore the quay is built out from, at the left, where the path comes in from the beach: where
+  // the ground ends and the planks or the water begin, on row y.
+  const shore=y=>Math.round(30+(y-101)*0.5+Math.sin(y*0.55)*1.6+noise(y*3)*2);
+  function paintShore(now){
+    still('dock-shore',()=>{
+      for(let y=101;y<H;y++)for(let x=0;x<shore(y);x++){
+        const edge=shore(y)-x,path=Math.abs(y-114-x*0.06)-7-noise((x>>2)*7)*3,n=noise((x>>1)*13.7+y*91.3);
+        R(x,y,1,1,y>128&&edge<7?(edge<3?'#64492c':n<0.3?'#a68450':'#85653c')      // sand down by the water
+          :path<0?(n<0.14?'#36190e':n>0.9?'#945224':path>-2?'#4a2412':'#603016')   // the trodden path
+          :edge<4&&y<=128?'#453320':n<0.3?'#0e3216':n>0.86?'#2e7c32':'#15481e');   // grass
+      }
+      for(const [x,y,s,k] of [[4,107,8,3],[15,104,6,8],[5,133,11,5],[19,130,8,12],[2,146,12,17],[22,143,9,21]])fern(x,y,s,['#0e3216','#15481e','#1f6028','#2e7c32'],k);
+      boulder(38,138,6,5,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],4);
+      boulder(46,147,7,5,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],9);
+    });
+    for(let y=129;y<H;y++)if((y+Math.floor(now/500))%3)R(shore(y),y,1+(y+Math.floor(now/700))%2,1,y%4?'#5a6ee0':'#a0bcf4');   // ripples against it
+  }
   function drawDock(now){
     const f=flags();
     nightSky(now,96,['#05041c','#2c28a0']);
@@ -16,6 +33,7 @@
     for(let i=0;i<8;i++)R(286+Math.sin(now/350+i)*2,81+i*2.4,13-i,1,'#a0bcf4');
     still('dock-hillside',()=>{
       poly('#05041c',96,102,96,56,140,50,190,52,222,60,252,72,282,90,288,102);
+      for(let y=44;y<104;y+=9)foliage(1,y,9,7,['#05041c','#04141c','#08283a','#0c405a'],y);   // and to the left of the tavern
       const leaves=['#05041c','#04141c','#08283a','#0c405a','#12607c'];
       for(let row=0;row<4;row++)for(let i=0;i<14;i++){const x=100+i*13+noise(i+row*31)*9,crest=x<200?54:54+(x-200)*0.42,y=crest+2+row*13+noise(i*7+row)*6;
         if(y<100)foliage(x,y,10,7,leaves.slice(0,5-(row>>1)),i+row*20);}
@@ -85,7 +103,8 @@
     for(const x of [57,259])for(let i=0;i<7;i++)R(x-5+Math.sin(now/260+i*2)*4,131+i*3,10-i,1,'#ff8a28');
     // mooring posts at the water's edge, old and uneven, of different heights and thicknesses, the
     // ropes between them hanging slack, some more than others
-    const posts=[[9,120,7],[56,124,6],[106,118,8],[152,125,6],[201,121,7],[248,124,6]];
+    paintShore(now);
+    const posts=[[56,124,6],[106,118,8],[152,125,6],[201,121,7],[248,124,6]];
     layer(144,()=>{
     for(let i=0;i+1<posts.length;i++){const [x0,t0]=posts[i],[x1,t1]=posts[i+1],sag=4+noise(i+7)*6;
       for(let k=0;k<=24;k++){const u=k/24,x=x0+4+(x1-x0-4)*u,y=t0+5+(t1-t0)*u+Math.sin(u*Math.PI)*sag;R(x,y,2,1,k%2?'#c4a468':'#85653c');}}

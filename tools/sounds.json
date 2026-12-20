@@ -53,9 +53,14 @@
     "use": "Fennimore knocks the coconut down on the beach"
   },
   "cast": {
-    "text": "A fishing rod being cast: a quick whoosh of the line through the air, then the small plop of a hook and sinker landing in calm water, no other sounds",
-    "seconds": 1.5,
-    "use": "Fennimore casts the rod into the harbour"
+    "text": "Close-up foley of a fishing rod flicked forward once: one quick light airy swish of a thin bamboo rod, followed by the soft thin whirr of line running out, dry, no water, no voices, no other sounds",
+    "seconds": 1,
+    "use": "Fennimore flicks the rod as he casts"
+  },
+  "plop": {
+    "text": "Close-up foley of one small cork fishing float dropping into calm water: a single short soft round plop, dry, quiet, no big splash, no other sounds",
+    "seconds": 1,
+    "use": "the float lands in the harbour"
   },
   "splash": {
     "text": "Something heavy and waterlogged yanked up out of water on a fishing line, a sloshing splash and dripping water, no other sounds",

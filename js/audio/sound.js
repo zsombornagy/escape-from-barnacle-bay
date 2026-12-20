@@ -14,7 +14,7 @@ const Sound=(()=>{
   // How loud each recording plays, and how much faster or slower it may play each time, so one
   // heard often doesn't sound the same every time.
   const RECORDED={gull:[0.3,0.2],creak:[0.22,0.3],buoy:[0.25,0.1],bird:[0.2,0.2],door:[0.45,0],skraw:[0.9,0],
-    coconut:[0.7,0],cast:[0.5,0],splash:[0.6,0],padlock:[0.6,0],launch:[0.6,0],stamp:[0.8,0]};
+    coconut:[0.7,0],cast:[0.45,0],plop:[0.5,0],splash:[0.6,0],padlock:[0.6,0],launch:[0.6,0],stamp:[0.8,0]};
   // Play sound name into out at time t: its recording if there is one, otherwise synth(out,t),
   // if it has a synthesised stand-in.
   function play(out,name,t,synth){
@@ -159,7 +159,7 @@ const Sound=(()=>{
   }
 
   // Sounds of things happening, played straight to the speakers: synthesised stand-ins again, for
-  // those that have one (the rest are recordings only: coconut, cast, splash, padlock, launch, stamp).
+  // those that have one (the rest are recordings only: coconut, cast, plop, splash, padlock, launch, stamp).
   const EFFECTS={
     door:(o,t)=>{hiss(o,t,0.18,0.2,'lowpass',700);tone(o,'sine',110,t,0.16,0.2,60);},
     skraw:(o,t)=>{tone(o,'sawtooth',1350,t,0.12,0.05);tone(o,'triangle',1700,t+0.04,0.4,0.13,780);tone(o,'square',950,t+0.06,0.3,0.03,560);}, // a gull, right in your face

@@ -211,3 +211,24 @@ def test_the_choices_are_in_letters_the_size_of_speech(playing, w, h):
     speech = playing.evaluate("view.text/cv.width*cv.getBoundingClientRect().width")
     choice = playing.evaluate("parseFloat(getComputedStyle(document.querySelector('.opt')).fontSize)/10")
     assert abs(speech - choice) < 0.02 and 2.2 < choice < 2.8
+
+
+def test_every_choice_can_be_clicked_all_over(playing):
+    playing.evaluate("choose(['Who are you?','Why so glum?','Goodbye.'],2);0")
+    covered = playing.evaluate("""()=>[...document.querySelectorAll('.opt')].flatMap(b=>{
+      const r=b.getBoundingClientRect(),by=[];
+      for(const x of [r.left+5,r.left+r.width/2,r.right-5])for(const y of [r.top+2,r.top+r.height/2,r.bottom-2]){
+        const e=document.elementFromPoint(x,y);if(e!==b)by.push([b.textContent,e.id||e.tagName]);}
+      return by;})""")
+    assert covered == []
+
+
+@pytest.mark.parametrize("key,picked", [("Digit1", 0), ("Digit3", 2), ("Numpad2", 1)])
+def test_a_number_key_picks_that_choice(playing, key, picked):
+    playing.evaluate("window.picked=null;choose(['Who are you?','Why so glum?','Goodbye.'],2).then(i=>{picked=i});0")
+    playing.keyboard.press("Digit7")  # there is no seventh
+    assert playing.evaluate("picked") is None
+    playing.keyboard.press(key)
+    playing.wait_for_function("picked!==null")
+    assert playing.evaluate("picked") == picked
+    assert not playing.is_visible("#dialog .opt")

@@ -22,6 +22,7 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Toggle sound | `M` |
 | Toggle voice-over | "Voice", behind the small button at the right |
 | Full screen | `F`, or behind the same button |
+| Pick what to say, by its number | `1` to `9` |
 | List what was just heard, to find a clip by name | `F2` |
 
 Progress is saved automatically in the browser.

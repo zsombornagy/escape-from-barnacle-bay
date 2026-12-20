@@ -118,6 +118,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}
   if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();return;}
   if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey){fullScreen();return;}
+  const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code),choice=n&&$('dialog').style.display==='block'&&$('dialog').children[n[1]-1];
+  if(choice&&$('title').style.display==='none'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){choice.click();return;}
   if(busy||ended||!state||$('title').style.display!=='none')return;
   const v=VERB_KEYS[e.code];if(v)chooseVerb(v,true);
 });

@@ -33,8 +33,10 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 #ui.busy .verb,#ui.busy .item{visibility:hidden;} /* the interface steps aside while people talk */
 
 /* the sentence line is empty while there are lines to pick from, so they begin up there */
-#dialog{display:none;height:168px;margin-top:-24px;padding:0 44px 0 8px;box-sizing:border-box;overflow:hidden auto;}
-.opt{display:block;width:100%;text-align:left;color:#b050c4;padding:0;}
+#dialog{display:none;position:relative;height:168px;margin-top:-24px;padding:0 44px 0 8px;box-sizing:border-box;overflow:hidden auto;counter-reset:choice;} /* positioned, so that it's over #line, which it overlaps */
+.opt{display:block;width:100%;text-align:left;color:#b050c4;padding:0;counter-increment:choice;}
+html:not(.phone) .opt{padding-left:1.3em;}
+html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;width:1.3em;margin-left:-1.3em;} /* the key that picks it */
 
 /* sound, voice and the rest, in a panel that opens just above a small button; usable on the title and end screens too */
 #menu{position:absolute;right:0;top:0;width:40px;height:32px;padding:0;z-index:6;}

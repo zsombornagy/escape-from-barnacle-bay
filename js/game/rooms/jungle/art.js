@@ -106,7 +106,8 @@
       R(188,110,30,9,'#4a2412');R(188,110,30,2,'#7a401c');R(188,111,30,1,'#945224');R(188,117,30,2,'#24100a'); // bark, lit on top
       for(const [x,y,w] of [[192,113,6],[201,115,8],[210,113,5],[196,116,4]])R(x,y,w,1,'#36190e');
       oval(218,114.5,3,4.5,'#ae682e');oval(218,114.5,2,3,'#7a401c');R(218,114,1,1,'#ae682e'); // the sawn end, with rings
-      drawPerson('barnaby',181,119,{face:-1,sprite:f.happy?'barnaby-booted':'barnaby'});
+      const jig=during('barnaby jigs'),lift=jig===null?0:Math.round(Math.abs(Math.sin(jig*Math.PI*5))*5);   // a hop for every toe, turning about
+      drawPerson('barnaby',181,119,{face:jig!==null&&Math.floor(jig*5)%2?1:-1,sprite:f.happy?'barnaby-booted':'barnaby',lift});
     });
     // ferns and toadstools, each in front of whoever stands behind it
     const far=['#04120a','#0e3216','#15481e','#1f6028'];

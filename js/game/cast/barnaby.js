@@ -21,8 +21,9 @@ defineCharacter('barnaby',{
 });
 
 async function giveBoot(){
-  const f=flags();drop('boot');f.happy=true;
+  const f=flags();drop('boot');
   await say('barnaby',"Me BOOT! Me beautiful left boot!");
+  f.happy=true;await animate('barnaby jigs',1500);   // on it goes
   await say('fennimore',"I fished it out of the harbour.");
   if(!f.bootEmpty){f.bootEmpty=true;take('coin');await say('barnaby',"Eh? There's a doubloon rattlin' around in here. Not mine. Here, take it.");}
   await say('barnaby',"Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed an old man's heart. Well. Mainly his foot.");

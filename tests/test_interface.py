@@ -161,16 +161,22 @@ def test_starting_over_stops_what_was_going_on(playing, scene):
     assert playing.evaluate("state.items") == []
 
 
+@pytest.mark.parametrize("full", [False, True])
 @pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970), (2560, 1300), (1100, 1000), (1000, 600), (760, 560)])
-def test_the_game_fills_the_window(playing, w, h):
-    """The picture touches the sides or leaves no height unused, nothing needs scrolling, and all that's carried shows or scrolls."""
+def test_the_game_suits_the_window(playing, w, h, full):
+    """Most of the window, with some air around it, or all of it when full screen; nothing needs scrolling."""
     playing.set_viewport_size({"width": w, "height": h})
     playing.evaluate("Object.keys(ITEMS).forEach(take)")
-    playing.wait_for_timeout(350)
+    if full:
+        playing.click("#full")
+        playing.wait_for_function("document.fullscreenElement")
+    playing.wait_for_timeout(400)
+    w, h = playing.evaluate("[innerWidth,innerHeight]")
     assert playing.evaluate("[document.documentElement.scrollWidth,document.documentElement.scrollHeight]") == [w, h]
     box = playing.locator("#c").bounding_box()
     assert abs(box["width"] / box["height"] - 320 / 150) < 0.01
-    assert box["width"] > w - 2 or box["height"] > h - 180
+    largest = min(w, (h - 176) * 320 / 150)
+    assert abs(box["width"] - (largest if full else min(largest, max(960, largest * 0.8)))) < 2
     assert playing.evaluate("cv.width%320") == 0 and playing.evaluate("cv.width") >= box["width"] - 1   # sharp
     for what in ("#verbs", "#inv", "#controls", "#version"):
         b = playing.locator(what).bounding_box()

@@ -1,8 +1,8 @@
 "use strict";
 
 /* ---------- fitting the window, on a computer or a phone ----------
-   The css lays the page out: on a computer the picture is as large as the window allows, with the
-   verbs, pockets and settings under it; a phone has layouts of its own, upright and on its side.
+   The css lays the page out: on a computer the picture takes most of the window, or all that
+   fits when it's full screen, with the verbs, pockets and settings under it; a phone has layouts of its own, upright and on its side.
    What's here does the parts css can't. */
 let phone=false;
 const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');

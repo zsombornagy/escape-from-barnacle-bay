@@ -75,7 +75,7 @@ xychart-beta
 
 ## Drawing a frame
 
-Everything is drawn at **320×150** pixels and shown as large as the window allows, with
+Everything is drawn at **320×150** pixels and shown larger to suit the window, with
 hard pixel edges (see [fitting the window](#fitting-the-window)).
 Each frame (`drawRoom` in `js/engine/game.js`) goes through the same steps:
 
@@ -224,10 +224,10 @@ whoever speaks. The same font is built into a web font for the interface by `too
 
 ### Fitting the window
 
-On a computer the picture takes the whole window, less the 176 CSS pixels under it for the verbs,
-the pockets and the settings. Its shape is fixed, so a wide window has strips left at the sides;
-they take a dark tint of the room's shadows (`tintWindow`). F, or the button, hides the browser's
-own bars. The css does the layout, and `js/engine/window.js` the rest.
+On a computer the picture takes four fifths of the largest size that fits the window, above the 176
+CSS pixels of verbs, pockets and settings, so there's some air around it. What's left of the window
+takes a dark tint of the room's shadows (`tintWindow`). F, or the button, is full screen, where the
+picture takes all the room there is. The css does the layout, and `js/engine/window.js` the rest.
 
 The picture is rarely a whole number of times 320 pixels wide, and then some of the game's pixels
 would come out wider than others. So the canvas is made larger than it's shown, at a whole number of

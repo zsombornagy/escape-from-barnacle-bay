@@ -56,6 +56,10 @@ class Phone:
     def item(self, id):
         self.page.tap(f".item[data-id={id}]")
 
+    def double_tap_item(self, id):
+        self.item(id)
+        self.item(id)
+
     def do(self, *steps):
         for kind, name in steps:
             getattr(self, kind)(name)
@@ -253,7 +257,8 @@ def test_the_whole_game_can_be_won_by_touch(phone):
     p.do(("verb", "Look at"), ("item", "note"))
     p.do(("tap", "path to the docks"))
     p.do(("verb", "Pick up"), ("tap", "fishing rod"))
-    p.do(("verb", "Use"), ("item", "rod"), ("tap", "water"))
+    for _ in range(3):   # seaweed, a fork, the boot
+        p.do(("double_tap_item", "rod"), ("tap", "water"))
     p.talk("Dockmaster Pruitt", "I need to leave", "Goodbye")
     p.do(("tap", "Rusty Anchor tavern"))
     p.do(("tap", "door"))

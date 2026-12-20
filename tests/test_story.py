@@ -19,7 +19,9 @@ def learn_comebacks(game):
     solve_beach(game)
     game.go("path to the docks")
     game.act("pick", "fishing rod")
-    game.act("use", "water", "rod")
+    for _ in range(3):   # seaweed, a fork, the boot
+        assert "boot" not in game.inventory
+        game.act("use", "water", "rod")
     game.talk("Dockmaster Pruitt", "I need to leave", GOODBYE)
     game.go("Rusty Anchor tavern")   # to hear of Captain Hardtack, or there's nothing to ask Barnaby
     game.go("door")

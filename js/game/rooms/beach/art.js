@@ -75,10 +75,13 @@
     });
     layer(121,()=>drawBoat(now));
     layer(134,()=>drawPalm(now));
-    if(!f.crabGone)layer(124,()=>drawCrab(150,124,now));
+    const taking=during('crab takes coconut'),running=during('crab runs');
+    if(running!==null)crabRuns(running);
+    else if(!f.crabGone)layer(124,()=>{drawCrab(150,124,now);if(taking!==null)coconut(143+7*taking,121-9*Math.sin(taking*Math.PI/2));});
     if(!f.bottle)layer(127,()=>{R(160,119,5,8,'#2e7c32');R(161,117,3,2,'#1f6028');R(161,115,3,2,'#dc9e50');R(160,121,1,5,'#a4d458');R(161,122,3,3,'#efdcae');});
     if(!f.stick){line(192,138,211,135,'#603016',2);line(192,137,210,134,'#c8823c');line(202,136,206,132,'#945224');}
-    if(f.cocoDown&&!f.coco)layer(137,()=>{circ(241,134,3.5,'#4a2412');R(239,132,2,1,'#c8823c');R(242,134,1,1,'#140806');});
+    const falling=during('coconut falls');
+    if(falling!==null)coconutFalls(falling);else if(f.cocoDown&&!f.coco)layer(137,()=>coconut(241,134));
     layer(150,()=>{
     // foreground: wreck timbers and rocks
     // a frame close to the camera: a big dark rock in the corner, and fronds of a palm out of the picture
@@ -88,12 +91,30 @@
     still('beach-foreground-rock',()=>boulder(312,152,26,13,['#000000','#0c0a14','#18141f','#26222e','#36323e','#4a4652'],7));
     });
   }
+  function coconut(x,y){circ(x,y,3.5,'#4a2412');R(x-2,y-2,2,1,'#c8823c');R(x+1,y,1,1,'#140806');}
+  // from the crown onto his foot, then two bounces to where it comes to rest
+  function coconutFalls(p){
+    const drop=part(p,0,0.5),first=part(p,0.5,0.82),last=part(p,0.82,1);
+    const x=263-13*drop-7*first-2*last,y=43+(drop<1?88*drop*drop:88+3*first-48*first*(1-first)-12*last*(1-last));
+    layer(137,()=>coconut(x,y));
+  }
+  // The crab makes off with the coconut held over its head, sideways, in front of the palm and behind the rock in the corner.
+  function crabRuns(p){
+    const x=150+163*p,y=124+18*part(p,0.1,0.6)+14*part(p,0.85,1),step=Math.floor(p*44)%2;
+    layer(Math.min(149,y),()=>{
+      if(p<0.9)shadow(x,y,9,0.3);
+      drawSpritePart('crab',x,y,[0,6,19,7],0,-step);drawSpritePart('crab',x,y,[5,0,9,6],0,-step);
+      drawSpritePart('crab',x,y,[0,0,5,6],2,-step-2);drawSpritePart('crab',x,y,[14,0,5,6],-2,-step-2);
+      coconut(x,y-15-step);
+    });
+  }
   function drawPalm(now){
-    const sway=Math.sin(now/1100)*1.5;
+    const shaking=during('palm shakes'),shake=shaking===null?0:Math.sin(shaking*40)*3*(1-shaking);
+    const sway=Math.sin(now/1100)*1.5+shake*2;
     // the trunk leans out hard from its foot and straightens towards the crown, ringed
     const at=t=>244+19*(1-Math.pow(1-t,2.2));
-    for(let i=0;i<24;i++){const t=i/23,x=at(t),y=134-i*3.9,w=8-t*3;R(x,y,w,4,'#603016');R(x,y,w*0.45,4,'#ae682e');R(x-1,y+3,w+2,1,'#24100a');}
-    const tx=263,ty=39;
+    for(let i=0;i<24;i++){const t=i/23,x=at(t)+shake*t*t*0.6,y=134-i*3.9,w=8-t*3;R(x,y,w,4,'#603016');R(x,y,w*0.45,4,'#ae682e');R(x-1,y+3,w+2,1,'#24100a');}
+    const tx=263+shake*0.6,ty=39;
     // fronds: each arches out from the crown and droops, its leaflets hanging below, dark underneath
     for(const [dx,dy,c,lit] of [[-12,-20,'#2e7c32','#489a3c'],[34,20,'#2e7c32','#489a3c'],[-36,14,'#2e7c32','#489a3c'],[10,-19,'#489a3c','#70b848'],
                                 [30,-3,'#489a3c','#a4d458'],[-30,-4,'#489a3c','#a4d458'],[-20,20,'#2e7c32','#70b848'],[18,16,'#489a3c','#a4d458']]){
@@ -102,7 +123,7 @@
         line(x+side,y+len,x+side,y+len+1,'#0e3216');line(x,y,x+side,y+len,c);}
       for(let i=0;i<=16;i++){const [x,y]=pt(i/16);R(x,y-1,2,1,lit);}
     }
-    if(!flags().cocoDown){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');R(260,44,1,2,'#140806');}
+    if(!flags().cocoDown&&during('coconut falls')===null){circ(263,43,3.5,'#4a2412');R(261,41,2,1,'#c8823c');R(260,44,1,2,'#140806');}
   }
   // Fronds of a palm that stands just out of the picture, top left: dark against the evening sky,
   // a little light along their tops, swaying slowly. They frame the sunset without covering it.
@@ -126,8 +147,9 @@
   }
   function drawBoat(now){
     const f=flags();let bx=18,by=100,k=0;
+    const rocking=during('boat rocks');if(rocking!==null)by+=Math.round(Math.sin(rocking*20)*1.4*(1-rocking));
     if(f.launched){k=Math.min(1,(now-f.boatT)/4200);bx=18+k*60;by=100-k*44;}
-    if(f.launched){const o=Math.round(Math.sin(now/200)*3);paintRower(bx+42,by+5,o);}
+    if(f.launched)paintRower(Math.round(bx+42),Math.round(by+5),now);
     // drawn column by column: the gunwale sags in the middle and rises to bow and stern
     const keel=[[-6,3],[4,16],[14,21],[66,21],[78,17],[86,3]];
     const bottom=u=>{for(let i=1;i<keel.length;i++)if(u<=keel[i][0]){const [a0,b0]=keel[i-1],[a1,b1]=keel[i];return b0+(b1-b0)*(u-a0)/(a1-a0);}return 3;};
@@ -146,14 +168,21 @@
     {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
     if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
     still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
-    if(!f.unchained){for(let i=0;i<5;i++){R(10+i*2,109+(i%2),2,2,'#a19ea8');}R(5,112,7,6,'#ffac30');R(5,112,7,1,'#fff290');R(6,108,1,4,'#dc9e50');R(10,108,1,4,'#dc9e50');R(7,108,3,1,'#dc9e50');R(8,114,1,2,'#000000');}
-    else for(let i=0;i<6;i++)R(3+i*3,124+(i%2),2,1,'#a19ea8');
+    // The chain and its padlock, round the rock; once unlocked the shackle springs up, then the lock
+    // drops and the chain slides down onto the sand, and there they lie.
+    const opening=during('chain falls'),open=opening===null?(f.unchained?1:0):opening;
+    const p=part(open,0.3,0.8)**2,y=112+9*p,up=Math.round(part(open,0,0.1)*2);
+    for(let i=0;i<5;i++)R(10+i*2+(i-4)*p,109+(i%2)+15*p,2,p<1?2:1,'#a19ea8');
+    R(5,y,7,6,'#ffac30');R(5,y,7,1,'#fff290');R(6,y-4-up,1,up?3:4,'#dc9e50');R(10,y-4-up,1,4+up,'#dc9e50');R(7,y-4-up,3,1,'#dc9e50');R(8,y+2,1,2,'#000000');
     if(f.launched)R(0,54,W,44,'rgba(190,186,225,'+(k*0.75)+')');
   }
-  function paintRower(x,y,o){
-    R(x-4,y-13,8,12,'#3838bc');R(x-4,y-13,2,12,'#221c84');R(x-2,y-20,6,7,'#f0ba90');R(x+4,y-17,1,2,'#f0ba90');
-    R(x-3,y-21,3,5,'#ae682e');R(x-3,y-26,8,5,'#ffffff');R(x-2,y-21,6,1,'#a19ea8');
-    line(x+2,y-9,x+9,y-6+o*0.3,'#f0ba90',2);line(x-14,y-10-o,x+22,y+3+o,'#c8823c');R(x+20,y+1+o,5,3,'#ae682e');
+  // Fennimore at the oars, his back to where he's going: he leans into each stroke, his arm out and back.
+  function paintRower(x,y,now){
+    const t=now/200,out=Math.sin(t)>0,p=CAST.fennimore.poses,[hx,hy]=handOf('fennimore',out?'reach':'half',x,y+20,-1),dip=Math.cos(t)*3;
+    const w=p.w,left=x-Math.floor(w/2),top=y-39;
+    ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);
+    ctx.drawImage(spriteCanvas(p.sprite),p.frames[out?'reach':'half'].n*w,0,w,44,left,top,w,44);ctx.restore();
+    line(hx+5,hy-3-dip*0.3,hx-16,hy+12+dip,'#c8823c');R(hx-20,hy+11+dip,5,3,'#ae682e');
   }
 
   defineRoom('beach',{

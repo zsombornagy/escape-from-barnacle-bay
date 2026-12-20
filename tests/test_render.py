@@ -67,3 +67,26 @@ def test_no_light_falls_on_him_even_where_he_is_the_colour_of_the_ground(game, r
         let n=0;for(let i=0;i<a.length;i+=4)if(m[i+3]&&(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]))n++;seen.push(n);}
       return seen;}""", [room, spots])
     assert lit == [0] * len(spots)
+
+
+@pytest.mark.parametrize("face", [1, -1])
+@pytest.mark.parametrize("room,x,y", [("beach", 200, 130), ("dock", 116, 112), ("jungle", 236, 122)])
+def test_the_hero_is_drawn_whole_and_facing_his_way(game, room, x, y, face):
+    """Painted one colour, every pixel of him shows where it should, mirrored when he faces left,
+    and nothing else of the room is moved about."""
+    game("()=>T.newGame()")
+    wrong = game("""([id,x,y,face])=>{state.room=id;speech=null;Object.assign(hero,{x,y,tx:x,ty:y,walking:false,face});fade=0;
+      const c=spriteCanvas('fennimore'),keep=document.createElement('canvas');keep.width=c.width;keep.height=c.height;keep.getContext('2d').drawImage(c,0,0);
+      const g=c.getContext('2d');g.globalCompositeOperation='source-in';g.fillStyle='#ff00ff';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';
+      const show=Screen.present,grade=Screen.grade,light=Screen.light;let shot;
+      Screen.light=()=>{};Screen.grade=()=>{};Screen.present=()=>{shot=Screen.ctx.getImageData(0,0,W,H).data;};
+      hero.hidden=true;drawRoom(room(),2000);const without=shot;hero.hidden=false;drawRoom(room(),2000);
+      Screen.present=show;Screen.grade=grade;Screen.light=light;g.clearRect(0,0,c.width,c.height);g.drawImage(keep,0,0);
+      const ink=document.createElement('canvas');ink.width=W;ink.height=H;const k=ink.getContext('2d');
+      if(face<0){k.translate(2*(x-9)+c.width,0);k.scale(-1,1);}k.drawImage(keep,x-9,y-c.height);const m=k.getImageData(0,0,W,H).data;
+      let hidden=0,stray=0;
+      for(let i=0;i<m.length;i+=4){const pink=shot[i]===255&&shot[i+1]===0&&shot[i+2]===255;
+        if(m[i+3]&&!pink&&y-(i/4/W|0)>6)hidden++;   // his feet may be behind something low
+        if(!m[i+3]&&(shot[i]!==without[i]||shot[i+1]!==without[i+1]||shot[i+2]!==without[i+2]))stray++;}
+      return [hidden,stray];}""", [room, x, y, face])
+    assert wrong[0] < 10 and wrong[1] < 60, wrong   # his shadow is the stray pixels he may add

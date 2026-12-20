@@ -66,10 +66,12 @@ const Screen=(()=>{
   let unlitPixels=null;
   const alone=document.createElement('canvas');alone.width=W;alone.height=H;const ac=crisp(alone.getContext('2d',{willReadFrequently:true}));
   function unlit(paint){
-    // painted on its own first, to know which pixels are its, even those the colour of what's behind
-    const behind=lc.getImageData(0,0,W,H);lc.clearRect(0,0,W,H);paint();
+    // painted on its own first, to know which pixels are its, even those the colour of what's behind;
+    // paint() may draw mirrored, but the whole picture is cleared and put back as it stands
+    const flat=f=>{lc.save();lc.setTransform(1,0,0,1,0,0);f();lc.restore();};
+    const behind=lc.getImageData(0,0,W,H);flat(()=>lc.clearRect(0,0,W,H));paint();
     const own=lc.getImageData(0,0,W,H);ac.clearRect(0,0,W,H);ac.putImageData(own,0,0);
-    lc.putImageData(behind,0,0);lc.drawImage(alone,0,0);
+    lc.putImageData(behind,0,0);flat(()=>lc.drawImage(alone,0,0));
     const now=new Uint32Array(lc.getImageData(0,0,W,H).data.buffer),mine=new Uint32Array(own.data.buffer);
     unlitPixels??=new Uint32Array(W*H);
     for(let i=0;i<mine.length;i++)if(mine[i]>>>24)unlitPixels[i]=now[i];

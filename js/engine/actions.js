@@ -39,6 +39,15 @@ function respond(answer,key){
   if(Array.isArray(answer))return heroSays(inTurn(key,answer));
   return heroSays(answer);
 }
+// The hero reaches for hotspot h, or out to it: up, down on one knee, or straight ahead, by where it
+// is (or as its reach says). deed() is done when his hand is there, and he straightens up after it.
+async function reachFor(h,deed){
+  const above=hero.y-(h.box[1]+h.box[3]/2),way=h.reach||(h.person?'reach':above>45?'up':above<20?'kneel':'reach');
+  const through=way==='kneel'?'bend':'half';
+  hero.pose=through;await wait(110);hero.pose=way;await wait(170);
+  const straighten=async()=>{await wait(way==='kneel'?260:200);hero.pose=through;await wait(110);hero.pose='';};
+  await Promise.all([deed(),straighten()]);
+}
 // Do verb v to hotspot h in this room, with item it for Use and Give.
 async function perform(v,h,it){
   if(h.exit&&(v==='walk'||v==='open'||v==='use')&&!it)return goTo(h.exit);
@@ -46,10 +55,11 @@ async function perform(v,h,it){
   if(v==='give'&&!it)return heroSays(REPLIES.giveWhat);
   if(it){
     const answer=v==='use'&&h.use?.[it]||h.give?.[it];   // using something on someone is giving it to them
-    if(answer)return respond(answer);
+    if(answer)return typeof answer==='function'?reachFor(h,answer):respond(answer);
     return heroSays(h.person||h.give?oneOf(REPLIES.unwanted):v==='use'?oneOf(REPLIES.cantUse):REPLIES.keepIt);
   }
   const answer=v==='use'?h.useAlone:v==='talk'&&h.person&&!h.talk?CAST[h.person].talk:h[v];
+  if(v==='pick'&&typeof answer==='function')return reachFor(h,answer);
   if(answer)return respond(answer,state.room+'/'+h.name+'/'+v);
   return heroSays(oneOf(v==='use'?REPLIES.cantUseAlone:REPLIES[v]));
 }

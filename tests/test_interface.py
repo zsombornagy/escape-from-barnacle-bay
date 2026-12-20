@@ -70,6 +70,14 @@ def test_a_right_click_does_the_main_verb(playing):
     assert playing.evaluate("state.items") == ["stick"]
 
 
+def test_he_reaches_for_what_he_picks_up(playing):
+    playing.evaluate("window.seen=[];setInterval(()=>{const now=hero.pose+'/'+state.items.length;if(seen.at(-1)!==now)seen.push(now);},10);0")
+    playing.mouse.click(*centre(playing, "driftwood stick"), button="right")
+    playing.wait_for_function("speech", timeout=8000)
+    playing.wait_for_function("seen.length>4&&seen.at(-1)==='/1'", timeout=2000)
+    assert playing.evaluate("seen") == ["/0", "bend/0", "kneel/0", "kneel/1", "bend/1", "/1"]
+
+
 def test_a_double_click_is_one_click(playing):
     playing.mouse.dblclick(*centre(playing, "driftwood stick"))   # the second click doesn't skip the line
     playing.wait_for_function("speech", timeout=3000)

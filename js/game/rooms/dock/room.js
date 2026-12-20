@@ -5,7 +5,7 @@ defineRoom('dock',{
   floor:[104,126],
   entrances:{beach:[14,116],tavern:[57,106],shop:[170,106],default:[60,116]},
   hotspots:[
-    {name:'water',box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
+    {name:'water',reach:'reach',box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
       pick:"It slips through my fingers.",talk:"'Hello down there!' Nothing. Not even a mermaid.",
       use:{rod:fish}},
     {name:'Rusty Anchor tavern',box:[42,43,30,59],stand:[57,106],exit:'tavern',look:["The Rusty Anchor. It smells of grog, fish and bad decisions.","Someone inside is laughing very loudly at their own joke.","A tavern. Where a cook goes to see how not to do it."]},

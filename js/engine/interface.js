@@ -42,24 +42,23 @@ function itemsChanged(){
   box.scrollTop=box.children.length>before?box.scrollHeight:scrolled; // they may scroll on a phone: show what's new
   updateSentence();
 }
-// With no verb chosen a tap on an item means "look", so wait a moment in case it's the start of a double tap ("use").
+// With no verb chosen a tap on an item means "look", so wait a moment in case it's the start of a double tap.
 // A mouse has a right button for that, so its clicks count at once.
 function itemClicked(id){
   clearTimeout(lookTimer);
   if(!phone||verb!=='walk'){lookAt=null;actOnItem(id);}
-  else if(lookAt===id){lookAt=null;useItem(id);} // not every phone reports a double tap
+  else if(lookAt===id){lookAt=null;doMainItem(id);} // not every phone reports a double tap
   else{lookAt=id;lookTimer=setTimeout(()=>{lookAt=null;actOnItem(id);},280);}
 }
-// Right-clicking an item uses it, as a double tap does.
-function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}useItem(id);}
+// Right-clicking an item does its main verb, as a double tap does.
+function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}doMainItem(id);}
 
 // What a click does to what the pointer is over, and what a right-click or a double tap does.
 const isItem=t=>ITEMS[t.id]===t;
 const clickVerb=()=>chosen||verb!=='walk'||!over||over.exit?verb:'look';
 function mainVerb(t){
-  if(isItem(t))return 'use';
   const main=typeof t.main==='function'?t.main():t.main;
-  return main||(t.exit?'walk':t.person?'talk':'look');
+  return main||(isItem(t)?'use':t.exit?'walk':t.person?'talk':'look');
 }
 
 // The sentence the verb, item and hovered thing make, e.g. "Use brass key with padlock".

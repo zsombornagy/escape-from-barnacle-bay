@@ -21,7 +21,8 @@
                  to them does), again (what they say, in turn, before giving an answer the
                  hero has heard in an earlier conversation)}.
                  Their id is also their voice's name in tools/voices.json.
-   An item:     {name, icon:[[x,y,w,h,colour],...] on 14x14, and verbs as for a hotspot; use:{otherItem:...}} */
+   An item:     {name, icon:[[x,y,w,h,colour],...] on 14x14, main and verbs as for a hotspot (main is use, with
+                 something, if left out); use:{otherItem:...}} */
 const ROOMS={},CAST={},ITEMS={};
 function defineRoom(id,parts){ROOMS[id]=Object.assign(ROOMS[id]||{id,hotspots:[]},parts);}
 function defineCharacter(id,def){CAST[id]=Object.assign({id,colour:'#ffffff'},def);}

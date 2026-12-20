@@ -77,16 +77,18 @@ function act(h,x,y,v){
   walkTo(h.stand[0],h.stand[1],()=>{hero.face=h.face||(cx>hero.x?1:-1);arrived();});
 }
 // The player clicked item id in the pockets: with Use or Give it is picked (or used on the one
-// already picked); with any other verb it is acted on, and with no verb it is looked at.
+// already picked, or on its own if it's that one); with any other verb it is acted on, and with no
+// verb it is looked at.
 function actOnItem(id){
   if(busy||speech||ended)return;
   if((verb==='use'||verb==='give')&&picked&&picked!==id){
     const it=picked,v=verb;resetVerb();
     return runScript(()=>performOnItem(v,it,id));
   }
+  if(verb==='use'&&picked===id){resetVerb();return runScript(()=>performOnItem('use',id));}
   if(verb==='use'||verb==='give'){picked=picked===id?null:id;itemsChanged();return;}
   const v=verb==='walk'?'look':verb;resetVerb();
   runScript(()=>performOnItem(v,id));
 }
-// Double-clicking an item uses it on its own.
-function useItem(id){if(busy||speech||ended)return;resetVerb();runScript(()=>performOnItem('use',id));}
+// A right-click or a double tap on an item: its main verb, which is usually to start using it on something.
+function doMainItem(id){if(busy||speech||ended)return;chooseVerb(mainVerb(ITEMS[id]),true);actOnItem(id);}

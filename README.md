@@ -17,7 +17,7 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Choose a verb | Click it, or press the key in its place: `Q` `W` `E` / `A` `S` `D` / `Z` `X` `C` |
 | Walk, or leave the room | Click the floor, or the way out |
 | Look at a person, a thing or an item | Click it |
-| Do the obvious thing: talk, pick up, use (the verb that lights up) | Right-click it, or double-tap on a phone |
+| Do the obvious thing: talk, pick up, start using an item (the verb that lights up) | Right-click it, or double-tap on a phone |
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
 | Toggle voice-over | "Voice" button |

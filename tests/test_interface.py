@@ -77,8 +77,19 @@ def test_a_double_click_is_one_click(playing):
     assert playing.evaluate("!!speech&&!state.items.length")
 
 
-def test_right_clicking_an_item_uses_it(playing):
+def test_right_clicking_an_item_starts_using_it(playing):
+    playing.evaluate("take('coconut')")
+    playing.click("#inv .item", button="right")
+    playing.mouse.move(*centre(playing, "crab"))
+    assert playing.inner_text("#sentence") == "Use coconut with crab"
+    playing.click("#inv .item")   # itself again: on its own
+    playing.wait_for_function("speech&&speech.t.includes('not hungry enough')", timeout=1000)
+
+
+def test_right_clicking_the_bottle_opens_it(playing):
     playing.evaluate("take('bottle')")
+    playing.hover("#inv .item")
+    assert playing.locator("#verbs .main").all_inner_texts() == ["Open"]
     playing.click("#inv .item", button="right")
     until_idle(playing)
     assert playing.evaluate("state.items") == ["cork", "note"]
@@ -111,7 +122,7 @@ def test_picking_something_up_puts_it_in_the_pockets(playing):
 
 def test_using_one_item_on_another_from_the_pockets(playing):
     playing.evaluate("take('bottle')")
-    playing.click("#inv .item >> text=bottle", button="right")  # use it on its own: open it
+    playing.click("#inv .item >> text=bottle", button="right")  # open it
     until_idle(playing)
     assert playing.locator("#inv .item").all_inner_texts() == ["cork", "soggy note"]
     playing.click("text=Use")

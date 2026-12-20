@@ -204,6 +204,8 @@ def test_items_take_one_tap_to_look_and_two_to_use(phone):
     phone("for(let i=0;i<2;i++)document.querySelector('.item').click();0")
     phone.idle()
     assert phone.items == ["cork", "note"]
+    phone("for(let i=0;i<2;i++)document.querySelector('.item[data-id=cork]').click();0")
+    assert phone.sentence == "Use cork with"
 
 
 def test_a_near_miss_counts(phone):

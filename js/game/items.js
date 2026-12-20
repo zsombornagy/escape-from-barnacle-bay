@@ -7,7 +7,7 @@ defineItem('stick',{name:'driftwood stick',
 defineItem('coconut',{name:'coconut',
   icon:[[4,3,6,9,'#5a3a1a'],[3,5,8,5,'#5a3a1a'],[5,4,3,2,'#8a5f34'],[6,7,1,1,'#1a0e06'],[8,7,1,1,'#1a0e06'],[7,9,1,1,'#1a0e06']],
   look:["A hard, hairy coconut.","It's like a tiny, furious cannonball.","Somewhere on this island, someone wants this more than I do."],open:"Without a machete? I'd break a tooth. Or a hand.",useAlone:"I'm not hungry enough to fight a coconut.",close:"It's never been more closed. That's the trouble with coconuts."});
-defineItem('bottle',{name:'bottle',
+defineItem('bottle',{name:'bottle',main:'open',
   icon:[[6,1,2,2,'#c89a5a'],[6,3,2,2,'#3f9a62'],[4,5,6,8,'#2f7a4a'],[5,7,4,3,'#e8e0c8'],[5,5,1,2,'#8fe0b0']],
   look:["A green bottle, corked tight. There's a rolled-up note inside!","The note's still in there, waving at me through the glass.","A message in a bottle. Either a treasure map or someone's shopping list."],open:openBottle,useAlone:openBottle,close:"It's corked tighter than my old head chef's wallet."});
 defineItem('cork',{name:'cork',
@@ -19,7 +19,7 @@ defineItem('note',{name:'soggy note',
 defineItem('rod',{name:'fishing rod',
   icon:[[2,11,3,2,'#555'],[4,9,2,2,'#a07a40'],[6,7,2,2,'#a07a40'],[8,5,2,2,'#a07a40'],[10,3,1,2,'#a07a40'],[11,1,1,2,'#a07a40'],[12,3,1,7,'#ddd'],[11,10,2,1,'#ddd']],
   look:["A fishing rod. Never caught a fish, apparently. Only junk.","The line's tangled, the hook's rusty and the reel squeaks. Perfect.","Thirty years of junk. Maybe I'll be the one to land a fish. Or more junk."],useAlone:"I need to use it WITH some water."});
-defineItem('boot',{name:'soggy boot',
+defineItem('boot',{name:'soggy boot',main:()=>flags().bootEmpty?'use':'open',
   icon:[[4,2,5,8,'#5a3a24'],[4,9,9,3,'#5a3a24'],[4,2,5,2,'#8a6238'],[4,12,9,1,'#24140a']],
   look:()=>say('fennimore',flags().bootEmpty?inTurn('boot-empty',["A soggy, empty old boot. A left one, if that matters to anyone.","It squelches. I'd rather it didn't.","Somewhere out there is a cold right foot that misses this."]):inTurn('boot',["A soggy old left boot. Something rattles around inside it.","It rattles again when I shake it. Either treasure or a very small crab.","Still rattling. Curiosity is getting the better of me."])),open:openBoot,useAlone:openBoot,close:"Boots don't have lids. I've wished this one did."});
 defineItem('coin',{name:'gold doubloon',

@@ -445,7 +445,7 @@ with `python tools/sfx.py takes <name> --go`, listen to them in `sfx-work/` and 
 and a synthesised stand-in in `SOUNDS` (now and then in a room's `ambience`) or `EFFECTS`
 (`Sound.sfx('<name>')`).
 
-**If something sounds wrong,** the Debug button under the game lists the voice clips and sounds just
+**If something sounds wrong,** F2 lists the voice clips and sounds just
 heard, to play again or copy the name of (`js/audio/heard.js`). `python tools/voice.py redo <name>`
 speaks a clip again, and `tools/sfx.py takes <name>` makes new takes of a sound.
 

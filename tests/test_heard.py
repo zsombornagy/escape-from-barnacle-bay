@@ -1,4 +1,4 @@
-"""The Debug button's list of what was just heard (js/audio/heard.js)."""
+"""The list, on F2, of what was just heard (js/audio/heard.js)."""
 
 
 def test_what_was_heard_can_be_played_and_copied(live):
@@ -11,7 +11,7 @@ def test_what_was_heard_can_be_played_and_copied(live):
     live.mouse.click(400, 300)   # sound may start
     live.wait_for_function("Sound.debug.samples.plop&&Sound.debug.context.state==='running'")
     live.evaluate("Sound.sfx('plop');speak('barnaby',\"Again? And they say MY memory's bad.\");0")
-    live.click("#debug")
+    live.keyboard.press("F2")
     row = live.locator("#heardList > div", has_text="voice c9817eb7 barnaby: Again?")
     assert row.count() == 1
     assert live.evaluate("!!speech")   # looking doesn't skip the line
@@ -31,4 +31,8 @@ def test_what_was_heard_can_be_played_and_copied(live):
     live.mouse.move(5, 700)
     assert "sound stamp" in live.locator("#heardList > div").first.inner_text()
     live.click("#heardClose")
+    assert not live.is_visible("#heard")
+    live.keyboard.press("F2")
+    assert live.is_visible("#heard")
+    live.keyboard.press("F2")
     assert not live.is_visible("#heard")

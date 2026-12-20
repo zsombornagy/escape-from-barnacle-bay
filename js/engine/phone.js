@@ -1,38 +1,11 @@
 "use strict";
 
-/* ---------- the picture's size; and on a phone, upright or on its side, the layout and touch ----------
+/* ---------- touch, on a phone (window.js decides what's a phone, and its layout) ----------
    A finger works like the mouse: a tap walks, looks, or does the chosen verb; a double tap does
    what a right-click does (see press in interface.js). There's no hovering, so instead a finger
-   slid over the scene names what's under it, and the tap counts where it lifts. Speech is drawn
-   larger than the game's own pixels, or it would be too small to read.
-   On a larger screen only layout() matters. */
-let phone=false;
-const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
-const SIDEWAYS=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
-const LETTER=1.8;      // the size of a pixel of the speech's letters, in CSS pixels
+   slid over the scene names what's under it, and the tap counts where it lifts. */
 const FINGER=15;       // how far off a tap may land and still count, in CSS pixels
 const TWICE=350;       // two taps within this many ms are a double tap; a second click so soon is ignored
-
-// Size the canvas to the screen: the css lays it out, and it gets at least a whole screen pixel
-// for every part of a game pixel, so shrinking it to fit stays even.
-function layout(){
-  phone=UPRIGHT.matches||SIDEWAYS.matches;
-  document.documentElement.classList.toggle('phone',phone);
-  document.documentElement.classList.toggle('sideways',phone&&!UPRIGHT.matches);
-  const width=cv.clientWidth,fit=width*(devicePixelRatio||1)/W;   // screen pixels to a pixel of the game
-  let scale=Math.max(1,Math.ceil(fit-0.01)),text=scale;
-  if(!phone&&scale-fit>0.01&&scale<=4)scale=text=scale*2;   // not a whole number: twice as fine, or its edges blur as it's fitted
-  if(phone){
-    text=Math.max(scale,Math.round(LETTER*W*scale/width));
-  }
-  if(cv.width!==W*scale){cv.width=W*scale;cv.height=H*scale;}
-  view.scale=scale;view.text=text;
-}
-addEventListener('resize',layout);
-layout();
-// An iPhone can report its old size while it's being turned, and say nothing once the new one is
-// right: so look again now and then.
-setInterval(layout,250);
 
 // The hotspot under a fingertip: the one touched, unless that's a big one with something much
 // smaller right beside the finger; or, if none was, the nearest within reach. A way out has to be

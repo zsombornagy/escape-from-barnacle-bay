@@ -132,14 +132,6 @@ function renderSound(){
 }
 $('voice').onclick=()=>{Voice.toggle();renderSound();};
 $('mute').onclick=()=>{Sound.toggle();renderSound();};
-// Full screen, without the browser's own bars: the F key, or the button.
-function fullScreen(){
-  if(document.fullscreenElement)document.exitFullscreen();
-  else document.documentElement.requestFullscreen?.().catch(()=>{});
-}
-$('full').onclick=fullScreen;
-$('full').hidden=!document.fullscreenEnabled;
-addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Leave full screen':'Full screen';});
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
 renderSound();
 $('version').textContent='v'+VERSION;

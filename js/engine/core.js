@@ -2,7 +2,7 @@
 
 /* ---------- the screen, and small helpers used everywhere ---------- */
 const W=320,H=150; // the game's own resolution; everything is drawn at this size
-// How many canvas pixels a pixel of the game, and of the speech's letters, takes (see layout in phone.js).
+// How many canvas pixels a pixel of the game, and of the speech's letters, takes (see layout in window.js).
 const view={scale:3,text:3};
 const $=id=>document.getElementById(id);
 const cv=$('c');   // the canvas on the page

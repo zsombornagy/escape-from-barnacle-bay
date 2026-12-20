@@ -29,7 +29,7 @@ flowchart LR
     actions["actions.js<br/>scripts, walking, verbs"]
     speech["speech.js<br/>say, choose, conversation"]
     motion["motion.js<br/>things that move once, poses"]
-    map["map.js<br/>the island: paths, names"]
+    map["map.js<br/>the island: paths"]
     floor["floor.js<br/>walking round things"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
     window["window.js<br/>fitting the window, full screen"]

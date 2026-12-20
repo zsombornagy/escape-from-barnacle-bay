@@ -55,13 +55,14 @@ def test_walking_there(live, start):
 
 
 def test_on_the_map_there_are_no_verbs_and_no_names(live):
+    """Where the docks' name used to be written, there is none."""
     live.evaluate("start(newState(),false);goTo('island')")
     live.wait_for_function("document.documentElement.classList.contains('map')")
     assert not live.is_visible(".verb >> text=Push")
     live.keyboard.press("KeyD")   # Push, elsewhere
     assert live.evaluate("verb") == "walk"
     live.evaluate("speech=null;fade=0;Screen.out.clearRect(0,0,cv.width,cv.height);frame(performance.now())")
-    names = live.evaluate("""()=>{const b=room().hotspots[1].label,r=cv.width/W,d=Screen.out.getImageData(b[0]*r-20,b[1]*r,40,6*view.text).data;
+    names = live.evaluate("""()=>{const b=[236,44],r=cv.width/W,d=Screen.out.getImageData(b[0]*r-20,b[1]*r,40,6*view.text).data;
       let white=0;for(let i=0;i<d.length;i+=4)if(d[i]>220&&d[i+1]>220&&d[i+2]>220)white++;return white;}""")
     assert names == 0
     live.evaluate("goTo('dock')")

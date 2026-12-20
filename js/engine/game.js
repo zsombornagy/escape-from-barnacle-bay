@@ -55,7 +55,6 @@ function frame(now){
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);
     drawRoom(room(),now);
-    if(phone&&room().paths&&!speech)drawLabels();   // with a mouse, pointing at a place names it below
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of a room behind the panel
     drawRoom(ROOMS[GAME.titleRoom],now);

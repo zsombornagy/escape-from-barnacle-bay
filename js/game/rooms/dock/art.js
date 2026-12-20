@@ -14,6 +14,9 @@
     R(0,80,W,22,'#0a0834');
     for(let i=0;i<20;i++)R((noise(i)*330+now*0.004)%330-5,82+noise(i+6)*18,6,1,'#221c84');
     for(let i=0;i<8;i++)R(286+Math.sin(now/350+i)*2,81+i*2.4,13-i,1,'#a0bcf4');
+    // the same fog as off the beach, standing on the open sea past the booth, the moon on its top
+    fogRow('dock-fog-far',88,15,['#5a6ee0','#4650d0','#3838bc','#2c28a0'],23);fogRow('dock-fog-near',97,9,['#a0bcf4','#7894ec','#5a6ee0','#4650d0','#3838bc','#2c28a0'],61);
+    ctx.save();ctx.beginPath();ctx.rect(200,0,W-200,H);ctx.clip();driftFog('dock-fog-far',now*0.0012);driftFog('dock-fog-near',now*0.0025);ctx.restore();
     still('dock-hillside',()=>{
       poly('#05041c',96,102,96,56,140,50,190,52,222,60,252,72,282,90,288,102);
       for(let y=44;y<104;y+=9)foliage(1,y,9,7,['#05041c','#04141c','#08283a','#0c405a'],y);   // and to the left of the tavern
@@ -86,6 +89,9 @@
     grad('#100e4e','#05041c',128,150);
     for(let i=0;i<30;i++)R((noise(i+40)*340+now*0.01)%340-10,131+noise(i+2)*18,4+noise(i)*9,1,i%4?'#2c28a0':'#5a6ee0');
     for(const x of [57,259])for(let i=0;i<7;i++)R(x-5+Math.sin(now/260+i*2)*4,131+i*3,10-i,1,'#ff8a28');
+    // a little of the fog has crept in, low over the harbour
+    if(!STILL['dock-mist0'])for(let i=0;i<2;i++)paintFog('dock-mist'+i,(x,y)=>y<131?0:Math.min(1,(y-130)/5)*(wisps(x,y,64,5,i*31+4)*0.8+wisps(x,y,32,3,i*17)*0.4-0.66),['#221c84','#2c28a0','#3838bc'],i*13);
+    driftFog('dock-mist0',now*0.005);driftFog('dock-mist1',-now*0.003);
     // mooring posts at the water's edge, old and uneven, of different heights and thicknesses, the
     // ropes between them hanging slack, some more than others
     const posts=[[9,120,7],[56,124,6],[106,118,8],[152,125,6],[201,121,7],[248,124,6]];

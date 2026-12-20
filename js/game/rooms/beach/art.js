@@ -20,12 +20,11 @@
     for(let i=0;i<46;i++){const x=(noise(i)*340+now*0.006*(1+i%3))%340-10,y=61+noise(i+8)*34;R(x,y,3+(y-58)/5,1,i%3?'#3838bc':'#5a6ee0');}
     for(let i=0;i<17;i++){const w=24-i+Math.sin(now/300+i*2)*6;R(64-w/2+Math.sin(i*2.3)*3,60+i*2.1,w,1,i<8?'#ffcc40':'#ff8a28');}
     // the wall of fog past the reef, swallowing the foot of the headland, with the sun going down into it
-    if(!STILL['beach-fog-far']){
-      const bank=(top,foot,seed)=>(x,y)=>{const t=top+9*(1-wisps(x,0,40,1,seed))+4*(1-wisps(x,y,16,4,seed+5));return Math.min((y-t)/7,(foot+2*wisps(x,0,20,1,seed+9)-y)/4);};
-      paintFog('beach-fog-far',bank(42,66,7),['#8a3a98','#b050a4','#d474bc','#eca0d8'],3);
-      paintFog('beach-fog-near',bank(49,71,31),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],17);
-    }
-    driftFog('beach-fog-far',now*0.0015);driftFog('beach-fog-near',-now*0.0026);
+    fogRow('beach-fog-far',59,7,['#eca0d8','#d474bc','#b050a4','#8a3a98'],11);
+    fogRow('beach-fog-mid',63,7,['#fcd8b4','#eca0d8','#d474bc','#b050a4','#8a3a98'],47);
+    fogRow('beach-fog-near',68,6,['#e4e2e8','#c4c2ca','#a19ea8','#807d88','#642a8c'],83);
+    driftFog('beach-fog-far',now*0.0008);driftFog('beach-fog-mid',now*0.0018);driftFog('beach-fog-near',now*0.0034);
+    light(64,54,34,'255,190,110',0.35);   // the sun through it
     // jungle cliff
     poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
     still('beach-cliff',()=>{ // rows of leafy clumps, lit from the sunset on the left

@@ -281,6 +281,30 @@ function paintFog(key,thick,cols,seed){
     }
   });
 }
+// A row of billows, as layer key, standing on row foot and drifting with driftFog: rounded heads of
+// all sizes up to h high, each lit on top and darker further down (cols run from lit to shaded), and
+// a foot that thins out over the water.
+function fogRow(key,foot,h,cols,seed){
+  if(STILL[key])return;
+  const heads=[];
+  for(let x=0,i=seed;x<W;i++){const r=h*(0.7+noise(i*3.1)*1.5);heads.push([x+r*0.6,r,foot-h*(0.25+noise(i*5.3)*0.45)]);x+=r*(0.7+noise(i*7.7)*0.8);}
+  still(key,()=>{
+    for(let x=0;x<W;x++){
+      const over=[];   // the heads over this column, and how high each one's edge is here
+      for(const [cx,r,cy] of heads){const dx=Math.abs(((x-cx+W*1.5)%W)-W/2)/r;if(dx<1)over.push([cy-Math.sqrt(1-dx*dx)*r*0.42,cy]);}
+      for(let y=foot-h*2;y<foot+4;y++){
+        y=Math.round(y);let shade=9,top=foot-h*0.3+wisps(x,0,32,1,seed)*3;
+        for(const [edge] of over){if(y>=edge)shade=Math.min(shade,(y-edge)/(h*0.8));top=Math.min(top,edge);}   // the head in front is the one whose edge is nearest above
+        if(y<top)continue;
+        const t=(FOG_DITHER[(y&3)*4+(x&3)]+0.5)/16,deep=(y-foot+h*0.5)/h;
+        if(y-top<1.5&&wisps(x,y,10,2,seed+3)<0.45)continue;                  // a soft, broken edge
+        if(y>foot-3&&(y-foot+3)/7+wisps(x,y,20,2,seed+7)*0.5>t+0.35)continue;   // the foot
+        const k=Math.min(shade,1)*0.55+Math.max(0,deep)*0.6+(wisps(x,y,40,3,seed+1)-0.5)*0.35;
+        R(x,y,1,1,cols[Math.max(0,Math.min(cols.length-1,Math.floor(k*cols.length+(t-0.5)*0.8)))]);
+      }
+    }
+  });
+}
 // Draw that layer moved along by `by` pixels, round and round: it drifts without a seam.
 function driftFog(key,by){
   const c=STILL[key],x=Math.round(((by%W)+W)%W);

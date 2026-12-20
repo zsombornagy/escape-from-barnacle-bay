@@ -5,7 +5,7 @@ defineRoom('dock',{
   floor:[104,126],
   entrances:{beach:[14,116],tavern:[57,106],shop:[170,106],default:[60,116]},
   hotspots:[
-    {name:'water',reach:'reach',box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
+    {name:'water',reach:false,box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
       pick:"It slips through my fingers.",talk:"'Hello down there!' Nothing. Not even a mermaid.",
       use:{rod:fish}},
     {name:'Rusty Anchor tavern',box:[42,43,30,59],stand:[57,106],exit:'tavern',look:["The Rusty Anchor. It smells of grog, fish and bad decisions.","Someone inside is laughing very loudly at their own joke.","A tavern. Where a cook goes to see how not to do it."]},
@@ -24,14 +24,3 @@ defineRoom('dock',{
     {name:'path to the beach',box:[0,92,12,36],stand:[3,114],exit:'beach',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
   ],
 });
-
-// Junk first: the boot is the third thing on the hook.
-async function fish(){
-  const f=flags();
-  if(f.boot)return say('fennimore',"I cast again... seaweed. More seaweed. I think the harbour's run out of junk.");
-  Sound.sfx('cast');await say('fennimore',"I cast the line into the harbour...");await wait(900);
-  if(!f.seaweed){f.seaweed=true;Sound.sfx('splash');return say('fennimore',"Seaweed. The harbour's idea of a salad. There must be something better down there.");}
-  if(!f.fork){f.fork=true;Sound.sfx('splash');return say('fennimore',"A bent fork. Pruitt was right: only junk. One more try.");}
-  await say('fennimore',"Something's biting! It's heavy! It's...");Sound.sfx('splash');
-  f.boot=true;take('boot');await say('fennimore',"...a boot. A soggy old left boot. Thrilling.");
-}

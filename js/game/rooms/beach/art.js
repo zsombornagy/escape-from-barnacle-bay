@@ -19,7 +19,13 @@
     grad('#2c28a0','#05041c',58,98,true);R(0,58,W,1,'#d474bc');
     for(let i=0;i<46;i++){const x=(noise(i)*340+now*0.006*(1+i%3))%340-10,y=61+noise(i+8)*34;R(x,y,3+(y-58)/5,1,i%3?'#3838bc':'#5a6ee0');}
     for(let i=0;i<17;i++){const w=24-i+Math.sin(now/300+i*2)*6;R(64-w/2+Math.sin(i*2.3)*3,60+i*2.1,w,1,i<8?'#ffcc40':'#ff8a28');}
-    for(let i=0;i<4;i++)R(drift(now,0.005,i*115,440),55+(i%2)*3,64,2,'rgba(200,190,240,0.35)'); // the fog bank
+    // the wall of fog past the reef, swallowing the foot of the headland, with the sun going down into it
+    if(!STILL['beach-fog-far']){
+      const bank=(top,foot,seed)=>(x,y)=>{const t=top+9*(1-wisps(x,0,40,1,seed))+4*(1-wisps(x,y,16,4,seed+5));return Math.min((y-t)/7,(foot+2*wisps(x,0,20,1,seed+9)-y)/4);};
+      paintFog('beach-fog-far',bank(42,66,7),['#8a3a98','#b050a4','#d474bc','#eca0d8'],3);
+      paintFog('beach-fog-near',bank(49,71,31),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],17);
+    }
+    driftFog('beach-fog-far',now*0.0015);driftFog('beach-fog-near',-now*0.0026);
     // jungle cliff
     poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
     still('beach-cliff',()=>{ // rows of leafy clumps, lit from the sunset on the left
@@ -174,7 +180,13 @@
     const p=part(open,0.3,0.8)**2,y=112+9*p,up=Math.round(part(open,0,0.1)*2);
     for(let i=0;i<5;i++)R(10+i*2+(i-4)*p,109+(i%2)+15*p,2,p<1?2:1,'#a19ea8');
     R(5,y,7,6,'#ffac30');R(5,y,7,1,'#fff290');R(6,y-4-up,1,up?3:4,'#dc9e50');R(10,y-4-up,1,4+up,'#dc9e50');R(7,y-4-up,3,1,'#dc9e50');R(8,y+2,1,2,'#000000');
-    if(f.launched)R(0,54,W,44,'rgba(190,186,225,'+(k*0.75)+')');
+    if(f.launched){   // and into the fog he goes: it rolls in over the boat
+      for(let i=0;i<3;i++){
+        const come=part(k,0.2+i*0.2,0.6+i*0.2),key='beach-fog-over'+i;if(!come)continue;
+        if(!STILL[key])paintFog(key,(x,y)=>Math.min((y-30-i*9-8*wisps(x,0,32,1,i*7))/12,(82+i*5-y)/9,(170-x)/22)*(0.7+0.7*wisps(x,y,40,7,i*11)),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],i*5);
+        ctx.globalAlpha=come;ctx.drawImage(STILL[key],Math.round((come-1)*20),0);ctx.globalAlpha=1;
+      }
+    }
   }
   // Fennimore at the oars, his back to where he's going: he leans into each stroke, his arm out and back.
   function paintRower(x,y,now){

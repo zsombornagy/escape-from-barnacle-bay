@@ -73,7 +73,7 @@
     // the moon on the open water
     for(let i=0;i<46;i++){const x=noise(i+300)*W,y=noise(i+500)*H;if(inland(x,y)<-14&&(Math.floor(now/600)+i)%3)R(x,y,2+noise(i)*4,1,i%3?'#221c84':'#4650d0');}
     still('island-paths',paintPaths);
-    paintBeach();paintJungle(now);paintDocks(now);paintSerpent(now);
+    paintBeach();paintJungle(now);paintDocks(now);paintSerpent(now);paintIslandFog(now);
     still('island-compass',paintCompass);
   }
   let COAST=null;
@@ -139,6 +139,13 @@
   function paintDocks(now){
     for(let i=0;i<7;i++)R(206+i*8+Math.sin(now/300+i)*1.5,87+i%2*4,3,1,i===3?'#6cccca':i%2?'#ff8a28':'#ffcc40');   // its lights on the water, under the jetties
     still('island-quay',paintQuay);
+  }
+  // The fog that lies all round the island, past the reef: thicker the further out, stirring slowly.
+  function paintIslandFog(now){
+    if(!STILL['island-fog0'])for(let i=0;i<2;i++)
+      paintFog('island-fog'+i,(x,y)=>(-inland(Math.max(4,Math.min(W-4,x)),Math.max(4,Math.min(H-4,y)))-15-i*5+Math.max(0,8-Math.min(x,W-x,y,H-y))*1.2)/20*(0.5+0.9*wisps(x,y,32,9,i*23+2)),
+        i?['#4a4652','#63606c','#807d88','#a19ea8']:['#36323e','#4a4652','#63606c','#807d88'],i*9+1);
+    for(let i=0;i<2;i++)driftFog('island-fog'+i,Math.sin(now/(5200+i*1700)+i*2)*4);
   }
   // Now and then, far out, something that isn't on any chart.
   function paintSerpent(now){

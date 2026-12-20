@@ -259,3 +259,30 @@ function planks(x0,y0,w,h,cols,seed,across){
     v+=bw;
   }
 }
+
+/* ---------- fog ----------
+   Long soft wisps, thinning to nothing at the edges through a dither, so that what's behind shows
+   between its pixels. */
+const FOG_DITHER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+// A smooth noise, 0 to 1, with bumps w wide and h high; it repeats after the picture's width.
+function wisps(x,y,w,h,seed){
+  const n=Math.round(W/w),u=x/W*n,v=y/h,i=Math.floor(u),j=Math.floor(v),s=t=>t*t*(3-2*t),a=s(u-i),b=s(v-j);
+  const at=(p,q)=>noise(((p%n)+n)%n*57.3+q*131.9+seed),mix=(p,q,t)=>p+(q-p)*t;
+  return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);
+}
+// Paint fog once as layer key: thick(x,y) says how thick it is, 0 (none) to 1 (nothing shows through);
+// cols run from its shaded underside to its lit top.
+function paintFog(key,thick,cols,seed){
+  still(key,()=>{
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const d=thick(x,y),t=(FOG_DITHER[(y&3)*4+(x&3)]+0.5)/16;if(d<=t)continue;
+      const lit=(d-thick(x,y-3))*1.3+wisps(x,y,32,3,seed)*0.9+0.1+(t-0.5)*0.3;   // brighter where it thins out above
+      R(x,y,1,1,cols[Math.max(0,Math.min(cols.length-1,Math.floor(lit*cols.length)))]);
+    }
+  });
+}
+// Draw that layer moved along by `by` pixels, round and round: it drifts without a seam.
+function driftFog(key,by){
+  const c=STILL[key],x=Math.round(((by%W)+W)%W);
+  ctx.drawImage(c,x,0);ctx.drawImage(c,x-W,0);
+}

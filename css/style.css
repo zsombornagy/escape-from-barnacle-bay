@@ -34,6 +34,7 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 
 .overlay{position:fixed;inset:0;overflow:auto;display:flex;background:rgba(2,1,12,.62);z-index:5;}
 .panel{margin:10px auto auto;max-width:640px;padding:16px 30px;text-align:center;line-height:24px;background:rgba(5,4,28,.94);border:4px solid #4650d0;box-shadow:0 0 0 4px #000;}
+#title .panel{margin:auto;}
 .panel h1{color:#ffcc40;font-size:50px;font-weight:normal;line-height:52px;margin:0 0 10px;text-shadow:5px 5px 0 #861a10;}
 .panel h2{color:#34e4e4;font-size:20px;font-weight:normal;margin:0 0 16px;}
 .panel p{color:#c4c2ca;text-align:left;}

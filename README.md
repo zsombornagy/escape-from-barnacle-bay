@@ -20,8 +20,8 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Do the obvious thing: talk, pick up, start using an item (the verb that lights up) | Right-click it, or double-tap on a phone |
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
-| Toggle voice-over | "Voice" button |
-| Full screen | `F`, or the button |
+| Toggle voice-over | "Voice", behind the small button at the right |
+| Full screen | `F`, or behind the same button |
 | List what was just heard, to find a clip by name | `F2` |
 
 Progress is saved automatically in the browser.

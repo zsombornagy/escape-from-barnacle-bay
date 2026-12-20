@@ -37,13 +37,14 @@ window.Shot={
     drawHero();paintLayers();
     if(upto==='shapes')return Screen.ctx.canvas.toDataURL();
     if(upto!=='palette')r.atmosphere(window.__now);
+    cv.width=W*3;cv.height=H*3;view.scale=view.text=3;   // whatever the window's
     Screen.grade(upto==='final'?r.mood:null);Screen.present(0);
     return cv.toDataURL();
   },
   cast(ids){
     this.setup('beach',{},0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#36323e';ctx.fillRect(0,0,W,H);
     ids.forEach((id,i)=>drawPerson(id,22+i*44,110,{face:1}));
-    Screen.grade(null);Screen.present(0);return cv.toDataURL();
+    Screen.grade(null);cv.width=W*3;cv.height=H*3;view.scale=view.text=3;Screen.present(0);return cv.toDataURL();
   },
   icons(){return Object.keys(ITEMS).map(id=>[ITEMS[id].name,icon(id).toDataURL()]);},
 };

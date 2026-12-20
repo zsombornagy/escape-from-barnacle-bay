@@ -43,6 +43,7 @@ window.T=(()=>{
       state.room=room;Object.assign(state.flags,flags||{});
       Object.assign(hero,{x,y,tx:x,ty:y,walking:false,face:1});fade=0;
       speech=line?{who:line[0],t:line[1],res(){},until:Infinity}:null;
+      cv.width=W*3;cv.height=H*3;view.scale=view.text=3;   // always the same size, whatever the window's
       window.__now=123456;window.__frame(123456);
       return cv.toDataURL('image/png');
     },

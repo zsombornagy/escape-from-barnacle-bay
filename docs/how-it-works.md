@@ -229,14 +229,18 @@ whoever speaks. The same font is built into a web font for the interface by `too
 ### Fitting the window
 
 On a computer the picture takes 70% of the largest size that fits the window (but 960 pixels if there's room), above the 176
-CSS pixels of verbs, pockets and settings, so there's some air around it. What's left of the window
+CSS pixels of verbs and pockets, so there's some air around it. What's left of the window
 takes a dark tint of the room's shadows (`tintWindow`). F, or the button, is full screen, where the
 picture takes all the room there is. The css does the layout, and `js/engine/window.js` the rest.
 
 The picture is rarely a whole number of times 320 pixels wide, and then some of the game's pixels
 would come out wider than others. So the canvas is made larger than it's shown, at a whole number of
 canvas pixels to each of the game's, and the browser shrinks it smoothly to fit (`layout`). A phone
-works the same way, with a layout of its own for each way it's held, and larger letters for speech.
+works the same way, with a layout of its own for each way it's held.
+
+`layout` also settles the size of the letters people speak in, and hands it to the css as `--letter`, so
+the lines to pick from, the sentence and the pockets are in letters of the same size. Sound, voice, full
+screen and starting over are behind the small button at the right.
 
 ## Rooms, characters and items
 

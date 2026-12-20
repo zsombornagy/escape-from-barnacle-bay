@@ -44,7 +44,7 @@ function mouthOpen(who){
 function speaksAt(who,x,y){CAST[who].at=[x,y];}
 function drawSpeech(){
   if(!speech)return;
-  // everything here is measured in pixels of the letters, which on a phone are larger than the game's
+  // everything here is measured in pixels of the letters, which have a size of their own (see layout in window.js)
   const s=view.text,r=view.scale/s,wide=W*r;
   const c=CAST[speech.who];let [x,y]=(c.at||[W/2,40]).map(v=>v*r);
   const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=10;

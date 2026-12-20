@@ -135,3 +135,7 @@ $('mute').onclick=()=>{Sound.toggle();renderSound();};
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
 renderSound();
 $('version').textContent='v'+VERSION;
+
+// the settings, behind a button
+$('menu').onclick=()=>document.documentElement.classList.toggle('menu');
+addEventListener('pointerup',e=>{if(!e.target.closest('#bar,#menu'))document.documentElement.classList.remove('menu');});

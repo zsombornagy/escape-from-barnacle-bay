@@ -30,7 +30,7 @@ window.Art={
   room(room,flags){
     Shot.setup(room,flags,0,0);hero.hidden=true;const r=ROOMS[room];
     ctx.clearRect(0,0,W,H);r.draw(window.__now);paintLayers();r.atmosphere(window.__now);
-    Screen.grade(r.mood);Screen.present(0);return cv.toDataURL();
+    Screen.grade(r.mood);cv.width=W*3;cv.height=H*3;view.scale=view.text=3;Screen.present(0);return cv.toDataURL();
   },
   spots(room,flags){
     Shot.setup(room,flags,0,0);
@@ -39,7 +39,7 @@ window.Art={
   person(id,opts,open){ // open: how far the mouth is open, 0-2, as if they were speaking
     Shot.setup('beach',{},0,0);const mouth=window.mouthOpen;window.mouthOpen=()=>open||0;
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#36323e';ctx.fillRect(0,0,W,H);
-    drawPerson(id,40,100,opts);window.mouthOpen=mouth;Screen.grade(null);Screen.present(0);return cv.toDataURL();
+    drawPerson(id,40,100,opts);window.mouthOpen=mouth;Screen.grade(null);cv.width=W*3;cv.height=H*3;view.scale=view.text=3;Screen.present(0);return cv.toDataURL();
   },
   cast(){return Object.keys(CAST).filter(id=>SPRITES[id]).map(id=>[id,CAST[id].name,!!CAST[id].walk]);},
   items(){return Object.keys(ITEMS).map(id=>[id,ITEMS[id].name,icon(id).toDataURL()]);},

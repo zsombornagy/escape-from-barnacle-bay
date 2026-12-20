@@ -39,7 +39,3 @@ addEventListener('pointerup',e=>{
   else{over=null;updateSentence();}
 },true);
 addEventListener('pointercancel',()=>{finger=false;over=null;updateSentence();},true);
-
-// the settings, behind a button
-$('menu').onclick=()=>document.documentElement.classList.toggle('menu');
-addEventListener('pointerup',e=>{if(!e.target.closest('#bar,#menu'))document.documentElement.classList.remove('menu');});

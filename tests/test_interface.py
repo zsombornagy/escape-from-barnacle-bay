@@ -168,7 +168,7 @@ def test_the_game_suits_the_window(playing, w, h, full):
     playing.set_viewport_size({"width": w, "height": h})
     playing.evaluate("Object.keys(ITEMS).forEach(take)")
     if full:
-        playing.click("#full")
+        playing.keyboard.press("f")
         playing.wait_for_function("document.fullscreenElement")
     playing.wait_for_timeout(400)
     w, h = playing.evaluate("[innerWidth,innerHeight]")
@@ -178,7 +178,8 @@ def test_the_game_suits_the_window(playing, w, h, full):
     largest = min(w, (h - 176) * 320 / 150)
     assert abs(box["width"] - (largest if full else min(largest, max(960, largest * 0.7)))) < 2
     assert playing.evaluate("cv.width%320") == 0 and playing.evaluate("cv.width") >= box["width"] - 1   # sharp
-    for what in ("#verbs", "#inv", "#controls", "#version"):
+    playing.click("#menu")
+    for what in ("#verbs", "#inv", "#menu", "#bar"):
         b = playing.locator(what).bounding_box()
         assert b["x"] >= 0 and b["x"] + b["width"] <= w + 1 and b["y"] + b["height"] <= h + 1, what
 
@@ -186,5 +187,27 @@ def test_the_game_suits_the_window(playing, w, h, full):
 def test_f_is_full_screen(playing):
     playing.evaluate("window.asked=0;document.documentElement.requestFullscreen=async()=>{asked++;};0")
     playing.keyboard.press("f")
+    playing.click("#menu")
     playing.click("#full")
     assert playing.evaluate("asked") == 2
+
+
+def test_the_settings_stay_out_of_the_way(playing):
+    assert not playing.is_visible("#bar")
+    playing.click("#menu")
+    panel, button = (playing.locator(s).bounding_box() for s in ("#bar", "#menu"))
+    assert 0 < button["y"] - panel["y"] - panel["height"] < 20   # right above its button
+    playing.click("#mute")
+    assert playing.evaluate("Sound.prefs.muted") and playing.is_visible("#bar")
+    playing.mouse.click(300, 20)   # anywhere else closes them
+    assert not playing.is_visible("#bar")
+
+
+@pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970), (1000, 600)])
+def test_the_choices_are_in_letters_the_size_of_speech(playing, w, h):
+    playing.set_viewport_size({"width": w, "height": h})
+    playing.wait_for_timeout(400)
+    playing.evaluate("choose(['Who are you?','Goodbye.'],1);0")
+    speech = playing.evaluate("view.text/cv.width*cv.getBoundingClientRect().width")
+    choice = playing.evaluate("parseFloat(getComputedStyle(document.querySelector('.opt')).fontSize)/10")
+    assert abs(speech - choice) < 0.02 and 2.2 < choice < 2.8

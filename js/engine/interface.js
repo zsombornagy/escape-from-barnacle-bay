@@ -104,7 +104,7 @@ cv.addEventListener('contextmenu',e=>{
   const [x,y]=scenePoint(e),h=hotspotAt(x,y);
   pressed=null;if(h)doMain(h,x,y);
 });
-cv.addEventListener('mousemove',e=>{if(!state||phone)return;const [x,y]=scenePoint(e),h=hotspotAt(x,y);cv.classList.toggle('hot',!!h);if(h!==over){over=h;updateSentence();}});
+cv.addEventListener('mousemove',e=>{if(!state||phone)return;const [x,y]=scenePoint(e),h=hotspotAt(x,y);if(h!==over){over=h;updateSentence();}});
 cv.addEventListener('mouseleave',()=>{if(phone)return;over=null;updateSentence();});
 // Clicking anywhere else skips what's being said too, and does nothing more.
 let handled=false;     // this press has been dealt with, so the browser's click for it is dropped

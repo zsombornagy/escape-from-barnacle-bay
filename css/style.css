@@ -13,7 +13,6 @@ button:focus-visible{outline:2px dashed #6cccca;outline-offset:2px;}
 html:fullscreen #wrap{width:var(--largest);}
 body{transition:background-color 1s;} /* takes a dark tint of the room's own colour (js/engine/window.js) */
 canvas#c{width:100%;display:block;background:#000;cursor:var(--cursor,crosshair);}
-canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 
 #sentence{color:#34e4e4;text-align:center;height:28px;margin:4px 44px 0;white-space:nowrap;}
 

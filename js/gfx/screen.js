@@ -121,7 +121,7 @@ const Screen=(()=>{
     if(dim>0){out.fillStyle='rgba(0,0,0,'+dim+')';out.fillRect(0,0,cv.width,cv.height);}
   }
 
-  // crosshair pointers, brighter over something you can interact with
+  // the crosshair pointer: the same over everything, so it gives nothing away (the sentence line names what it's on)
   function crosshair(colour){
     const c=document.createElement('canvas');c.width=c.height=30;const g=c.getContext('2d');
     for(const [col,grow] of [['#000',2],[colour,0]]){
@@ -131,7 +131,6 @@ const Screen=(()=>{
     return 'url('+c.toDataURL()+') 15 15, crosshair';
   }
   cv.style.setProperty('--cursor',crosshair('#c4c2ca'));
-  cv.style.setProperty('--cursor-hot',crosshair('#fff290'));
 
   // A vertical blend from colour a to colour b, dithered between palette colours.
   // Rows are worked out once and kept, since the same blends are painted every frame.

@@ -24,13 +24,18 @@ What looks different near the end:
 
 | | At the start | Near the end |
 |---|---|---|
-| elsewhere | ![elsewhere at the start](art/change-beach-1.png) | ![elsewhere near the end](art/change-beach-1-late.png) |
-| sea | ![sea at the start](art/change-beach-2.png) | ![sea near the end](art/change-beach-2-late.png) |
-| padlock | ![padlock at the start](art/change-beach-3.png) | ![padlock near the end](art/change-beach-3-late.png) |
-| rowboat | ![rowboat at the start](art/change-beach-4.png) | ![rowboat near the end](art/change-beach-4-late.png) |
-| crab, bottle | ![crab, bottle at the start](art/change-beach-5.png) | ![crab, bottle near the end](art/change-beach-5-late.png) |
-| driftwood stick | ![driftwood stick at the start](art/change-beach-6.png) | ![driftwood stick near the end](art/change-beach-6-late.png) |
-| palm tree | ![palm tree at the start](art/change-beach-7.png) | ![palm tree near the end](art/change-beach-7-late.png) |
+| sea | ![sea at the start](art/change-beach-1.png) | ![sea near the end](art/change-beach-1-late.png) |
+| padlock | ![padlock at the start](art/change-beach-2.png) | ![padlock near the end](art/change-beach-2-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-beach-3.png) | ![elsewhere near the end](art/change-beach-3-late.png) |
+| sea | ![sea at the start](art/change-beach-4.png) | ![sea near the end](art/change-beach-4-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-beach-5.png) | ![elsewhere near the end](art/change-beach-5-late.png) |
+| sea | ![sea at the start](art/change-beach-6.png) | ![sea near the end](art/change-beach-6-late.png) |
+| rowboat | ![rowboat at the start](art/change-beach-7.png) | ![rowboat near the end](art/change-beach-7-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-beach-8.png) | ![elsewhere near the end](art/change-beach-8-late.png) |
+| crab, bottle | ![crab, bottle at the start](art/change-beach-9.png) | ![crab, bottle near the end](art/change-beach-9-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-beach-10.png) | ![elsewhere near the end](art/change-beach-10-late.png) |
+| driftwood stick | ![driftwood stick at the start](art/change-beach-11.png) | ![driftwood stick near the end](art/change-beach-11-late.png) |
+| palm tree | ![palm tree at the start](art/change-beach-12.png) | ![palm tree near the end](art/change-beach-12-late.png) |
 
 ![The hotspots: The beach](art/map-beach.png)
 
@@ -44,7 +49,15 @@ What looks different near the end:
 
 | | At the start | Near the end |
 |---|---|---|
-| fishing rod | ![fishing rod at the start](art/change-dock-1.png) | ![fishing rod near the end](art/change-dock-1-late.png) |
+| water | ![water at the start](art/change-dock-1.png) | ![water near the end](art/change-dock-1-late.png) |
+| water | ![water at the start](art/change-dock-2.png) | ![water near the end](art/change-dock-2-late.png) |
+| water | ![water at the start](art/change-dock-3.png) | ![water near the end](art/change-dock-3-late.png) |
+| water | ![water at the start](art/change-dock-4.png) | ![water near the end](art/change-dock-4-late.png) |
+| fishing rod | ![fishing rod at the start](art/change-dock-5.png) | ![fishing rod near the end](art/change-dock-5-late.png) |
+| water | ![water at the start](art/change-dock-6.png) | ![water near the end](art/change-dock-6-late.png) |
+| water | ![water at the start](art/change-dock-7.png) | ![water near the end](art/change-dock-7-late.png) |
+| seagull | ![seagull at the start](art/change-dock-8.png) | ![seagull near the end](art/change-dock-8-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-dock-9.png) | ![elsewhere near the end](art/change-dock-9-late.png) |
 
 ![The hotspots: The dock](art/map-dock.png)
 

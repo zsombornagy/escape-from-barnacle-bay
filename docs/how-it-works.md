@@ -30,6 +30,7 @@ flowchart LR
     speech["speech.js<br/>say, choose, conversation"]
     motion["motion.js<br/>things that move once, poses"]
     map["map.js<br/>the island: paths, names"]
+    floor["floor.js<br/>walking round things"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
     window["window.js<br/>fitting the window, full screen"]
     phone["phone.js<br/>touch on a phone"]
@@ -58,6 +59,7 @@ flowchart LR
   actions --> speech --> voice
   actions --> motion
   actions --> map
+  actions --> floor
   loop --> sound --> synth
 ```
 
@@ -271,6 +273,10 @@ two halves of the same room, kept in separate files. A hotspot answers each verb
 - a **function**: a script, usually `async`, that can speak, wait, give and take items, set flags
   and change rooms.
 
+What stands on the floor is in the room's `solid`, the patch of ground each thing takes up, such as the
+boat, the crab (until it's gone) or the foot of the palm. A walk goes round them by the shortest way
+(`routeRound` in `js/engine/floor.js`). `tests/test_floor.py` checks that he can still reach everything.
+
 Anything not covered falls back to the replies in `js/game/replies.js` ("That doesn't open.").
 Story progress is kept in **flags** (`flags().won`, `flags().plugged`, …), which scripts set and
 art reads: the coconut is drawn on the sand only while `flags().cocoDown && !flags().coco`.
@@ -438,6 +444,7 @@ that knows the engine's internals:
 | `test_phone.py` | The same on a phone, with real touches, upright and on its side: everything fits and is large enough for a finger. |
 | `test_motion.py` | Things that move once: they finish, and the flags agree with what's drawn. |
 | `test_map.py` | The island: the ways along its paths, and where he comes in. |
+| `test_floor.py` | In every room he gets everywhere without walking through anything. |
 | `test_heard.py` | The F2 list plays and copies what was heard. |
 | `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
 | `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; every line the explorer heard has a clip. |

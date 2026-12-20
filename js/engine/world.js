@@ -4,7 +4,8 @@
    The game's own files (js/game/) fill these in. A room is usually defined in two parts, its art
    and its hotspots, from two files; defineRoom merges them.
 
-   A room:      {floor:[top,bottom] (where the hero may walk), entrances:{fromRoom:[x,y,face?],
+   A room:      {floor:[top,bottom] (where the hero may walk), solid:[{box:[x,y,w,h], when()}] (what
+                 stands on it, for him to walk round: see js/engine/floor.js), entrances:{fromRoom:[x,y,face?],
                  default:[x,y]}, paths (instead of floor, which makes it a map:
                  see js/engine/map.js), mood (colour grade, see Screen.grade), draw(now), atmosphere(now)
                  (drawn over the characters), onEnter(), music (song name, default the room id),

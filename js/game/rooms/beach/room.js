@@ -3,6 +3,13 @@
 /* ---------- beach: what's here, and what happens ---------- */
 defineRoom('beach',{
   floor:[98,145],
+  solid:[
+    {box:[-10,90,112,31]},                                  // the rowboat, and the rock it's chained to
+    {box:[243,129,10,5]},                                   // the foot of the palm
+    {box:[140,118,20,6],when:()=>!flags().crabGone},        // the crab
+    {box:[160,124,5,3],when:()=>!flags().bottle},           // the bottle
+    {box:[305,131,4,2]},                                    // the signpost
+  ],
   entrances:{dock:[296,126],jungle:[204,100],default:[112,134]},
   hotspots:[
     {name:'sea',box:[0,58,172,36],stand:[110,100],look:["The sea. Past the reef sits a wall of fog so thick you could spread it on toast. Out there I'd row in circles without something to steer by.","Waves. More waves. The sea isn't big on variety."],pick:"I tried carrying the sea once. Very damp. Zero stars.",talk:"'Hello, sea.' The sea says 'shhhhh'. Rude.",use:{rod:()=>say('fennimore',"Nothing bites in these shallows. I'd need deeper water.")}},

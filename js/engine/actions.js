@@ -10,12 +10,11 @@ function runScript(fn){
   return scripts;
 }
 
-// Walk the hero towards x,y (kept on the room's floor, or a map's paths); arrive() runs on getting there.
+// Walk the hero towards x,y, along a map's paths or round what stands on the room's floor; arrive() runs on getting there.
 function walkTo(x,y,arrive){
-  const r=room();hero.route=[];
-  if(r.paths){hero.route=routeAlong(r.paths,[hero.x,hero.y],[x,y]);[x,y]=hero.route.shift();hero.tx=x;hero.ty=y;hero.arrive=arrive||null;hero.walking=true;return;}
-  y=Math.max(r.floor[0],Math.min(r.floor[1],y));x=Math.max(4,Math.min(W-4,x));
-  hero.tx=x;hero.ty=y;hero.arrive=arrive||null;hero.walking=true;
+  const r=room(),from=[hero.x,hero.y];
+  hero.route=r.paths?routeAlong(r.paths,from,[x,y]):routeRound(from,[x,y]);
+  [hero.tx,hero.ty]=hero.route.shift();hero.arrive=arrive||null;hero.walking=true;
 }
 let fade=0; // how dark the screen still is after entering a room, 1 to 0
 async function goTo(id){

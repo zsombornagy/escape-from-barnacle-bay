@@ -3,6 +3,7 @@
 /* ---------- tavern: what's here, and what happens ---------- */
 defineRoom('tavern',{
   floor:[114,145],
+  solid:[{box:[40,104,52,18]}],   // Hardtack's table
   entrances:{default:[133,118,-1]},
   onEnter:async()=>{if(!flags().seenTav){flags().seenTav=flags().heardBattle=true;await say('hardtack',"HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!");}},
   hotspots:[

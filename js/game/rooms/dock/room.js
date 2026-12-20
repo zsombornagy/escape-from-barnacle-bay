@@ -3,7 +3,7 @@
 /* ---------- dock: what's here, and what happens ---------- */
 defineRoom('dock',{
   floor:[104,126],
-  solid:[{box:[197,100,16,6]}],   // the barrel
+  solid:[{box:[195,100,21,6]},{box:[205,100,23,8],when:()=>!flags().rod}],   // the barrel, and the rod leaning on it
   entrances:{beach:[14,116],tavern:[57,106],shop:[170,106],default:[60,116]},
   hotspots:[
     {name:'water',reach:false,box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],

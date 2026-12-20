@@ -38,3 +38,31 @@ def test_the_crab_leaves_its_place_free(game):
     assert len(game("()=>routeRound([120,121],[200,121])")) > 1
     game("()=>{flags().crabGone=flags().bottle=true;}")
     assert game("()=>routeRound([120,121],[200,121])") == [[200, 121]]
+
+
+@pytest.mark.parametrize("late", [False, True])
+@pytest.mark.parametrize("room", ROOMS)
+def test_he_never_changes_sides_while_overlapping_something(game, room, late):
+    """Where he can step from behind a thing to in front of it, or back, it makes no difference to the
+    picture which of the two he is: or he'd seem to walk through it."""
+    game("()=>T.newGame()")
+    wrong = game("""([id,late])=>{
+      state.room=id;if(late){%s}
+      fade=0;speech=null;hero.walking=false;
+      const real=layer,depths=new Set(),now=performance.now(),all=solids();
+      let nudge=0,his=false;
+      layer=(y,paint)=>{if(!his)depths.add(y);real(his?y+nudge:y,paint);};
+      const draw=(x,y,n)=>{
+        Object.assign(hero,{x,y});nudge=n;ctx.clearRect(0,0,W,H);room().draw(now);his=true;drawHero();his=false;paintLayers();
+        return Screen.ctx.getImageData(0,0,W,H).data;
+      };
+      draw(160,room().floor[1],0);
+      const wrong=[];
+      for(const d of depths)if(d>room().floor[0]&&d<room().floor[1])for(let x=4;x<=W-4;x+=2)for(const face of [1,-1])if(free([x,d],all)){
+        hero.face=face;
+        const a=draw(x,d,-0.5),b=draw(x,d,0.5);let n=0;
+        for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++;
+        if(n>12)wrong.push([d,x,n]);
+      }
+      layer=real;return wrong;}""" % LATE, [room, late])
+    assert not wrong, wrong

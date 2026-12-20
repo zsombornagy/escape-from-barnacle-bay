@@ -2,7 +2,8 @@
 
 /* ---------- walking round things ----------
    What stands on a room's floor is listed in its solid: [{box:[x,y,w,h], when()}], the patch of
-   ground each takes up (not how tall it is), while when(), if given, returns true. The hero keeps
+   ground each takes up, as wide as the thing is at its widest, so that he never goes from behind it
+   to in front of it while he overlaps it; while when(), if given, returns true. The hero keeps
    his feet off those patches, and walks round them by the shortest way. */
 const FEET=[7,2];   // how far his feet reach to the sides, and up and down, of the point he's at
 // The patches the point he's at has to keep out of, as [left,top,right,bottom]; their edges are free.

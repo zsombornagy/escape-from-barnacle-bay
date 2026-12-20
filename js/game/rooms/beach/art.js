@@ -98,6 +98,7 @@
   }
   // The boat and the palm, and the things that come and go: the crab, the bottle, the stick, the coconut.
   function paintThings(now){
+    if(!flags().launched)towRope(18,100);
     layer(121,()=>drawBoat(now));
     layer(134,()=>drawPalm(now));
     const taking=during('crab takes coconut'),running=during('crab runs');
@@ -106,7 +107,7 @@
     if(!flags().bottle)layer(127,()=>{R(160,119,5,8,'#2e7c32');R(161,117,3,2,'#1f6028');R(161,115,3,2,'#dc9e50');R(160,121,1,5,'#a4d458');R(161,122,3,3,'#efdcae');});
     if(!flags().stick){line(192,138,211,135,'#603016',2);line(192,137,210,134,'#c8823c');line(202,136,206,132,'#945224');}
     const falling=during('coconut falls');
-    if(falling!==null)coconutFalls(falling);else if(flags().cocoDown&&!flags().coco)layer(137,()=>coconut(241,134));
+    if(falling!==null)coconutFalls(falling);else if(flags().cocoDown&&!flags().coco)layer(135,()=>coconut(241,134));   // within the palm's patch, so he's never half behind it
   }
   // Close to us: a big dark rock in each corner, wreck timbers, and fronds of a palm out of the picture.
   function paintForeground(now){
@@ -188,9 +189,7 @@
     }
     for(let i=1;i<5;i++){const u=i*17,m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2));R(bx+u,top+3,1,by+bottom(u)-top-4,'#24100a');R(bx+u+2,top+4,1,1,'#c4c2ca');}
     R(bx+58,by+13,6,3,'#85653c');R(bx+58,by+13,6,1,'#a68450');R(bx+59,by+14,1,1,'#24100a');R(bx+62,by+14,1,1,'#24100a');   // a patch, nailed on
-    // the tow rope, snapped and frayed, trailing from the bow onto the sand
-    line(bx+84,by+4,bx+90,by+12,'#64492c');line(bx+90,by+12,bx+97,by+17,'#64492c');line(bx+97,by+17,bx+103,by+18,'#64492c');
-    line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
+    if(f.launched)towRope(bx,by);
     {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
     if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
     paintMooring();
@@ -211,6 +210,11 @@
       for(let u=-out;u<w+out;u++)if(noise(u*7+i*31+Math.floor(now/420))<0.5+swell*0.5)R(x+u,y,1,1,swell>0.3?'#e4e2e8':'#a0bcf4');
       for(let u=0;u<w;u++)if(swell>0.45&&noise(u*5+i)<swell*0.75)R(x+u,y-1-Math.round(swell*h*noise(u+i*9)*1.4),1,1,'#ffffff');
     });
+  }
+  // The tow rope, snapped and frayed, trailing from the bow onto the sand, where he can step over it.
+  function towRope(bx,by){
+    line(bx+84,by+4,bx+90,by+12,'#64492c');line(bx+90,by+12,bx+97,by+17,'#64492c');line(bx+97,by+17,bx+103,by+18,'#64492c');
+    line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
   }
   // The rock it's moored to, with the chain and its padlock round it: once unlocked the shackle springs
   // up, then the lock drops and the chain slides down onto the sand, and there they lie.

@@ -5,10 +5,10 @@ defineRoom('beach',{
   floor:[98,145],
   solid:[
     {box:[-10,90,112,31]},                                  // the rowboat, and the rock it's chained to
-    {box:[243,129,10,5]},                                   // the foot of the palm
+    {box:[237,130,33,4]},                                   // the palm, as wide as its trunk leans, and the coconut by it
     {box:[140,118,20,6],when:()=>!flags().crabGone},        // the crab
     {box:[160,124,5,3],when:()=>!flags().bottle},           // the bottle
-    {box:[305,131,4,2]},                                    // the signpost
+    {box:[286,131,34,2]},                                   // the sign, as wide as its board
   ],
   entrances:{dock:[296,126],jungle:[204,100],default:[112,134]},
   hotspots:[

@@ -6,7 +6,7 @@ defineRoom('jungle',{
   solid:[
     {box:[172,108,50,12]},                                  // the hermit and his log
     {box:[84,100,4,6]},                                     // the signpost
-    {box:[18,106,20,7]},{box:[289,106,14,8]},{box:[107,139,19,9]},{box:[250,139,26,9]},   // toadstools
+    {box:[18,106,20,7]},{box:[286,106,34,8]},{box:[107,139,19,9]},{box:[250,139,26,9]},   // toadstools, and the fern at the right
   ],
   entrances:{default:[18,124]},
   onEnter:async()=>{if(!flags().seenJun){flags().seenJun=true;await say('barnaby',"Who's there?! Can't you read the sign? Go away! I'm in mourning!");}},

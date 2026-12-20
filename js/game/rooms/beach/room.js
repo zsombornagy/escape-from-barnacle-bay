@@ -21,7 +21,7 @@ defineRoom('beach',{
         stick:"Row with a stick? Bold. Stupid, but bold.",rod:"Fishing won't get me off this island."}},
     {name:'padlock',box:[0,104,16,20],stand:[24,126],when:()=>!flags().unchained,
       look:()=>heroSays(inTurn('beach/padlock/look',[knowsWho()?"A rusty padlock, chaining my dinghy to a rock. Impounded, Pruitt calls it.":"A rusty padlock, chaining my dinghy to a rock. Someone's very attached to my boat.",
-        "A padlock only wants one thing in life. A key."])),
+        "One night on this island, and somebody's already locked up my boat. Charming.","A padlock only wants one thing in life. A key."])),
       open:"It's locked. Funnily enough, that's what padlocks do.",close:"It's already closed. That's my whole problem with it.",pick:"It's attached to a chain, attached to a rock. The rock wins.",
       use:{key:unlock,stick:"I poke at the lock. The lock is unimpressed."}},
     {name:'crab',box:[138,108,26,18],stand:[128,130],when:()=>!flags().crabGone,

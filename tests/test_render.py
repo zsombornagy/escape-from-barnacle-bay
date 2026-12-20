@@ -19,6 +19,7 @@ SHOTS = {
     "tavern-late": ("tavern", LATE, 150, 130, ["hardtack", "...What rhymes with 'humiliated'?"]),
     "shop": ("shop", {}, 30, 120, None),
     "shop-late": ("shop", LATE, 150, 126, None),
+    "island": ("island", {}, 110, 83, None),
     "jungle": ("jungle", {}, 18, 124, None),
     "jungle-late": ("jungle", LATE, 140, 126, ["barnaby", "Me feet have never been warmer! What can I do for you, lad?"]),
 }

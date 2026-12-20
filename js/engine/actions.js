@@ -10,17 +10,23 @@ function runScript(fn){
   return scripts;
 }
 
-// Walk the hero towards x,y (kept on the room's floor); arrive() runs on getting there.
+// Walk the hero towards x,y (kept on the room's floor, or a map's paths); arrive() runs on getting there.
 function walkTo(x,y,arrive){
-  const r=room();y=Math.max(r.floor[0],Math.min(r.floor[1],y));x=Math.max(4,Math.min(W-4,x));
+  const r=room();hero.route=[];
+  if(r.paths){hero.route=routeAlong(r.paths,[hero.x,hero.y],[x,y]);[x,y]=hero.route.shift();hero.tx=x;hero.ty=y;hero.arrive=arrive||null;hero.walking=true;return;}
+  y=Math.max(r.floor[0],Math.min(r.floor[1],y));x=Math.max(4,Math.min(W-4,x));
   hero.tx=x;hero.ty=y;hero.arrive=arrive||null;hero.walking=true;
 }
 let fade=0; // how dark the screen still is after entering a room, 1 to 0
 async function goTo(id){
-  if(ROOMS[id]!==room())Sound.sfx('door');
-  const from=state.room;state.room=id;
-  const r=room(),e=r.entrances[from]||r.entrances.default;
-  hero.x=hero.tx=e[0];hero.y=hero.ty=e[1];hero.walking=false;hero.arrive=null;
+  const was=room(),r=ROOMS[id];
+  if(r!==was&&!r.paths&&!was.paths)Sound.sfx('door');
+  // Off a map he comes in by the way from the place before it; if that's this same place, where he left it.
+  const left=was.paths?state.left:null,from=left?left.room:state.room;
+  if(r.paths)state.left={room:state.room,x:hero.x,y:hero.y};
+  state.room=id;
+  const e=left&&left.room===id?[left.x,left.y]:r.entrances[from]||r.entrances.default;
+  hero.x=hero.tx=e[0];hero.y=hero.ty=e[1];hero.walking=false;hero.arrive=null;hero.route=[];
   hero.face=e[2]||(e[0]<W/2?1:-1); // into the room, unless the entrance says otherwise
   fade=1;over=null;save();
   if(r.onEnter){await wait(250);await r.onEnter();}

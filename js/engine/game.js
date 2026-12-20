@@ -3,7 +3,7 @@
 /* ---------- starting, ending, and the main loop ---------- */
 function start(saved,isNew){
   state=saved;ended=false;
-  Object.assign(hero,{x:state.x,y:state.y,tx:state.x,ty:state.y,face:1,walking:false,arrive:null,hidden:false});
+  Object.assign(hero,{x:state.x,y:state.y,tx:state.x,ty:state.y,face:1,walking:false,arrive:null,hidden:false,route:[]});
   $('title').style.display='none';$('end').style.display='none';
   stopChoosing();speech=null;Voice.stop();fade=1;doing='';over=null;stopMotion();resetVerb();
   if(GAME.onStart)GAME.onStart();
@@ -51,12 +51,17 @@ function frame(now){
   if(state){
     if(hero.walking){
       const dx=hero.tx-hero.x,dy=hero.ty-hero.y,d=Math.hypot(dx,dy),step=WALK_SPEED*dt;
-      if(d<=step){hero.x=hero.tx;hero.y=hero.ty;hero.walking=false;const a=hero.arrive;hero.arrive=null;if(a)a();}
+      if(d<=step){
+        hero.x=hero.tx;hero.y=hero.ty;
+        if(hero.route.length)[hero.tx,hero.ty]=hero.route.shift();
+        else{hero.walking=false;const a=hero.arrive;hero.arrive=null;if(a)a();}
+      }
       else{hero.x+=dx/d*step;hero.y+=dy/d*step;hero.walked+=step;if(Math.abs(dx)>0.3)hero.face=dx>0?1:-1;}
     }
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);
     drawRoom(room(),now);
+    if(room().paths&&!speech)drawLabels();
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of a room behind the panel
     drawRoom(ROOMS[GAME.titleRoom],now);

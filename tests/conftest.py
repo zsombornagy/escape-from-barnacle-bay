@@ -94,8 +94,10 @@ class Game:
     def talk(self, name, *picks):
         self.page.evaluate("([n,p])=>T.talk(n,...p)", [name, list(picks)])
 
-    def go(self, exit_name):
-        self.act("walk", exit_name)
+    def go(self, *exits):
+        """Leave by each of these in turn, e.g. the path out to the map and then a place on it."""
+        for name in exits:
+            self.act("walk", name)
 
     @property
     def state(self):

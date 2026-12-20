@@ -6,7 +6,7 @@ defineRoom('beach',{
   entrances:{dock:[296,126],jungle:[204,100],default:[112,134]},
   hotspots:[
     {name:'sea',box:[0,58,172,36],stand:[110,100],look:["The sea. Past the reef sits a wall of fog so thick you could spread it on toast. Out there I'd row in circles without something to steer by.","Waves. More waves. The sea isn't big on variety."],pick:"I tried carrying the sea once. Very damp. Zero stars.",talk:"'Hello, sea.' The sea says 'shhhhh'. Rude.",use:{rod:()=>say('fennimore',"Nothing bites in these shallows. I'd need deeper water.")}},
-    {name:'jungle path',box:[186,64,34,34],stand:[204,99],exit:'jungle',look:["A muddy path winding into the jungle. Something up there smells of old socks and grumpiness.","The sock smell is getting stronger. Or I'm getting braver.","Every jungle has a path. This one also has a smell."]},
+    {name:'jungle path',box:[186,64,34,34],stand:[204,99],exit:'island',look:["A muddy path winding into the jungle. Something up there smells of old socks and grumpiness.","The sock smell is getting stronger. Or I'm getting braver.","Every jungle has a path. This one also has a smell."]},
     {name:'palm tree',reach:false,box:[240,28,40,112],stand:[234,136],
       look:()=>say('fennimore',flags().cocoDown?inTurn('palm-bare',["A palm tree, now tragically coconut-free.","Without its coconut it looks a bit embarrassed.","I'll come back next season. With a hat."]):inTurn('palm',["A tall palm tree. A single coconut dangles at the top, well out of my reach.","That coconut is just hanging there. Smugly.","If only I had something long enough to give it a whack."])),
       push:()=>shakePalm(flags().cocoDown?"I shake it. Nothing else falls. Except my dignity.":"I shake the trunk. The coconut clings on, mocking me."),
@@ -38,7 +38,7 @@ defineRoom('beach',{
       pick:async()=>{flags().stick=true;take('stick');await say('fennimore',"A good stick. Every adventurer needs a good stick.");}},
     {name:'coconut',main:'pick',box:[234,127,14,12],stand:[226,136],when:()=>flags().cocoDown&&!flags().coco,look:["A hard, hairy coconut.","It survived the fall better than my foot did.","Fresh coconut. If I had a kitchen, I'd make a curry."],
       pick:async()=>{flags().coco=true;take('coconut');await say('fennimore',"One coconut, slightly dented by my foot.");}},
-    {name:'path to the docks',box:[296,95,24,55],stand:[314,128],exit:'dock',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
+    {name:'path to the docks',box:[296,95,24,55],stand:[314,128],exit:'island',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
   ],
 });
 

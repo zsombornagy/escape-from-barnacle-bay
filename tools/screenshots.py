@@ -34,7 +34,7 @@ window.Shot={
   scene(room,flags,x,y,upto){
     this.setup(room,flags,x,y);const r=ROOMS[room];
     ctx.clearRect(0,0,W,H);r.draw(window.__now);
-    layer(hero.y,()=>drawPerson(GAME.hero,hero.x,hero.y,{face:1}));paintLayers();
+    drawHero();paintLayers();
     if(upto==='shapes')return Screen.ctx.canvas.toDataURL();
     if(upto!=='palette')r.atmosphere(window.__now);
     Screen.grade(upto==='final'?r.mood:null);Screen.present(0);
@@ -229,7 +229,8 @@ def main():
         page.add_init_script(CLOCK)
         page.goto((ROOT / "index.html").as_uri())
         page.add_script_tag(content=SHOT)
-        spots = {"beach": (112, 134), "dock": (180, 116), "tavern": (150, 130), "shop": (150, 126), "jungle": (140, 126)}
+        spots = {"beach": (112, 134), "dock": (180, 116), "tavern": (150, 130), "shop": (150, 126), "jungle": (140, 126),
+                 "island": (110, 83)}
         rooms = [image(page.evaluate("a=>Shot.scene(...a)", [r, {}, x, y, "final"])) for r, (x, y) in spots.items()]
         for r, img in zip(spots, rooms):
             save(img, f"room-{r}.png")

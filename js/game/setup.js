@@ -14,5 +14,5 @@ GAME={
   },
   // a game saved as the boat was leaving starts again on the beach, boat and all
   onStart(){flags().launched=false;dueling=false;},
-  music(){return ended||flags().launched?'ending':dueling?'battle':state.room;},
+  music(){return ended||flags().launched?'ending':dueling?'battle':state.room==='island'?'title':state.room;},
 };

@@ -22,7 +22,7 @@ BG = (54, 50, 62)
 LATE = {"cocoDown": True, "coco": True, "crabGone": True, "bottle": True, "stick": True, "plugged": True,
         "unchained": True, "rod": True, "boot": True, "happy": True, "fed": True, "won": True, "keyGiven": True}
 ROOM_NAMES = {"beach": "The beach", "dock": "The dock", "tavern": "The tavern", "shop": "Quibble's shop",
-              "jungle": "Barnaby's clearing in the jungle"}
+              "jungle": "Barnaby's clearing in the jungle", "island": "The map of the island"}
 
 # In the page: a room without Fennimore, its hotspots, and one character on a plain background.
 ART = r"""

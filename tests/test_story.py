@@ -17,7 +17,7 @@ def solve_beach(game):
 def learn_comebacks(game):
     """The three comebacks, from the note, the parrot and Barnaby."""
     solve_beach(game)
-    game.go("path to the docks")
+    game.go("path to the docks", "the docks")
     game.act("pick", "fishing rod")
     for _ in range(3):   # seaweed, a fork, the boot
         assert "boot" not in game.inventory
@@ -25,13 +25,13 @@ def learn_comebacks(game):
     game.talk("Dockmaster Pruitt", "I need to leave", GOODBYE)
     game.go("Rusty Anchor tavern")   # to hear of Captain Hardtack, or there's nothing to ask Barnaby
     game.go("door")
-    game.go("path to the beach")
-    game.go("jungle path")
+    game.go("path to the beach", "the beach")
+    game.go("jungle path", "the jungle")
     game.act("give", "old hermit", "boot")
     game.act("give", "old hermit", "form")
     game.talk("old hermit", "Do you know Captain Hardtack?", GOODBYE)
-    game.go("path to the beach")
-    game.go("path to the docks")
+    game.go("path to the beach", "the beach")
+    game.go("path to the docks", "the docks")
     game.go("Quibble's Curios")
     game.act("give", "Mr Quibble", "coin")
     game.go("door")
@@ -48,7 +48,7 @@ def test_the_whole_game_can_be_won(game):
     game.go("door")
     game.act("give", "Dockmaster Pruitt", "sform")
     assert {"key", "oars"} <= set(game.inventory)
-    game.go("path to the beach")
+    game.go("path to the beach", "the beach")
     game.act("use", "rowboat", "cork")
     game.act("use", "padlock", "key")
     game.act("push", "rowboat")

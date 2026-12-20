@@ -35,6 +35,7 @@ function stopMotion(){motions={};hero.pose='';hero.holding=null;}
 
 // Draw the hero, with what he's holding: hero.holding(x,y,face) paints it at his hand.
 function drawHero(){
+  if(room().paths){layer(hero.y,()=>drawTiny(hero.x,hero.y));return;}
   const p=during('hop'),h=hero.hop;
   const x=p===null?hero.x:h.x+h.dx*p,y=p===null?hero.y:h.y+h.dy*p,lift=p===null?0:Math.round(4*h.height*p*(1-p));
   layer(y,()=>{

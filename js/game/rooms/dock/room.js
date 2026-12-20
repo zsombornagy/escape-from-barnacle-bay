@@ -21,7 +21,7 @@ defineRoom('dock',{
     {name:'fishing rod',main:'pick',box:[209,66,18,42],stand:[205,112],when:()=>!flags().rod,look:["A fishing rod, leaning against the barrel.","It's seen better days. And worse fish.","Thirty years of trying, by the look of it. Patience is a virtue. So is bait."],
       pick:async()=>{flags().rod=true;take('rod');await say('pruitt',"Take it if you like. Thirty years, never caught a single fish. Only junk.");}},
     {name:'seagull',box:[300,52,20,22],stand:[286,116],look:["A seagull. It's looking at me like I owe it money.","It hasn't blinked once. I think it's planning something.","If I look away, I just know it'll steal something. Possibly my shoe."],talk:async()=>{await heroSays("Hello, gull.");Sound.sfx('skraw');await say('seagull',"SKRAW!");await heroSays("...Charming.");},pick:"It's not that kind of bird.",push:"I'm not picking a fight with a seagull. They hold grudges.",close:"Close its beak? It would close it on me first."},
-    {name:'path to the beach',box:[0,92,12,36],stand:[3,114],exit:'beach',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
+    {name:'path to the beach',box:[0,92,12,36],stand:[3,114],exit:'island',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
   ],
 });
 

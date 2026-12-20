@@ -5,11 +5,13 @@
    and its hotspots, from two files; defineRoom merges them.
 
    A room:      {floor:[top,bottom] (where the hero may walk), entrances:{fromRoom:[x,y,face?],
-                 default:[x,y]}, mood (colour grade, see Screen.grade), draw(now), atmosphere(now)
+                 default:[x,y]}, paths (instead of floor, which makes it a map:
+                 see js/engine/map.js), mood (colour grade, see Screen.grade), draw(now), atmosphere(now)
                  (drawn over the characters), onEnter(), music (song name, default the room id),
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
                  when() (shown only while it returns true), exit (room id), person (their character's id),
+                 label:[x,y] (on a map, where its name is written),
                  standFor:{item:[x,y]} (where he stands to use that item on it, if not at stand),
                  reach (how he reaches for it: up, reach, bend or kneel, if where it is doesn't say;
                  false if he doesn't),

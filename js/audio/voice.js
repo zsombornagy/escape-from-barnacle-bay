@@ -37,7 +37,7 @@ const Voice=(()=>{
     stop();
     const id=lineId(who,text),seconds=VOICE_CLIPS[id];
     if(!on||!seconds||!level())return 0;
-    const n=playing=++count;finish=ended||null;clip=id;
+    const n=playing=++count;finish=ended||null;clip=id;Heard.add(id,who,text);
     el.src='assets/voice/'+id+'.mp3';el.volume=level();Sound.duck(true);
     el.play().catch(()=>{if(playing!==n)return;const f=finish;stop();if(f)f(false);});
     return seconds*1000;

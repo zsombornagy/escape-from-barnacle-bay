@@ -44,6 +44,15 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 .panel i{font-style:normal;color:#fff;}
 .panel button{margin:6px;padding:4px 14px;font-size:30px;line-height:34px;color:#b050c4;}
 
+/* what was just heard (js/audio/heard.js) */
+#heard{position:fixed;right:8px;top:8px;width:min(620px,calc(100% - 16px));max-height:55%;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;gap:6px;background:#05041c;border:2px solid #4650d0;color:#c4c2ca;z-index:7;}
+#heard[hidden]{display:none;}
+#heard>div:first-child{display:flex;justify-content:space-between;color:#ffcc40;}
+#heardList{overflow-y:auto;min-height:0;}
+#heardList>div{display:flex;gap:12px;align-items:baseline;padding:4px 0;border-top:2px solid #18141f;line-height:22px;}
+#heardList span{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;}
+#heard button{color:#34e4e4;padding:0;flex:none;}
+
 /* only with a mouse: on a touchscreen hover colours stick after a tap */
 @media(hover:hover){
 .verb:hover{color:#a4ff8c;}

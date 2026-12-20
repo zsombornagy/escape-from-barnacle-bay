@@ -110,7 +110,7 @@ cv.addEventListener('mouseleave',()=>{if(phone)return;over=null;updateSentence()
 let handled=false;     // this press has been dealt with, so the browser's click for it is dropped
 addEventListener('pointerdown',()=>{handled=false;},true);
 addEventListener('pointerup',e=>{
-  if(speech&&e.isPrimary&&!e.button&&e.target!==cv&&!e.target.closest('#bar,#menu,.overlay')){skipSpeech();handled=true;}
+  if(speech&&e.isPrimary&&!e.button&&e.target!==cv&&!e.target.closest('#bar,#menu,#heard,.overlay')){skipSpeech();handled=true;}
 },true);
 addEventListener('click',e=>{if(handled){handled=false;e.stopImmediatePropagation();e.preventDefault();}},true);
 $('ui').addEventListener('contextmenu',e=>e.preventDefault()); // no browser menu over the verbs either

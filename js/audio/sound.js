@@ -19,6 +19,7 @@ const Sound=(()=>{
   // if it has a synthesised stand-in.
   function play(out,name,t,synth){
     const b=SAMPLES[name],[vol,vary]=RECORDED[name];if(!b){if(synth)synth(out,t);return;}
+    Heard.add(name);
     const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=1+(Math.random()-0.5)*vary;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);   // never a click as it starts
     s.connect(g);g.connect(out);s.start(t);
@@ -27,6 +28,7 @@ const Sound=(()=>{
   // there's no such recording.
   function loopSample(tr,out,name,vol){
     const b=SAMPLES[name],[a,z]=(typeof SFX_LOOPS!=='undefined'&&SFX_LOOPS[name])||[0,0];if(!b||!z)return false;
+    Heard.add(name);
     const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=a;s.loopEnd=z;g.gain.value=vol;
     s.connect(g);g.connect(out);s.start(ac.currentTime,a+Math.random()*(z-a));tr.loops.push(s);return true;
   }

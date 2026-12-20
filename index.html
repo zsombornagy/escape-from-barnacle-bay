@@ -14,8 +14,10 @@
   <div id="line"><div id="sentence"></div><button id="menu" aria-label="Settings"></button></div>
   <div id="ui"><div id="verbs"></div><div id="inv"></div></div>
   <div id="dialog"></div>
-  <div id="bar"><span><span class="mouse">Click: look · Right-click: act · </span><span class="touch">Tap: look · Double-tap: act · </span><span id="version"></span></span><span id="controls"><button id="voice">Voice: on</button><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="restart">Restart</button></span></div>
+  <div id="bar"><span><span class="mouse">Click: look · Right-click: act · </span><span class="touch">Tap: look · Double-tap: act · </span><span id="version"></span></span><span id="controls"><button id="voice">Voice: on</button><button id="mute">Sound: on</button><input id="volume" type="range" min="0" max="100" aria-label="Volume"><button id="debug">Debug</button><button id="restart">Restart</button></span></div>
 </div>
+
+<div id="heard" hidden><div><span>Just heard, newest first</span><button id="heardClose">Close</button></div><div id="heardList"></div></div>
 
 <div class="overlay" id="title">
   <div class="panel">
@@ -47,6 +49,7 @@
 <script src="js/audio/voice-manifest.js"></script>
 <script src="js/audio/voice-mouths.js"></script>
 <script src="js/audio/voice.js"></script>
+<script src="js/audio/heard.js"></script>
 <script src="js/gfx/font.js"></script>
 <script src="js/gfx/crisp.js"></script>
 <script src="js/gfx/screen.js"></script>

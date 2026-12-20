@@ -43,6 +43,7 @@ flowchart LR
   subgraph audio["js/audio — sound"]
     sound["sound.js<br/>synthesiser, recorded sounds"]
     voice["voice.js<br/>voice clips"]
+    heard["heard.js<br/>the list of what was just heard"]
   end
   subgraph game["js/game — Barnacle Bay"]
     setup["setup.js · replies.js · music.js"]
@@ -443,6 +444,10 @@ with `python tools/sfx.py takes <name> --go`, listen to them in `sfx-work/` and 
 `python tools/sfx.py keep <name> <take>`. Give it a volume in `RECORDED` in `js/audio/sound.js`,
 and a synthesised stand-in in `SOUNDS` (now and then in a room's `ambience`) or `EFFECTS`
 (`Sound.sfx('<name>')`).
+
+**If something sounds wrong,** the Debug button under the game lists the voice clips and sounds just
+heard, to play again or copy the name of (`js/audio/heard.js`). `python tools/voice.py redo <name>`
+speaks a clip again, and `tools/sfx.py takes <name>` makes new takes of a sound.
 
 **After changing any text,** run `python tools/voice.py update` to see what voicing it costs, then
 `update --go`. Run `pytest` before publishing, then `python tools/screenshots.py` and

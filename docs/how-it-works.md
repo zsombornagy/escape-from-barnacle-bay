@@ -28,6 +28,7 @@ flowchart LR
     state["state.js<br/>the saved game, the hero"]
     actions["actions.js<br/>scripts, walking, verbs"]
     speech["speech.js<br/>say, choose, conversation"]
+    motion["motion.js<br/>things that move once, poses"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
     phone["phone.js<br/>phones: layout, touch"]
     loop["game.js<br/>start, finish, main loop"]
@@ -51,6 +52,7 @@ flowchart LR
   game -- "defineRoom · defineCharacter · defineItem" --> world
   loop --> screen
   actions --> speech --> voice
+  actions --> motion
   loop --> sound
 ```
 
@@ -171,6 +173,35 @@ the legs. Each frame is drawn by hand in two sprites, side by side: the legs, wh
 (`art/sprites/fennimore-walk.png`), a pixel lower as each foot lands. The frame follows the distance walked rather than the clock, and
 in each frame the foot on the ground moves back as far as the body moves on, so it never slides.
 Every frame is in [art.md](art.md#the-walk-cycle).
+
+He also has five **poses** (`art/sprites/fennimore-poses.png`, described in
+`js/game/cast/fennimore.js`): reaching ahead, reaching up, bending, kneeling, and one halfway there
+that he passes through. When he picks something up, or uses or gives an item, `reachFor`
+(`js/engine/actions.js`) picks one by how high the thing is, and the script runs when his hand gets
+there. A hotspot can name another with `reach`. Each pose says where his hand is, so that he can be
+drawn holding something (`hero.holding`): the stick, or the fishing rod.
+
+### Things that happen once
+
+The sea, the lamps and the fireflies move by the clock. What a script sets off, like the coconut
+falling, is a **motion** (`js/engine/motion.js`). The script starts it by name and waits for it:
+
+```js
+animate('palm shakes',900);          // goes on by itself
+await animate('coconut falls',1000);
+flags().cocoDown=true;               // from now on it lies in the sand
+```
+
+and the room's art asks each frame how far it has got, from 0 to 1, or `null` when it isn't going on:
+
+```js
+const falling=during('coconut falls');
+if(falling!==null)coconutFalls(falling);
+else if(f.cocoDown&&!f.coco)layer(137,()=>coconut(241,134));
+```
+
+`part(p,a,b)` picks out a stretch of a motion, such as the drop and then each bounce. Motions are
+never saved. The flags hold how things are before and after. The hero's hops (`hop`) are motions too.
 
 ![The cast: Fennimore, Pruitt, Molly, Hardtack, Polly, Quibble and Barnaby](images/cast.png)
 
@@ -362,7 +393,7 @@ that knows the engine's internals:
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about 45 seconds
+pytest                  # about three minutes
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
 

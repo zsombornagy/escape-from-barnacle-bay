@@ -141,8 +141,9 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 .sideways .overlay{padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left));}
 .sideways .panel{max-width:none;padding:6px 16px;line-height:22px;}
 .sideways .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
-.phone #title .panel{width:auto;max-width:none;padding:6px 18px;}
+.phone #title .panel{width:auto;padding:6px 18px;}
 .phone #title .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
 .phone #title .panel button{margin:4px;padding:4px 8px;white-space:nowrap;}
-.phone #titleBtns{gap:0;}
+.phone #titleBtns{gap:0;flex-wrap:wrap;}
+.phone #title .panel{max-width:100%;}
 .sideways .panel p{margin:5px 0;}

@@ -13,7 +13,7 @@ defineRoom('dock',{
     {name:'Dockmaster Pruitt',box:[228,52,62,50],stand:[226,114],person:'pruitt',face:1,
       look:["Dockmaster Pruitt. He has the look of a man who has stamped ten thousand forms and loved every single one.","He's lining up his rubber stamps by size. Then by colour. Then by size again.","He just stamped his own sandwich. Approved, apparently."],
       pick:"He's bolted into that booth, I think. Spiritually.",close:()=>say('pruitt',"A closing request? That needs Form 12-C. We are out of Form 12-C."),
-      give:{sform:async()=>{drop('sform');await say('pruitt',"Form 7-B... signed by the senior resident... let me see...");Sound.sfx('stamp');await wait(400);await say('pruitt',"*KA-CHUNK* Approved!");flags().keyGiven=true;take('key');take('oars');await say('pruitt',"Here's the key to the padlock, and the boat's oars. Regulation 14 says they travel together.");await say('pruitt',"Bon voyage. Please do not come back.");},
+      give:{sform:async()=>{drop('sform');await say('pruitt',"Form 7-B... signed by the senior resident... let me see...");await stamp();await say('pruitt',"*KA-CHUNK* Approved!");flags().keyGiven=true;take('key');take('oars');await say('pruitt',"Here's the key to the padlock, and the boat's oars. Regulation 14 says they travel together.");await say('pruitt',"Bon voyage. Please do not come back.");},
         form:()=>say('pruitt',"It isn't signed. Senior resident. Old Barnaby. In the jungle. Chop chop."),
         coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!"),
         oars:()=>say('pruitt',"No take-backs. Regulation 9.")}},
@@ -24,3 +24,6 @@ defineRoom('dock',{
     {name:'path to the beach',box:[0,92,12,36],stand:[3,114],exit:'beach',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
   ],
 });
+
+// Pruitt brings his stamp down on the form, with feeling.
+async function stamp(){const done=animate('stamp',900);await wait(400);Sound.sfx('stamp');await done;}

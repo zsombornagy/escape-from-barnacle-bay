@@ -57,9 +57,17 @@
     still('dock-booth-roof',()=>roof(234,284,42,217,301,53,2,['#05041c','#0a0834','#181468','#221c84','#3838bc','#4650d0'],29));   // the roof sags in the middle
     R(238,60,42,26,'#24100a');
     boothWindow();
-    drawPerson('pruitt',257,110,{face:-1});
+    const stamping=during('stamp'),thump=stamping!==null&&stamping>0.44&&stamping<0.6?1:0;
+    drawPerson('pruitt',257,110+thump,{face:-1});
     still('dock-booth-counter',()=>stones(228,84,62,18,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c'],23));
     R(234,83,50,4,'#ae682e');R(234,83,50,1,'#dc9e50');
+    if(stamping!==null){   // the form on the counter, and the stamp: up, down with a thump, and away
+      const up=stamping<0.3?part(stamping,0,0.3)*16:stamping<0.44?16*(1-part(stamping,0.3,0.44)**2):part(stamping,0.65,1)*16;
+      R(238,82,13,2,'#e4e2e8');if(stamping>0.44)R(242,82,5,1,'#d24024');
+      const y=Math.round(82-up);R(241,y-3,7,3,'#4a2412');R(241,y-1,7,1,'#ae2818');R(243,y-8,3,5,'#ae682e');R(243,y-9,3,2,'#dc9e50');
+      line(248,y-6,253,79,'#de9a70',2);   // his hand on it
+      if(thump)for(const [dx,dy] of [[-5,-2],[-7,-5],[11,-2],[13,-5]])R(241+dx,82+dy,2,1,'#efdcae');
+    }
     poly('#18141f',233,89,285,88,285,97,233,98);text('DOCKMASTER',259,96,'#ffcc40');
     // quay of worn planks
     still('dock-quay',()=>boards(101,128,'#64492c','#2a1e12','#85653c',160,'#453320'));

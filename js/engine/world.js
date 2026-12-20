@@ -13,7 +13,7 @@
                  character's id), main (the verb a right-click or double tap does, or a function that
                  gives it; without it that's talk for a person and look for a thing. Leave it out
                  where it would give a puzzle away), and what each verb does: look, pick, open, close, push, talk, useAlone, and
-                 use:{item:...}, give:{item:...}}. A verb's answer is a line for the hero to say, a
+                 use:{item:...}, give:{item:...} (which Use does too, for items not under use)}. A verb's answer is a line for the hero to say, a
                  list of lines said in turn on each try, or a function (usually async) that runs a script.
    A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth and walk
                  (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above

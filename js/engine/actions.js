@@ -45,9 +45,9 @@ async function perform(v,h,it){
   if(v==='walk')return;
   if(v==='give'&&!it)return heroSays(REPLIES.giveWhat);
   if(it){
-    const answer=(v==='use'?h.use:h.give||{})?.[it];
+    const answer=v==='use'&&h.use?.[it]||h.give?.[it];   // using something on someone is giving it to them
     if(answer)return respond(answer);
-    return heroSays(v==='use'?oneOf(REPLIES.cantUse):h.person?oneOf(REPLIES.unwanted):REPLIES.keepIt);
+    return heroSays(h.person||h.give?oneOf(REPLIES.unwanted):v==='use'?oneOf(REPLIES.cantUse):REPLIES.keepIt);
   }
   const answer=v==='use'?h.useAlone:v==='talk'&&h.person&&!h.talk?CAST[h.person].talk:h[v];
   if(answer)return respond(answer,state.room+'/'+h.name+'/'+v);

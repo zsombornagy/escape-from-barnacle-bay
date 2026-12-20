@@ -160,6 +160,21 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
         assert not set(game("CAST.hardtack.again")) & {t for _, t in game.lines()}
 
 
+def test_using_something_on_someone_gives_it_to_them(game):
+    game("take('coin');goTo('shop')")
+    game.act("use", "Mr Quibble", "coin")
+    assert game.inventory == ["biscuit"]
+    game("goTo('tavern')")
+    game.act("use", "parrot", "biscuit")
+    assert game.flags.get("fed")
+    game("take('stick');take('coconut');goTo('beach')")
+    game.lines()
+    game.act("use", "crab", "stick")   # it has something of its own for this
+    assert "poke" in game.lines()[0][1]
+    game.act("use", "crab", "coconut")
+    assert game.flags.get("crabGone")
+
+
 def test_the_form_needs_a_happy_barnaby(game):
     game("take('form');goTo('jungle')")
     game.act("give", "old hermit", "form")

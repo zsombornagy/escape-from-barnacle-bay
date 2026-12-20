@@ -2,7 +2,8 @@
 
 /* ---------- the game in progress: what is saved, and the hero ----------
    state is everything that is saved: {room, items (carried, in order), flags (story progress,
-   set by the game's scripts), seen (how often repeatable lines have been said), x, y}.        */
+   set by the game's scripts), seen (how often repeatable lines have been said,
+   and how each question was last answered), x, y}.        */
 let state=null;
 let ended=false; // the story is over and the ending is showing
 const hero={x:0,y:0,tx:0,ty:0,face:1,walking:false,arrive:null,hidden:false,walked:0};   // walked: how far, for the legs

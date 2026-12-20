@@ -240,7 +240,8 @@ a click skips the current line, and when it ends the game is saved. Conversation
 (`conversation(options, greeting)` in `speech.js`) offer the player lines to pick until one without
 a follow-up, usually "Goodbye.", ends the talk. The options are rebuilt after every answer, so they
 can change as the talk goes on. A question already asked isn't offered again in the same
-conversation, and when only the goodbye is left the hero says it himself.
+conversation, and when only the goodbye is left the hero says it himself. Ask it again in a later conversation and, if
+the answer is the same, the character first remarks on it with one of their `again` lines.
 
 ![Talking to Pruitt](images/conversation.png)
 

@@ -20,8 +20,9 @@ async()=>{
   oneOf=a=>{pool=a;return a[0];};
   inTurn=(k,a)=>{pool=a;return a[0];};
   greet=async(w,k,a)=>{spoke=true;a.forEach(t=>add(w,t));};
-  say=async(w,t)=>{spoke=true;if(pool.includes(t))pool.forEach(x=>add(w,x));pool=[];add(w,t);};
+  speak=async(w,t)=>{spoke=true;if(pool.includes(t))pool.forEach(x=>add(w,x));pool=[];add(w,t);};
   choose=async list=>{if(pos<prefix.length)return prefix[pos++];throw {stop:STOP,n:list.length};};
+  Object.values(CAST).forEach(c=>(c.again||[]).forEach(t=>add(c.id,t)));   // only on asking again, in a later conversation
   LAME.forEach(t=>add(GAME.hero,t));
 
   // Flags left out of a state: those that only time a picture (boatT), or change wording that's

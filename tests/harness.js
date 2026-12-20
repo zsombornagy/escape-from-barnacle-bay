@@ -4,7 +4,7 @@ window.T=(()=>{
   const said=[];let answers=[];
   // No waiting: lines end at once, pauses take no time, and choices come from answer().
   wait=async()=>{};
-  say=async(who,t)=>{if(t)said.push([who,t]);};
+  speak=async(who,t)=>{if(t)said.push([who,t]);};
   choose=async list=>{
     if(T.anyChoice)return list.length-1; // the last option, which is how conversations end
     const want=answers.shift();

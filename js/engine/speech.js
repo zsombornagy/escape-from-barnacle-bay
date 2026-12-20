@@ -7,12 +7,23 @@ const textTime=t=>Math.max(1500,t.length*58);
 // Show a line over the speaker's head, play its voice clip, and resolve when it's over (or skipped).
 // A voiced line stays up until its clip ends (plus a beat), however late the clip started; the
 // generous deadline only matters if the clip stalls. Unvoiced lines are timed by their length.
-function say(who,t){return new Promise(res=>{
+function speak(who,t){return new Promise(res=>{
   if(!t){res();return;}
   const s={who,t,res,until:Infinity,start:performance.now()};speech=s;
   const spoken=Voice.play(who,t,played=>{if(speech!==s)return;s.until=Math.min(s.until,performance.now()+(played?350:textTime(t)));if(!played){s.voiced=false;s.start=performance.now();}});
   s.voiced=spoken>0;s.until=Math.min(s.until,performance.now()+(spoken?spoken+5000:textTime(t)));
 });}
+// Say a line. The first one of an answer that was heard in an earlier conversation too gets a
+// word about it first: one of the speaker's own again lines, in turn.
+let asking='';   // the question now being answered, until the answer starts
+async function say(who,t){
+  if(asking&&t&&who!==GAME.hero){
+    const key='asked/'+who+'/'+asking,again=CAST[who].again;asking='';
+    if(again&&state.seen[key]===t)await speak(who,inTurn('again/'+who,again));
+    state.seen[key]=t;
+  }
+  return speak(who,t);
+}
 const heroSays=t=>say(GAME.hero,t);
 function skipSpeech(){if(speech){Voice.stop();const r=speech.res;speech=null;r();}}
 
@@ -63,7 +74,10 @@ function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;ret
 // one without a script (usually "Goodbye.") ends it; clicking away from the lines picks that one.
 // options() is asked again each time, so the choices can change as the talk goes on: each is
 // [what the hero says, async script], and null entries are left out. What has been said isn't
-// offered again until the next conversation, and once only the goodbye is left it says itself.
+// offered again until the next conversation (see say for what happens then), unless it's marked
+// as something done rather than asked: [line, script, DARE] never gets an again line. And once
+// only the goodbye is left it says itself.
+const DARE=true;
 async function conversation(options,greeting){
   const said=new Set();
   if(greeting)await greeting();
@@ -72,6 +86,7 @@ async function conversation(options,greeting){
     const i=opts.length>1?await choose(opts.map(o=>o[0]),opts.findIndex(o=>!o[1])):0;
     said.add(opts[i][0]);await heroSays(opts[i][0]);
     if(!opts[i][1])return;
-    await opts[i][1]();
+    asking=opts[i][2]?'':opts[i][0];
+    try{await opts[i][1]();}finally{asking='';}
   }
 }

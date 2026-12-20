@@ -18,7 +18,8 @@
    A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth and walk
                  (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
                  the feet their speech is shown, if not just over their head), talk() (what talking
-                 to them does)}.
+                 to them does), again (what they say, in turn, before giving an answer the
+                 hero has heard in an earlier conversation)}.
                  Their id is also their voice's name in tools/voices.json.
    An item:     {name, icon:[[x,y,w,h,colour],...] on 14x14, and verbs as for a hotspot; use:{otherItem:...}} */
 const ROOMS={},CAST={},ITEMS={};

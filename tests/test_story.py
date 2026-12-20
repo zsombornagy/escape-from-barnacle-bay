@@ -124,6 +124,31 @@ def test_quibble_is_asked_about_his_wares_only_once_seen(game):
     assert "biscuit" in game(ask)
 
 
+def test_a_question_asked_again_gets_a_word_about_it(game):
+    """In a later conversation, and only if the answer is the same one."""
+    def ask(who, question):
+        game.lines()
+        game.talk(who, question, GOODBYE)
+        lines = game.lines()
+        return [t for w, t in lines[lines.index(["fennimore", question]) + 1:-1]]
+    game("goTo('tavern')")
+    again = game("CAST.molly.again")
+    first = ask("Molly", "What's good here?")
+    assert [ask("Molly", "What's good here?") for _ in range(4)] == [[a] + first for a in again + again[:1]]
+    other = ask("Molly", "Does your parrot talk?")   # a first time for this one
+    assert other[0] not in again
+    game("goTo('jungle')")
+    glum = ask("old hermit", "Why so glum?")
+    game("state.flags.happy=true")
+    cheered = ask("old hermit", "Why so glum?")
+    assert cheered != glum and cheered[0] not in game("CAST.barnaby.again")
+    game("goTo('tavern');state.flags.knowBattle=true")
+    for _ in range(2):   # a challenge is not a question
+        game.lines()
+        game.talk("Captain Hardtack", "I challenge you", {"not": ["garden hose"]}, GOODBYE)
+        assert not set(game("CAST.hardtack.again")) & {t for _, t in game.lines()}
+
+
 def test_the_form_needs_a_happy_barnaby(game):
     game("take('form');goTo('jungle')")
     game.act("give", "old hermit", "form")

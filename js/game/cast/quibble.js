@@ -4,6 +4,7 @@
 defineCharacter('quibble',{
   name:'Mr Quibble',colour:'#d8a0ff',
   mouth:[17,9,2], // eyes behind his spectacles
+  again:["As I told you before, my good man...","Repeating myself is free. Today.","Ah, that question again. A classic."],
   talk(){const f=flags();return conversation(()=>[
     ["What do you sell?",async()=>{f.seenBiscuits=f.seenCompass=true;await say('quibble',"Curios! Oddities! Necessities! Ship's biscuits, one doubloon each. And that magnificent compass: five hundred.");}],
     f.seenCompass?["Five hundred doubloons for a compass?!",async()=>{f.heardBattle=true;await say('quibble',"It's a very good compass. If you're short, Captain Hardtack wagers his own compass on his Boast Battles.");await say('quibble',"Nobody's ever won it, of course. Ha!");}]:null,   // once he has seen it, or heard of it

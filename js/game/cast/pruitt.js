@@ -4,6 +4,7 @@
 defineCharacter('pruitt',{
   name:'Dockmaster Pruitt',colour:'#fff290',speechHeight:66,
   eye:[13,7],mouth:[13,11,2,'#3c0806',1], // one row: his chin is short
+  again:["I refer you to my previous answer.","Asked and answered. But very well.","I shall say this once. Again."],
   talk(){const f=flags();return conversation(()=>[
     ["Who are you?",async()=>{await say('pruitt',"Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork.");}],
     ["I need to leave this island.",async()=>{

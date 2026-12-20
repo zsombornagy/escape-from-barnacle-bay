@@ -3,7 +3,8 @@
 /* ---------- the interface: verbs, pockets, the sentence line, mouse and keys, sound buttons ---------- */
 const VERBS=[['give','Give'],['pick','Pick up'],['use','Use'],['open','Open'],['look','Look at'],['push','Push'],['close','Close'],['talk','Talk to'],['walk','Walk to']];
 const VERB_NAME=Object.fromEntries(VERBS);
-const VERB_KEYS={g:'give',p:'pick',u:'use',o:'open',l:'look',s:'push',c:'close',t:'talk',w:'walk'};
+// The keys laid out like the verbs: QWE, ASD, ZXC. By position (e.code), so other keyboard layouts get the same grid.
+const VERB_KEYS={KeyQ:'give',KeyW:'pick',KeyE:'use',KeyA:'open',KeyS:'look',KeyD:'push',KeyZ:'close',KeyX:'talk',KeyC:'walk'};
 let verb='walk';   // the chosen verb; 'walk' when none is
 let picked=null;   // the item picked for Use or Give
 let hovered='';    // the name of what the pointer is over
@@ -84,7 +85,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}
   if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();return;}
   if(busy||ended||!state||$('title').style.display!=='none')return;
-  const v=VERB_KEYS[e.key.toLowerCase()];if(v)chooseVerb(v);
+  const v=VERB_KEYS[e.code];if(v)chooseVerb(v);
 });
 
 // sound and voice buttons, and a click for every button

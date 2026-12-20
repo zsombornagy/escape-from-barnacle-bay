@@ -36,8 +36,16 @@ def test_continue_appears_once_there_is_a_save(live):
 def test_the_sentence_line_follows_the_pointer_and_the_verb(playing):
     playing.mouse.move(*centre(playing, "crab"))
     assert playing.inner_text("#sentence") == "Walk to crab"
-    playing.keyboard.press("l")
+    playing.keyboard.press("s")
     assert playing.inner_text("#sentence") == "Look at crab"
+
+
+def test_the_verb_keys_are_laid_out_like_the_verbs(playing):
+    """QWE / ASD / ZXC pick the verb in the same place in the 3x3 grid."""
+    order = playing.evaluate("VERBS.map(([id])=>id)")
+    for key, verb in zip("qweasdzxc", order):
+        playing.keyboard.press(key)
+        assert playing.evaluate("verb") == verb, key
 
 
 def test_right_click_shows_what_it_will_do_while_walking(playing):

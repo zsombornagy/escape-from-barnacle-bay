@@ -24,11 +24,13 @@ What looks different near the end:
 
 | | At the start | Near the end |
 |---|---|---|
-| padlock | ![padlock at the start](art/change-beach-1.png) | ![padlock near the end](art/change-beach-1-late.png) |
-| rowboat | ![rowboat at the start](art/change-beach-2.png) | ![rowboat near the end](art/change-beach-2-late.png) |
-| crab, bottle | ![crab, bottle at the start](art/change-beach-3.png) | ![crab, bottle near the end](art/change-beach-3-late.png) |
-| driftwood stick | ![driftwood stick at the start](art/change-beach-4.png) | ![driftwood stick near the end](art/change-beach-4-late.png) |
-| palm tree | ![palm tree at the start](art/change-beach-5.png) | ![palm tree near the end](art/change-beach-5-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-beach-1.png) | ![elsewhere near the end](art/change-beach-1-late.png) |
+| sea | ![sea at the start](art/change-beach-2.png) | ![sea near the end](art/change-beach-2-late.png) |
+| padlock | ![padlock at the start](art/change-beach-3.png) | ![padlock near the end](art/change-beach-3-late.png) |
+| rowboat | ![rowboat at the start](art/change-beach-4.png) | ![rowboat near the end](art/change-beach-4-late.png) |
+| crab, bottle | ![crab, bottle at the start](art/change-beach-5.png) | ![crab, bottle near the end](art/change-beach-5-late.png) |
+| driftwood stick | ![driftwood stick at the start](art/change-beach-6.png) | ![driftwood stick near the end](art/change-beach-6-late.png) |
+| palm tree | ![palm tree at the start](art/change-beach-7.png) | ![palm tree near the end](art/change-beach-7-late.png) |
 
 ![The hotspots: The beach](art/map-beach.png)
 
@@ -86,7 +88,27 @@ Drawn in `js/game/rooms/island/art.js`; its hotspots are in `js/game/rooms/islan
 
 ![The map of the island at the start](art/room-island.png)
 
-Nothing here looks different near the end.
+What looks different near the end:
+
+| | At the start | Near the end |
+|---|---|---|
+| elsewhere | ![elsewhere at the start](art/change-island-1.png) | ![elsewhere near the end](art/change-island-1-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-2.png) | ![elsewhere near the end](art/change-island-2-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-3.png) | ![elsewhere near the end](art/change-island-3-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-4.png) | ![elsewhere near the end](art/change-island-4-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-5.png) | ![elsewhere near the end](art/change-island-5-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-6.png) | ![elsewhere near the end](art/change-island-6-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-7.png) | ![elsewhere near the end](art/change-island-7-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-8.png) | ![elsewhere near the end](art/change-island-8-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-9.png) | ![elsewhere near the end](art/change-island-9-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-10.png) | ![elsewhere near the end](art/change-island-10-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-11.png) | ![elsewhere near the end](art/change-island-11-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-12.png) | ![elsewhere near the end](art/change-island-12-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-13.png) | ![elsewhere near the end](art/change-island-13-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-14.png) | ![elsewhere near the end](art/change-island-14-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-15.png) | ![elsewhere near the end](art/change-island-15-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-16.png) | ![elsewhere near the end](art/change-island-16-late.png) |
+| elsewhere | ![elsewhere at the start](art/change-island-17.png) | ![elsewhere near the end](art/change-island-17-late.png) |
 
 ![The hotspots: The map of the island](art/map-island.png)
 

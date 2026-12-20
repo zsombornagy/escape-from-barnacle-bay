@@ -14,8 +14,18 @@ function showTitle(){
   const b=$('titleBtns');b.innerHTML='';const saved=load();
   if(saved){const c=document.createElement('button');c.textContent='Continue';c.onclick=()=>start(saved,false);b.appendChild(c);}
   const n=document.createElement('button');n.textContent='New Game';n.onclick=()=>start(newState(),true);b.appendChild(n);
-  $('title').style.display='flex';
+  $('title').style.display='flex';placeTitle();
 }
+// The title card sits in the middle of the picture: the overlay is padded down to the picture's
+// box, unless the card doesn't fit there (a phone held upright), when it takes the middle of the screen.
+function placeTitle(){
+  const t=$('title');if(t.style.display==='none')return;
+  t.style.padding='';
+  const r=cv.getBoundingClientRect(),p=t.firstElementChild;
+  if(p.offsetHeight+8>r.height||p.offsetWidth+8>r.width)return;
+  t.style.padding=`${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px`;
+}
+addEventListener('resize',placeTitle);setInterval(placeTitle,250);
 // The story is over: forget the save and show the ending card.
 function finish(){
   ended=true;forgetSave();

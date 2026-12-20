@@ -4,9 +4,9 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;}
 button:focus-visible{outline:2px dashed #6cccca;outline-offset:2px;}
 
 /* --largest is the widest picture that fits the window, with the rest of the game (176px high) under
-   it. It takes four fifths of that, to leave some air around it, but 960px if there's room; full
+   it. It takes 70% of that, to leave some air around it, but 960px if there's room; full
    screen, it takes it all. */
-#wrap{--under:176px;--largest:min(100vw,calc((100vh - var(--under)) * 320 / 150));width:min(var(--largest),max(960px,calc(var(--largest) * .8)));min-width:min(720px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;min-height:100vh;align-content:center;}
+#wrap{--under:176px;--largest:min(100vw,calc((100vh - var(--under)) * 320 / 150));width:min(var(--largest),max(960px,calc(var(--largest) * .7)));min-width:min(720px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;min-height:100vh;align-content:center;}
 html:fullscreen #wrap{width:var(--largest);}
 body{transition:background-color 1s;} /* takes a dark tint of the room's own colour (js/engine/window.js) */
 #top,#c,#line{grid-column:1/-1;}

@@ -176,7 +176,7 @@ def test_the_game_suits_the_window(playing, w, h, full):
     box = playing.locator("#c").bounding_box()
     assert abs(box["width"] / box["height"] - 320 / 150) < 0.01
     largest = min(w, (h - 176) * 320 / 150)
-    assert abs(box["width"] - (largest if full else min(largest, max(960, largest * 0.8)))) < 2
+    assert abs(box["width"] - (largest if full else min(largest, max(960, largest * 0.7)))) < 2
     assert playing.evaluate("cv.width%320") == 0 and playing.evaluate("cv.width") >= box["width"] - 1   # sharp
     for what in ("#verbs", "#inv", "#controls", "#version"):
         b = playing.locator(what).bounding_box()

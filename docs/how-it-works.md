@@ -228,7 +228,7 @@ whoever speaks. The same font is built into a web font for the interface by `too
 
 ### Fitting the window
 
-On a computer the picture takes four fifths of the largest size that fits the window, above the 176
+On a computer the picture takes 70% of the largest size that fits the window (but 960 pixels if there's room), above the 176
 CSS pixels of verbs, pockets and settings, so there's some air around it. What's left of the window
 takes a dark tint of the room's shadows (`tintWindow`). F, or the button, is full screen, where the
 picture takes all the room there is. The css does the layout, and `js/engine/window.js` the rest.

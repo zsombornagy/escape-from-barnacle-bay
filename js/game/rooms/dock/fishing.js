@@ -56,8 +56,8 @@ let fish;   // the script for using the rod on the water
   fish=async()=>{
     const f=flags();
     await cast();
-    if(f.boot){await reelIn('seaweed');await say('fennimore',"I cast again... seaweed. More seaweed. I think the harbour's run out of junk.");return unpose();}
-    await wait(900);
+    if(f.boot){await wait(2600);await reelIn('seaweed');await say('fennimore',"More seaweed. I think the harbour's run out of junk.");return unpose();}
+    await wait(2600);   // nothing yet... the float just bobs
     if(!f.seaweed){await reelIn('seaweed');f.seaweed=true;await say('fennimore',"Seaweed. The harbour's idea of a salad. There must be something better down there.");}
     else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. Pruitt was right: only junk. One more try.");}
     else{

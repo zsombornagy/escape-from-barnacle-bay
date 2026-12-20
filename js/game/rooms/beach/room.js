@@ -12,7 +12,7 @@ defineRoom('beach',{
       push:()=>shakePalm(flags().cocoDown?"I shake it. Nothing else falls. Except my dignity.":"I shake the trunk. The coconut clings on, mocking me."),
       pick:"I'm a cook, not a lumberjack.",close:"I can't close a tree. I can barely close a jar of pickles.",talk:"'Nice tree.' It rustles. I'll take that as a thank you.",
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
-      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await whackCoconut();await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
+      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await whackCoconut();await say('fennimore',"Ow! Right on my foot.");}}},
     {name:'rowboat',main:'use',reach:'bend',standFor:{cork:[70,127]},box:[14,98,88,24],stand:[108,124],
       look:()=>{const f=flags();let s="The Gilded Gull's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":knowsWho()?" Pruitt's chained it to a rock with a padlock.":" Someone's chained it to a rock with a padlock. While I slept!";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",close:"It's an open boat. That's why everything in it is wet.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
@@ -29,7 +29,7 @@ defineRoom('beach',{
       talk:"'Excuse me, may I have that bottle?' The crab clacks its claws. That's crab for 'no'.",
       pick:"And lose a finger? I need those for chopping onions.",push:"I nudge it with my shoe. It nudges my shoe with its claw. Hard.",close:"It closes its claw. Slowly. While looking at my fingers.",
       use:{stick:"I poke the crab. The crab pokes back. Harder."},
-      give:{coconut:async()=>{drop('coconut');await say('fennimore',"Here you go, little fellow. Coconut?");await animate('crab takes coconut',600);flags().crabGone=true;await Promise.all([animate('crab runs',2800),say('fennimore',"Its eyes light up! It grabs the coconut and scuttles off sideways into the rocks.")]);await say('fennimore',"...leaving the bottle unguarded.");}}},
+      give:{coconut:async()=>{drop('coconut');await say('fennimore',"Here you go, little fellow. Coconut?");await animate('crab takes coconut',600);flags().crabGone=true;await Promise.all([animate('crab runs',2800),say('fennimore',"Nobody's ever run off with my food before. Usually they run from it.")]);await say('fennimore',"And nobody's guarding the bottle.");}}},
     {name:'bottle',main:()=>flags().crabGone?'pick':'look',box:[157,113,10,14],stand:[144,130],when:()=>!flags().bottle,
       look:["A green bottle, corked tight. There's something rolled up inside!","The note inside is rolled up tight. Secrets always are.","Just sitting there in the sand, like a prize at the fair."],
       pick:async()=>{if(!flags().crabGone)return say('fennimore',"I reach for it and the crab snaps at my fingers. YEOWCH! Not while that thing's on guard.");flags().bottle=true;take('bottle');await say('fennimore',"Got it!");},
@@ -56,10 +56,10 @@ async function whackCoconut(){
   await up;await wait(310);Sound.sfx('coconut');await fall;
   flags().cocoDown=true;await unpose();
 }
-async function plugHole(){if(flags().plugged)return say('fennimore',"It's already plugged.");drop('cork');flags().plugged=true;await animate('boat rocks',700);await say('fennimore',"I jam the cork into the hole. A perfect fit! Well... a fit.");}
+async function plugHole(){if(flags().plugged)return say('fennimore',"It's already plugged.");drop('cork');flags().plugged=true;await animate('boat rocks',700);await say('fennimore',"A perfect fit! Well... a fit.");}
 // Whether Fennimore knows who chained up his dinghy: Pruitt told him it's impounded, or gave him the key.
 const knowsWho=()=>flags().heardImpound||flags().keyGiven;
-async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;Sound.sfx('padlock');await animate('chain falls',800);await say('fennimore',"*click* The padlock pops open and the chain clatters to the sand.");}
+async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;Sound.sfx('padlock');await animate('chain falls',800);await say('fennimore',"Regulation 14, I could kiss you.");}
 async function tryLaunch(){
   const f=flags();
   if(!f.plugged)return say('fennimore',"There's a hole in the hull. I'd sink before I got my socks wet.");

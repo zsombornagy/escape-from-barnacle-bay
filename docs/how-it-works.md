@@ -108,6 +108,10 @@ boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. 
 *seed*, so no two clumps or stones come out alike, but the same seed paints the same clump on
 every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
 
+Fog is the reason he needs the compass, so it's always in sight: a bank past the reef on the beach, and
+all round the island on the map. `paintFog` paints it once, as long soft wisps that thin out through a
+dither, and `driftFog` moves it along.
+
 ### The palette
 
 `Screen` (`js/gfx/screen.js`) keeps the picture to a fixed palette of 94 colours in 11 **ramps**:
@@ -278,7 +282,7 @@ sequenceDiagram
   A->>A: walkTo(hotspot.stand) — the main loop moves the hero
   A->>A: runScript(perform('give', Pruitt, 'sform'))
   Note over A: the interface is locked while a script runs
-  A->>S: say('pruitt', "*KA-CHUNK* Approved!")
+  A->>S: say('pruitt', "Approved!")
   S->>V: play the clip for this line
   V-->>S: clip ended (or the player clicked to skip)
   S-->>A: the line is over

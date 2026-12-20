@@ -21,6 +21,6 @@ defineRoom('tavern',{
       look:()=>say('fennimore',flags().won?inTurn('hard-won',["Captain Hardtack, sulking into his grog.","He's pretending to study the ceiling. Very hard.","Every so often he glares at me and mutters 'cook'."]):inTurn('hard',["Captain Hardtack. Big hat, big beard, even bigger ego.","He's telling everyone how wonderful he is. Nobody asked.","His hat could house a small family. His ego, a large one."])),
       pick:"He weighs more than my whole boat.",close:async()=>{await say('fennimore',"If only that mouth came with a lid.");await say('hardtack',"Nobody shuts THIS mouth, cook! HAR!");},
       give:{coin:()=>say('hardtack',"I don't take bribes, cook. I take VICTORIES! HAR!")}},
-    {name:'table',box:[30,99,70,22],stand:[112,122],look:["A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST' in his handwriting.","Underneath, someone has added 'AT TALKING' in very small letters.","Three knife marks, two burns and something that might be a tooth."]},
+    {name:'table',box:[30,99,70,22],stand:[112,122],look:["A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST'. I wonder who carved that.","Underneath, someone has added 'AT TALKING' in very small letters.","Three knife marks, two burns and something that might be a tooth."]},
   ],
 });

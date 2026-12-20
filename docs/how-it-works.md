@@ -31,12 +31,13 @@ flowchart LR
     motion["motion.js<br/>things that move once, poses"]
     map["map.js<br/>the island: paths, names"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
-    phone["phone.js<br/>phones: layout, touch"]
+    window["window.js<br/>fitting the window, full screen"]
+    phone["phone.js<br/>touch on a phone"]
     loop["game.js<br/>start, finish, main loop"]
   end
   subgraph gfx["js/gfx — drawing"]
     screen["screen.js<br/>palette, light, grade"]
-    draw["draw.js · brushes.js<br/>shapes and textures"]
+    draw["draw.js · brushes.js · fog.js<br/>shapes, textures and fog"]
     people["people.js<br/>characters"]
     font["font.js<br/>pixel font"]
   end
@@ -74,8 +75,8 @@ xychart-beta
 
 ## Drawing a frame
 
-Everything is drawn at **320×150** pixels and shown as large as the window allows (`layout` in
-`js/engine/phone.js`), with hard pixel edges. F, or the button, makes it full screen.
+Everything is drawn at **320×150** pixels and shown as large as the window allows, with
+hard pixel edges (see [fitting the window](#fitting-the-window)).
 Each frame (`drawRoom` in `js/engine/game.js`) goes through the same steps:
 
 ```mermaid
@@ -109,8 +110,8 @@ boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. 
 *seed*, so no two clumps or stones come out alike, but the same seed paints the same clump on
 every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
 
-Fog is the reason he needs the compass, so it's always in sight: a bank past the reef on the beach, and
-all round the island on the map, and off the dock. `fogRow` paints a row of billows, lit on top, and
+Fog is the reason he needs the compass, so it's always in sight: past the reef on the beach,
+off the dock, and all round the island on the map (`js/gfx/fog.js`). `fogRow` paints a row of billows, lit on top, and
 `paintFog` long soft wisps that thin out through a dither; each is painted once, and `driftFog` moves it
 along. On the beach three rows drift at different speeds, the nearest fastest.
 
@@ -220,6 +221,18 @@ Items in the pockets are 14×14 icons, written as lists of boxes in `js/game/ite
 
 Speech is drawn last, at full resolution in the pixel font (`js/gfx/font.js`), over the head of
 whoever speaks. The same font is built into a web font for the interface by `tools/make_font.py`.
+
+### Fitting the window
+
+On a computer the picture takes the whole window, less the 176 CSS pixels under it for the verbs,
+the pockets and the settings. Its shape is fixed, so a wide window has strips left at the sides;
+they take a dark tint of the room's shadows (`tintWindow`). F, or the button, hides the browser's
+own bars. The css does the layout, and `js/engine/window.js` the rest.
+
+The picture is rarely a whole number of times 320 pixels wide, and then some of the game's pixels
+would come out wider than others. So the canvas is made larger than it's shown, at a whole number of
+canvas pixels to each of the game's, and the browser shrinks it smoothly to fit (`layout`). A phone
+works the same way, with a layout of its own for each way it's held, and larger letters for speech.
 
 ## Rooms, characters and items
 
@@ -412,13 +425,17 @@ that knows the engine's internals:
 | `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
 | `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
 | `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`. |
-| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation. |
+| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation, and filling windows of many sizes. |
+| `test_phone.py` | The same on a phone, with real touches, upright and on its side: everything fits and is large enough for a finger. |
+| `test_motion.py` | Things that move once: they finish, and the flags agree with what's drawn. |
+| `test_map.py` | The island: the ways along its paths, and where he comes in. |
+| `test_heard.py` | The F2 list plays and copies what was heard. |
 | `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
 | `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; every line the explorer heard has a clip. |
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about three minutes
+pytest                  # about four minutes
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
 

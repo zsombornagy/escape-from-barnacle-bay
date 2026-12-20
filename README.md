@@ -21,6 +21,8 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
 | Toggle voice-over | "Voice" button |
+| Full screen | `F`, or the button |
+| List what was just heard, to find a clip by name | `F2` |
 
 Progress is saved automatically in the browser.
 
@@ -38,8 +40,9 @@ Plain HTML, CSS and JavaScript with no runtime dependencies. **[How it works](do
 index.html
 css/                 page style and the pixel web font
 js/engine/           the adventure engine: rooms, items and characters, verbs and scripts,
-                     speech and conversations, the interface, saving, the main loop
-js/gfx/              screen and palette, lighting, shapes, brushes, characters, font
+                     speech and conversations, motions, the map, the interface, fitting the
+                     window, touch, saving, the main loop
+js/gfx/              screen and palette, lighting, shapes, brushes, fog, characters, font
 js/audio/            synthesiser, recorded sounds (sfx-data.js, built), voice clip player,
                      manifest and mouth tracks
 js/game/             the game itself (spoilers!): setup, items, replies, music, Boast Battle,

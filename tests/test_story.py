@@ -130,7 +130,8 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
         game.lines()
         game.talk(who, question, GOODBYE)
         lines = game.lines()
-        return [t for w, t in lines[lines.index(["fennimore", question]) + 1:-1]]
+        asked = next(i for i, (w, t) in enumerate(lines) if w == "fennimore" and question in t)
+        return [t for w, t in lines[asked + 1:-1]]
     game("goTo('tavern')")
     again = game("CAST.molly.again")
     first = ask("Molly", "What's good here?")
@@ -142,6 +143,14 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
     game("state.flags.happy=true")
     cheered = ask("old hermit", "Why so glum?")
     assert cheered != glum and cheered[0] not in game("CAST.barnaby.again")
+    game("state.flags.happy=false;state.flags.heardBattle=true")   # nor when he only refuses
+    for question in ("Do you know Captain Hardtack?",) * 2:
+        assert ask("old hermit", question)[0] not in game("CAST.barnaby.again")
+    game("goTo('shop')")   # some questions have just one that fits
+    fits = game("CAST.quibble.again")[0]
+    game.act("look", "glass case")
+    for times in range(3):
+        assert (ask("Mr Quibble", "Five hundred doubloons")[0] == fits) == (times > 0)
     game("goTo('tavern');state.flags.knowBattle=true")
     for _ in range(2):   # a challenge is not a question
         game.lines()

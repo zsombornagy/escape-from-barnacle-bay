@@ -15,11 +15,11 @@ function speak(who,t){return new Promise(res=>{
 });}
 // Say a line. The first one of an answer that was heard in an earlier conversation too gets a
 // word about it first: one of the speaker's own again lines, in turn.
-let asking='';   // the question now being answered, until the answer starts
+let asking=null;   // the question now being answered, until the answer starts: {line, again}
 async function say(who,t){
   if(asking&&t&&who!==GAME.hero){
-    const key='asked/'+who+'/'+asking,again=CAST[who].again;asking='';
-    if(again&&state.seen[key]===t)await speak(who,inTurn('again/'+who,again));
+    const key='asked/'+who+'/'+asking.line,again=asking.again??CAST[who].again;asking=null;
+    if(again&&state.seen[key]===t)await speak(who,typeof again==='string'?again:inTurn('again/'+who,again));
     state.seen[key]=t;
   }
   return speak(who,t);
@@ -74,10 +74,9 @@ function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;ret
 // one without a script (usually "Goodbye.") ends it; clicking away from the lines picks that one.
 // options() is asked again each time, so the choices can change as the talk goes on: each is
 // [what the hero says, async script], and null entries are left out. What has been said isn't
-// offered again until the next conversation (see say for what happens then), unless it's marked
-// as something done rather than asked: [line, script, DARE] never gets an again line. And once
+// offered again until the next conversation (see say for what happens then), which
+// a third entry can change: the one again line that fits this question, or false for none. And once
 // only the goodbye is left it says itself.
-const DARE=true;
 async function conversation(options,greeting){
   const said=new Set();
   if(greeting)await greeting();
@@ -86,7 +85,7 @@ async function conversation(options,greeting){
     const i=opts.length>1?await choose(opts.map(o=>o[0]),opts.findIndex(o=>!o[1])):0;
     said.add(opts[i][0]);await heroSays(opts[i][0]);
     if(!opts[i][1])return;
-    asking=opts[i][2]?'':opts[i][0];
-    try{await opts[i][1]();}finally{asking='';}
+    asking={line:opts[i][0],again:opts[i][2]};
+    try{await opts[i][1]();}finally{asking=null;}
   }
 }

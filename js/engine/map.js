@@ -2,9 +2,10 @@
 
 /* ---------- maps: a room seen from above, where the hero keeps to the paths ----------
    A room with paths is a map: {paths:[[[x,y],[x,y],...],...]}, lines that meet where they share
-   a point. He's drawn tiny, the places (its hotspots) have their names written by them, and a
-   click anywhere sends him to the nearest bit of path. A hotspot's label:[x,y] is where its
-   name goes, the middle of it. */
+   a point. He's drawn tiny, there are no verbs, and a click anywhere sends him to the nearest bit
+   of path. Pointing at a place (a hotspot) names it on the sentence line; on a phone, where
+   nothing is pointed at, the names are written by the places instead: a hotspot's label:[x,y] is
+   where its name goes, the middle of it. */
 let drawTiny=()=>{};   // how the hero looks from up there, at x,y: set by the game's map
 const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 // The nearest point to p on the paths: {at:[x,y], ends: the two points it lies between}.

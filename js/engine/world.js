@@ -12,7 +12,7 @@
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
                  when() (shown only while it returns true), exit (room id), person (their character's id),
-                 label:[x,y] (on a map, where its name is written),
+                 label:[x,y] (on a map, where its name is written on a phone),
                  standFor:{item:[x,y]} (where he stands to use that item on it, if not at stand),
                  reach (how he reaches for it: up, reach, bend or kneel, if where it is doesn't say;
                  false if he doesn't),

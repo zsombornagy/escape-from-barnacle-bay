@@ -121,7 +121,7 @@ document.addEventListener('keydown',e=>{
   const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code),choice=n&&$('dialog').style.display==='block'&&$('dialog').children[n[1]-1];
   if(choice&&$('title').style.display==='none'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){choice.click();return;}
   if(busy||ended||!state||$('title').style.display!=='none')return;
-  const v=VERB_KEYS[e.code];if(v)chooseVerb(v,true);
+  const v=VERB_KEYS[e.code];if(v&&!room().paths)chooseVerb(v,true);
 });
 
 // sound and voice buttons, and a click for every button

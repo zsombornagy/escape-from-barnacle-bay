@@ -21,6 +21,7 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 #ui{height:144px;box-sizing:border-box;}
 #ui{display:flex;gap:28px;padding:6px 8px 0;}
 #ui,#dialog,canvas{-webkit-user-select:none;user-select:none;} /* clicking and right-clicking the verbs, pockets and lines never selects their text */
+html.map #verbs{visibility:hidden;} /* on the map he only walks */
 #verbs{display:grid;grid-template-columns:repeat(3,auto);grid-auto-rows:40px;column-gap:6px;flex:0 0 clamp(320px,42%,460px);align-content:start;justify-content:space-between;}
 .verb{color:#20c020;text-align:left;font-size:30px;line-height:30px;padding:2px 0;white-space:nowrap;}
 .verb.sel{color:#fff290;}

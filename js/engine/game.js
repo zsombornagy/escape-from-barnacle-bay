@@ -55,12 +55,14 @@ function frame(now){
     if(speech&&now>speech.until)skipSpeech();
     if(fade>0)fade=Math.max(0,fade-dt/350);
     drawRoom(room(),now);
-    if(room().paths&&!speech)drawLabels();
+    if(phone&&room().paths&&!speech)drawLabels();   // with a mouse, pointing at a place names it below
     drawSpeech(); // on top, so lettering stays sharp
   }else{ // title screen: a live view of a room behind the panel
     drawRoom(ROOMS[GAME.titleRoom],now);
   }
   tintWindow(state?room():ROOMS[GAME.titleRoom]);
+  const onMap=!!(state&&room().paths);   // up there he only walks: no verbs
+  if(onMap!==document.documentElement.classList.contains('map'))document.documentElement.classList.toggle('map',onMap);
   requestAnimationFrame(frame);
 }
 showTitle();

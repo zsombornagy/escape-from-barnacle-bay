@@ -5,8 +5,7 @@ function start(saved,isNew){
   state=saved;ended=false;
   Object.assign(hero,{x:state.x,y:state.y,tx:state.x,ty:state.y,face:1,walking:false,arrive:null,hidden:false});
   $('title').style.display='none';$('end').style.display='none';
-  $('dialog').style.display='none';$('ui').style.display='flex';
-  speech=null;Voice.stop();fade=1;doing='';over=null;stopMotion();resetVerb();
+  stopChoosing();speech=null;Voice.stop();fade=1;doing='';over=null;stopMotion();resetVerb();
   if(GAME.onStart)GAME.onStart();
   if(isNew)runScript(GAME.intro);
 }

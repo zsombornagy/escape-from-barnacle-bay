@@ -147,3 +147,15 @@ def test_clicking_away_from_the_choices_says_goodbye(playing):
     playing.mouse.click(*at(playing, 60, 40))   # somewhere in the scene, away from the lines
     playing.wait_for_function("()=>speech&&speech.t==='Goodbye.'", timeout=3000)
     assert not playing.is_visible("#dialog .opt")
+
+
+@pytest.mark.parametrize("scene", ["wait(300).then(()=>take('key'))",
+                                   "choose(['Yes.','Goodbye.'],1).then(()=>take('key'))"], ids=["waiting", "choosing"])
+def test_starting_over_stops_what_was_going_on(playing, scene):
+    playing.evaluate("s=>{window.confirm=()=>true;runScript(()=>(0,eval)(s));}", scene)
+    playing.wait_for_function("busy")
+    playing.wait_for_timeout(50)
+    playing.evaluate("$('restart').onclick()")
+    playing.mouse.click(*centre(playing, "crab"))
+    playing.wait_for_timeout(500)
+    assert playing.evaluate("state.items") == []

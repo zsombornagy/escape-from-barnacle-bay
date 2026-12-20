@@ -58,12 +58,14 @@ function drawSpeech(){
 
 // Offer the player a list of things to say; resolves with the index of the one picked. If leave
 // is given, clicking away from the lines (on the scene, or beside them) picks that one.
+let leaving=null;   // the listener for clicks away from them
+function stopChoosing(){removeEventListener('click',leaving,true);$('dialog').style.display='none';$('ui').style.display='flex';}
 function choose(list,leave){return new Promise(res=>{
   const d=$('dialog');d.innerHTML='';
-  const pick=i=>{removeEventListener('click',away,true);d.style.display='none';$('ui').style.display='flex';res(i);};
-  const away=e=>{if((e.target===cv||e.target.closest('#dialog'))&&!e.target.closest('.opt')){e.stopPropagation();pick(leave);}};
+  const pick=i=>{stopChoosing();res(i);};
+  leaving=e=>{if((e.target===cv||e.target.closest('#dialog'))&&!e.target.closest('.opt')){e.stopPropagation();pick(leave);}};
   list.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(i);d.appendChild(b);});
-  if(leave>=0)addEventListener('click',away,true);
+  if(leave>=0)addEventListener('click',leaving,true);
   $('ui').style.display='none';d.style.display='block';
 });}
 

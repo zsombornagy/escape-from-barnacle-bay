@@ -71,6 +71,10 @@ pip install -r tests/requirements.txt && playwright install chromium
 pytest                              # every action in every state, story, room pictures, interface, sound, voice clips
 python tools/voice.py update        # after changing text: what voicing it costs (--go to do it)
 python tools/sprites.py             # after editing art/sprites/: rebuild the sprites
+python tools/voicecheck.py          # after voicing: which new clips sound unlike their speaker
+python tools/compare.py [REV]       # after a refactor: are the frames the same as before it?
+python tools/windows.py OUT.png     # after a layout change: the page at six window sizes
+python tools/floors.py OUT.png      # where he can walk in each room, and what he walks round
 python tools/sfx.py takes NAME      # a new sound effect: what takes cost (--go to make them)
 python tools/screenshots.py         # refresh the pictures in docs/
 python tools/catalogue.py           # refresh the art catalogue

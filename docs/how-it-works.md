@@ -451,7 +451,7 @@ that knows the engine's internals:
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about four minutes
+pytest                  # about a minute and a half, several at a time (pytest -n 0: one at a time)
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
 

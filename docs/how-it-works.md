@@ -166,6 +166,11 @@ pool of light. A light can also carry a tint, which warms or cools the fairly ne
 falls on. Lamps flicker in **held steps** (`flicker` in `effects.js`): the brightness jumps a few
 times a second and holds, the way old games cycled their palettes, rather than crawling every frame.
 
+The lamps are scenery, behind the hero, so **their light doesn't reach him** (`Screen.unlit`): he's
+drawn on his own first, to know exactly which pixels are his, and those keep their own colours.
+Otherwise a lamp's rings would be painted across him, and where his trousers are the very brown of
+the path, the path's pattern would light up on them. His shadow is still lit, as part of the ground.
+
 Below, a lamp and the candle-lit wall in the tavern, before and after the light. The wall and the
 beams step up their ramps, with a dithered band at the edge of each step.
 
@@ -286,7 +291,9 @@ art reads: the coconut is drawn on the sand only while `flags().cocoDown && !fla
 The beach, the docks and the jungle lie on an **island** seen from above, a room like the others
 (`js/game/rooms/island/`) except that it has `paths` instead of a floor. Every way out of doors
 leads to it. A click on a place, or anywhere else, sends him there along the paths by the shortest
-way (`routeAlong` in `js/engine/map.js`). He's drawn tiny, and each place has its name by it. When he
+way (`routeAlong` in `js/engine/map.js`). He's drawn tiny, and up there he only walks, so the verbs
+step aside. No names are written on it: the places are known by how they look, and pointing at one
+names it on the sentence line. When he
 goes into a place, he comes in from the side of the one he was at before; if it's the same one,
 he's back where he left it.
 
@@ -321,10 +328,14 @@ sequenceDiagram
 Scripts run one at a time, queued by `runScript`. While one runs, the verbs and pockets step aside,
 a click skips the current line, and when it ends the game is saved. Conversations
 (`conversation(options, greeting)` in `speech.js`) offer the player lines to pick until one without
-a follow-up, usually "Goodbye.", ends the talk. The options are rebuilt after every answer, so they
+a follow-up, usually "Goodbye.", ends the talk. With a keyboard the lines are numbered, and the
+number keys pick them. The options are rebuilt after every answer, so they
 can change as the talk goes on. A question already asked isn't offered again in the same
 conversation, and when only the goodbye is left the hero says it himself. Ask it again in a later conversation and, if
 the answer is the same, the character first remarks on it with one of their `again` lines.
+
+Speech is drawn in the scene's own pixel letters, each with a black edge two of their pixels wide
+and a see-through third (`Pixel.halo`), so it reads over the brightest mist.
 
 ![Talking to Pruitt](images/conversation.png)
 
@@ -439,11 +450,11 @@ that knows the engine's internals:
 | `test_explore.py` | The whole game played through: every action in every reachable state (about 13,000 of them), with every conversation explored. No action fails, none says or does nothing, and from every state the game can still be won. |
 | `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
 | `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
-| `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`. |
+| `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`; no lamp lights the hero. |
 | `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation, and filling windows of many sizes. |
 | `test_phone.py` | The same on a phone, with real touches, upright and on its side: everything fits and is large enough for a finger. |
 | `test_motion.py` | Things that move once: they finish, and the flags agree with what's drawn. |
-| `test_map.py` | The island: the ways along its paths, and where he comes in. |
+| `test_map.py` | The island: the ways along its paths, where he comes in, and no verbs or names up there. |
 | `test_floor.py` | In every room he gets everywhere without walking through anything. |
 | `test_heard.py` | The F2 list plays and copies what was heard. |
 | `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
@@ -454,6 +465,11 @@ pip install -r tests/requirements.txt && playwright install chromium
 pytest                  # about a minute, eight at a time (pytest -n 0: one at a time)
 pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
 ```
+
+The two longest tests, which play through a lot of the game in real time (the whole game by touch,
+and walking the island), are marked `fast`: the game's clock runs four times as fast for them, with
+its walks, motions and the pauses in its scripts quicker, while the taps and clicks stay real (`FAST`
+in `tests/conftest.py`). The rest of the suite then finishes around the same time as they do.
 
 The explorer (`tools/explore.js`) is also how `tools/voice.py` finds the lines to voice. It
 starts from a new game and tries every verb on every hotspot and item, every item on every

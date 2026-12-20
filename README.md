@@ -14,7 +14,7 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 
 | Action | Control |
 | --- | --- |
-| Choose a verb | Click it, or press `G` `P` `U` `O` `L` `S` `C` `T` `W` |
+| Choose a verb | Click it, or press the key in its place: `Q` `W` `E` / `A` `S` `D` / `Z` `X` `C` |
 | Talk to a person, or look at a thing | Right-click it |
 | Look at an item, or use it on its own | Click it, or double-click it |
 | Skip a line of speech | Click the scene, or press `Esc` |

@@ -11,7 +11,7 @@
     return mix(mix(n(0,0),n(1,0),s(u)),mix(n(0,1),n(1,1),s(u)),s(v))*2-1;
   }
   // Roughly how many pixels inside the coast x,y is; less than nothing at sea.
-  const LAND=[[104,62,66,40],[164,52,62,38],[238,62,50,36],[262,96,24,26],[118,98,46,22]],BAYS=[[206,108,38,32],[52,116,26,26]];
+  const LAND=[[104,62,66,40],[164,52,62,38],[238,62,50,36],[262,96,24,26],[118,98,46,22]],BAYS=[[216,110,40,33],[52,116,26,26]];
   function inland(x,y){
     const blob=([cx,cy,rx,ry])=>(1-Math.hypot((x-cx)/rx,(y-cy)/ry))*Math.min(rx,ry);
     const ragged=bumps(x,y,17,3)*4+bumps(x,y,7,9)*2;
@@ -64,7 +64,7 @@
     }
   }
   function drawIsland(now){
-    still('island-land',()=>{paintLand();for(const [x,y,r] of [[160,45,6],[166,46,8],[172,46,6]])oval(x,y,r,r*0.5,'#24100a');oval(166,46,9,3.4,'#4a2412');oval(165,45.5,6,2,'#603016');});
+    still('island-land',()=>{paintLand();for(const [x,y,r] of [[156,49,8],[170,48,14],[181,48,7]])oval(x,y,r,r*0.42,'#24100a');oval(167,49.5,14,2.6,'#4a2412');oval(163,50,8,1.6,'#603016');});
     // surf along the shore, coming and going
     const surf=Math.floor(now/450)%4;
     COAST=COAST||findCoast();
@@ -83,20 +83,61 @@
     R(54,93,9,1,'#24100a');R(53,91,11,2,'#7a401c');R(52,90,13,1,'#dc9e50');R(54,91,9,1,'#36190e');
     R(76,86,1,6,'#945224');R(72,84,9,1,'#2e7c32');R(74,83,5,1,'#70b848');R(71,85,2,2,'#1f6028');R(80,85,2,2,'#1f6028');
   }
-  // the hermit's treehouse: a window lit among the trees, and the smoke of his fire
-  function paintJungle(now){
-    R(168,36,2,9,'#4a2412');R(164,34,10,6,'#603016');poly('#a68450',162,34,169,28,176,34);poly('#64492c',169,28,176,34,169,34);R(167,36,3,2,'#ffcc40');
-    for(let i=0;i<4;i++){const t=(now/2600+i/4)%1;R(171+Math.sin(t*7+i)*1.5+t*4,28-t*15,2,1,t<0.5?'#63606c':'#36323e');}
-  }
-  // the docks: three roofs along the quay, lit windows and two empty jetties
-  function paintDocks(now){
-    for(const [x,y,w,roof,lit] of [[216,66,11,'#861a10','#ffcc40'],[229,64,10,'#12607c','#6cccca'],[241,67,9,'#3838bc','#ffac30']]){
-      R(x,y,w,7,'#36190e');R(x,y+2,w,5,'#4a2412');poly(roof,x-2,y+1,x+2,y-5,x+w-2,y-5,x+w+2,y+1);R(x+2,y-5,w-4,1,'#a19ea8');
-      R(x+2,y+3,2,2,lit);R(x+w-4,y+3,2,2,lit);
+  // the hermit's hut, as it is close to: shaggy thatch, a lit window, a chimney, a log to sit on and a sign
+  function paintHut(){
+    const thatch=['#453320','#64492c','#85653c','#a68450','#c4a468'];
+    R(163,38,17,10,'#24100a');for(let x=163;x<180;x++)R(x,38,1,9,x%3===0?'#36190e':x<170?'#7a401c':'#603016');   // walls of poles
+    R(172,41,4,6,'#140806');R(172,40,4,1,'#4a2412');R(175,44,1,1,'#c4c2ca');
+    R(164,41,6,5,'#24100a');R(165,42,4,3,'#ffcc40');R(167,42,1,3,'#945224');
+    R(176,27,3,7,'#36323e');R(176,27,1,7,'#63606c');R(175,26,5,1,'#807d88');   // the chimney
+    for(let x=159;x<=184;x++){   // the roof: straw falling from the peak, ragged at the eaves
+      const u=Math.abs(x-171)/13,top=Math.round(26+10*Math.pow(u,0.85)),end=38+Math.round(noise(x*3.1)*2.4);
+      for(let y=top;y<=end;y++)R(x,y,1,1,pick(thatch,(x<171?2.6:1.3)+(noise(x*7.3+Math.floor(y/3)*19)-0.5)*2.2-(y>=end-1?0.9:0)+(y===top?1:0)));
     }
-    R(210,79,46,3,'#85653c');R(210,82,46,1,'#24100a');for(let x=212;x<256;x+=4)R(x,79,1,3,'#64492c');
-    for(const [x,n] of [[216,14],[234,11]]){R(x,82,4,n,'#85653c');for(let y=83;y<82+n;y+=3)R(x,y,4,1,'#64492c');R(x+4,83,1,n,'#05041c');}
-    for(let i=0;i<5;i++)R(212+i*9+Math.sin(now/300+i)*1.5,97+i%3*2,3,1,i%2?'#ff8a28':'#ffcc40');   // its lights on the water
+    R(163,48,17,1,'#140806');
+    R(180,47,6,2,'#4a2412');R(180,47,6,1,'#945224');R(185,47,1,2,'#c8823c');
+    R(153,42,1,6,'#4a2412');R(150,40,8,4,'#85653c');R(150,40,8,1,'#c4a468');R(151,42,3,1,'#861a10');R(155,42,2,1,'#861a10');
+  }
+  function paintJungle(now){
+    still('island-hut',paintHut);
+    for(let i=0;i<5;i++){const t=(now/3200+i/5)%1;R(176+Math.sin(t*7+i)*1.5+t*6,24-t*15,t<0.6?2:3,t<0.6?2:1,t<0.4?'#807d88':t<0.7?'#63606c':'#36323e');}
+  }
+
+  // A shingled roof from its ridge (x0 to x1 at y) down to its eaves (e0 to e1, h lower), the moon on its left.
+  function shingles(x0,x1,y,e0,e1,h,seed){
+    for(let k=0;k<=h;k++){
+      const a=Math.round(x0+(e0-x0)*k/h),b=Math.round(x1+(e1-x1)*k/h);
+      for(let x=a;x<=b;x++)R(x,y+k,1,1,k===0?'#7894ec':k===h?'#0a0834':x===a?'#5a6ee0':k%2&&(x+(k>>1)*2+seed)%4===0?'#181468':noise(x*3+k*17+seed)<0.2?'#3838bc':'#2c28a0');
+    }
+  }
+  // the quay, with the Rusty Anchor, Quibble's and the dockmaster's stone booth in a row on it
+  function paintQuay(){
+    const wall=(x,y,w,h)=>{R(x,y,w,h,'#181468');for(let k=y+1;k<y+h;k+=2)R(x,k,w,1,'#221c84');R(x,y,1,h,'#3838bc');R(x+w-1,y,1,h,'#0a0834');};
+    // the Rusty Anchor: the biggest, its door arched, its window warm
+    R(222,56,3,7,'#221c84');R(222,56,1,7,'#4650d0');R(221,55,5,1,'#5a6ee0');
+    wall(206,69,21,10);shingles(210,223,59,203,229,10,1);
+    R(209,69,12,3,'#4a2412');R(209,69,12,1,'#ae682e');for(const x of [211,213,214,216,218,219])R(x,70,1,1,'#ffcc40');
+    R(213,73,4,6,'#4a2412');R(214,72,2,1,'#4a2412');R(213,73,1,6,'#7a401c');R(216,76,1,1,'#ffcc40');
+    R(220,73,4,4,'#ffac30');R(221,72,2,1,'#ffac30');R(220,73,4,1,'#fff290');R(219,77,6,1,'#4650d0');
+    R(208,74,3,3,'#ffcc40');R(209,75,1,1,'#7a401c');
+    // Quibble's: narrower, the window a strange green
+    wall(230,70,15,9);shingles(233,242,63,228,247,7,2);
+    R(232,71,11,2,'#05041c');for(const x of [234,236,237,239,241])R(x,71,1,1,'#6cccca');
+    R(232,74,5,4,'#05041c');R(233,74,4,3,'#34aab4');R(234,75,1,2,'#08283a');R(236,74,1,1,'#b0ece4');
+    R(239,73,4,6,'#2c28a0');R(239,73,1,6,'#4650d0');R(240,75,2,2,'#6cccca');
+    // the booth: stone, and Pruitt's lamp burning
+    R(248,70,12,9,'#36323e');for(let y=70;y<79;y+=2)for(let x=248;x<260;x+=3)R(x+(y%4?1:0),y,2,1,noise(x+y*9)<0.5?'#63606c':'#4a4652');
+    shingles(251,256,64,246,261,6,3);
+    R(250,71,8,5,'#24100a');R(251,72,6,3,'#ffcc40');R(251,72,6,1,'#fff290');R(254,73,2,2,'#221c84');R(254,72,1,1,'#de9a70');R(249,75,10,1,'#dc9e50');
+    // the quay and its two empty jetties
+    R(202,79,62,4,'#85653c');R(202,79,62,1,'#c4a468');R(202,83,62,1,'#24100a');for(let x=204;x<264;x+=4)R(x,80,1,3,'#64492c');
+    for(const [x,n] of [[212,14],[236,11]]){R(x,83,5,n,'#85653c');R(x,83,1,n,'#a68450');for(let y=84;y<83+n;y+=2)R(x+1,y,4,1,'#64492c');R(x+5,84,1,n,'#05041c');for(const y of [88,82+n]){R(x-1,y,1,3,'#4a2412');R(x+5,y,1,3,'#4a2412');}}
+    R(245,76,3,3,'#7a401c');R(245,76,3,1,'#c4c2ca');   // the barrel
+    R(228,70,1,9,'#05041c');R(227,69,3,3,'#ffe45c');    // the lamp between them
+  }
+  function paintDocks(now){
+    still('island-quay',paintQuay);
+    for(let i=0;i<7;i++)if(inland(207+i*7,88+i%3*4)<-3)R(206+i*7+Math.sin(now/300+i)*1.5,88+i%3*4,3,1,i===3?'#6cccca':i%2?'#ff8a28':'#ffcc40');   // its lights on the water
   }
   // Now and then, far out, something that isn't on any chart.
   function paintSerpent(now){
@@ -133,7 +174,7 @@
     mood:{shadow:[14,20,70],dark:0.35,light:[190,210,255],bright:0.12},   // moonlight
     draw:drawIsland,
     atmosphere(now){
-      for(const [x,y,r,k] of [[168,38,12,0],[218,72,13,1],[232,70,11,2],[244,73,12,3]])light(x,y,r,'255,190,90',0.4*flicker(now,k));
+      for(const [x,y,r,k] of [[167,43,12,0],[222,75,12,1],[228,70,9,2],[254,74,11,3]])light(x,y,r,'255,190,90',0.4*flicker(now,k));
       for(let i=0;i<3;i++){   // thin clouds between us and the island, and their shadows
         const x=drift(now,0.004+i*0.0015,i*150,440),y=14+i*47;
         for(let k=0;k<5;k++)R(x+k*7,y+Math.sin(k*2+i)*2+k%2,14-k,1,'rgba(160,180,235,0.22)');

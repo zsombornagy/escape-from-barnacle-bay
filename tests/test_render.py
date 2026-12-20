@@ -42,3 +42,14 @@ def test_room_looks_the_same(game, request, name):
     if changed > TOLERANCE:
         picture.save(GOLDEN.parent / f"failed-{name}.png")
         pytest.fail(f"{name}: {changed:.2%} of pixels changed; see tests/failed-{name}.png")
+
+
+def test_the_lamps_leave_the_hero_his_own_colours(game):
+    """The lights are behind him: his hat and apron are the same by the dock's lantern as away from it."""
+    game("()=>T.newGame()")
+    shades = game("""()=>{
+      state.room='dock';speech=null;hero.walking=false;hero.face=1;
+      const at=x=>{Object.assign(hero,{x,y:112,tx:x,ty:112});fade=0;drawRoom(room(),1000);
+        const seen=[];for(const dy of [52,48,30,25,20,15])seen.push([...Screen.ctx.getImageData(x+(dy>40?-3:2),112-dy,1,1).data].join());return seen;};
+      return [at(170),at(116),at(90),at(259)];}""")
+    assert all(s == shades[0] for s in shades), shades

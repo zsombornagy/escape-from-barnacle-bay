@@ -39,7 +39,7 @@ function drawHero(){
   const p=during('hop'),h=hero.hop;
   const x=p===null?hero.x:h.x+h.dx*p,y=p===null?hero.y:h.y+h.dy*p,lift=p===null?0:Math.round(4*h.height*p*(1-p));
   layer(y,()=>{
-    drawPerson(GAME.hero,x,y,{frame:hero.walking?walkFrame(hero.walked):0,face:hero.face,pose:hero.pose,lift});
-    if(hero.holding&&hero.pose)hero.holding(...handOf(GAME.hero,hero.pose,x,y-lift,hero.face),hero.face);
+    drawPerson(GAME.hero,x,y,{frame:hero.walking?walkFrame(hero.walked):0,face:hero.face,pose:hero.pose,lift,unlit:true});
+    if(hero.holding&&hero.pose)Screen.unlit(()=>hero.holding(...handOf(GAME.hero,hero.pose,x,y-lift,hero.face),hero.face));
   });
 }

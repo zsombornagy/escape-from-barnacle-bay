@@ -6,6 +6,7 @@
     paintMoonlitSky(now);paintOpenSea(now);paintHillside();paintAnchor(now);paintAnchorFront();
     paintQuibbles();paintShopFront();paintBooth();paintBushes();paintQuay();paintWater(now);
     paintPosts();paintPiling(now);paintBarrelAndRod();paintLantern(now);
+    for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');   // thin mist, low over the quay
   }
   // The night sky, and the moon: a crescent, made of the pixels inside its disc but outside the shadow's,
   // so that no dark disc shows against the sky.
@@ -179,7 +180,6 @@
     atmosphere(now){ // drawn over the characters
       for(const [x,y,r] of [[24,56,22],[90,62,30]])light(x,y,r,'255,150,50',0.22*flicker(now,x));
       light(259,72,40,'255,200,90',0.14);light(116,59,30,'255,180,80',0.4*flicker(now,9));light(116,112,26,'255,180,80',0.12*flicker(now,9));
-      for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');
     },
   });
 }

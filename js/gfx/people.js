@@ -41,7 +41,8 @@ function stride(c,id,frame){
 
 // Draw character who standing at x,y. opts: frame (0 standing, 1-6 walking), face (1 right,
 // -1 left), pose (one of their poses, if they aren't walking), lift (how far off
-// the ground they are), sprite (to draw them with another of their sprites). Their speech will be shown above them.
+// the ground they are), sprite (to draw them with another of their sprites),
+// unlit (the room's lights don't reach them: see Screen.unlit). Their speech will be shown above them.
 function drawPerson(who,x,y,opts){
   const c=CAST[who],o=opts||{},id=o.sprite||c.sprite||who,s=SPRITES[id],frame=c.walk&&o.frame||0,pose=!frame&&o.pose?c.poses.frames[o.pose]:null;
   x=Math.round(x);y=Math.round(y);c.at=[x,y-(c.speechHeight||s.h+4)];
@@ -58,6 +59,7 @@ function drawPerson(who,x,y,opts){
   const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h-(o.lift||0);
   shadow(x,y,Math.max(10,s.w*0.6),0.35);
   if(o.face<0){ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);}
-  ctx.drawImage(SCRATCH,0,0,w,s.h,left,top,w,s.h);
+  const paint=()=>ctx.drawImage(SCRATCH,0,0,w,s.h,left,top,w,s.h);
+  if(o.unlit)Screen.unlit(paint);else paint();
   if(o.face<0)ctx.restore();
 }

@@ -60,6 +60,16 @@ const Screen=(()=>{
      A light may also carry a tint, which warms or cools the fairly neutral colours it lights
      (stone, wood, skin); strongly coloured things just get brighter along their own ramp. */
   let lights=[];
+  /* The lights are part of the scenery behind the hero, so they don't reach him, or he'd have their
+     rings painted across him: what paint() draws here keeps its own colours, wherever it's still
+     seen in the finished picture. */
+  let unlitPixels=null;
+  const pixels=()=>new Uint32Array(lc.getImageData(0,0,W,H).data.buffer);
+  function unlit(paint){
+    const before=pixels();paint();
+    const after=pixels(),was=unlitPixels;
+    unlitPixels=after.map((c,i)=>c!==before[i]?c:was?was[i]:0);
+  }
   const level=new Float32Array(W*H),tintOf=new Int16Array(W*H),best=new Float32Array(W*H);
   const tints=[],stepped=new Map();
   function light(x,y,r,steps,rgb){
@@ -91,13 +101,13 @@ const Screen=(()=>{
   // dim: how far the finished picture is faded to black, for the fade between rooms. It's applied
   // after the palette, so colours dim smoothly instead of hopping between palette entries.
   function present(dim){
-    gatherLight();
+    gatherLight();const own=unlitPixels;unlitPixels=null;
     const img=lc.getImageData(0,0,W,H),d=img.data,px=new Uint32Array(d.buffer);
     for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
       const o=(y&3)*4+(x&3),j=i*4;
       let p=idx[d[j]>>3<<10|d[j+1]>>3<<5|d[j+2]>>3];
       const L=level[i];
-      if(L){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
+      if(L&&!(own&&own[i]===px[i])){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
       px[i]=shown[p];
     }
     lc.putImageData(img,0,0);
@@ -139,6 +149,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ORDER,ctx:lc,out,present,ditherGrad,light,grade,ramps:RAMPS.map(r=>r.map(p=>PAL[p])),graded};
+  return {ORDER,ctx:lc,out,present,ditherGrad,light,unlit,grade,ramps:RAMPS.map(r=>r.map(p=>PAL[p])),graded};
 })();
 ctx=Screen.ctx;

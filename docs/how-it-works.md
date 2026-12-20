@@ -42,7 +42,8 @@ flowchart LR
     font["font.js<br/>pixel font"]
   end
   subgraph audio["js/audio — sound"]
-    sound["sound.js<br/>synthesiser, recorded sounds"]
+    sound["sound.js<br/>songs, ambience, recorded sounds"]
+    synth["synth.js<br/>instruments"]
     voice["voice.js<br/>voice clips"]
     heard["heard.js<br/>the list of what was just heard"]
   end
@@ -57,7 +58,7 @@ flowchart LR
   actions --> speech --> voice
   actions --> motion
   actions --> map
-  loop --> sound
+  loop --> sound --> synth
 ```
 
 `index.html` loads the engine first, then the drawing and sound code, then the game's files
@@ -104,6 +105,9 @@ The scenes are painted in code, with a few helpers (`js/gfx/draw.js`):
   tree but in front of the boat.
 - `still(key, paint)` paints scenery that never moves once into its own canvas and reuses it on
   every frame. The textured cliffs and walls are drawn only once.
+
+A room's `draw` is a list of its parts, back to front: the dock's begins `paintMoonlitSky`, `paintOpenSea`,
+`paintHillside`, `paintAnchor`. To change something in a picture, find its part in the room's `art.js`.
 
 Textures come from **brushes** (`js/gfx/brushes.js`): foliage, ferns, broad leaves, toadstools,
 boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. Each brush takes a few colours and a
@@ -316,7 +320,8 @@ the answer is the same, the character first remarks on it with one of their `aga
 
 ## Sound and music
 
-The music is synthesised live with the Web Audio API (`js/audio/sound.js`); the sounds of the
+The music is synthesised live with the Web Audio API: `js/audio/synth.js` holds the instruments,
+and `js/audio/sound.js` plays the songs on them. The sounds of the
 world are short recordings, and the voice-over is clips. The audio starts on the first click,
 because browsers don't allow sound before one.
 
@@ -465,8 +470,8 @@ are in the sprite, and `talk()`. Draw them in a room with `drawPerson('<id>',x,y
 **A sound:** describe it in `tools/sounds.json` (`"loop": true` for one that repeats), make takes
 with `python tools/sfx.py takes <name> --go`, listen to them in `sfx-work/` and keep one with
 `python tools/sfx.py keep <name> <take>`. Give it a volume in `RECORDED` in `js/audio/sound.js`,
-and a synthesised stand-in in `SOUNDS` (now and then in a room's `ambience`) or `EFFECTS`
-(`Sound.sfx('<name>')`).
+and a synthesised stand-in in `js/audio/synth.js`: `PLACE` (now and then in a room's `ambience`) or
+`EVENTS` (`Sound.sfx('<name>')`).
 
 **If something sounds wrong,** F2 lists the voice clips and sounds just
 heard, to play again or copy the name of (`js/audio/heard.js`). `python tools/voice.py redo <name>`

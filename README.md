@@ -43,7 +43,7 @@ js/engine/           the adventure engine: rooms, items and characters, verbs an
                      speech and conversations, motions, the map, the interface, fitting the
                      window, touch, saving, the main loop
 js/gfx/              screen and palette, lighting, shapes, brushes, fog, characters, font
-js/audio/            synthesiser, recorded sounds (sfx-data.js, built), voice clip player,
+js/audio/            instruments, songs and ambience, recorded sounds (sfx-data.js, built), voice clip player,
                      manifest and mouth tracks
 js/game/             the game itself (spoilers!): setup, items, replies, music, Boast Battle,
   cast/              one file per character: speech colour, face, conversation

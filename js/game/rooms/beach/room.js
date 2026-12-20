@@ -12,7 +12,7 @@ defineRoom('beach',{
       push:()=>shakePalm(flags().cocoDown?"I shake it. Nothing else falls. Except my dignity.":"I shake the trunk. The coconut clings on, mocking me."),
       pick:"I'm a cook, not a lumberjack.",close:"I can't close a tree. I can barely close a jar of pickles.",talk:"'Nice tree.' It rustles. I'll take that as a thank you.",
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
-      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await say('fennimore',"I reach up and give the coconut a good whack with the stick...");await whackCoconut();await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
+      use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await whackCoconut();await say('fennimore',"Down it comes! Ow. Mostly on my foot.");}}},
     {name:'rowboat',main:'use',reach:'bend',standFor:{cork:[70,127]},box:[14,98,88,24],stand:[108,124],
       look:()=>{const f=flags();let s="The Gilded Gull's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":knowsWho()?" Pruitt's chained it to a rock with a padlock.":" Someone's chained it to a rock with a padlock. While I slept!";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",close:"It's an open boat. That's why everything in it is wet.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",

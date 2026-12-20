@@ -19,7 +19,7 @@ let fish;   // the script for using the rod on the water
       const p=reel===null?1:reel,hx=FLOAT[0]+(tx-FLOAT[0])*p,hy=FLOAT[1]+(ty+16-FLOAT[1])*p;
       line(tx,ty,hx,hy,'#c4c2ca');
       for(const [bx,by,w,h,c] of CATCHES[hooked]||ITEMS[hooked].icon)R(Math.round(hx)-7+bx,Math.round(hy)+by,w,h,c);
-      if(p<1||Math.floor(performance.now()/180)%2)R(hx,hy+15,1,2,'#6cccca');   // dripping
+      drip(hx,hy+14);
       return;
     }
     const out=cast===null?1:part(cast,0.5,1);
@@ -31,9 +31,21 @@ let fish;   // the script for using the rod on the water
     R(fx-1,fy-2,2,2,'#d24024');R(fx-1,fy,2,1,'#ffffff');
     if(out===1){const w=bite===null?3+Math.floor(now/400)%2:5+Math.floor(now/90)%3;R(fx-w,fy+2,w*2,1,'#5a6ee0');}   // ripples
   }
+  // Water running off it: each drop swells, falls faster and faster, and leaves a ring where it lands.
+  function drip(x,y){
+    const now=performance.now(),sea=FLOAT[1]+1;
+    for(let i=0;i<5;i++){
+      const beat=now/(1000+i*130)+i*0.37,t=beat%1,at=Math.round(x-4+noise(i*7+Math.floor(beat)*3)*8);   // from another spot each time
+      if(t<0.25)R(at,y-1,1,1,'#6cccca');
+      else if(t<0.75){const u=(t-0.25)/0.5,fy=y+(sea-y)*u*u;if(y<sea)R(at,fy,1,u>0.4?2:1,u>0.4?'#b0ece4':'#6cccca');}
+      else{const r=1+Math.floor((t-0.75)*16);R(at-r,sea,2,1,'#5a6ee0');R(at+r-1,sea,2,1,'#5a6ee0');}
+    }
+  }
   async function cast(){
-    hooked='';hero.holding=drawRod;Sound.sfx('cast');
+    hooked='';hero.holding=drawRod;
+    wait(150).then(()=>Sound.sfx('cast'));   // the swish peaks as the rod comes over
     await Promise.all([animate('cast',900),pose('reach')]);
+    Sound.sfx('plop');
   }
   async function reelIn(what){
     await animate('bite',650);
@@ -45,7 +57,7 @@ let fish;   // the script for using the rod on the water
     const f=flags();
     await cast();
     if(f.boot){await reelIn('seaweed');await say('fennimore',"I cast again... seaweed. More seaweed. I think the harbour's run out of junk.");return unpose();}
-    await say('fennimore',"I cast the line into the harbour...");await wait(700);
+    await wait(900);
     if(!f.seaweed){await reelIn('seaweed');f.seaweed=true;await say('fennimore',"Seaweed. The harbour's idea of a salad. There must be something better down there.");}
     else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. Pruitt was right: only junk. One more try.");}
     else{

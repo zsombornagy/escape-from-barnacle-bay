@@ -6,17 +6,19 @@ const VERB_NAME=Object.fromEntries(VERBS);
 // The keys laid out like the verbs: QWE, ASD, ZXC. By position (e.code), so other keyboard layouts get the same grid.
 const VERB_KEYS={KeyQ:'give',KeyW:'pick',KeyE:'use',KeyA:'open',KeyS:'look',KeyD:'push',KeyZ:'close',KeyX:'talk',KeyC:'walk'};
 let verb='walk';   // the chosen verb; 'walk' when none is
+let chosen=false;  // the player chose it, which tells a chosen Walk to from no verb at all
 let picked=null;   // the item picked for Use or Give
-let hovered='';    // the name of what the pointer is over
+let lookTimer=0,lookAt=null;   // a look that waits in case a second click follows, and the item it's at
+let over=null;     // what the pointer is over: a hotspot, or an item in the pockets
 let doing='';      // while walking over to do something, the sentence of what will be done there
 
-function chooseVerb(v){verb=v;picked=null;renderVerbs();itemsChanged();}
+function chooseVerb(v,byPlayer=false){verb=v;chosen=byPlayer;picked=null;clearTimeout(lookTimer);lookAt=null;renderVerbs();itemsChanged();}
 function resetVerb(){chooseVerb('walk');}
 function renderVerbs(){
   const bar=$('verbs');bar.innerHTML='';
   for(const [id,label] of VERBS){
-    const b=document.createElement('button');b.className='verb'+(verb===id&&id!=='walk'?' sel':'');b.textContent=label;
-    b.onclick=()=>{if(!busy&&!ended)chooseVerb(id);};
+    const b=document.createElement('button');b.className='verb'+(verb===id&&(chosen||id!=='walk')?' sel':'');b.textContent=label;
+    b.onclick=()=>{if(!busy&&!ended)chooseVerb(id,true);};
     bar.appendChild(b);
   }
 }
@@ -34,45 +36,76 @@ function itemsChanged(){
   for(const id of state?state.items:[]){
     const b=document.createElement('button');b.className='item'+(picked===id?' sel':'');b.dataset.id=id;b.append(icon(id),ITEMS[id].name);
     b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>{if(!phone)useItem(id);};b.oncontextmenu=e=>itemRightClicked(e,id);
-    b.onmouseenter=()=>{if(phone)return;hovered=ITEMS[id].name;updateSentence();};b.onmouseleave=()=>{if(phone)return;hovered='';updateSentence();};
+    b.onmouseenter=()=>{if(phone)return;over=ITEMS[id];updateSentence();};b.onmouseleave=()=>{if(phone)return;over=null;updateSentence();};
     box.appendChild(b);
   }
   box.scrollTop=box.children.length>before?box.scrollHeight:scrolled; // they may scroll on a phone: show what's new
   updateSentence();
 }
 // With no verb chosen a click on an item means "look", so wait a moment in case it's the start of a double-click ("use").
-let lookTimer=0,lookAt=null;
 function itemClicked(e,id){
   clearTimeout(lookTimer);
   if(verb!=='walk'){lookAt=null;actOnItem(id);}
   else if(phone&&lookAt===id){lookAt=null;useItem(id);} // not every phone reports a double tap
   else if(e.detail<2||phone){lookAt=id;lookTimer=setTimeout(()=>{lookAt=null;actOnItem(id);},280);}
 }
-// Right-clicking an item looks at it, as right-clicking a thing in the scene does.
-function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}if(busy||ended)return;resetVerb();actOnItem(id);}
+// Right-clicking an item uses it, as a double-click does.
+function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}useItem(id);}
+
+// What a click does to what the pointer is over, and what a right-click or a double click does.
+const isItem=t=>ITEMS[t.id]===t;
+const clickVerb=()=>chosen||verb!=='walk'||!over||over.exit?verb:'look';
+function mainVerb(t){
+  if(isItem(t))return 'use';
+  const main=typeof t.main==='function'?t.main():t.main;
+  return main||(t.exit?'walk':t.person?'talk':'look');
+}
 
 // The sentence the verb, item and hovered thing make, e.g. "Use brass key with padlock".
 function sentence(){
-  if(phone&&verb==='walk'&&!hovered)return '';
-  let s=VERB_NAME[verb];
+  if(phone&&verb==='walk'&&!chosen&&!over)return '';
+  let s=VERB_NAME[clickVerb()];
   if(picked)s+=' '+ITEMS[picked].name+(verb==='give'?' to':' with');
-  if(hovered&&hovered!==ITEMS[picked]?.name)s+=' '+hovered;
+  if(over&&over!==ITEMS[picked])s+=' '+over.name;
   return s;
 }
-function updateSentence(){$('sentence').textContent=busy||ended?'':doing||sentence();}
-function interfaceChanged(){if(phone)hovered='';$('ui').classList.toggle('busy',busy);updateSentence();}
+function updateSentence(){
+  if(over&&!(isItem(over)?has(over.id):room().hotspots.includes(over)&&visible(over)))over=null; // it's gone
+  $('sentence').textContent=busy||ended?'':doing||sentence();
+  const main=over&&!chosen&&verb==='walk'&&!busy?mainVerb(over):''; // light up what a right-click would do
+  [...$('verbs').children].forEach((b,i)=>b.classList.toggle('main',VERBS[i][0]===main));
+}
+function interfaceChanged(){if(phone)over=null;$('ui').classList.toggle('busy',busy);updateSentence();}
 
-// the scene: a click does the chosen verb; a right-click talks to people and looks at things
+// the scene: a click does the chosen verb, or else walks, or looks at what it's on; a right-click
+// or a double click does the main verb of what it's on
 function scenePoint(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H];}
-function lookOrTalk(h,x,y){const v=h.person?'talk':'look';chooseVerb(v);hovered=h.name;act(h,x,y,v);}
-cv.addEventListener('click',e=>{if(phone)return;if(speech){skipSpeech();return;}if(busy||ended||!state)return;const [x,y]=scenePoint(e);act(hotspotAt(x,y),x,y,verb);});
+function doMain(h,x,y){const v=mainVerb(h);chooseVerb(v);over=h;act(h,x,y,v);}
+let pressed=null;      // the click or tap before this one, if it did something: {h,waits,t,x,y}
+function press(e,h){
+  const before=pressed,[x,y]=scenePoint(e);pressed=null;
+  if(before&&e.timeStamp-before.t<TWICE&&Math.hypot(e.clientX-before.x,e.clientY-before.y)<FINGER*2){
+    // the first click has already done its part, unless it waited to see if this one came
+    if(before.waits&&!busy&&!speech&&!ended)doMain(before.h,x,y);
+    return;
+  }
+  if(speech){skipSpeech();return;}
+  if(busy||ended||!state)return;
+  over=h;
+  const v=clickVerb(),waits=!!h&&!chosen&&verb==='walk'&&v==='look'&&mainVerb(h)!=='look';
+  pressed={h,waits,t:e.timeStamp,x:e.clientX,y:e.clientY};
+  if(!waits){act(h,x,y,v);return;}
+  clearTimeout(lookTimer);updateSentence();
+  lookTimer=setTimeout(()=>{if(!busy&&!speech&&!ended&&room().hotspots.includes(h)&&visible(h))act(h,x,y,'look');},TWICE);
+}
+cv.addEventListener('click',e=>{if(!phone)press(e,hotspotAt(...scenePoint(e)));});
 cv.addEventListener('contextmenu',e=>{
   e.preventDefault();if(phone)return;if(speech){skipSpeech();return;}if(busy||ended||!state)return;
   const [x,y]=scenePoint(e),h=hotspotAt(x,y);
-  if(h)lookOrTalk(h,x,y);
+  pressed=null;if(h)doMain(h,x,y);
 });
-cv.addEventListener('mousemove',e=>{if(!state||phone)return;const [x,y]=scenePoint(e),h=hotspotAt(x,y),n=h?h.name:'';cv.classList.toggle('hot',!!h);if(n!==hovered){hovered=n;updateSentence();}});
-cv.addEventListener('mouseleave',()=>{if(phone)return;hovered='';updateSentence();});
+cv.addEventListener('mousemove',e=>{if(!state||phone)return;const [x,y]=scenePoint(e),h=hotspotAt(x,y);cv.classList.toggle('hot',!!h);if(h!==over){over=h;updateSentence();}});
+cv.addEventListener('mouseleave',()=>{if(phone)return;over=null;updateSentence();});
 // Clicking anywhere else skips what's being said too, and does nothing more.
 let handled=false;     // this press has been dealt with, so the browser's click for it is dropped
 addEventListener('pointerdown',()=>{handled=false;},true);
@@ -85,7 +118,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}
   if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();return;}
   if(busy||ended||!state||$('title').style.display!=='none')return;
-  const v=VERB_KEYS[e.code];if(v)chooseVerb(v);
+  const v=VERB_KEYS[e.code];if(v)chooseVerb(v,true);
 });
 
 // sound and voice buttons, and a click for every button

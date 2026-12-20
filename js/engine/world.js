@@ -9,8 +9,10 @@
                  (drawn over the characters), onEnter(), music (song name, default the room id),
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
-                 when() (shown only while it returns true), exit (room id), person (true: right-click
-                 talks), and what each verb does: look, pick, open, close, push, talk, useAlone, and
+                 when() (shown only while it returns true), exit (room id), person (their
+                 character's id), main (the verb a right-click or double-click does, or a function that
+                 gives it; without it that's talk for a person and look for a thing. Leave it out
+                 where it would give a puzzle away), and what each verb does: look, pick, open, close, push, talk, useAlone, and
                  use:{item:...}, give:{item:...}}. A verb's answer is a line for the hero to say, a
                  list of lines said in turn on each try, or a function (usually async) that runs a script.
    A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth and walk

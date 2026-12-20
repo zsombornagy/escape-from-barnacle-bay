@@ -15,8 +15,9 @@ Or open `index.html` from a copy of this repository. There is nothing to install
 | Action | Control |
 | --- | --- |
 | Choose a verb | Click it, or press the key in its place: `Q` `W` `E` / `A` `S` `D` / `Z` `X` `C` |
-| Talk to a person, or look at a thing | Right-click it |
-| Look at an item, or use it on its own | Click it, or double-click it |
+| Walk, or leave the room | Click the floor, or the way out |
+| Look at a person, a thing or an item | Click it |
+| Do the obvious thing: talk, pick up, use (the verb that lights up) | Right-click or double-click it |
 | Skip a line of speech | Click the scene, or press `Esc` |
 | Toggle sound | `M` |
 | Toggle voice-over | "Voice" button |

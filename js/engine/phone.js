@@ -1,8 +1,8 @@
 "use strict";
 
 /* ---------- on a phone, upright or on its side: the layout, and touch ----------
-   A finger works like the mouse: a tap walks, or does the chosen verb; a double tap does what a
-   right-click does (talks to people, looks at things). There's no hovering, so instead a finger
+   A finger works like the mouse: a tap walks, looks, or does the chosen verb; a double tap does
+   what a right-click does (see press in interface.js). There's no hovering, so instead a finger
    slid over the scene names what's under it, and the tap counts where it lifts. Speech is drawn
    larger than the game's own pixels, or it would be too small to read.
    Nothing here runs on a larger screen. */
@@ -11,7 +11,7 @@ const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
 const SIDEWAYS=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
 const LETTER=1.8;      // the size of a pixel of the speech's letters, in CSS pixels
 const FINGER=15;       // how far off a tap may land and still count, in CSS pixels
-const TWICE=350;       // two taps within this many ms are a double tap
+const TWICE=350;       // two taps, or clicks, within this many ms are a double one
 
 // Size the canvas to the screen: the css lays it out, and it gets at least a whole screen pixel
 // for every part of a game pixel, so shrinking it to fit stays even.
@@ -50,24 +50,10 @@ function touched(x,y){
 }
 
 let finger=false;      // a finger is on the scene
-let tap=null;          // the tap before this one: {h,v,t,x,y}
-function point(e){const h=touched(...scenePoint(e));hovered=h?h.name:'';updateSentence();}
-function tapped(e){
-  if(speech){skipSpeech();tap=null;return;}
-  if(busy||ended||!state)return;
-  const before=tap;tap=null;
-  if(before&&e.timeStamp-before.t<TWICE&&Math.hypot(e.clientX-before.x,e.clientY-before.y)<FINGER*2){
-    // the first tap has already set off, or done the chosen verb
-    if(before.v==='walk'&&before.h&&!before.h.exit)lookOrTalk(before.h,...scenePoint(e));
-    return;
-  }
-  const [x,y]=scenePoint(e),h=touched(x,y);
-  tap={h,v:verb,t:e.timeStamp,x:e.clientX,y:e.clientY};
-  hovered=h?h.name:'';act(h,x,y,verb);
-}
+function point(e){over=touched(...scenePoint(e));updateSentence();}
 const choosing=()=>$('dialog').style.display==='block';   // then a tap on the scene leaves the conversation (see choose)
 addEventListener('pointerdown',e=>{
-  if(e.target!==cv)tap=null;   // a verb or an item in between: no longer a double tap
+  if(e.target!==cv)pressed=null;   // a verb or an item in between: no longer a double tap
   finger=phone&&e.isPrimary&&e.target===cv&&!choosing();
   if(finger&&state&&!busy&&!speech)point(e);
 },true);
@@ -76,10 +62,10 @@ addEventListener('pointerup',e=>{
   if(!finger||!e.isPrimary)return;
   finger=false;handled=true;
   const b=cv.getBoundingClientRect();   // sliding off the picture is never mind
-  if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)tapped(e);
-  else{hovered='';updateSentence();}
+  if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)press(e,touched(...scenePoint(e)));
+  else{over=null;updateSentence();}
 },true);
-addEventListener('pointercancel',()=>{finger=false;hovered='';updateSentence();},true);
+addEventListener('pointercancel',()=>{finger=false;over=null;updateSentence();},true);
 
 // the settings, behind a button
 $('menu').onclick=()=>document.documentElement.classList.toggle('menu');

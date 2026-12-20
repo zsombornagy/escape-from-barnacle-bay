@@ -121,8 +121,8 @@ def test_turning_the_phone_keeps_the_game_going(phone):
     assert phone.items == ["cork", "stick"]
     phone.page.set_viewport_size({"width": 390, "height": 664})
     phone.page.wait_for_function("!document.documentElement.classList.contains('sideways')")
-    phone.tap("crab")
-    assert phone.sentence == "Walk to crab"
+    phone.tap("path to the docks")
+    assert phone.sentence == "Walk to path to the docks"
 
 
 def test_turning_back_and_forth_always_gives_the_same_layout(browser):
@@ -148,15 +148,26 @@ def test_turning_back_and_forth_always_gives_the_same_layout(browser):
     assert not p.errors, p.errors
 
 
-def test_a_tap_walks_there(phone):
-    phone.tap("crab")
-    assert phone.sentence == "Walk to crab"
-    assert phone("hero.tx") == phone("room().hotspots.find(h=>h.name==='crab').stand[0]")
+def test_a_tap_on_the_floor_walks_there(phone):
+    assert phone("touched(90,140)") is None
+    phone.page.touchscreen.tap(*phone("(()=>{const b=cv.getBoundingClientRect();return [b.left+90/W*b.width,b.top+140/H*b.height];})()"))
+    assert phone("hero.walking") and abs(phone("hero.tx") - 90) < 1
     phone.idle()
+    assert phone.sentence == ""
+
+
+def test_a_tap_looks_at_things(phone):
+    for name in ("crab", "driftwood stick"):
+        phone.tap(name)
+        phone.page.wait_for_function("speech&&speech.who==='fennimore'", timeout=3000)
+        phone.idle()
     assert phone.sentence == "" and phone.items == []
 
 
-def test_a_double_tap_looks_at_things_and_talks_to_people(phone):
+def test_a_double_tap_does_the_main_verb(phone):
+    phone.double_tap("driftwood stick")
+    phone.idle()
+    assert phone.items == ["stick"]
     phone.double_tap("crab")
     phone.page.wait_for_function("speech&&speech.who==='fennimore'", timeout=3000)
     phone("goTo('dock')")
@@ -231,11 +242,11 @@ def test_the_settings_open_and_close(phone):
 
 def test_the_whole_game_can_be_won_by_touch(phone):
     p = phone
-    p.do(("verb", "Pick up"), ("tap", "driftwood stick"))
+    p.do(("double_tap", "driftwood stick"))
     p.do(("verb", "Use"), ("item", "stick"), ("tap", "palm tree"))
     p.do(("verb", "Pick up"), ("tap", "coconut"))
     p.do(("verb", "Give"), ("item", "coconut"), ("tap", "crab"))
-    p.do(("verb", "Pick up"), ("tap", "bottle"))
+    p.do(("double_tap", "bottle"))
     p.do(("verb", "Open"), ("item", "bottle"))
     p.do(("verb", "Look at"), ("item", "note"))
     p.do(("tap", "path to the docks"))

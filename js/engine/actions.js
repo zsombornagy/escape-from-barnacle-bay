@@ -22,7 +22,7 @@ async function goTo(id){
   const r=room(),e=r.entrances[from]||r.entrances.default;
   hero.x=hero.tx=e[0];hero.y=hero.ty=e[1];hero.walking=false;hero.arrive=null;
   hero.face=e[2]||(e[0]<W/2?1:-1); // into the room, unless the entrance says otherwise
-  fade=1;hovered='';save();
+  fade=1;over=null;save();
   if(r.onEnter){await wait(250);await r.onEnter();}
 }
 
@@ -69,7 +69,7 @@ function performOnItem(v,id,it){
 // The player clicked hotspot h (or the floor, if h is null) with verb v and the picked item:
 // walk over, face it, then do it. Looking needs no walk.
 function act(h,x,y,v){
-  const it=picked;doing=h&&v!=='walk'?sentence():'';resetVerb();
+  const it=picked;doing=h?sentence():'';resetVerb();
   if(!h){walkTo(x,y);return;}
   const cx=h.box[0]+h.box[2]/2;
   const arrived=()=>{doing='';runScript(()=>perform(v,h,it));};

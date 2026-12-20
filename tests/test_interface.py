@@ -35,9 +35,52 @@ def test_continue_appears_once_there_is_a_save(live):
 
 def test_the_sentence_line_follows_the_pointer_and_the_verb(playing):
     playing.mouse.move(*centre(playing, "crab"))
-    assert playing.inner_text("#sentence") == "Walk to crab"
-    playing.keyboard.press("s")
     assert playing.inner_text("#sentence") == "Look at crab"
+    playing.mouse.move(*centre(playing, "jungle path"))
+    assert playing.inner_text("#sentence") == "Walk to jungle path"
+    playing.mouse.move(*centre(playing, "crab"))
+    playing.keyboard.press("d")
+    assert playing.inner_text("#sentence") == "Push crab"
+    playing.keyboard.press("c")
+    assert playing.inner_text("#sentence") == "Walk to crab"
+    playing.mouse.click(*centre(playing, "crab"))
+    assert playing.evaluate("hero.walking&&!speech")
+
+
+def test_the_verb_a_right_click_would_do_lights_up(playing):
+    lit = lambda: playing.locator("#verbs .main").all_inner_texts()
+    for name, verb in (("crab", "Look at"), ("driftwood stick", "Pick up"), ("rowboat", "Use"), ("jungle path", "Walk to")):
+        playing.mouse.move(*centre(playing, name))
+        assert lit() == [verb], name
+    playing.keyboard.press("d")   # with a verb chosen, that's what counts
+    assert lit() == []
+
+
+def test_a_click_looks_at_things(playing):
+    for name in ("crab", "driftwood stick"):   # at once, or after a moment in case it's a double click
+        playing.mouse.click(*centre(playing, name))
+        playing.wait_for_function("speech&&speech.who==='fennimore'", timeout=3000)
+        until_idle(playing)
+    assert playing.evaluate("state.items") == []
+
+
+@pytest.mark.parametrize("how", ["right", "double"])
+def test_a_right_click_or_double_click_does_the_main_verb(playing, how):
+    act = lambda x, y: playing.mouse.click(x, y, button="right") if how == "right" else playing.mouse.dblclick(x, y)
+    act(*centre(playing, "driftwood stick"))
+    until_idle(playing)
+    assert playing.evaluate("state.items") == ["stick"]
+    act(*centre(playing, "crab"))   # nothing better to do than look, and the second click doesn't skip it
+    playing.wait_for_function("speech", timeout=3000)
+    playing.wait_for_timeout(200)
+    assert playing.evaluate("!!speech")
+
+
+def test_right_clicking_an_item_uses_it(playing):
+    playing.evaluate("take('bottle')")
+    playing.click("#inv .item", button="right")
+    until_idle(playing)
+    assert playing.evaluate("state.items") == ["cork", "note"]
 
 
 def test_the_verb_keys_are_laid_out_like_the_verbs(playing):

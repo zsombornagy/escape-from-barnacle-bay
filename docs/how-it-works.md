@@ -72,7 +72,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [40, 45, 20, 108, 12, 56]
+  bar [40, 45, 20, 108, 13, 57]
 ```
 <!-- /chart:code -->
 
@@ -408,7 +408,7 @@ xychart-beta
   title "Voice-over per speaker (minutes)"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "minutes"
-  bar [19.0, 2.6, 2.3, 2.2, 1.7, 1.3, 0.3]
+  bar [19.2, 2.7, 2.5, 2.3, 1.9, 1.4, 0.3]
 ```
 <!-- /chart:voice -->
 
@@ -418,7 +418,7 @@ xychart-beta
   title "Lines per speaker"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "lines"
-  bar [319, 34, 30, 32, 20, 19, 5]
+  bar [323, 37, 33, 35, 23, 22, 5]
 ```
 <!-- /chart:lines -->
 

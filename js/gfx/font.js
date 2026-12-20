@@ -59,18 +59,28 @@ const Pixel=(()=>{
   const rows=Object.fromEntries(Object.entries(GLYPHS).map(([k,v])=>[k,v.split('/')]));
   const glyph=ch=>rows[ch]||rows['?'];
   const width=t=>[...t].reduce((n,ch)=>n+glyph(ch)[0].length+1,-1);
-  // x,y is the top-left corner; s is the size of one font pixel
-  function draw(g,t,x,y,s,color){
+  // x,y is the top-left corner; s is the size of one font pixel; each is drawn wider and taller by
+  // growX and growY font pixels on every side
+  function draw(g,t,x,y,s,color,growX=0,growY=0){
     g.fillStyle=color;
     for(const ch of t){
       const r=glyph(ch);
-      r.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='#')g.fillRect(x+i*s,y+j*s,s,s);});
+      r.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='#')g.fillRect(x+(i-growX)*s,y+(j-growY)*s,(1+2*growX)*s,(1+2*growY)*s);});
       x+=(r[0].length+1)*s;
     }
   }
   function outlined(g,t,x,y,s,color){
-    for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]])draw(g,t,x+dx*s,y+dy*s,s,'#000');
+    draw(g,t,x,y,s,'#000',1,1);
     draw(g,t,x,y,s,color);
+  }
+  // Black all round the letters of some lines, each [text,x,y,s], to go under them: two font pixels
+  // wide with rounded corners, and a see-through third that dims what shows between the letters.
+  // That one is filled as a single shape, so it's equally dark where its parts overlap.
+  function halo(g,lines){
+    const shape=new Path2D(),dim={fillRect:(...r)=>shape.rect(...r)};
+    for(const l of lines){draw(dim,...l,'',3,2);draw(dim,...l,'',2,3);}
+    g.fillStyle='rgba(0,0,0,.6)';g.fill(shape);
+    for(const l of lines){draw(g,...l,'#000',2,1);draw(g,...l,'#000',1,2);}
   }
   function wrap(t,max){
     const out=[];let line='';
@@ -91,5 +101,5 @@ const Pixel=(()=>{
       left+=4;
     }
   }
-  return {width,draw,outlined,wrap,tiny};
+  return {width,draw,outlined,halo,wrap,tiny};
 })();

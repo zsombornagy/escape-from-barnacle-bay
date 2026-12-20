@@ -47,13 +47,15 @@ function drawSpeech(){
   // everything here is measured in pixels of the letters, which have a size of their own (see layout in window.js)
   const s=view.text,r=view.scale/s,wide=W*r;
   const c=CAST[speech.who];let [x,y]=(c.at||[W/2,40]).map(v=>v*r);
-  const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=10;
-  if(phone){const half=Math.max(...lines.map(Pixel.width))/2+3;x=Math.min(Math.max(x,half),wide-half);} // near an edge, move them together
-  let top=Math.round(y)-lines.length*lh;if(top<3)top=3;
-  lines.forEach((ln,i)=>{
-    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-w/2,3),wide-w-3));
-    Pixel.outlined(Screen.out,ln,left*s,(top+i*lh)*s,s,c.colour);
+  const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=11;
+  if(phone){const half=Math.max(...lines.map(Pixel.width))/2+5;x=Math.min(Math.max(x,half),wide-half);} // near an edge, move them together
+  let top=Math.round(y)-lines.length*lh;if(top<4)top=4;
+  const placed=lines.map((ln,i)=>{
+    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-w/2,5),wide-w-5));
+    return [ln,left*s,(top+i*lh)*s,s];
   });
+  Pixel.halo(Screen.out,placed);   // all of it first, so that no line's black covers another's letters
+  for(const line of placed)Pixel.draw(Screen.out,...line,c.colour);
 }
 
 // Offer the player a list of things to say; resolves with the index of the one picked. If leave

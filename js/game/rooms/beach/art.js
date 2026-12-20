@@ -172,19 +172,24 @@
     line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
     {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
     if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
+    paintMooring();
+    if(f.launched)rollInFog(k);
+  }
+  // The rock it's moored to, with the chain and its padlock round it: once unlocked the shackle springs
+  // up, then the lock drops and the chain slides down onto the sand, and there they lie.
+  function paintMooring(){
     still('beach-mooring-rock',()=>boulder(6,117,10,9,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],3));
-    // The chain and its padlock, round the rock; once unlocked the shackle springs up, then the lock
-    // drops and the chain slides down onto the sand, and there they lie.
-    const opening=during('chain falls'),open=opening===null?(f.unchained?1:0):opening;
+    const opening=during('chain falls'),open=opening===null?(flags().unchained?1:0):opening;
     const p=part(open,0.3,0.8)**2,y=112+9*p,up=Math.round(part(open,0,0.1)*2);
     for(let i=0;i<5;i++)R(10+i*2+(i-4)*p,109+(i%2)+15*p,2,p<1?2:1,'#a19ea8');
     R(5,y,7,6,'#ffac30');R(5,y,7,1,'#fff290');R(6,y-4-up,1,up?3:4,'#dc9e50');R(10,y-4-up,1,4+up,'#dc9e50');R(7,y-4-up,3,1,'#dc9e50');R(8,y+2,1,2,'#000000');
-    if(f.launched){   // and into the fog he goes: it rolls in over the boat
-      for(let i=0;i<3;i++){
-        const come=part(k,0.2+i*0.2,0.6+i*0.2),key='beach-fog-over'+i;if(!come)continue;
-        if(!STILL[key])paintFog(key,(x,y)=>Math.min((y-30-i*9-8*wisps(x,0,32,1,i*7))/12,(82+i*5-y)/9,(170-x)/22)*(0.7+0.7*wisps(x,y,40,7,i*11)),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],i*5);
-        ctx.globalAlpha=come;ctx.drawImage(STILL[key],Math.round((come-1)*20),0);ctx.globalAlpha=1;
-      }
+  }
+  // Into the fog he goes: it rolls in over the boat, k of the way on its course.
+  function rollInFog(k){
+    for(let i=0;i<3;i++){
+      const come=part(k,0.2+i*0.2,0.6+i*0.2),key='beach-fog-over'+i;if(!come)continue;
+      paintFog(key,(x,y)=>Math.min((y-30-i*9-8*wisps(x,0,32,1,i*7))/12,(82+i*5-y)/9,(170-x)/22)*(0.7+0.7*wisps(x,y,40,7,i*11)),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],i*5);
+      ctx.globalAlpha=come;ctx.drawImage(STILL[key],Math.round((come-1)*20),0);ctx.globalAlpha=1;
     }
   }
   // Fennimore at the oars, his back to where he's going: he leans into each stroke, his arm out and back.

@@ -3,6 +3,13 @@
 /* ---------- textures & lighting ---------- */
 // Repeatable pseudo-random value in [0,1), so textures don't shimmer between frames.
 function noise(i){const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v);}
+// The same, smoothed: it changes gently from one whole u,v to the next. With `round`, it repeats
+// after that many steps of u.
+function smoothNoise(u,v,seed,round=0){
+  const i=Math.floor(u),j=Math.floor(v),s=t=>t*t*(3-2*t),a=s(u-i),b=s(v-j),mix=(p,q,t)=>p+(q-p)*t;
+  const at=(p,q)=>noise((round?(p%round+round)%round:p)*57.3+q*131.9+seed);
+  return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);
+}
 
 function drift(now,speed,offset,span){return ((now*speed+offset)%span)-60;}
 

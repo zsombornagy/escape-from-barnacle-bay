@@ -30,11 +30,10 @@ function text(t,x,y,c){Pixel.tiny(ctx,t,x,y,c);}
 /* ---------- still scenery ----------
    Parts of a scene that never move are painted once into their own layer and reused. */
 const STILL={};
-function still(key,paint){
-  let c=STILL[key];
-  if(!c){
-    c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
-    const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
-  }
-  ctx.drawImage(c,0,0);
+function still(key,paint){paintOnce(key,paint);ctx.drawImage(STILL[key],0,0);}
+// Only paint it, for scenery that's then drawn from STILL[key] in its own way, like the drifting fog.
+function paintOnce(key,paint){
+  if(STILL[key])return;
+  const c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
+  const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
 }

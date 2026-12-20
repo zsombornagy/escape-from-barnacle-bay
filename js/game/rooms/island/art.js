@@ -5,11 +5,7 @@
    from the sea, and how high it lies. */
 {
   // a smooth noise, -1 to 1, with bumps about `size` across
-  function bumps(x,y,size,seed){
-    x/=size;y/=size;const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=t=>t*t*(3-2*t);
-    const n=(a,b)=>noise((i+a)*57.3+(j+b)*131.9+seed),mix=(a,b,t)=>a+(b-a)*t;
-    return mix(mix(n(0,0),n(1,0),s(u)),mix(n(0,1),n(1,1),s(u)),s(v))*2-1;
-  }
+  const bumps=(x,y,size,seed)=>smoothNoise(x/size,y/size,seed)*2-1;
   // Roughly how many pixels inside the coast x,y is; less than nothing at sea.
   const LAND=[[104,62,66,40],[164,52,62,38],[238,62,50,36],[262,96,24,26],[118,98,46,22]],BAYS=[[222,124,44,40],[52,116,26,26]];
   function inland(x,y){
@@ -142,7 +138,7 @@
   }
   // The fog that lies all round the island, past the reef: thicker the further out, stirring slowly.
   function paintIslandFog(now){
-    if(!STILL['island-fog0'])for(let i=0;i<2;i++)
+    for(let i=0;i<2;i++)
       paintFog('island-fog'+i,(x,y)=>(-inland(Math.max(4,Math.min(W-4,x)),Math.max(4,Math.min(H-4,y)))-15-i*5+Math.max(0,8-Math.min(x,W-x,y,H-y))*1.2)/20*(0.5+0.9*wisps(x,y,32,9,i*23+2)),
         i?['#4a4652','#63606c','#807d88','#a19ea8']:['#36323e','#4a4652','#63606c','#807d88'],i*9+1);
     for(let i=0;i<2;i++)driftFog('island-fog'+i,Math.sin(now/(5200+i*1700)+i*2)*4);

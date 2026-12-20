@@ -45,6 +45,7 @@ const Screen=(()=>{
     if(m===mood)return;mood=m;
     shown=!m?COL:new Uint32Array(graded(m).map(([R,G,B])=>(0xff000000|B<<16|G<<8|R)>>>0));
   }
+  // the order in which the pixels of each 4x4 square give way in a dither
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
 
@@ -138,6 +139,6 @@ const Screen=(()=>{
     lc.drawImage(c,0,y0);
   }
 
-  return {ctx:lc,out,present,ditherGrad,light,grade,ramps:RAMPS.map(r=>r.map(p=>PAL[p])),graded};
+  return {ORDER,ctx:lc,out,present,ditherGrad,light,grade,ramps:RAMPS.map(r=>r.map(p=>PAL[p])),graded};
 })();
 ctx=Screen.ctx;

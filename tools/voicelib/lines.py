@@ -20,7 +20,6 @@ def line_id(who, text):
 EXPLORE = (ROOT / "tools" / "explore.js").read_text()
 
 
-NARRATION = "card=>narrationText(card)"
 
 
 def written_lines():
@@ -39,6 +38,5 @@ def collect():
         page = browser.new_page()
         page.goto((ROOT / "index.html").as_uri())
         lines = page.evaluate(EXPLORE)["lines"]
-        cards = {("narrator", page.evaluate(NARRATION, card)) for card in ("title", "end")}
         browser.close()
-    return sorted({tuple(line) for line in lines} | set(written_lines()) | cards)
+    return sorted({tuple(line) for line in lines} | set(written_lines()))

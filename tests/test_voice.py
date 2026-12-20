@@ -21,7 +21,7 @@ def manifest():
     return json.loads(re.search(r"=(\{.*\});", text).group(1))
 
 
-@pytest.mark.parametrize("who,text", [("fennimore", "Hello."), ("narrator", "Fennimore — “quoted” ... café"), ("hardtack", "HAR!")])
+@pytest.mark.parametrize("who,text", [("fennimore", "Hello."), ("molly", "Fennimore — “quoted” ... café"), ("hardtack", "HAR!")])
 def test_clip_names_agree_between_python_and_the_game(page, who, text):
     assert page.evaluate("([w,t])=>Voice.lineId(w,t)", [who, text]) == line_id(who, text)
 
@@ -32,7 +32,7 @@ def test_manifest_and_clip_files_match():
 
 
 def test_every_line_has_a_clip(explored):
-    lines = explored["lines"] + explored["narration"]
+    lines = explored["lines"]
     clips = manifest()
     missing = [(who, text) for who, text in lines if who in voiced() and line_id(who, text) not in clips]
     assert len(lines) > 400

@@ -16,23 +16,14 @@ function showTitle(){
   const n=document.createElement('button');n.textContent='New Game';n.onclick=()=>start(newState(),true);b.appendChild(n);
   $('title').style.display='flex';
 }
-// The story is over: forget the save and show the ending card, read aloud.
+// The story is over: forget the save and show the ending card.
 function finish(){
   ended=true;forgetSave();
-  $('end').style.display='flex';Voice.play('narrator',narrationText('end'));
+  $('end').style.display='flex';
 }
 function restart(){scripts=Promise.resolve();busy=false;forgetSave();start(newState(),true);}
 $('restart').onclick=()=>{if(confirm('Start over from the beginning? Your progress will be lost.'))restart();};
 $('again').onclick=restart;
-
-// The title and ending cards, read by the narrator: the paragraphs of the card, then its
-// data-narration-end, if it has one. The title card is read on request (browsers won't play
-// sound before a click); the ending reads itself when it appears.
-function narrationText(card){
-  const el=$(card),tail=el.dataset.narrationEnd;
-  return [...el.querySelectorAll('.panel p:not(.how)')].map(p=>p.textContent.trim()).join(' ')+(tail?' '+tail:'');
-}
-$('narrate').onclick=()=>Voice.play('narrator',narrationText('title'));
 
 // One frame: move the hero, time the speech, then draw the room, the people in it (back to
 // front), the atmosphere, and the speech on top.

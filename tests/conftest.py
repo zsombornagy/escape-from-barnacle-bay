@@ -65,7 +65,6 @@ def explored(browser):
     once for all the tests that look at it."""
     pg = open_game(browser, frozen=True)
     result = pg.evaluate((ROOT / "tools" / "explore.js").read_text())
-    result["narration"] = [["narrator", pg.evaluate("card=>narrationText(card)", card)] for card in ("title", "end")]
     pg.close()
     assert not pg.errors, pg.errors
     return result

@@ -57,23 +57,24 @@ def test_the_verb_a_right_click_would_do_lights_up(playing):
 
 
 def test_a_click_looks_at_things(playing):
-    for name in ("crab", "driftwood stick"):   # at once, or after a moment in case it's a double click
+    for name in ("crab", "driftwood stick"):
         playing.mouse.click(*centre(playing, name))
-        playing.wait_for_function("speech&&speech.who==='fennimore'", timeout=3000)
+        playing.wait_for_function("speech&&speech.who==='fennimore'", timeout=250)   # at once
         until_idle(playing)
     assert playing.evaluate("state.items") == []
 
 
-@pytest.mark.parametrize("how", ["right", "double"])
-def test_a_right_click_or_double_click_does_the_main_verb(playing, how):
-    act = lambda x, y: playing.mouse.click(x, y, button="right") if how == "right" else playing.mouse.dblclick(x, y)
-    act(*centre(playing, "driftwood stick"))
+def test_a_right_click_does_the_main_verb(playing):
+    playing.mouse.click(*centre(playing, "driftwood stick"), button="right")
     until_idle(playing)
     assert playing.evaluate("state.items") == ["stick"]
-    act(*centre(playing, "crab"))   # nothing better to do than look, and the second click doesn't skip it
+
+
+def test_a_double_click_is_one_click(playing):
+    playing.mouse.dblclick(*centre(playing, "driftwood stick"))   # the second click doesn't skip the line
     playing.wait_for_function("speech", timeout=3000)
     playing.wait_for_timeout(200)
-    assert playing.evaluate("!!speech")
+    assert playing.evaluate("!!speech&&!state.items.length")
 
 
 def test_right_clicking_an_item_uses_it(playing):
@@ -110,8 +111,7 @@ def test_picking_something_up_puts_it_in_the_pockets(playing):
 
 def test_using_one_item_on_another_from_the_pockets(playing):
     playing.evaluate("take('bottle')")
-    playing.click("#inv .item >> text=bottle")
-    playing.dblclick("#inv .item >> text=bottle")  # use it on its own: open it
+    playing.click("#inv .item >> text=bottle", button="right")  # use it on its own: open it
     until_idle(playing)
     assert playing.locator("#inv .item").all_inner_texts() == ["cork", "soggy note"]
     playing.click("text=Use")

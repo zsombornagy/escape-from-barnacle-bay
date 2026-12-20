@@ -10,7 +10,7 @@
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
                  when() (shown only while it returns true), exit (room id), person (their
-                 character's id), main (the verb a right-click or double-click does, or a function that
+                 character's id), main (the verb a right-click or double tap does, or a function that
                  gives it; without it that's talk for a person and look for a thing. Leave it out
                  where it would give a puzzle away), and what each verb does: look, pick, open, close, push, talk, useAlone, and
                  use:{item:...}, give:{item:...}}. A verb's answer is a line for the hero to say, a

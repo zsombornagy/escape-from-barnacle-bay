@@ -11,7 +11,7 @@ const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
 const SIDEWAYS=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
 const LETTER=1.8;      // the size of a pixel of the speech's letters, in CSS pixels
 const FINGER=15;       // how far off a tap may land and still count, in CSS pixels
-const TWICE=350;       // two taps, or clicks, within this many ms are a double one
+const TWICE=350;       // two taps within this many ms are a double tap; a second click so soon is ignored
 
 // Size the canvas to the screen: the css lays it out, and it gets at least a whole screen pixel
 // for every part of a game pixel, so shrinking it to fit stays even.

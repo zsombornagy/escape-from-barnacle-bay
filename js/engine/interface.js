@@ -8,7 +8,7 @@ const VERB_KEYS={KeyQ:'give',KeyW:'pick',KeyE:'use',KeyA:'open',KeyS:'look',KeyD
 let verb='walk';   // the chosen verb; 'walk' when none is
 let chosen=false;  // the player chose it, which tells a chosen Walk to from no verb at all
 let picked=null;   // the item picked for Use or Give
-let lookTimer=0,lookAt=null;   // a look that waits in case a second click follows, and the item it's at
+let lookTimer=0,lookAt=null;   // on a phone, a look that waits in case a second tap follows, and the item it's at
 let over=null;     // what the pointer is over: a hotspot, or an item in the pockets
 let doing='';      // while walking over to do something, the sentence of what will be done there
 
@@ -35,24 +35,25 @@ function itemsChanged(){
   const box=$('inv'),scrolled=box.scrollTop,before=box.children.length;box.innerHTML='';
   for(const id of state?state.items:[]){
     const b=document.createElement('button');b.className='item'+(picked===id?' sel':'');b.dataset.id=id;b.append(icon(id),ITEMS[id].name);
-    b.onclick=e=>itemClicked(e,id);b.ondblclick=()=>{if(!phone)useItem(id);};b.oncontextmenu=e=>itemRightClicked(e,id);
+    b.onclick=()=>itemClicked(id);b.oncontextmenu=e=>itemRightClicked(e,id);
     b.onmouseenter=()=>{if(phone)return;over=ITEMS[id];updateSentence();};b.onmouseleave=()=>{if(phone)return;over=null;updateSentence();};
     box.appendChild(b);
   }
   box.scrollTop=box.children.length>before?box.scrollHeight:scrolled; // they may scroll on a phone: show what's new
   updateSentence();
 }
-// With no verb chosen a click on an item means "look", so wait a moment in case it's the start of a double-click ("use").
-function itemClicked(e,id){
+// With no verb chosen a tap on an item means "look", so wait a moment in case it's the start of a double tap ("use").
+// A mouse has a right button for that, so its clicks count at once.
+function itemClicked(id){
   clearTimeout(lookTimer);
-  if(verb!=='walk'){lookAt=null;actOnItem(id);}
-  else if(phone&&lookAt===id){lookAt=null;useItem(id);} // not every phone reports a double tap
-  else if(e.detail<2||phone){lookAt=id;lookTimer=setTimeout(()=>{lookAt=null;actOnItem(id);},280);}
+  if(!phone||verb!=='walk'){lookAt=null;actOnItem(id);}
+  else if(lookAt===id){lookAt=null;useItem(id);} // not every phone reports a double tap
+  else{lookAt=id;lookTimer=setTimeout(()=>{lookAt=null;actOnItem(id);},280);}
 }
-// Right-clicking an item uses it, as a double-click does.
+// Right-clicking an item uses it, as a double tap does.
 function itemRightClicked(e,id){e.preventDefault();if(phone)return;clearTimeout(lookTimer);if(speech){skipSpeech();return;}useItem(id);}
 
-// What a click does to what the pointer is over, and what a right-click or a double click does.
+// What a click does to what the pointer is over, and what a right-click or a double tap does.
 const isItem=t=>ITEMS[t.id]===t;
 const clickVerb=()=>chosen||verb!=='walk'||!over||over.exit?verb:'look';
 function mainVerb(t){
@@ -78,21 +79,21 @@ function updateSentence(){
 function interfaceChanged(){if(phone)over=null;$('ui').classList.toggle('busy',busy);updateSentence();}
 
 // the scene: a click does the chosen verb, or else walks, or looks at what it's on; a right-click
-// or a double click does the main verb of what it's on
+// or a double tap does the main verb of what it's on
 function scenePoint(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H];}
 function doMain(h,x,y){const v=mainVerb(h);chooseVerb(v);over=h;act(h,x,y,v);}
 let pressed=null;      // the click or tap before this one, if it did something: {h,waits,t,x,y}
 function press(e,h){
   const before=pressed,[x,y]=scenePoint(e);pressed=null;
   if(before&&e.timeStamp-before.t<TWICE&&Math.hypot(e.clientX-before.x,e.clientY-before.y)<FINGER*2){
-    // the first click has already done its part, unless it waited to see if this one came
+    // the first has already done its part, unless it was a tap that waited to see if this one came
     if(before.waits&&!busy&&!speech&&!ended)doMain(before.h,x,y);
     return;
   }
   if(speech){skipSpeech();return;}
   if(busy||ended||!state)return;
   over=h;
-  const v=clickVerb(),waits=!!h&&!chosen&&verb==='walk'&&v==='look'&&mainVerb(h)!=='look';
+  const v=clickVerb(),waits=phone&&!!h&&!chosen&&verb==='walk'&&v==='look'&&mainVerb(h)!=='look';
   pressed={h,waits,t:e.timeStamp,x:e.clientX,y:e.clientY};
   if(!waits){act(h,x,y,v);return;}
   clearTimeout(lookTimer);updateSentence();

@@ -4,6 +4,7 @@
 defineRoom('shop',{
   floor:[114,145],
   entrances:{default:[30,120]},
+  onEnter:quibbleSeesCustomer,
   hotspots:[
     {name:'door',box:[12,44,32,66],stand:[30,118],exit:'dock',look:["The door back out to the dock.","Still a door. Still leads to the dock.","The way out. For when it all gets a bit much."]},
     {name:'shelves',box:[60,14,130,62],stand:[120,118],look:["Shelves crammed with junk. Spoons, bent spoons, very bent spoons...","A shrunken head. Did it just wink at me? I'm choosing not to think about that.","There's a ship in a bottle. Finally, one that can't leave without me.","There's an eye in a jar. It's watching the till.","A skull with a candle on its head. I've worked for chefs like that.","The shrunken head definitely winked that time."],

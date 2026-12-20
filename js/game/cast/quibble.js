@@ -11,8 +11,12 @@ defineCharacter('quibble',{
     f.seenBiscuits&&!f.bought?["Can I have a biscuit?",async()=>{if(has('coin')){await say('fennimore',"Here's a doubloon.");return buyBiscuit();}await say('quibble',"Free biscuits? Ha! One doubloon.");await say('quibble',"People are always dropping valuables off that dock. Maybe the sea will make you rich.");}]:null,
     ["Do you buy things?",async()=>{await say('quibble',"Only treasure. And nothing you're carrying is treasure. I can tell by the smell.");}],
     ["Goodbye.",null]],
-    ()=>greet('quibble','hi-quibble',["A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't.","Back so soon? I knew you couldn't resist.","Ah, my favourite browser. Buying anything today?","Welcome back! Prices have gone up. Only slightly. Out of habit."]));},
+    ()=>{const just=welcomed;welcomed=false;if(!just)return welcome();});},
 });
+
+const welcome=()=>greet('quibble','hi-quibble',["A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't.","Back so soon? I knew you couldn't resist.","Ah, my favourite browser. Buying anything today?","Welcome back! Prices have gone up. Only slightly. Out of habit."]);
+let welcomed=false;   // he called it out as the hero came in, so talking to him needs no greeting
+async function quibbleSeesCustomer(){if(!state.seen['hi-quibble']){welcomed=true;await welcome();}}
 
 async function buyBiscuit(){
   if(!has('coin'))return say('quibble',"No doubloon, no biscuit.");

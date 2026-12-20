@@ -56,6 +56,18 @@ def test_the_whole_game_can_be_won(game):
     assert game.page.is_visible("#end")
 
 
+def test_quibble_greets_his_first_customer_at_the_door(game):
+    game.lines()
+    game("goTo('shop')")
+    assert [t[:11] for _, t in game.lines()] == ["A customer!"]
+    game.talk("Mr Quibble", GOODBYE)
+    assert game.lines()[0][0] == "fennimore"   # no second greeting
+    game.go("door", "Quibble's Curios")
+    assert game.lines() == []
+    game.talk("Mr Quibble", GOODBYE)
+    assert game.lines()[0][1].startswith("Back so soon?")
+
+
 def test_the_boat_needs_everything(game):
     game.act("push", "rowboat")
     assert "hole" in game.lines()[-1][1]

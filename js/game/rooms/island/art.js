@@ -66,14 +66,29 @@
     const surf=Math.floor(now/450)%4;
     COAST=COAST||findCoast();
     COAST.forEach(([x,y],i)=>{const t=(Math.floor(noise(i>>3)*4)+surf)%4;if(t<2)R(x,y,1,1,t?'#6cccca':'#b0ece4');});
+    // the reef: a broken ring of rocks and surf further out, with a way through off the beach
+    REEF=REEF||findReef();
+    REEF.forEach(([x,y],i)=>{
+      const n=noise(i*3.3);if(n<0.22){R(x,y,1,1,'#26222e');return;}
+      const t=(Math.floor(noise(Math.floor(x/6)+Math.floor(y/6)*57)*4)+surf)%4;if(t<3&&n<0.9)R(x,y,1,1,t===0?'#b0ece4':t===1?'#6cccca':'#34aab4');
+    });
     // the moon on the open water
     for(let i=0;i<46;i++){const x=noise(i+300)*W,y=noise(i+500)*H;if(inland(x,y)<-14&&(Math.floor(now/600)+i)%3)R(x,y,2+noise(i)*4,1,i%3?'#221c84':'#4650d0');}
     still('island-paths',paintPaths);
     paintBeach();paintJungle(now);paintDocks(now);paintSerpent(now);paintIslandFog(now);
     still('island-compass',paintCompass);
   }
-  let COAST=null;
-  function findCoast(){const c=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(inland(x,y)<-0.6&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>inland(x+a,y+b)>=-0.6))c.push([x,y]);return c;}
+  // The pixels along a line drawn round the land, `out` pixels from the shore.
+  function ringAt(out){
+    const c=[];
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)
+      if(inland(x,y)<-out&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>inland(x+a,y+b)>=-out))c.push([x,y]);
+    return c;
+  }
+  let COAST=null,REEF=null;
+  const findCoast=()=>ringAt(0.6);
+  // in stretches, and none off the beach's landing or the quay, where boats come and go
+  const findReef=()=>ringAt(9).filter(([x,y])=>bumps(x,y,15,71)>-0.35&&!(x>196&&x<270&&y>70)&&Math.hypot(x-34,y-100)>13);
 
   // the rowboat pulled up on the sand, and the palm by the sign
   function paintBeach(){

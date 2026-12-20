@@ -25,6 +25,7 @@
     fogRow('beach-fog-near',68,6,['#e4e2e8','#c4c2ca','#a19ea8','#807d88','#642a8c'],83);
     driftFog('beach-fog-far',now*0.0008);driftFog('beach-fog-mid',now*0.0018);driftFog('beach-fog-near',now*0.0034);
     light(64,54,34,'255,190,110',0.35);   // the sun through it
+    paintReef(now);
     // jungle cliff
     poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
     still('beach-cliff',()=>{ // rows of leafy clumps, lit from the sunset on the left
@@ -174,6 +175,22 @@
     if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
     paintMooring();
     if(f.launched)rollInFog(k);
+  }
+  // The reef the dinghy hit on the way in: black rocks just out of the water, in two stretches with a
+  // way through between them, and the swell breaking white over each in turn.
+  const REEF=[[2,80,'1221'],[9,79,'13432111'],[21,80,'121'],[29,78,'112353211'],[41,79,'1211'],[85,79,'121'],[92,80,'11245432211'],[106,78,'1231'],[114,79,'1112321'],[128,80,'13421'],[137,78,'11'],[144,80,'1123543211']];   // x, waterline, the height of each column
+  function paintReef(now){
+    REEF.forEach(([x,y,tops],i)=>{
+      const w=tops.length,h=Math.max(...tops),sun=x<64?1:-1;   // the side the low sun is on
+      for(let u=0;u<w;u++){
+        const top=+tops[u],lit=top>(+tops[u+sun]||0);
+        R(x+u,y-top,1,top,'#0c0a14');
+        if(lit)R(x+u,y-top,1,1,'#b050a4');else if(top>1)R(x+u,y-top,1,1,'#36323e');
+      }
+      const t=(now/4200+noise(i*5)*0.5)%1,swell=t<0.35?Math.sin(Math.PI*t/0.35):0,out=Math.round(2+swell*2);   // a wave comes, breaks and drains off
+      for(let u=-out;u<w+out;u++)if(noise(u*7+i*31+Math.floor(now/420))<0.5+swell*0.5)R(x+u,y,1,1,swell>0.3?'#e4e2e8':'#a0bcf4');
+      for(let u=0;u<w;u++)if(swell>0.45&&noise(u*5+i)<swell*0.75)R(x+u,y-1-Math.round(swell*h*noise(u+i*9)*1.4),1,1,'#ffffff');
+    });
   }
   // The rock it's moored to, with the chain and its padlock round it: once unlocked the shackle springs
   // up, then the lock drops and the chain slides down onto the sand, and there they lie.

@@ -131,7 +131,6 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 |---|---|---|
 | door | ![door](art/object-shop-door.png) | way to the dock |
 | shelves | ![shelves](art/object-shop-shelves.png) | object |
-| shrunken head | ![shrunken head](art/object-shop-shrunken-head.png) | object |
 | stuffed swordfish | ![stuffed swordfish](art/object-shop-stuffed-swordfish.png) | object |
 | Mr Quibble | ![Mr Quibble](art/object-shop-Mr-Quibble.png) | object |
 | biscuit jar | ![biscuit jar](art/object-shop-biscuit-jar.png) | object |

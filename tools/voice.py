@@ -6,6 +6,7 @@ After changing any game text, run:
 Or step by step:
   python tools/voice.py lines           # collect the script from the game (needs Playwright)
   python tools/voice.py speak [WHO...] [--go]   # speak every line that is new or changed
+  python tools/voice.py missing         # list the lines that have no clip yet
   python tools/voice.py build           # master the takes into assets/voice/ and write the manifest
   python tools/voice.py mouths          # measure the clips for the speakers' mouths (build does this too)
 
@@ -18,14 +19,14 @@ Casting and auditioning:
   python tools/voice.py redo ID... [--go]          # speak those clips again, with another seed
 
 Takes are kept in voice-work/ (git-ignored). Commands that spend credits only report the cost
-unless given --go. Nothing prints dialogue, so running these spoils nothing.
+unless given --go. Only missing prints dialogue, so running the others spoils nothing.
 """
 import json
 import sys
 
 from voicelib import elevenlabs, mouths
-from voicelib.lines import ROOT, collect
-from voicelib.mastering import build
+from voicelib.lines import ROOT, collect, line_id
+from voicelib.mastering import OUT, build
 
 WORK = ROOT / "voice-work"
 
@@ -37,10 +38,22 @@ def lines():
     print(len(found), "lines")
 
 
+def missing():
+    voices = json.loads((ROOT / "tools" / "voices.json").read_text())["voices"]
+    found = [(who, t) for who, t in collect() if who in voices and not (OUT / f"{line_id(who, t)}.mp3").exists()]
+    for who in sorted({who for who, _ in found}):
+        print(f"\n{who}")
+        for _, t in (line for line in found if line[0] == who):
+            print(f"  {t}")
+    print(f"\n{len(found)} lines to record, {sum(len(t) for _, t in found)} characters")
+
+
 def main(command, rest):
     go = "--go" in rest
     if command == "lines":
         lines()
+    elif command == "missing":
+        missing()
     elif command == "speak":
         elevenlabs.speak(WORK, rest)
     elif command == "build":

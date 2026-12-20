@@ -3,35 +3,48 @@
 /* ---------- shop: inside Quibble's Curios ---------- */
 {
   function drawShop(now){
-    // sea-green panelled walls
+    paintWalls();paintBell();pufferfish(292,47);paintFloor();paintDoor();paintShelves();paintOddments();
+    paintShrunkenHead(now);paintSwordfish();paintCounter(now);paintBiscuitJar();
+    paintCompassCase();paintLantern();paintForeground();
+  }
+  // Sea-green panelled walls, under a ceiling beam.
+  function paintWalls(){
     still('shop-walls',()=>{
       planks(0,0,W,110,['#04141c','#08283a','#0c405a','#12607c','#1c849c'],31);
       for(const x of [4,71,149,226,300])beam(x+3,0,x,110,4,'#04141c','#1c849c'); // posts, unevenly spaced
     });
     poly('#24100a',0,0,320,0,320,7,200,11,110,6,0,10);beam(0,10,110,6,2,'#36190e','#945224');beam(110,6,320,8,2,'#36190e','#945224');
-    // hanging curiosities
-    // the shop bell over the door, on a curled iron bracket, to ring when someone comes in
+  }
+  // The shop bell over the door, on a curled iron bracket, to ring when someone comes in.
+  function paintBell(){
     R(46,30,2,4,'#05041c');line(47,31,40,31,'#05041c');R(39,31,1,2,'#05041c');R(41,30,1,1,'#05041c');
     poly('#ae682e',36,40,37,36,38,34,41,34,42,36,43,40);R(37,36,1,4,'#dc9e50');R(38,34,1,1,'#ecbc70');R(35,40,9,1,'#7a401c');R(39,41,1,1,'#603016');R(39,33,1,1,'#7a401c');
-    pufferfish(292,47);
-    // floor
+  }
+  function paintFloor(){
     still('shop-floor',()=>boards(110,150,'#453320','#18141f','#64492c',175,'#2a1e12'));R(0,106,W,5,'#04141c');
     still('shop-rug',rug);
-    // door
+  }
+  function paintDoor(){
     R(10,42,36,68,'#24100a');R(14,46,28,64,'#7a401c');R(17,50,22,24,'#05041c');R(19,52,18,20,'#181468');R(27,52,1,20,'#4a2412');R(19,61,18,1,'#4a2412');R(23,55,1,1,'#ffffff');
     R(17,80,22,26,'#603016');R(35,80,3,3,'#ffcc40');R(14,46,2,64,'#ae682e');
-    // shelves crammed with oddments
+  }
+  // Each shelf bows under its load, the lowest (and heaviest) most: how far at x on shelf r, and the
+  // height at which things stand on it there.
+  const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*Math.max(0,Math.min(1,(x-59)/133))));
+  const base=(x,r)=>34+r*20+bow(x,r);
+  // What's on them more than once, standing at x,y.
+  const bottle=(x,y,w,h,c,l)=>{R(x,y-h+4,w,h-4,c);R(x+1,y-h+5,1,h-6,l);R(x+(w>>1)-1,y-h+1,2,3,c);R(x+(w>>1)-1,y-h,2,1,'#dc9e50');};
+  const flask=(x,y,c,l)=>{circ(x+4,y-4,4,c);R(x+3,y-12,3,5,c);R(x+3,y-13,3,1,'#dc9e50');R(x+2,y-6,1,2,l);};
+  const books=(x,y,spec)=>{for(const [w,h,c] of spec){R(x,y-h,w,h,c);R(x,y-h+2,w,1,'#ffcc40');R(x,y-h,1,h,'#04141c');x+=w;}return x;};
+  const skull=(x,y)=>{circ(x+4,y-5,4,'#efdcae');R(x+2,y-3,5,3,'#c4a468');R(x+2,y-6,2,2,'#18141f');R(x+5,y-6,2,2,'#18141f');R(x+4,y-3,1,1,'#18141f');};
+  const urn=(x,y)=>{circ(x+4,y-4,4,'#ae682e');R(x+2,y-10,4,3,'#945224');R(x+2,y-6,1,2,'#ecbc70');R(x+1,y-11,6,1,'#7a401c');};
+  // The shelves themselves.
+  function paintShelves(){
     for(const x of [58,189]){R(x,12,4,66,'#4a2412');R(x,12,1,66,'#945224');}
-    // each board bows under its load, the lowest (and heaviest) most
-    const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*Math.max(0,Math.min(1,(x-59)/133))));
     for(let r=0;r<3;r++)for(let x=59;x<192;x++){const y=34+r*20+bow(x,r);R(x,y,1,3,'#7a401c');R(x,y,1,1,'#c8823c');if(x>60&&x<190)R(x,y+3,1,2,'#04141c');}
-    // crammed with oddments, each shelf laid out by hand, everything sitting on the bow of its board
-    const base=(x,r)=>34+r*20+bow(x,r);
-    const bottle=(x,y,w,h,c,l)=>{R(x,y-h+4,w,h-4,c);R(x+1,y-h+5,1,h-6,l);R(x+(w>>1)-1,y-h+1,2,3,c);R(x+(w>>1)-1,y-h,2,1,'#dc9e50');};
-    const flask=(x,y,c,l)=>{circ(x+4,y-4,4,c);R(x+3,y-12,3,5,c);R(x+3,y-13,3,1,'#dc9e50');R(x+2,y-6,1,2,l);};
-    const books=(x,y,spec)=>{for(const [w,h,c] of spec){R(x,y-h,w,h,c);R(x,y-h+2,w,1,'#ffcc40');R(x,y-h,1,h,'#04141c');x+=w;}return x;};
-    const skull=(x,y)=>{circ(x+4,y-5,4,'#efdcae');R(x+2,y-3,5,3,'#c4a468');R(x+2,y-6,2,2,'#18141f');R(x+5,y-6,2,2,'#18141f');R(x+4,y-3,1,1,'#18141f');};
-    const urn=(x,y)=>{circ(x+4,y-4,4,'#ae682e');R(x+2,y-10,4,3,'#945224');R(x+2,y-6,1,2,'#ecbc70');R(x+1,y-11,6,1,'#7a401c');};
+  }
+  // What they're crammed with, each shelf laid out by hand, everything sitting on the bow of its board.
+  function paintOddments(){
     const shelf=(r,items)=>{for(const [f,x,...a] of items)f(x,base(x+4,r),...a);};
     shelf(0,[
       [(x,y)=>{R(x,y-6,13,2,'#861a10');R(x+1,y-4,12,2,'#2e7c32');R(x,y-2,13,2,'#3838bc');R(x+1,y-6,11,1,'#ffcc40');   // books lying in a pile,
@@ -72,13 +85,18 @@
     ]);
     // a cobweb in the top corner of the middle shelf
     for(let i=0;i<6;i++){line(62,38,62+i*1.6,38+(6-i)*1.4,'rgba(200,240,240,0.35)');}line(62,41,64,38,'rgba(200,240,240,0.35)');line(62,43,67,38,'rgba(200,240,240,0.35)');
-    // shrunken head
+  }
+  function paintShrunkenHead(now){
     line(146,34,146,45,'#c4a468');circ(146,51,5,'#85653c');R(141,45,11,3,'#18141f');R(140,47,2,6,'#18141f');R(143,49,2,1,'#000000');R(148,49,2,1,Math.floor(now/2200)%5===0?'#85653c':'#000000');R(145,50,2,3,'#a68450');R(143,54,6,1,'#2a1e12');R(144,53,1,3,'#efdcae');R(147,53,1,3,'#efdcae');
-    // swordfish on its board
+  }
+  // Swordfish on its board.
+  function paintSwordfish(){
     poly('#4a2412',212,19,262,17,264,34,214,35);
     poly('#4650d0',214,26,224,21,248,22,258,25,248,31,226,31);poly('#a0bcf4',224,28,250,28,242,31,228,31);poly('#2c28a0',228,22,236,15,244,22);poly('#2c28a0',215,26,206,18,210,26,206,34);R(257,25,23,1,'#e4e2e8');circ(250,25,1.6,'#ffffff');R(250,25,1,1,'#000000');
     R(205,35,60,16,'#ae682e');R(205,35,60,1,'#ecbc70');R(205,50,60,1,'#7a401c');text('THE ONE THAT',235,42,'#24100a');text('GOT AWAY',235,49,'#24100a');   // the plaque: 'the one that got away... eventually'
-    // Quibble behind the counter
+  }
+  // Quibble behind the counter.
+  function paintCounter(now){
     drawPerson('quibble',226,110,{face:-1});
     shadow(222,113,68,0.45);
     poly('#4a2412',160,89,285,89,281,112,165,112);
@@ -87,26 +105,32 @@
     // a candle on the counter, by Quibble, in a brass holder
     R(196,84,7,2,'#ae682e');R(196,84,7,1,'#ecbc70');R(198,77,3,7,'#efdcae');R(198,77,1,7,'#ffffff');R(199,76,1,1,'#24100a');
     const cf=Math.floor(now/160)%3;R(199,73+(cf===0?1:0),1,3-(cf===0?1:0),'#ffcc40');R(199,75,1,1,'#ffffff');
-    // biscuit jar
+  }
+  function paintBiscuitJar(){
     R(171,72,16,15,'rgba(180,230,255,0.35)');R(170,69,18,3,'#945224');R(177,67,4,2,'#dc9e50');for(const [x,y] of [[173,81],[178,83],[182,80],[176,77],[181,75]]){circ(x+1,y,2.6,'#dcc288');R(x+1,y,1,1,'#85653c');}R(172,73,1,12,'#ffffff');
-    // glass case with the compass
+  }
+  // Glass case with the compass.
+  function paintCompassCase(){
     R(240,73,32,13,'rgba(150,210,255,0.28)');R(240,73,32,1,'#e4e2e8');R(240,73,1,13,'#a0bcf4');R(271,73,1,13,'#a0bcf4');
     poly('#861a10',246,85,251,82,262,82,267,85);circ(256,80,4.5,'#ffac30');circ(256,80,3,'#efdcae');line(256,80,258,77,'#d24024');line(256,80,254,83,'#2c28a0');line(244,75,248,83,'#ffffff');
     R(278,81,1,4,'#603016');R(275,84,7,1,'#4a2412');R(270,72,17,10,'#efdcae');R(270,81,17,1,'#c4a468');text('500',279,79,'#861a10');   // the price card, in a little holder on the counter
-    // lantern
+  }
+  function paintLantern(){
     R(100,6,1,8,'#000000');R(95,13,11,2,'#18141f');R(96,15,9,9,'#ffcc40');R(99,17,3,5,'#ffffff');R(95,24,11,2,'#18141f');
+  }
+  // Close to us, in shadow: an old fishing net draped from the top left corner, a sea chest and a globe.
+  function paintForeground(){
     layer(150,()=>{
-    // foreground: an old fishing net draped from the top-left corner, close to us, with cork floats
-    // a diamond mesh between the rope along the top and the net's sagging lower edge
-    const netTop=x=>Math.round(1+x*0.04),netBot=x=>Math.round(44-x*0.55+4*Math.sin(x/9));
-    for(let x=0;x<74;x++)for(let y=netTop(x)+1;y<netBot(x);y++){
-      const a=(x+y)%7,b=(x-y+70)%7;if(a===0||b===0)R(x,y,1,1,(a===0&&b===0)?'#85653c':(y%2?'#453320':'#2a1e12'));}
-    for(let x=0;x<74;x++){const y=netBot(x);R(x,y,1,1,'#2a1e12');}
-    for(let x=0;x<78;x++)R(x,netTop(x)-1,1,2,'#140806');                                      // the rope it hangs from
-    for(const x of [6,20,34,50,64]){const y=netBot(x);R(x-2,y,5,3,'#603016');R(x-2,y,5,1,'#ae682e');R(x+2,y+1,1,2,'#24100a');}   // cork floats
-    // foreground: sea chest and globe in shadow
-    seaChest();
-    globe();
+      // foreground: an old fishing net draped from the top-left corner, close to us, with cork floats
+      // a diamond mesh between the rope along the top and the net's sagging lower edge
+      const netTop=x=>Math.round(1+x*0.04),netBot=x=>Math.round(44-x*0.55+4*Math.sin(x/9));
+      for(let x=0;x<74;x++)for(let y=netTop(x)+1;y<netBot(x);y++){
+        const a=(x+y)%7,b=(x-y+70)%7;if(a===0||b===0)R(x,y,1,1,(a===0&&b===0)?'#85653c':(y%2?'#453320':'#2a1e12'));}
+      for(let x=0;x<74;x++){const y=netBot(x);R(x,y,1,1,'#2a1e12');}
+      for(let x=0;x<78;x++)R(x,netTop(x)-1,1,2,'#140806');                                      // the rope it hangs from
+      for(const x of [6,20,34,50,64]){const y=netBot(x);R(x-2,y,5,3,'#603016');R(x-2,y,5,1,'#ae682e');R(x+2,y+1,1,2,'#24100a');}   // cork floats
+      seaChest();
+      globe();
     });
   }
 

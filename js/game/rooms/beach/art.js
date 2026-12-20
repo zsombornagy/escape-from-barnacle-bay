@@ -3,7 +3,11 @@
 /* ---------- beach: the beach at sunset, where Fennimore wakes up ---------- */
 {
   function drawBeach(now){
-    const f=flags();
+    paintSunset(now);paintSea(now);paintFogBank(now);paintReef(now);paintCliff();paintTrail();
+    paintArch();paintSand(now);paintSign();paintThings(now);paintForeground(now);
+  }
+  // The evening sky: the setting sun, long clouds, and a far headland with peaks.
+  function paintSunset(now){
     nightSky(now,40,['#0a0834','#2c28a0']);
     grad('#2c28a0','#d474bc',34,50,true);grad('#d474bc','#ffac30',50,59,true);
     // setting sun and long clouds
@@ -15,18 +19,22 @@
     // far headland with peaks
     poly('#2e1660',70,59,92,48,101,51,114,38,121,43,127,41,142,52,158,47,180,59);
     poly('#46207a',114,38,117,49,108,59,100,59,108,48);
-    // sea
+  }
+  function paintSea(now){
     grad('#2c28a0','#05041c',58,98,true);R(0,58,W,1,'#d474bc');
     for(let i=0;i<46;i++){const x=(noise(i)*340+now*0.006*(1+i%3))%340-10,y=61+noise(i+8)*34;R(x,y,3+(y-58)/5,1,i%3?'#3838bc':'#5a6ee0');}
     for(let i=0;i<17;i++){const w=24-i+Math.sin(now/300+i*2)*6;R(64-w/2+Math.sin(i*2.3)*3,60+i*2.1,w,1,i<8?'#ffcc40':'#ff8a28');}
-    // the wall of fog past the reef, swallowing the foot of the headland, with the sun going down into it
+  }
+  // The wall of fog past the reef, swallowing the foot of the headland, with the sun going down into it.
+  function paintFogBank(now){
     fogRow('beach-fog-far',59,7,['#eca0d8','#d474bc','#b050a4','#8a3a98'],11);
     fogRow('beach-fog-mid',63,7,['#fcd8b4','#eca0d8','#d474bc','#b050a4','#8a3a98'],47);
     fogRow('beach-fog-near',68,6,['#e4e2e8','#c4c2ca','#a19ea8','#807d88','#642a8c'],83);
     driftFog('beach-fog-far',now*0.0008);driftFog('beach-fog-mid',now*0.0018);driftFog('beach-fog-near',now*0.0034);
     light(64,54,34,'255,190,110',0.35);   // the sun through it
-    paintReef(now);
-    // jungle cliff
+  }
+  // The jungle, climbing away from the sand, with boulders at its foot.
+  function paintCliff(){
     poly('#04120a',164,98,170,52,180,36,196,30,214,18,236,26,258,12,286,22,305,14,320,20,320,98);
     still('beach-cliff',()=>{ // rows of leafy clumps, lit from the sunset on the left
       const leaves=['#04120a','#082010','#0e3216','#15481e','#1f6028','#2e7c32'];
@@ -37,8 +45,10 @@
       }
     });
     still('beach-boulders',()=>{for(const [x,y,w] of [[316,70,14],[290,84,22],[170,90,10],[224,86,13]])boulder(x,y,w,w*0.7,['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88'],x);});
-    // the jungle trail: an arch between two old trunks leaning together under a branch; inside, the
-    // dark goes back in layers to a glimmer of green far in, and the path winds towards it
+  }
+  // The jungle trail: an arch between two old trunks leaning together under a branch; inside, the
+  // dark goes back in layers to a glimmer of green far in, and the path winds towards it.
+  function paintTrail(){
     poly('#04120a',184,98,185,82,188,71,194,64,202,60,210,61,216,66,220,75,222,86,223,98);
     poly('#000000',189,98,190,84,193,75,198,69,204,67,210,69,214,75,216,84,217,98);
     for(const [x,y,w,c] of [[200,80,5,'#0e3216'],[199,81,7,'#0e3216'],[201,81,3,'#1f6028'],[200,82,5,'#15481e'],[202,82,1,'#2e7c32']])R(x,y,w,1,c);   // a glimmer far in
@@ -49,8 +59,10 @@
     }
     line(193,93,213,91,'#24100a');line(193,92,213,90,'#4a2412');               // a root across the path
     for(const [x,y] of [[198,99],[209,96],[202,89]])R(x,y,3,1,'#c4a468');       // pebbles catching the light
-    // the two trunks, thick at the foot with flaring roots, upright low down and bending in towards
-    // each other above, lit on the side towards the sunset
+  }
+  // The two trunks, thick at the foot with flaring roots, upright low down and bending in towards
+  // each other above, lit on the side towards the sunset.
+  function paintArch(){
     for(const [x0,x1,w,dir] of [[186,197,6,1],[221,211,6,-1]]){
       for(let y=98;y>=62;y--){const t=(98-y)/36,x=x0+(x1-x0)*Math.pow(t,2.4),ww=w-t*2.5;
         R(x-ww/2,y,ww,1,'#24100a');R(x-ww/2,y,1,1,dir>0?'#7a401c':'#4a2412');if(dir<0)R(x+ww/2-1,y,1,1,'#140806');}
@@ -63,7 +75,9 @@
       for(let y=0;y<l;y++){const vx=x+Math.round(Math.sin(y/4+x)*0.8);R(vx,66+y,1,1,y%5===4?'#2e7c32':'#15481e');}
       R(x-1,66+l,2,2,'#1f6028');
     }
-    // sand
+  }
+  // The sand, the waterline, and what lies about on it.
+  function paintSand(now){
     grad('#a68450','#64492c',94,150);
     const shore=x=>101-10*Math.pow(x/176,1.3);   // the waterline: a bay, low on the left, sweeping up and away to the jungle
     for(let x=0;x<176;x++){const y=shore(x);if(y>94)R(x,94,1,y-94,'#0a0834');}   // the shallows, down to the waterline
@@ -74,31 +88,37 @@
     for(const [x,y] of [[281,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
     still('beach-trail-ferns',()=>{const cols=['#0e3216','#1f6028','#2e7c32','#489a3c'];fern(181,100,11,cols,4);fern(227,100,12,cols,9);broadleaf(176,101,9,['#0e3216','#1f6028','#2e7c32'],6);});
     shadow(262,131,20,0.35);shadow(58,121,48,0.35);
+  }
+  // The sign to the docks.
+  function paintSign(){
     layer(133,()=>{
-    // sign
-    R(305,106,4,27,'#4a2412');R(305,106,1,27,'#945224');
-    poly('#7a401c',286,100,312,98,319,104,312,110,286,109);R(287,100,25,1,'#ae682e');text('DOCKS>',301,107,'#f6da9c');
+      R(305,106,4,27,'#4a2412');R(305,106,1,27,'#945224');
+      poly('#7a401c',286,100,312,98,319,104,312,110,286,109);R(287,100,25,1,'#ae682e');text('DOCKS>',301,107,'#f6da9c');
     });
+  }
+  // The boat and the palm, and the things that come and go: the crab, the bottle, the stick, the coconut.
+  function paintThings(now){
     layer(121,()=>drawBoat(now));
     layer(134,()=>drawPalm(now));
     const taking=during('crab takes coconut'),running=during('crab runs');
     if(running!==null)crabRuns(running);
-    else if(!f.crabGone)layer(124,()=>{drawCrab(150,124,now);if(taking!==null)coconut(143+7*taking,121-9*Math.sin(taking*Math.PI/2));});
-    if(!f.bottle)layer(127,()=>{R(160,119,5,8,'#2e7c32');R(161,117,3,2,'#1f6028');R(161,115,3,2,'#dc9e50');R(160,121,1,5,'#a4d458');R(161,122,3,3,'#efdcae');});
-    if(!f.stick){line(192,138,211,135,'#603016',2);line(192,137,210,134,'#c8823c');line(202,136,206,132,'#945224');}
+    else if(!flags().crabGone)layer(124,()=>{drawCrab(150,124,now);if(taking!==null)coconut(143+7*taking,121-9*Math.sin(taking*Math.PI/2));});
+    if(!flags().bottle)layer(127,()=>{R(160,119,5,8,'#2e7c32');R(161,117,3,2,'#1f6028');R(161,115,3,2,'#dc9e50');R(160,121,1,5,'#a4d458');R(161,122,3,3,'#efdcae');});
+    if(!flags().stick){line(192,138,211,135,'#603016',2);line(192,137,210,134,'#c8823c');line(202,136,206,132,'#945224');}
     const falling=during('coconut falls');
-    if(falling!==null)coconutFalls(falling);else if(f.cocoDown&&!f.coco)layer(137,()=>coconut(241,134));
+    if(falling!==null)coconutFalls(falling);else if(flags().cocoDown&&!flags().coco)layer(137,()=>coconut(241,134));
+  }
+  // Close to us: a big dark rock in each corner, wreck timbers, and fronds of a palm out of the picture.
+  function paintForeground(now){
     layer(150,()=>{
-    // foreground: wreck timbers and rocks
-    // a frame close to the camera: a big dark rock in the corner, and fronds of a palm out of the picture
-    still('beach-corner-rock',()=>boulder(8,158,30,20,['#000000','#05041c','#0c0a14','#18141f','#26222e','#36323e'],11,0.2,-0.9));
-    poly('#140806',22,150,26,140,31,136,35,142,40,150);
-    frameFronds(now);
-    still('beach-foreground-rock',()=>boulder(312,152,26,13,['#000000','#0c0a14','#18141f','#26222e','#36323e','#4a4652'],7));
+      still('beach-corner-rock',()=>boulder(8,158,30,20,['#000000','#05041c','#0c0a14','#18141f','#26222e','#36323e'],11,0.2,-0.9));
+      poly('#140806',22,150,26,140,31,136,35,142,40,150);
+      frameFronds(now);
+      still('beach-foreground-rock',()=>boulder(312,152,26,13,['#000000','#0c0a14','#18141f','#26222e','#36323e','#4a4652'],7));
     });
   }
   function coconut(x,y){circ(x,y,3.5,'#4a2412');R(x-2,y-2,2,1,'#c8823c');R(x+1,y,1,1,'#140806');}
-  // from the crown onto his foot, then two bounces to where it comes to rest
+  // From the crown onto his foot, then two bounces to where it comes to rest.
   function coconutFalls(p){
     const drop=part(p,0,0.5),first=part(p,0.5,0.82),last=part(p,0.82,1);
     const x=263-13*drop-7*first-2*last,y=43+(drop<1?88*drop*drop:88+3*first-48*first*(1-first)-12*last*(1-last));

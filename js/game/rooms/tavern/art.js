@@ -3,7 +3,11 @@
 /* ---------- tavern: inside the Rusty Anchor ---------- */
 {
   function drawTavern(now){
-    // plaster walls under a dark pitched ceiling
+    paintWalls();paintWindows();paintDartboard();paintGrog();paintDoor();paintFloor();
+    paintLanterns();paintBar();paintParrot(now);paintTable(now);layer(150,barrel);
+  }
+  // Plaster walls under a dark pitched ceiling.
+  function paintWalls(){
     grad('#524436','#6c5c4a',24,108);R(0,0,W,26,'#24100a');
     for(let y=3;y<24;y+=4)R(0,y,W,1,'#36190e');
     for(let i=0;i<60;i++)R(noise(i)*W,2+noise(i+9)*22,9,1,'#140806');
@@ -16,35 +20,48 @@
     beam(-2,28,322,24,6,'#4a2412','#ae682e');
     beam(52,26,60,108,7,'#4a2412','#945224');beam(197,25,193,108,7,'#4a2412','#945224');
     beam(2,0,56,28,5,'#36190e','#7a401c');beam(126,0,56,28,5,'#36190e','#7a401c');beam(250,0,198,26,5,'#36190e','#7a401c');
-    // round window high in the gable, and an arched one below
+  }
+  // A round window high in the gable, and an arched one below.
+  function paintWindows(){
     circ(158,13,12,'#945224');circ(158,13,10,'#24100a');circ(158,13,8,'#3838bc');for(let i=0;i<6;i++)line(158,13,158+Math.cos(i*1.05)*9,13+Math.sin(i*1.05)*9,'#945224');circ(158,13,2,'#dc9e50');
     // (kept small and high, so its sill clears Hardtack's hat)
     ctx.fillStyle='#945224';ctx.beginPath();ctx.moveTo(70,58);ctx.lineTo(70,45);ctx.arc(85,45,15,Math.PI,0);ctx.lineTo(100,58);ctx.fill();
     ctx.fillStyle='#221c84';ctx.beginPath();ctx.moveTo(73,57);ctx.lineTo(73,45);ctx.arc(85,45,12,Math.PI,0);ctx.lineTo(97,57);ctx.fill();
     for(let i=0;i<7;i++)R(74+noise(i)*19,47+noise(i+4)*9,4,1,'#4650d0');
     R(90,37,3,1,'#e4e2e8');R(89,38,5,3,'#e4e2e8');R(90,41,3,1,'#e4e2e8');R(84,33,2,24,'#4a2412');R(73,45,24,2,'#4a2412');R(68,56,34,4,'#ae682e');R(68,60,34,1,'#36190e');
-    // dartboard
+  }
+  // The dartboard, with three darts stuck in it.
+  function paintDartboard(){
     still('tavern-dartboard',dartboard);
     for(const [x,y,dx,dy] of [[44,43,5,-4],[37,49,4,-5],[42,50,6,-2]]){line(x,y,x+dx,y+dy,'#a19ea8');R(x+dx,y+dy-1,2,2,'#d24024');}   // three darts stuck in it
-    // shelves of grog
+  }
+  // Shelves of grog.
+  function paintGrog(){
     for(const y of [40,60]){R(210,y,108,3,'#7a401c');R(210,y,108,1,'#c8823c');R(212,y+3,104,2,'#24100a');}
     barShelves();
-    // door
+  }
+  function paintDoor(){
     ctx.fillStyle='#24100a';ctx.beginPath();ctx.moveTo(115,108);ctx.lineTo(115,60);ctx.arc(133,60,18,Math.PI,0);ctx.lineTo(151,108);ctx.fill();
     ctx.fillStyle='#7a401c';ctx.beginPath();ctx.moveTo(119,108);ctx.lineTo(119,60);ctx.arc(133,60,14,Math.PI,0);ctx.lineTo(147,108);ctx.fill();
     for(let x=124;x<147;x+=6)R(x,48,1,60,'#36190e');R(119,64,28,2,'#18141f');R(119,92,28,2,'#18141f');R(141,78,3,3,'#ffcc40');
-    // floor
+  }
+  function paintFloor(){
     R(0,104,W,4,'#24100a');still('tavern-floor',()=>boards(108,150,'#603016','#24100a','#7a401c',150,'#4a2412'));
     still('tavern-rug',braidedRug);
-    // lanterns
+  }
+  function paintLanterns(){
     for(const [x,y] of [[104,24],[290,17]]){R(x-1,0,1,y-5,'#000000');R(x-4,y-6,8,2,'#18141f');R(x-3,y-4,6,8,'#ffe45c');R(x-1,y-2,2,5,'#ffffff');R(x-4,y+4,8,2,'#18141f');}
-    // bar
+  }
+  // The bar, with Molly behind it.
+  function paintBar(){
     drawPerson('molly',264,108,{face:-1});
     poly('#4a2412',205,89,320,89,320,115,209,115);
     for(let x=213;x<320;x+=22){R(x,94,16,17,'#603016');R(x,94,16,1,'#24100a');R(x+16,94,1,18,'#945224');}
     poly('#ae682e',202,85,320,84,320,90,204,90);R(202,85,118,1,'#ecbc70');R(205,90,115,2,'#24100a');
     R(224,79,5,6,'#a19ea8');R(224,79,1,6,'#ffffff');circ(302,81,4,'#945224');R(301,76,2,2,'#603016');
-    // parrot on a perch
+  }
+  // Parrot on a perch.
+  function paintParrot(now){
     speaksAt('parrot',176,36);
     R(176,58,3,53,'#7a401c');R(176,58,1,53,'#c8823c');R(165,57,25,3,'#945224');poly('#4a2412',168,111,177,105,187,111);
     { // she stands still on her perch, and every few seconds bobs her head
@@ -60,25 +77,23 @@
         for(let i=0;i<9;i++){const u=(eating*6+noise(i+3))%1;R(189+(noise(i*3+1)-0.4)*26*u,54-14*u*(1-u)*2+46*u*u,1,1,i%2?'#dcc288':'#efdcae');}
       }
     }
+  }
+  // Hardtack and his table.
+  function paintTable(now){
     layer(121,()=>{
-    // Hardtack and his table
-    R(40,96,3,14,'#36190e');R(46,92,18,3,'#36190e');
-    drawPerson('hardtack',72,119);
-    shadow(65,122,40,0.4);
-    poly('#4a2412',55,110,72,110,76,122,52,122);R(62,108,6,12,'#36190e');
-    oval(65,106,36,7,'#4a2412');
-    oval(65,104,35,5.5,'#945224');
-    // on the table: a candle stub, a bottle of grog and a foaming tankard
-    const flame=Math.floor(now/140)%3;
-    R(41,103,8,1,'#a19ea8');R(42,102,6,1,'#63606c');R(44,96,3,6,'#efdcae');R(44,96,1,6,'#ffffff');R(47,98,1,2,'#efdcae');R(45,95,1,1,'#18141f');
-    R(44+(flame===1?1:0),92,2,3,'#ffcc40');R(45,91-(flame===2?1:0),1,2,'#fff290');
-    R(55,96,5,8,'#1f6028');R(56,94,3,2,'#1f6028');R(56,91,3,3,'#2e7c32');R(56,90,3,1,'#dc9e50');R(55,97,1,5,'#70b848');R(55,99,5,3,'#efdcae');R(56,100,3,1,'#ae2818');
-    R(84,94,8,10,'#85653c');R(84,94,1,10,'#c4a468');R(91,94,1,10,'#4a2412');R(84,96,8,1,'#4a2412');R(84,101,8,1,'#4a2412');
-    R(83,91,10,3,'#efdcae');R(84,90,7,1,'#ffffff');R(86,94,1,2,'#efdcae');R(92,96,3,1,'#4a2412');R(94,97,1,4,'#4a2412');R(92,100,3,1,'#4a2412');
-    });
-    layer(150,()=>{
-    // foreground: a barrel in shadow
-    barrel();
+      R(40,96,3,14,'#36190e');R(46,92,18,3,'#36190e');
+      drawPerson('hardtack',72,119);
+      shadow(65,122,40,0.4);
+      poly('#4a2412',55,110,72,110,76,122,52,122);R(62,108,6,12,'#36190e');
+      oval(65,106,36,7,'#4a2412');
+      oval(65,104,35,5.5,'#945224');
+      // on the table: a candle stub, a bottle of grog and a foaming tankard
+      const flame=Math.floor(now/140)%3;
+      R(41,103,8,1,'#a19ea8');R(42,102,6,1,'#63606c');R(44,96,3,6,'#efdcae');R(44,96,1,6,'#ffffff');R(47,98,1,2,'#efdcae');R(45,95,1,1,'#18141f');
+      R(44+(flame===1?1:0),92,2,3,'#ffcc40');R(45,91-(flame===2?1:0),1,2,'#fff290');
+      R(55,96,5,8,'#1f6028');R(56,94,3,2,'#1f6028');R(56,91,3,3,'#2e7c32');R(56,90,3,1,'#dc9e50');R(55,97,1,5,'#70b848');R(55,99,5,3,'#efdcae');R(56,100,3,1,'#ae2818');
+      R(84,94,8,10,'#85653c');R(84,94,1,10,'#c4a468');R(91,94,1,10,'#4a2412');R(84,96,8,1,'#4a2412');R(84,101,8,1,'#4a2412');
+      R(83,91,10,3,'#efdcae');R(84,90,7,1,'#ffffff');R(86,94,1,2,'#efdcae');R(92,96,3,1,'#4a2412');R(94,97,1,4,'#4a2412');R(92,100,3,1,'#4a2412');
     });
   }
 

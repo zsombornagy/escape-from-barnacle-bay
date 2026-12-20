@@ -93,7 +93,6 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 /* the way to start comes before the instructions, so it's on the screen without scrolling */
 .phone #title .panel{display:flex;flex-direction:column;}
 .phone #titleBtns{order:1;}
-@media(max-height:600px){.phone #title h2{display:none;}}
 .phone #title .how{order:2;margin-bottom:0;}
 
 @media(min-height:620px){.phone #verbs{grid-auto-rows:56px;}}

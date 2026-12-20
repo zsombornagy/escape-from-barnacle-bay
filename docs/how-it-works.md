@@ -29,6 +29,7 @@ flowchart LR
     actions["actions.js<br/>scripts, walking, verbs"]
     speech["speech.js<br/>say, choose, conversation"]
     motion["motion.js<br/>things that move once, poses"]
+    map["map.js<br/>the island: paths, names"]
     iface["interface.js<br/>verbs, pockets, mouse, keys"]
     phone["phone.js<br/>phones: layout, touch"]
     loop["game.js<br/>start, finish, main loop"]
@@ -53,6 +54,7 @@ flowchart LR
   loop --> screen
   actions --> speech --> voice
   actions --> motion
+  actions --> map
   loop --> sound
 ```
 
@@ -65,7 +67,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [32, 40, 16, 86, 12, 56]
+  bar [35, 40, 16, 96, 12, 56]
 ```
 <!-- /chart:code -->
 
@@ -245,6 +247,22 @@ Anything not covered falls back to the replies in `js/game/replies.js` ("That do
 Story progress is kept in **flags** (`flags().won`, `flags().plugged`, …), which scripts set and
 art reads: the coconut is drawn on the sand only while `flags().cocoDown && !flags().coco`.
 
+### The map
+
+The beach, the docks and the jungle lie on an **island** seen from above, a room like the others
+(`js/game/rooms/island/`) except that it has `paths` instead of a floor. Every way out of doors
+leads to it. A click on a place, or anywhere else, sends him there along the paths by the shortest
+way (`routeAlong` in `js/engine/map.js`). He's drawn tiny, and each place has its name by it. When he
+goes into a place, he comes in from the side of the one he was at before; if it's the same one,
+he's back where he left it.
+
+![The island](images/room-island.png)
+
+The land is painted once, pixel by pixel, from two made-up measures of each spot: how far inside
+the coast it is (`inland`), and how high it lies (`height`). They decide whether it's shoal, sand, cliff,
+rock or trees, and which side of it the moon lights. The surf, the smoke, the lamps and whatever swims past are
+drawn over it on every frame.
+
 ## From a click to a line of dialogue
 
 ```mermaid
@@ -410,7 +428,7 @@ otherwise be nearly seven million, in about ten seconds.
 
 **A room:** make `js/game/rooms/<id>/art.js` (`defineRoom` with `mood`, `draw` and `atmosphere`)
 and `room.js` (`floor`, `entrances` and `hotspots`), add both to `index.html`, add a way in from
-another room (a hotspot with `exit:'<id>'`), and give it a song in `js/game/music.js`.
+another room (a hotspot with `exit:'<id>'`; out of doors, a place on the island and a path to it), and give it a song in `js/game/music.js`.
 
 **A character:** draw them into `art/sprites/<id>.png` and run `python tools/sprites.py`;
 make `js/game/cast/<id>.js` with `defineCharacter`: speech `colour`, where their `eye` and `mouth`

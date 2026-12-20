@@ -11,11 +11,12 @@
     return mix(mix(n(0,0),n(1,0),s(u)),mix(n(0,1),n(1,1),s(u)),s(v))*2-1;
   }
   // Roughly how many pixels inside the coast x,y is; less than nothing at sea.
-  const LAND=[[104,62,66,40],[164,52,62,38],[238,62,50,36],[262,96,24,26],[118,98,46,22]],BAYS=[[216,110,40,33],[52,116,26,26]];
+  const LAND=[[104,62,66,40],[164,52,62,38],[238,62,50,36],[262,96,24,26],[118,98,46,22]],BAYS=[[222,124,44,40],[52,116,26,26]];
   function inland(x,y){
     const blob=([cx,cy,rx,ry])=>(1-Math.hypot((x-cx)/rx,(y-cy)/ry))*Math.min(rx,ry);
     const ragged=bumps(x,y,17,3)*4+bumps(x,y,7,9)*2;
-    return Math.min(Math.max(...LAND.map(blob)),...BAYS.map(b=>-blob(b)))+ragged;
+    const d=Math.min(Math.max(...LAND.map(blob)),...BAYS.map(b=>-blob(b)))+ragged;
+    return x>196&&x<268&&y>52&&y<96?d+(82-y-d)*Math.min(1,(x-196)/6,(268-x)/6,(y-52)/8,(96-y)/8):d;   // the docks' shore, straight along the quay
   }
   const PEAKS=[[110,44,30,20,34],[132,36,20,15,22],[84,50,18,13,16],[218,42,20,10,9],[258,70,15,12,8]];   // x, y, how wide, how deep, how high
   function height(x,y){
@@ -136,8 +137,8 @@
     R(228,70,1,9,'#05041c');R(227,69,3,3,'#ffe45c');    // the lamp between them
   }
   function paintDocks(now){
+    for(let i=0;i<7;i++)R(206+i*8+Math.sin(now/300+i)*1.5,87+i%2*4,3,1,i===3?'#6cccca':i%2?'#ff8a28':'#ffcc40');   // its lights on the water, under the jetties
     still('island-quay',paintQuay);
-    for(let i=0;i<7;i++)if(inland(207+i*7,88+i%3*4)<-3)R(206+i*7+Math.sin(now/300+i)*1.5,88+i%3*4,3,1,i===3?'#6cccca':i%2?'#ff8a28':'#ffcc40');   // its lights on the water
   }
   // Now and then, far out, something that isn't on any chart.
   function paintSerpent(now){

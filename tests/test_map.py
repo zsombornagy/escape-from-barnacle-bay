@@ -36,6 +36,7 @@ def test_he_comes_in_from_where_he_came(game):
     assert arrive() == ["beach", 204, 118]
 
 
+@pytest.mark.fast
 @pytest.mark.parametrize("start", PLACES)
 def test_walking_there(live, start):
     """Played with the mouse: a click on a place walks there and goes in; one on the sea only walks."""

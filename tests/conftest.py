@@ -16,6 +16,16 @@ window.__now=0;performance.now=()=>window.__now;
 window.requestAnimationFrame=cb=>{window.__frame=cb;return 1;};
 """
 
+# Runs the game's clock four times as fast, for the tests that play long stretches of it in real
+# time: its walks, motions and the pauses in its scripts are quicker, while the player's clicks and
+# taps, and the waits that tell a tap from a double tap, stay real.
+FAST = """
+(()=>{const real=performance.now.bind(performance),t0=real(),k=4;
+performance.now=()=>t0+(real()-t0)*k;
+const timeout=setTimeout;window.setTimeout=(f,ms,...a)=>timeout(f,(ms||0)/(typeof busy!=='undefined'&&busy?k:1),...a);
+const frame=requestAnimationFrame;window.requestAnimationFrame=cb=>frame(()=>cb(performance.now()));})();
+"""
+
 
 def pytest_addoption(parser):
     parser.addoption("--update-golden", action="store_true", help="rewrite tests/golden/*.png from the current game")
@@ -29,12 +39,14 @@ def browser():
         b.close()
 
 
-def open_game(browser, frozen):
+def open_game(browser, frozen, fast=False):
     pg = browser.new_page(viewport={"width": 960, "height": 800})
     pg.errors = []
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))
     if frozen:
         pg.add_init_script(CLOCK)
+    if fast:
+        pg.add_init_script(FAST)
     pg.goto(GAME)
     return pg
 
@@ -49,9 +61,10 @@ def page(browser):
 
 
 @pytest.fixture
-def live(browser):
-    """The game running in real time, for playing it with the mouse and keyboard."""
-    pg = open_game(browser, frozen=False)
+def live(browser, request):
+    """The game running in real time, for playing it with the mouse and keyboard (four times as
+    fast, for a test marked fast: see FAST)."""
+    pg = open_game(browser, frozen=False, fast=request.node.get_closest_marker("fast") is not None)
     pg.evaluate("localStorage.clear()")
     pg.reload()
     yield pg

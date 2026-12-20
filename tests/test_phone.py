@@ -1,7 +1,7 @@
 """On a phone, upright and on its side (js/engine/phone.js), played with real touches."""
 import pytest
 
-from conftest import GAME
+from conftest import FAST, GAME
 
 SIZES = {"iphone": (390, 664, 3), "small iphone": (375, 553, 2), "android": (360, 640, 3), "big android": (412, 780, 2.625),
          "iphone sideways": (750, 342, 3), "iphone sideways with tabs": (734, 283, 3),
@@ -11,13 +11,15 @@ SIZES = {"iphone": (390, 664, 3), "small iphone": (375, 553, 2), "android": (360
 class Phone:
     """A page on a touchscreen. Walks and pauses are cut short; everything else is real."""
 
-    def __init__(self, browser, size="iphone"):
+    def __init__(self, browser, size="iphone", fast=False):
         w, h, dpr = SIZES[size]
         self.context = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=dpr, has_touch=True, is_mobile=True)
         self.page = self.context.new_page()
         self.errors = []
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        if fast:
+            self.page.add_init_script(FAST)
         self.page.goto(GAME)
         self.touch = self.context.new_cdp_session(self.page)
 
@@ -87,8 +89,8 @@ class Phone:
 
 
 @pytest.fixture
-def phone(browser):
-    p = Phone(browser)
+def phone(browser, request):
+    p = Phone(browser, fast=request.node.get_closest_marker("fast") is not None)
     p.new_game()
     yield p
     p.context.close()
@@ -246,6 +248,7 @@ def test_the_settings_open_and_close(phone):
     assert not phone.page.is_visible("#mute")
 
 
+@pytest.mark.fast
 def test_the_whole_game_can_be_won_by_touch(phone):
     p = phone
     p.do(("double_tap", "driftwood stick"))

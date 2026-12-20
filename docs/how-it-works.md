@@ -63,7 +63,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [26, 39, 16, 78, 11, 43]
+  bar [27, 39, 16, 78, 11, 43]
 ```
 <!-- /chart:code -->
 

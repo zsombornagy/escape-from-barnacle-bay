@@ -6,7 +6,7 @@ def test_what_was_heard_can_be_played_and_copied(live):
       window.copied=[];window.played=[];
       Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{copied.push(t);}}});
       const play=HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play=function(){played.push(this.src);return play.call(this);};
+      HTMLMediaElement.prototype.play=function(){if(!this.src.startsWith("data:audio/wav"))played.push(this.src);return play.call(this);};
       start(newState(),false);fade=0;}""")
     live.mouse.click(400, 300)   # sound may start
     live.wait_for_function("Sound.debug.samples.plop&&Sound.debug.context.state==='running'")

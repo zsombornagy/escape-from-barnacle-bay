@@ -1,11 +1,11 @@
 "use strict";
 
-/* ---------- on a phone, upright or on its side: the layout, and touch ----------
+/* ---------- the picture's size; and on a phone, upright or on its side, the layout and touch ----------
    A finger works like the mouse: a tap walks, looks, or does the chosen verb; a double tap does
    what a right-click does (see press in interface.js). There's no hovering, so instead a finger
    slid over the scene names what's under it, and the tap counts where it lifts. Speech is drawn
    larger than the game's own pixels, or it would be too small to read.
-   Nothing here runs on a larger screen. */
+   On a larger screen only layout() matters. */
 let phone=false;
 const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
 const SIDEWAYS=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
@@ -19,10 +19,10 @@ function layout(){
   phone=UPRIGHT.matches||SIDEWAYS.matches;
   document.documentElement.classList.toggle('phone',phone);
   document.documentElement.classList.toggle('sideways',phone&&!UPRIGHT.matches);
-  let scale=K,text=K;
+  const width=cv.clientWidth,fit=width*(devicePixelRatio||1)/W;   // screen pixels to a pixel of the game
+  let scale=Math.max(1,Math.ceil(fit-0.01)),text=scale;
+  if(!phone&&scale-fit>0.01&&scale<=4)scale=text=scale*2;   // not a whole number: twice as fine, or its edges blur as it's fitted
   if(phone){
-    const width=cv.clientWidth;
-    scale=Math.ceil(width*(devicePixelRatio||1)/W);
     text=Math.max(scale,Math.round(LETTER*W*scale/width));
   }
   if(cv.width!==W*scale){cv.width=W*scale;cv.height=H*scale;}

@@ -159,3 +159,26 @@ def test_starting_over_stops_what_was_going_on(playing, scene):
     playing.mouse.click(*centre(playing, "crab"))
     playing.wait_for_timeout(500)
     assert playing.evaluate("state.items") == []
+
+
+@pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970), (2560, 1300), (1100, 1000), (1000, 600), (760, 560)])
+def test_the_game_fills_the_window(playing, w, h):
+    """The picture touches the sides or leaves no height unused, nothing needs scrolling, and all that's carried shows or scrolls."""
+    playing.set_viewport_size({"width": w, "height": h})
+    playing.evaluate("Object.keys(ITEMS).forEach(take)")
+    playing.wait_for_timeout(350)
+    assert playing.evaluate("[document.documentElement.scrollWidth,document.documentElement.scrollHeight]") == [w, h]
+    box = playing.locator("#c").bounding_box()
+    assert abs(box["width"] / box["height"] - 320 / 150) < 0.01
+    assert box["width"] > w - 2 or box["height"] > h - 180
+    assert playing.evaluate("cv.width%320") == 0 and playing.evaluate("cv.width") >= box["width"] - 1   # sharp
+    for what in ("#verbs", "#inv", "#controls", "#version"):
+        b = playing.locator(what).bounding_box()
+        assert b["x"] >= 0 and b["x"] + b["width"] <= w + 1 and b["y"] + b["height"] <= h + 1, what
+
+
+def test_f_is_full_screen(playing):
+    playing.evaluate("window.asked=0;document.documentElement.requestFullscreen=async()=>{asked++;};0")
+    playing.keyboard.press("f")
+    playing.click("#full")
+    assert playing.evaluate("asked") == 2

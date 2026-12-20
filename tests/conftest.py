@@ -30,7 +30,7 @@ def browser():
 
 
 def open_game(browser, frozen):
-    pg = browser.new_page(viewport={"width": 1100, "height": 800})
+    pg = browser.new_page(viewport={"width": 960, "height": 800})
     pg.errors = []
     pg.on("pageerror", lambda e: pg.errors.append(str(e)))
     if frozen:

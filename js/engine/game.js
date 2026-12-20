@@ -44,6 +44,12 @@ function drawRoom(r,now){
   r.atmosphere(now);
   Screen.grade(r.mood);Screen.present(state?fade:0);
 }
+// What's left of the window beside the picture takes a very dark tint of the room's shadows.
+let tinted=null;
+function tintWindow(r){
+  if(r===tinted)return;tinted=r;
+  document.body.style.backgroundColor=phone?'':`rgb(${r.mood.shadow.map(v=>Math.round(v*0.22))})`;
+}
 let last=performance.now();
 function frame(now){
   const dt=Math.min(50,now-last);last=now;
@@ -66,6 +72,7 @@ function frame(now){
   }else{ // title screen: a live view of a room behind the panel
     drawRoom(ROOMS[GAME.titleRoom],now);
   }
+  tintWindow(state?room():ROOMS[GAME.titleRoom]);
   requestAnimationFrame(frame);
 }
 showTitle();

@@ -74,7 +74,8 @@ xychart-beta
 
 ## Drawing a frame
 
-Everything is drawn at **320×150** pixels and shown three times larger, with hard pixel edges.
+Everything is drawn at **320×150** pixels and shown as large as the window allows (`layout` in
+`js/engine/phone.js`), with hard pixel edges. F, or the button, makes it full screen.
 Each frame (`drawRoom` in `js/engine/game.js`) goes through the same steps:
 
 ```mermaid
@@ -82,7 +83,7 @@ flowchart LR
   A["room.draw(now)<br/>sky, buildings, props"] --> B["layers, back to front<br/>(people and props by where<br/>they touch the ground)"]
   B --> C["room.atmosphere(now)<br/>lamps, fireflies, dust"]
   C --> D["Screen.present<br/>snap to the palette,<br/>light by ramp steps,<br/>colour grade"]
-  D --> E["scale ×3<br/>onto the page"]
+  D --> E["scale up<br/>onto the page"]
   E --> F["speech text<br/>at full resolution"]
 ```
 
@@ -109,8 +110,9 @@ boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. 
 every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
 
 Fog is the reason he needs the compass, so it's always in sight: a bank past the reef on the beach, and
-all round the island on the map. `paintFog` paints it once, as long soft wisps that thin out through a
-dither, and `driftFog` moves it along.
+all round the island on the map, and off the dock. `fogRow` paints a row of billows, lit on top, and
+`paintFog` long soft wisps that thin out through a dither; each is painted once, and `driftFog` moves it
+along. On the beach three rows drift at different speeds, the nearest fastest.
 
 ### The palette
 

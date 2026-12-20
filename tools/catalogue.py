@@ -330,7 +330,7 @@ def main():
           "- [Animals](#animals)\n- [Items](#items)\n- [Sprite sources](#sprite-sources)\n"]
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        page = browser.new_page()
+        page = browser.new_page(viewport={"width": 960, "height": 800})   # the picture at 3x
         page.add_init_script(CLOCK)
         page.goto((ROOT / "index.html").as_uri())
         page.add_script_tag(content=SHOT)

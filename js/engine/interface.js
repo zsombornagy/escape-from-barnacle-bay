@@ -117,6 +117,7 @@ $('ui').addEventListener('contextmenu',e=>e.preventDefault()); // no browser men
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}
   if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();return;}
+  if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey){fullScreen();return;}
   if(busy||ended||!state||$('title').style.display!=='none')return;
   const v=VERB_KEYS[e.code];if(v)chooseVerb(v,true);
 });
@@ -131,6 +132,14 @@ function renderSound(){
 }
 $('voice').onclick=()=>{Voice.toggle();renderSound();};
 $('mute').onclick=()=>{Sound.toggle();renderSound();};
+// Full screen, without the browser's own bars: the F key, or the button.
+function fullScreen(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(()=>{});
+}
+$('full').onclick=fullScreen;
+$('full').hidden=!document.fullscreenEnabled;
+addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Leave full screen':'Full screen';});
 $('volume').oninput=e=>{Sound.setVolume(e.target.value/100);renderSound();};
 renderSound();
 $('version').textContent='v'+VERSION;

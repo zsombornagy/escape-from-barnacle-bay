@@ -2,10 +2,8 @@
 
 /* ---------- the screen, and small helpers used everywhere ---------- */
 const W=320,H=150; // the game's own resolution; everything is drawn at this size
-const K=3;         // and shown K times larger
-// How many canvas pixels a pixel of the game, and of the speech's letters, takes. A phone has its
-// own (phone.js).
-const view={scale:K,text:K};
+// How many canvas pixels a pixel of the game, and of the speech's letters, takes (see layout in phone.js).
+const view={scale:3,text:3};
 const $=id=>document.getElementById(id);
 const cv=$('c');   // the canvas on the page
 let ctx=null;      // where drawing goes: the low-resolution screen (gfx/screen.js), or a sprite being painted

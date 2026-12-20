@@ -10,12 +10,16 @@
       const lit=(x+0.5-292)**2+(y+0.5-20)**2<100,shadowed=(x+0.5-297)**2+(y+0.5-16)**2<81;
       if(lit&&!shadowed)R(x,y,1,1,(x-289)**2+(y-18)**2<9||(x-295)**2+(y-24)**2<4?'#c4c2ca':'#e4e2e8');
     }
-    // distant harbour and a tall ship
+    // the houses stand on the shore: the jungle climbs away behind them, down to open sea past the booth
     R(0,80,W,22,'#0a0834');
     for(let i=0;i<20;i++)R((noise(i)*330+now*0.004)%330-5,82+noise(i+6)*18,6,1,'#221c84');
     for(let i=0;i<8;i++)R(286+Math.sin(now/350+i)*2,81+i*2.4,13-i,1,'#a0bcf4');
-    poly('#05041c',84,84,134,82,128,93,92,93);for(const [x,t] of [[100,34],[116,24]]){R(x,t,1,60,'#05041c');for(const [y,w] of [[8,16],[22,21],[36,24]]){poly('#100e4e',x-w/2,t+y,x+w/2,t+y+1,x+w/2-3,t+y+11,x-w/2+2,t+y+11);line(x-w/2,t+y,x+w/2,t+y+1,'#3838bc');}}
-    line(84,84,116,24,'#05041c');line(134,82,100,34,'#05041c');R(121,86,2,2,'#ffcc40');
+    still('dock-hillside',()=>{
+      poly('#05041c',96,102,96,56,140,50,190,52,222,60,252,72,282,90,288,102);
+      const leaves=['#05041c','#04141c','#08283a','#0c405a','#12607c'];
+      for(let row=0;row<4;row++)for(let i=0;i<14;i++){const x=100+i*13+noise(i+row*31)*9,crest=x<200?54:54+(x-200)*0.42,y=crest+2+row*13+noise(i*7+row)*6;
+        if(y<100)foliage(x,y,10,7,leaves.slice(0,5-(row>>1)),i+row*20);}
+    });
     // Rusty Anchor: a leaning timber tavern
     poly('#221c84',6,102,10,28,110,26,106,102);
     still('dock-anchor-siding',()=>{ctx.save();ctx.beginPath();ctx.moveTo(6,102);ctx.lineTo(10,28);ctx.lineTo(110,26);ctx.lineTo(106,102);ctx.closePath();ctx.clip();

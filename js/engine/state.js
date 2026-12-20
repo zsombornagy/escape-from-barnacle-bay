@@ -6,7 +6,7 @@
    and how each question was last answered), x, y}.        */
 let state=null;
 let ended=false; // the story is over and the ending is showing
-const hero={x:0,y:0,tx:0,ty:0,face:1,walking:false,arrive:null,hidden:false,walked:0,pose:''};   // walked: how far, for the legs
+const hero={x:0,y:0,tx:0,ty:0,face:1,walking:false,arrive:null,hidden:false,walked:0,pose:'',holding:null,hop:null};   // walked: how far, for the legs; pose, holding and hop: see motion.js
 const flags=()=>state?state.flags:{}; // the title screen draws a room before any game has started
 const room=()=>ROOMS[state.room];
 

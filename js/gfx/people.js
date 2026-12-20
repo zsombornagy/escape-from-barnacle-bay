@@ -20,6 +20,11 @@
 const DIPS=[0,1,0,0,1,0,0],WALK_FRAMES=6,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
 const walkFrame=walked=>Math.floor(walked/(WALK_STEP/3))%WALK_FRAMES+1;
 
+// Where the hand of someone standing at x,y is in that pose.
+function handOf(who,pose,x,y,face){
+  const s=SPRITES[CAST[who].sprite||who],[hx,hy]=CAST[who].poses.frames[pose].hand;
+  return [Math.round(x)+(hx-Math.floor(s.w/2))*(face<0?-1:1),Math.round(y)-s.h+hy];
+}
 const SCRATCH=document.createElement('canvas');SCRATCH.width=64;SCRATCH.height=96;crisp(SCRATCH.getContext('2d'));
 
 // The character's sprite in walking frame `frame`.
@@ -35,7 +40,8 @@ function stride(c,id,frame){
 }
 
 // Draw character who standing at x,y. opts: frame (0 standing, 1-6 walking), face (1 right,
-// -1 left), pose (one of their poses, if they aren't walking), sprite (to draw them with another of their sprites). Their speech will be shown above them.
+// -1 left), pose (one of their poses, if they aren't walking), lift (how far off
+// the ground they are), sprite (to draw them with another of their sprites). Their speech will be shown above them.
 function drawPerson(who,x,y,opts){
   const c=CAST[who],o=opts||{},id=o.sprite||c.sprite||who,s=SPRITES[id],frame=c.walk&&o.frame||0,pose=!frame&&o.pose?c.poses.frames[o.pose]:null;
   x=Math.round(x);y=Math.round(y);c.at=[x,y-(c.speechHeight||s.h+4)];
@@ -49,7 +55,7 @@ function drawPerson(who,x,y,opts){
     const [mx,my,mw,colour='#3c0806',tall=2]=c.mouth;g.fillStyle=colour;g.fillRect(headx+mx,my+dip,mw,1);
     if(tall>1&&open>1){g.fillStyle='#3c0806';g.fillRect(headx+mx,my+dip+1,mw,1);}
   }
-  const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h;
+  const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h-(o.lift||0);
   shadow(x,y,Math.max(10,s.w*0.6),0.35);
   if(o.face<0){ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);}
   ctx.drawImage(SCRATCH,0,0,w,s.h,left,top,w,s.h);

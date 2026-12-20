@@ -6,7 +6,7 @@ function start(saved,isNew){
   Object.assign(hero,{x:state.x,y:state.y,tx:state.x,ty:state.y,face:1,walking:false,arrive:null,hidden:false});
   $('title').style.display='none';$('end').style.display='none';
   $('dialog').style.display='none';$('ui').style.display='flex';
-  speech=null;Voice.stop();fade=1;doing='';over=null;hero.pose='';resetVerb();
+  speech=null;Voice.stop();fade=1;doing='';over=null;stopMotion();resetVerb();
   if(GAME.onStart)GAME.onStart();
   if(isNew)runScript(GAME.intro);
 }
@@ -40,7 +40,7 @@ $('again').onclick=restart;
 function drawRoom(r,now){
   ctx.clearRect(0,0,W,H);
   r.draw(now);
-  if(state&&!hero.hidden)layer(hero.y,()=>drawPerson(GAME.hero,hero.x,hero.y,{frame:hero.walking?walkFrame(hero.walked):0,face:hero.face,pose:hero.pose}));
+  if(state&&!hero.hidden)drawHero();
   paintLayers();
   r.atmosphere(now);
   Screen.grade(r.mood);Screen.present(state?fade:0);

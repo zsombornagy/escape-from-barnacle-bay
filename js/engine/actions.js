@@ -39,14 +39,12 @@ function respond(answer,key){
   if(Array.isArray(answer))return heroSays(inTurn(key,answer));
   return heroSays(answer);
 }
-// The hero reaches for hotspot h, or out to it: up, down on one knee, or straight ahead, by where it
-// is (or as its reach says). deed() is done when his hand is there, and he straightens up after it.
-async function reachFor(h,deed){
-  const above=hero.y-(h.box[1]+h.box[3]/2),way=h.reach||(h.person?'reach':above>45?'up':above<20?'kneel':'reach');
-  const through=way==='kneel'?'bend':'half';
-  hero.pose=through;await wait(110);hero.pose=way;await wait(170);
-  const straighten=async()=>{await wait(way==='kneel'?260:200);hero.pose=through;await wait(110);hero.pose='';};
-  await Promise.all([deed(),straighten()]);
+// Do something to hotspot h that takes a hand: the hero reaches up, ahead or down on one knee, by
+// where it is, or as its reach says (false: the script moves him itself, or he keeps still).
+function reachFor(h,deed){
+  if(h.reach===false)return deed();
+  const above=hero.y-(h.box[1]+h.box[3]/2);
+  return gesture(h.reach||(h.person?'reach':above>45?'up':above<20?'kneel':'reach'),deed);
 }
 // Do verb v to hotspot h in this room, with item it for Use and Give.
 async function perform(v,h,it){
@@ -84,7 +82,7 @@ function act(h,x,y,v){
   const cx=h.box[0]+h.box[2]/2;
   const arrived=()=>{doing='';runScript(()=>perform(v,h,it));};
   if(v==='look'){if(Math.abs(cx-hero.x)>2)hero.face=cx>hero.x?1:-1;arrived();return;}
-  walkTo(h.stand[0],h.stand[1],()=>{hero.face=h.face||(cx>hero.x?1:-1);arrived();});
+  walkTo(...(it&&h.standFor?.[it]||h.stand),()=>{hero.face=h.face||(cx>hero.x?1:-1);arrived();});
 }
 // The player clicked item id in the pockets: with Use or Give it is picked (or used on the one
 // already picked, or on its own if it's that one); with any other verb it is acted on, and with no

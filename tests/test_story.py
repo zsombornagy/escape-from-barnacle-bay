@@ -83,10 +83,10 @@ def test_the_boast_battle_is_asked_about_only_once_heard_of(game):
 
 
 def test_each_way_of_hearing_of_the_boast_battle(game):
-    for room, who, ask in [("tavern", "Captain Hardtack", "Who are you?"), ("tavern", "Molly", "Who's the big fellow in the hat?"),
-                           ("shop", "Mr Quibble", "Five hundred doubloons for a compass?!")]:
+    for room, who, ask in [("tavern", "Captain Hardtack", ["Who are you?"]), ("tavern", "Molly", ["Who's the big fellow in the hat?"]),
+                           ("shop", "Mr Quibble", ["What do you sell?", "Five hundred doubloons for a compass?!"])]:
         game(f"state.flags.heardBattle=false;goTo('{room}')")
-        game.talk(who, ask, GOODBYE)
+        game.talk(who, *ask, GOODBYE)
         assert game.flags.get("heardBattle"), who
 
 
@@ -111,6 +111,17 @@ def test_a_question_is_asked_once_in_a_conversation(game):
     assert offered[-1] != [GOODBYE] and len(offered[-1]) == 2
     assert game.lines()[-1] == ["fennimore", GOODBYE]
     assert offered[0][0] in game(seen, False)[0]   # back again next time
+
+
+def test_quibble_is_asked_about_his_wares_only_once_seen(game):
+    game("goTo('shop')")
+    ask = """async()=>{let seen;const c=choose;choose=async l=>{seen=l;return l.length-1;};
+        await T.act('talk','Mr Quibble');choose=c;return seen.join(' ');}"""
+    assert "compass" not in game(ask) and "biscuit" not in game(ask)
+    game.act("look", "glass case")
+    assert "compass" in game(ask) and "biscuit" not in game(ask)
+    game.act("look", "biscuit jar")
+    assert "biscuit" in game(ask)
 
 
 def test_the_form_needs_a_happy_barnaby(game):

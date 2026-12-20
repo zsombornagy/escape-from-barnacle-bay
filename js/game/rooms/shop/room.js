@@ -11,9 +11,9 @@ defineRoom('shop',{
     {name:'stuffed swordfish',box:[204,16,78,35],stand:[240,118],look:["A stuffed swordfish. The plaque says 'THE ONE THAT GOT AWAY... EVENTUALLY.'","It has the face of a fish who knew exactly what it was doing.","If it got away, how did it end up on the wall? I have questions."]},
     {name:'Mr Quibble',box:[215,62,23,28],stand:[192,118],person:'quibble',face:1,look:["Mr Quibble, the shopkeeper. He's polishing a spoon with unsettling intensity.","He's moved on to a different spoon. The intensity remains.","He catches me looking and smiles. I check my pockets."],
       give:{coin:buyBiscuit},pick:"I don't think he's for sale."},
-    {name:'biscuit jar',box:[169,68,20,20],stand:[180,118],look:["A jar of ship's biscuits. Hard as cannonballs, but they keep for decades.","Each biscuit has a date stamped on it. Some of them are older than me.","One doubloon a biscuit. Daylight robbery, in a jar."],
-      pick:()=>say('quibble',"One doubloon a biscuit, my good man. No doubloon, no biscuit."),open:()=>say('quibble',"Doubloon first, fingers second!")},
-    {name:'glass case',box:[238,70,46,18],stand:[255,118],look:["A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.","The needle doesn't wobble at all. It knows exactly where it's going. Lucky compass.","Five hundred doubloons. I have, at best, one."],
+    {name:'biscuit jar',box:[169,68,20,20],stand:[180,118],look:()=>{flags().seenBiscuits=true;return heroSays(inTurn('shop/biscuit jar/look',["A jar of ship's biscuits. Hard as cannonballs, but they keep for decades.","Each biscuit has a date stamped on it. Some of them are older than me.","One doubloon a biscuit. Daylight robbery, in a jar."]));},
+      pick:()=>{flags().seenBiscuits=true;return say('quibble',"One doubloon a biscuit, my good man. No doubloon, no biscuit.");},open:()=>say('quibble',"Doubloon first, fingers second!")},
+    {name:'glass case',box:[238,70,46,18],stand:[255,118],look:()=>{flags().seenCompass=true;return heroSays(inTurn('shop/glass case/look',["A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.","The needle doesn't wobble at all. It knows exactly where it's going. Lucky compass.","Five hundred doubloons. I have, at best, one."]));},
       pick:"It's locked. And Quibble is watching me like a hawk.",open:"Locked. Of course it's locked."},
   ],
 });

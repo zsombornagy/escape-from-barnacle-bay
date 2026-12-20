@@ -91,9 +91,6 @@ canvas#c.hot{cursor:var(--cursor-hot,pointer);}
 .phone .panel{margin:auto;box-sizing:border-box;width:100%;padding:14px 16px;}
 .phone .panel h1{font-size:40px;line-height:42px;}
 /* the way to start comes before the instructions, so it's on the screen without scrolling */
-.phone #title .panel{display:flex;flex-direction:column;}
-.phone #titleBtns{order:1;}
-.phone #title .how{order:2;margin-bottom:0;}
 
 @media(min-height:620px){.phone #verbs{grid-auto-rows:56px;}}
 

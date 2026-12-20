@@ -48,13 +48,17 @@
     speaksAt('parrot',176,36);
     R(176,58,3,53,'#7a401c');R(176,58,1,53,'#c8823c');R(165,57,25,3,'#945224');poly('#4a2412',168,111,177,105,187,111);
     { // she stands still on her perch, and every few seconds bobs her head
-      const t=now%4200,dip=t<900&&Math.floor(t/150)%2?1:0;
+      const eating=during('parrot eats'),t=now%4200,dip=eating!==null?(Math.floor(now/110)%2)*2:t<900&&Math.floor(t/150)%2?1:0;
       drawSpritePart('parrot',178,58,[0,5,19,10],0,0);drawSpritePart('parrot',178,58,[0,0,19,5],dip,dip);
       // her eye blinks and her beak opens as she talks; wide open, its lower half drops a pixel
       const left=Math.round(178-SPRITES.parrot.w/2),top=58-SPRITES.parrot.h,{eye:[ex,ey],mouth:[mx,my,mw,mc]}=CAST.parrot,open=mouthOpen('parrot');
       if((now+178*97)%3700<140)R(left+ex+dip,top+ey+dip,1,1,spritePixel('parrot',ex,ey+1));
       if(open)R(left+mx+dip,top+my+dip,mw,1,mc);
       if(open>1)R(left+mx+dip,top+my+dip+1,1,1,'#945224');
+      if(eating!==null){   // the biscuit at her feet, getting smaller, and the crumbs flying
+        const size=Math.ceil(7*(1-eating));if(size>1){R(187,57-Math.min(4,size),size,Math.min(4,size),'#d9b46a');R(187,57-Math.min(4,size),size,1,'#efdcae');}
+        for(let i=0;i<9;i++){const u=(eating*6+noise(i+3))%1;R(189+(noise(i*3+1)-0.4)*26*u,54-14*u*(1-u)*2+46*u*u,1,1,i%2?'#dcc288':'#efdcae');}
+      }
     }
     layer(121,()=>{
     // Hardtack and his table

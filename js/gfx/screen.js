@@ -64,11 +64,15 @@ const Screen=(()=>{
      rings painted across him: what paint() draws here keeps its own colours, wherever it's still
      seen in the finished picture. */
   let unlitPixels=null;
-  const pixels=()=>new Uint32Array(lc.getImageData(0,0,W,H).data.buffer);
+  const alone=document.createElement('canvas');alone.width=W;alone.height=H;const ac=crisp(alone.getContext('2d',{willReadFrequently:true}));
   function unlit(paint){
-    const before=pixels();paint();
-    const after=pixels(),was=unlitPixels;
-    unlitPixels=after.map((c,i)=>c!==before[i]?c:was?was[i]:0);
+    // painted on its own first, to know which pixels are its, even those the colour of what's behind
+    const behind=lc.getImageData(0,0,W,H);lc.clearRect(0,0,W,H);paint();
+    const own=lc.getImageData(0,0,W,H);ac.clearRect(0,0,W,H);ac.putImageData(own,0,0);
+    lc.putImageData(behind,0,0);lc.drawImage(alone,0,0);
+    const now=new Uint32Array(lc.getImageData(0,0,W,H).data.buffer),mine=new Uint32Array(own.data.buffer);
+    unlitPixels??=new Uint32Array(W*H);
+    for(let i=0;i<mine.length;i++)if(mine[i]>>>24)unlitPixels[i]=now[i];
   }
   const level=new Float32Array(W*H),tintOf=new Int16Array(W*H),best=new Float32Array(W*H);
   const tints=[],stepped=new Map();

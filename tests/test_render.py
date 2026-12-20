@@ -53,3 +53,17 @@ def test_the_lamps_leave_the_hero_his_own_colours(game):
         const seen=[];for(const dy of [52,48,30,25,20,15])seen.push([...Screen.ctx.getImageData(x+(dy>40?-3:2),112-dy,1,1).data].join());return seen;};
       return [at(170),at(116),at(90),at(259)];}""")
     assert all(s == shades[0] for s in shades), shades
+
+
+@pytest.mark.parametrize("room,spots", [("dock", [(116, 112), (259, 110), (245, 114)]), ("jungle", [(225, 124), (236, 122), (232, 120)])])
+def test_no_light_falls_on_him_even_where_he_is_the_colour_of_the_ground(game, room, spots):
+    """By the hut his trousers are the brown of the path: none of his pixels may be lit all the same."""
+    game("()=>T.newGame()")
+    lit = game("""([id,spots])=>{state.room=id;speech=null;hero.walking=false;hero.face=1;const seen=[];
+      for(const [x,y] of spots){
+        const shot=on=>{Object.assign(hero,{x,y,tx:x,ty:y});fade=0;const l=Screen.light;if(!on)Screen.light=()=>{};drawRoom(room(),2000);Screen.light=l;return Screen.ctx.getImageData(0,0,W,H).data;};
+        const a=shot(false),b=shot(true),ink=document.createElement('canvas');ink.width=W;ink.height=H;
+        ink.getContext('2d').drawImage(spriteCanvas('fennimore'),x-9,y-59);const m=ink.getContext('2d').getImageData(0,0,W,H).data;
+        let n=0;for(let i=0;i<a.length;i+=4)if(m[i+3]&&(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2]))n++;seen.push(n);}
+      return seen;}""", [room, spots])
+    assert lit == [0] * len(spots)

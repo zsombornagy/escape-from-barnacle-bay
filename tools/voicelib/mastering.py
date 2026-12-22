@@ -9,6 +9,8 @@ from .lines import ROOT, line_id
 OUT = ROOT / "assets" / "voice"
 MANIFEST = ROOT / "js" / "audio" / "voice-manifest.js"
 LOUDNESS = -18.0  # LUFS, the same for every clip
+# Some takes start in the middle of a sound, and the jump from silence is heard as a click.
+START = "afade=t=in:d=0.008"
 # Trim rumble, then even out loud and soft words within a line.
 POLISH = "highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=1"
 
@@ -25,7 +27,7 @@ def master(source, target):
     A fixed gain keeps the delivery intact, where loudnorm's automatic gain rides misjudge short lines."""
     gain = LOUDNESS - loudness(["-i", str(source)])
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-af",
-                    f"{POLISH},volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false",
+                    f"{START},{POLISH},volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false",
                     "-ac", "1", "-ar", "24000", "-b:a", "48k", str(target)], check=True)
 
 

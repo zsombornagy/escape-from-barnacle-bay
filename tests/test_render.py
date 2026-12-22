@@ -90,3 +90,25 @@ def test_the_hero_is_drawn_whole_and_facing_his_way(game, room, x, y, face):
         if(!m[i+3]&&(shot[i]!==without[i]||shot[i+1]!==without[i+1]||shot[i+2]!==without[i+2]))stray++;}
       return [hidden,stray];}""", [room, x, y, face])
     assert wrong[0] < 10 and wrong[1] < 60, wrong   # his shadow is the stray pixels he may add
+
+
+def test_the_tow_rope_trails_after_the_boat(game):
+    """As he rows off, the rope stays tied to the bow and drags behind it, never stretching or standing stiffly out in front."""
+    game("()=>T.newGame()")
+    ropes = game("""()=>{
+      state.room='beach';hero.hidden=true;Object.assign(flags(),{plugged:true,unchained:true,launched:true,boatT:100000});
+      const paint=line,seen=[];
+      for(const k of [0,0.25,0.5,1]){
+        const parts=[];line=(...a)=>{if(a[4]==='#64492c')parts.push(a.slice(0,4));paint(...a);};
+        drawRoom(room(),100000+4200*k);line=paint;seen.push([k,parts]);
+      }
+      return seen;}""")
+    lengths = [((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 for x0, y0, x1, y1 in ropes[0][1]]
+    for k, parts in ropes:
+        assert len(parts) == 3, "three lengths of rope"
+        bow = (102 + 60 * k, 104 - 44 * k)
+        assert parts[0][:2] == pytest.approx(bow), f"tied to the bow at {k}"
+        for i, (x0, y0, x1, y1) in enumerate(parts):
+            assert ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= lengths[i] + 0.01, f"stretched at {k}"
+    assert ropes[0][1][-1][2] > 102, "it lies out in front before he leaves"
+    assert ropes[-1][1][-1][2] < 162 - 10, "and trails behind by the end"

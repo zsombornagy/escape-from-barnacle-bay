@@ -98,7 +98,7 @@
   }
   // The boat and the palm, and the things that come and go: the crab, the bottle, the stick, the coconut.
   function paintThings(now){
-    if(!flags().launched)towRope(18,100);
+    if(!flags().launched)towRope(ROPE);
     layer(121,()=>drawBoat(now));
     layer(134,()=>drawPalm(now));
     const taking=during('crab takes coconut'),running=during('crab runs');
@@ -172,10 +172,14 @@
     drawSpritePart('crab',x,y,[5,0,9,6],0,-lift);
     drawSpritePart('crab',x,y,[0,0,5,6],0,-lift-snap);drawSpritePart('crab',x,y,[14,0,5,6],0,-lift-snap);
   }
+  // Where the boat is, and how far on its course from the sand into the fog (0 to 1).
+  function boatAt(now){
+    const f=flags(),k=f.launched?Math.min(1,(now-f.boatT)/4200):0;
+    return [18+k*60,100-k*44,k];
+  }
   function drawBoat(now){
-    const f=flags();let bx=18,by=100,k=0;
+    const f=flags();let [bx,by,k]=boatAt(now);
     const rocking=during('boat rocks');if(rocking!==null)by+=Math.round(Math.sin(rocking*20)*1.4*(1-rocking));
-    if(f.launched){k=Math.min(1,(now-f.boatT)/4200);bx=18+k*60;by=100-k*44;}
     if(f.launched)paintRower(Math.round(bx+42),Math.round(by+5),now);
     // drawn column by column: the gunwale sags in the middle and rises to bow and stern
     const keel=[[-6,3],[4,16],[14,21],[66,21],[78,17],[86,3]];
@@ -189,7 +193,7 @@
     }
     for(let i=1;i<5;i++){const u=i*17,m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2));R(bx+u,top+3,1,by+bottom(u)-top-4,'#24100a');R(bx+u+2,top+4,1,1,'#c4c2ca');}
     R(bx+58,by+13,6,3,'#85653c');R(bx+58,by+13,6,1,'#a68450');R(bx+59,by+14,1,1,'#24100a');R(bx+62,by+14,1,1,'#24100a');   // a patch, nailed on
-    if(f.launched)towRope(bx,by);
+    if(f.launched)towRope(ropeDragged(k));
     {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
     if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
     paintMooring();
@@ -212,9 +216,24 @@
     });
   }
   // The tow rope, snapped and frayed, trailing from the bow onto the sand, where he can step over it.
-  function towRope(bx,by){
-    line(bx+84,by+4,bx+90,by+12,'#64492c');line(bx+90,by+12,bx+97,by+17,'#64492c');line(bx+97,by+17,bx+103,by+18,'#64492c');
-    line(bx+91,by+12,bx+97,by+16,'#2a1e12');R(bx+104,by+17,1,1,'#85653c');R(bx+104,by+19,1,1,'#85653c');R(bx+105,by+18,1,1,'#64492c');
+  const ROPE=[[102,104],[108,112],[115,117],[121,118]];   // from the bow to the frayed end, as it lies before he leaves
+  function towRope([a,b,c,d]){
+    line(...a,...b,'#64492c');line(...b,...c,'#64492c');line(...c,...d,'#64492c');
+    line(b[0]+1,b[1],c[0],c[1]-1,'#2a1e12');
+    const [x,y]=d;R(x+1,y-1,1,1,'#85653c');R(x+1,y+1,1,1,'#85653c');R(x+2,y,1,1,'#64492c');
+  }
+  // The rope with the boat k of the way on its course: the bow takes one end along, and each length of rope
+  // stays where it lies until the one before it pulls it taut, so it swings round and trails after the boat.
+  function ropeDragged(k){
+    const rope=ROPE.map(p=>[...p]),steps=Math.ceil(k*60);
+    for(let s=1;s<=steps;s++){
+      const at=k*s/steps;rope[0]=[ROPE[0][0]+60*at,ROPE[0][1]-44*at];
+      for(let i=1;i<rope.length;i++){
+        const [x,y]=rope[i],[px,py]=rope[i-1],far=Math.hypot(x-px,y-py),length=Math.hypot(ROPE[i][0]-ROPE[i-1][0],ROPE[i][1]-ROPE[i-1][1]);
+        if(far>length)rope[i]=[px+(x-px)*length/far,py+(y-py)*length/far];
+      }
+    }
+    return rope;
   }
   // The rock it's moored to, with the chain and its padlock round it: once unlocked the shackle springs
   // up, then the lock drops and the chain slides down onto the sand, and there they lie.

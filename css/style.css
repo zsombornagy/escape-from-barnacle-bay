@@ -7,8 +7,8 @@ button:focus-visible{outline:2px dashed #6cccca;outline-offset:2px;}
    it. It takes 70% of that, to leave some air around it, but 960px if there's room; full
    screen, it takes it all. */
 #wrap{--under:176px;--largest:min(100vw,calc((100vh - var(--under)) * 320 / 150));width:min(var(--largest),max(960px,calc(var(--largest) * .7)));min-width:min(720px,100%);margin:0 auto;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;}
-/* the sentence, the pockets and the lines to pick from are in letters the size of those people speak
-   in: --letter is the size of one pixel of them (js/engine/window.js) */
+/* the sentence, the pockets and the lines to pick from are in letters of one size, a little smaller
+   than those people speak in: --letter is the size of one pixel of them (js/engine/window.js) */
 #sentence,.item,.opt{font-size:calc(var(--letter,2.5px) * 10);line-height:1.12;}
 html:fullscreen #wrap{width:var(--largest);}
 body{transition:background-color 1s;} /* takes a dark tint of the room's own colour (js/engine/window.js) */

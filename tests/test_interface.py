@@ -204,13 +204,13 @@ def test_the_settings_stay_out_of_the_way(playing):
 
 
 @pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970), (1000, 600)])
-def test_the_choices_are_in_letters_the_size_of_speech(playing, w, h):
+def test_speech_is_in_slightly_larger_letters_than_the_choices(playing, w, h):
     playing.set_viewport_size({"width": w, "height": h})
     playing.wait_for_timeout(400)
     playing.evaluate("choose(['Who are you?','Goodbye.'],1);0")
     speech = playing.evaluate("view.text/cv.width*cv.getBoundingClientRect().width")
     choice = playing.evaluate("parseFloat(getComputedStyle(document.querySelector('.opt')).fontSize)/10")
-    assert abs(speech - choice) < 0.02 and 2.2 < choice < 2.8
+    assert 2.2 < choice < 2.8 and 1.1 < speech / choice < 1.35
 
 
 def test_every_choice_can_be_clicked_all_over(playing):

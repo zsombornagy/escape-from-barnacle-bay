@@ -25,7 +25,7 @@ What looks different near the end:
 | | At the start | Near the end |
 |---|---|---|
 | padlock | ![padlock at the start](art/change-beach-1.png) | ![padlock near the end](art/change-beach-1-late.png) |
-| rowboat | ![rowboat at the start](art/change-beach-2.png) | ![rowboat near the end](art/change-beach-2-late.png) |
+| dinghy | ![dinghy at the start](art/change-beach-2.png) | ![dinghy near the end](art/change-beach-2-late.png) |
 | crab, bottle | ![crab, bottle at the start](art/change-beach-3.png) | ![crab, bottle near the end](art/change-beach-3-late.png) |
 | driftwood stick | ![driftwood stick at the start](art/change-beach-4.png) | ![driftwood stick near the end](art/change-beach-4-late.png) |
 | palm tree | ![palm tree at the start](art/change-beach-5.png) | ![palm tree near the end](art/change-beach-5-late.png) |
@@ -101,7 +101,7 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | sea | ![sea](art/object-beach-sea.png) | object |
 | jungle path | ![jungle path](art/object-beach-jungle-path.png) | way to the map of the island |
 | palm tree | ![palm tree](art/object-beach-palm-tree.png) | object |
-| rowboat | ![rowboat](art/object-beach-rowboat.png) | object |
+| dinghy | ![dinghy](art/object-beach-dinghy.png) | object |
 | padlock | ![padlock](art/object-beach-padlock.png) | object |
 | crab | ![crab](art/object-beach-crab.png) | object |
 | bottle | ![bottle](art/object-beach-bottle.png) | object |

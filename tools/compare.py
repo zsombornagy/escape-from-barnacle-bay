@@ -3,7 +3,7 @@
 Usage: python tools/compare.py [REVISION]   (default HEAD; needs Playwright)
 
 Draws a few hundred frames, each room early and late in the story, at several moments, partway
-through each of its motions, and with people speaking, once from REVISION (unpacked from git into
+through each of its motions, as the boat leaves, and with people speaking, once from REVISION (unpacked from git into
 a folder of its own) and once from the working tree, and lists any whose pixels differ.
 """
 import io
@@ -41,6 +41,7 @@ def cases(page):
             out += [[room, flags, t, None, 0, None] for t in (5000, 12345, 20500, 33333, 47777)]
     for room, names in motions.items():
         out += [[room, {}, 9000, m, p, None] for m in sorted(names) for p in (0.02, 0.25, 0.5, 0.75, 0.99)]
+    out += [["beach", dict(LATE, launched=1, boatT=9000 - ms), 9000, None, 0, None] for ms in range(100, 4600, 500)]   # the boat leaving
     for who, room in SPEAKERS:
         out += [[room, {}, t, None, 0, who] for t in range(60000, 61000, 150)]
     return out

@@ -23,12 +23,15 @@ def chromium():
             browser.close()
 
 
-def open_game(browser, root=ROOT, script=None, **options):
-    """A page with the game loaded. script runs before the game's own; options are the page's. What
-    goes wrong in the page is listed in page.errors."""
+def open_game(browser, root=ROOT, script=None, clock=False, **options):
+    """A page with the game loaded. script runs before the game's own; with clock, time
+    only passes when page.clock is told to run; options are the page's. What goes wrong in the page is
+    listed in page.errors."""
     page = browser.new_page(**options)
     page.errors = []
     page.on("pageerror", lambda e: page.errors.append(str(e)))
+    if clock:
+        page.clock.install(time=0)
     if script:
         page.add_init_script(script)
     page.goto((Path(root) / "index.html").as_uri())

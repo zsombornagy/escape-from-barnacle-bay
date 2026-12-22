@@ -2,7 +2,7 @@
 
 Usage: python tools/screenshots.py      (needs Playwright and Pillow; set CHROMIUM to use your own browser)
 
-Writes docs/images/*.png, and rewrites the charts between the <!-- chart:NAME --> markers in the doc.
+Writes docs/images/*.png (the moving picture is made by tools/trailer.py), and rewrites the charts between the <!-- chart:NAME --> markers in the doc.
 """
 import base64
 import io
@@ -21,6 +21,14 @@ OUT = ROOT / "docs" / "images"
 DOC = ROOT / "docs" / "how-it-works.md"
 NOW = 123456  # every picture is drawn at this moment, so they come out the same each time
 CLOCK = f"window.__now={NOW};performance.now=()=>window.__now;window.requestAnimationFrame=cb=>1;"
+
+# The pictures of the rooms in the README: where he stands, which way he faces, and who says what.
+SCENES = [("beach", 218, 136, 1, "fennimore", "That coconut is just hanging there. Smugly."),
+          ("dock", 226, 114, 1, "pruitt", "Dockmaster's office. State your business. Clearly, and in order."),
+          ("tavern", 236, 116, 1, "molly", "Evening, love. You look like something the tide dragged in."),
+          ("shop", 192, 118, 1, "quibble", "A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't."),
+          ("jungle", 128, 124, 1, "barnaby", "Who's there?! Can't you read the sign? Go away! I'm in mourning!"),
+          ("island", 118, 84, 1, None, None)]
 
 # Draws in the page, one step of the frame at a time (see drawRoom in js/engine/game.js).
 SHOT = r"""
@@ -155,7 +163,7 @@ def shot(page, selector, name):
 
 
 def interface_shots(browser):
-    page = open_game(browser, viewport={"width": 1000, "height": 760})
+    page = open_game(browser, viewport={"width": 960, "height": 626})   # the picture at 3x, and nothing above it
     page.wait_for_timeout(300)
     shot(page, ".panel", "title.png")
     page.click("text=New Game")
@@ -172,6 +180,12 @@ def interface_shots(browser):
     page.evaluate("resetVerb();const h=room().hotspots.find(h=>h.person==='pruitt');Object.assign(hero,{x:h.stand[0],y:h.stand[1],tx:h.stand[0],ty:h.stand[1],face:1});runScript(()=>perform('talk',h));0")
     page.wait_for_selector("#dialog .opt")
     shot(page, "#wrap", "conversation.png")
+    page.evaluate("stopChoosing()")
+    for room, x, y, face, who, line in SCENES:
+        page.evaluate("""([room,x,y,face,who,t])=>{
+          start(newState(),false);state.room=room;fade=0;busy=true;Object.assign(hero,{x,y,tx:x,ty:y,face});
+          speech=who&&{who,t,start:0,until:Infinity,res(){}};}""", [room, x, y, face, who, line])
+        shot(page, "#c", f"room-{room}.png")
     page.close()
 
 
@@ -223,15 +237,10 @@ def main():
     with chromium() as browser:
         page = open_game(browser, script=CLOCK, viewport={"width": 960, "height": 800})   # the picture at 3x
         page.add_script_tag(content=SHOT)
-        spots = {"beach": (112, 134), "dock": (180, 116), "tavern": (150, 130), "shop": (150, 126), "jungle": (140, 126),
-                 "island": (110, 83)}
-        rooms = [image(page.evaluate("a=>Shot.scene(...a)", [r, {}, x, y, "final"])) for r, (x, y) in spots.items()]
-        for r, img in zip(spots, rooms):
-            save(img, f"room-{r}.png")
         # each step of a frame, close up where it changes the picture most
-        for name, room, (x, y), before, after in [("palette", "beach", spots["beach"], "shapes", "palette"),
-                                                  ("light", "tavern", spots["tavern"], "palette", "lights"),
-                                                  ("grade", "dock", spots["dock"], "lights", "final")]:
+        for name, room, (x, y), before, after in [("palette", "beach", (112, 134), "shapes", "palette"),
+                                                  ("light", "tavern", (150, 130), "palette", "lights"),
+                                                  ("grade", "dock", (180, 116), "lights", "final")]:
             a, b = (image(page.evaluate("a=>Shot.scene(...a)", [room, {}, x, y, s])) for s in (before, after))
             if name == "grade":  # too subtle for a close-up: show the whole room, half and half
                 save(split(a, b), "grade-split.png")

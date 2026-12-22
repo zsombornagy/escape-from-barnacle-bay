@@ -3,7 +3,7 @@
 /* ---------- low-resolution screen with a fixed palette ----------
    Everything is painted at 320x150, snapped to the nearest colour of a limited palette,
    then scaled up with hard pixel edges. Dithering is not applied across the frame: like
-   a pixel artist, a scene asks for it only where it wants a smooth blend (see ditherGrad). */
+   a pixel artist, a scene asks for it only where it wants a smooth blend (see ditherGrad below). */
 const Screen=(()=>{
   const ramps=[
     '000000 0c0a14 18141f 26222e 36323e 4a4652 63606c 807d88 a19ea8 c4c2ca e4e2e8 ffffff',

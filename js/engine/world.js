@@ -8,7 +8,7 @@
                  stands on it, for him to walk round: see js/engine/floor.js), entrances:{fromRoom:[x,y,face?],
                  default:[x,y]}, paths (instead of floor, which makes it a map:
                  see js/engine/map.js), mood (colour grade, see Screen.grade), draw(now), atmosphere(now)
-                 (drawn over the characters), onEnter(), music (song name, default the room id),
+                 (drawn over the characters), onEnter(),
                  hotspots:[...]}
    A hotspot:   {name, box:[x,y,w,h], stand:[x,y] (where the hero walks to), face (1 right, -1 left),
                  when() (shown only while it returns true), exit (room id), person (their character's id),
@@ -22,8 +22,8 @@
                  and give:{item:...} (which Use does too, for items not under use)}.
                  A verb's answer is a line for the hero to say, a list of lines said in turn on each
                  try, or a function (usually async) that runs a script.
-   A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth walk and poses
-                 (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
+   A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth, walk and
+                 poses (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
                  the feet their speech is shown, if not just over their head), talk() (what talking
                  to them does), again (what they say, in turn, before giving an answer the
                  hero has heard in an earlier conversation)}.

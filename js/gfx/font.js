@@ -69,10 +69,6 @@ const Pixel=(()=>{
       x+=(r[0].length+1)*s;
     }
   }
-  function outlined(g,t,x,y,s,color){
-    draw(g,t,x,y,s,'#000',1,1);
-    draw(g,t,x,y,s,color);
-  }
   // Black all round the letters of some lines, each [text,x,y,s], to go under them: two font pixels
   // wide with rounded corners, and a see-through third that dims what shows between the letters.
   // That one is filled as a single shape, so it's equally dark where its parts overlap.
@@ -101,5 +97,5 @@ const Pixel=(()=>{
       left+=4;
     }
   }
-  return {width,draw,outlined,halo,wrap,tiny};
+  return {width,draw,halo,wrap,tiny};
 })();

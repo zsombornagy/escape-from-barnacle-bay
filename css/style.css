@@ -17,8 +17,7 @@ canvas#c{width:100%;display:block;background:#000;cursor:var(--cursor,crosshair)
 #sentence{color:#34e4e4;text-align:center;height:28px;margin:4px 44px 0;white-space:nowrap;}
 
 #line{position:relative;}
-#ui{height:144px;box-sizing:border-box;}
-#ui{display:flex;gap:28px;padding:6px 8px 0;}
+#ui{height:144px;box-sizing:border-box;display:flex;gap:28px;padding:6px 8px 0;}
 #ui,#dialog,canvas{-webkit-user-select:none;user-select:none;} /* clicking and right-clicking the verbs, pockets and lines never selects their text */
 html.map #verbs{visibility:hidden;} /* on the map he only walks */
 #verbs{display:grid;grid-template-columns:repeat(3,auto);grid-auto-rows:40px;column-gap:6px;flex:0 0 clamp(320px,42%,460px);align-content:start;justify-content:space-between;}
@@ -93,11 +92,10 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 .phone canvas#c{flex:none;touch-action:none;}
 /* upright, a strip with the game's name and the settings button above the scene */
 .phone #top{display:block;flex:none;height:48px;line-height:48px;padding-left:14px;color:#ffcc40;text-shadow:2px 2px 0 #861a10;}
-.phone #line{flex:none;padding:0 8px;}
+.phone #line{position:static;flex:none;padding:0 8px;}
 .phone #sentence,.phone .item,.phone .opt{font-size:20px;}
 .phone #sentence{margin:0;height:auto;min-height:36px;line-height:36px;overflow:hidden;text-overflow:ellipsis;}
 
-.phone #line{position:static;}
 .phone #ui,.phone #dialog{height:auto;margin:0;}
 .phone #ui{flex:1;min-height:0;flex-direction:column;gap:10px;padding:0 8px var(--edge);box-sizing:border-box;}
 .phone #ui.busy .verb,.phone #ui.busy .item{visibility:visible;opacity:.3;} /* they stay, faded, or there'd be a big hole */
@@ -143,9 +141,8 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 .sideways .overlay{padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left));}
 .sideways .panel{max-width:none;padding:6px 16px;line-height:22px;}
 .sideways .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
-.phone #title .panel{width:auto;padding:6px 18px;}
+.phone #title .panel{width:auto;max-width:100%;padding:6px 18px;}
 .phone #title .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
 .phone #title .panel button{margin:4px;padding:4px 8px;white-space:nowrap;}
 .phone #titleBtns{gap:0;flex-wrap:wrap;}
-.phone #title .panel{max-width:100%;}
 .sideways .panel p{margin:5px 0;}

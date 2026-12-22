@@ -2,7 +2,8 @@
 
 /* ---------- fitting the window, on a computer or a phone ----------
    The css lays the page out: on a computer the picture takes most of the window, or all that
-   fits when it's full screen, with the verbs, pockets and settings under it; a phone has layouts of its own, upright and on its side.
+   fits when it's full screen, with the verbs, pockets and settings under it; a phone has layouts of
+   its own, upright and on its side.
    What's here does the parts css can't. */
 let phone=false;
 const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
@@ -26,11 +27,12 @@ function layout(){
   view.text=phone?Math.max(scale,Math.round(PHONE_LETTER*sharp)):Math.round(LETTER*sharp);
   document.documentElement.style.setProperty('--letter',(view.text/sharp).toFixed(3)+'px');   // the page's own letters match
 }
+const titleShown=()=>$('title').style.display!=='none';
 // The title card sits in the middle of the picture: the overlay is padded down to the picture's
 // box, unless the card doesn't fit there (a phone held upright), when it takes the middle of the screen.
 function placeTitle(){
-  const t=$('title');if(t.style.display==='none')return;
-  t.style.padding='';
+  if(!titleShown())return;
+  const t=$('title');t.style.padding='';
   const r=cv.getBoundingClientRect(),p=t.firstElementChild;
   if(p.offsetHeight+8>r.height||p.offsetWidth+8>r.width)return;
   t.style.padding=`${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px`;

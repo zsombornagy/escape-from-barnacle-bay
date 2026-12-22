@@ -2,6 +2,7 @@
 
 /* ---------- scripts, going from room to room, and what the verbs do ---------- */
 let busy=false; // a script is running: the player can't act until it ends
+const canAct=()=>!!state&&!busy&&!speech&&!ended;
 
 // Scripts run one after another. While one runs the interface is locked; afterwards the game is saved.
 let scripts=Promise.resolve();
@@ -87,7 +88,7 @@ function act(h,x,y,v){
 // already picked, or on its own if it's that one); with any other verb it is acted on, and with no
 // verb it is looked at.
 function actOnItem(id){
-  if(busy||speech||ended)return;
+  if(!canAct())return;
   if((verb==='use'||verb==='give')&&picked&&picked!==id){
     const it=picked,v=verb;resetVerb();
     return runScript(()=>performOnItem(v,it,id));
@@ -98,4 +99,4 @@ function actOnItem(id){
   runScript(()=>performOnItem(v,id));
 }
 // A right-click or a double tap on an item: its main verb, which is usually to start using it on something.
-function doMainItem(id){if(busy||speech||ended)return;chooseVerb(mainVerb(ITEMS[id]),true);actOnItem(id);}
+function doMainItem(id){if(!canAct())return;chooseVerb(mainVerb(ITEMS[id]),true);actOnItem(id);}

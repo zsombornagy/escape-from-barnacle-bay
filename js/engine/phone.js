@@ -24,13 +24,12 @@ function touched(x,y){
 
 let finger=false;      // a finger is on the scene
 function point(e){over=touched(...scenePoint(e));updateSentence();}
-const choosing=()=>$('dialog').style.display==='block';   // then a tap on the scene leaves the conversation (see choose)
 addEventListener('pointerdown',e=>{
   if(e.target!==cv)pressed=null;   // a verb or an item in between: no longer a double tap
-  finger=phone&&e.isPrimary&&e.target===cv&&!choosing();
-  if(finger&&state&&!busy&&!speech)point(e);
+  finger=phone&&e.isPrimary&&e.target===cv&&!choosing();   // then a tap on the scene leaves the conversation (see choose)
+  if(finger&&canAct())point(e);
 },true);
-addEventListener('pointermove',e=>{if(finger&&e.isPrimary&&state&&!busy&&!speech)point(e);},true);
+addEventListener('pointermove',e=>{if(finger&&e.isPrimary&&canAct())point(e);},true);
 addEventListener('pointerup',e=>{
   if(!finger||!e.isPrimary)return;
   finger=false;handled=true;

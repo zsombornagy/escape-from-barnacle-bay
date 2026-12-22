@@ -61,6 +61,7 @@ function drawSpeech(){
 // Offer the player a list of things to say; resolves with the index of the one picked. If leave
 // is given, clicking away from the lines (on the scene, or beside them) picks that one.
 let leaving=null;   // the listener for clicks away from them
+const choosing=()=>$('dialog').style.display==='block';
 function stopChoosing(){removeEventListener('click',leaving,true);$('dialog').style.display='none';$('ui').style.display='flex';}
 function choose(list,leave){return new Promise(res=>{
   const d=$('dialog');

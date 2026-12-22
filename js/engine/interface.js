@@ -16,7 +16,7 @@ function chooseVerb(v,byPlayer=false){verb=v;chosen=byPlayer;picked=null;clearTi
 function resetVerb(){chooseVerb('walk');}
 function renderVerbs(){
   $('verbs').replaceChildren(...VERBS.map(([id,label])=>
-    newButton(label,()=>{if(!busy&&!ended)chooseVerb(id,true);},'verb'+(verb===id&&(chosen||id!=='walk')?' sel':''))));
+    newButton(label,()=>{if(canAct())chooseVerb(id,true);},'verb'+(verb===id&&(chosen||id!=='walk')?' sel':''))));
 }
 
 // An item's 14x14 pixel icon.
@@ -81,21 +81,21 @@ function press(e,h){
   const before=pressed,[x,y]=scenePoint(e);pressed=null;
   if(before&&e.timeStamp-before.t<TWICE&&Math.hypot(e.clientX-before.x,e.clientY-before.y)<FINGER*2){
     // the first has already done its part, unless it was a tap that waited to see if this one came
-    if(before.waits&&!busy&&!speech&&!ended)doMain(before.h,x,y);
+    if(before.waits&&canAct())doMain(before.h,x,y);
     return;
   }
   if(speech){skipSpeech();return;}
-  if(busy||ended||!state)return;
+  if(!canAct())return;
   over=h;
   const v=clickVerb(),waits=phone&&!!h&&!chosen&&verb==='walk'&&v==='look'&&mainVerb(h)!=='look';
   pressed={h,waits,t:e.timeStamp,x:e.clientX,y:e.clientY};
   if(!waits){act(h,x,y,v);return;}
   clearTimeout(lookTimer);updateSentence();
-  lookTimer=setTimeout(()=>{if(!busy&&!speech&&!ended&&room().hotspots.includes(h)&&visible(h))act(h,x,y,'look');},TWICE);
+  lookTimer=setTimeout(()=>{if(canAct()&&room().hotspots.includes(h)&&visible(h))act(h,x,y,'look');},TWICE);
 }
 cv.addEventListener('click',e=>{if(!phone)press(e,hotspotAt(...scenePoint(e)));});
 cv.addEventListener('contextmenu',e=>{
-  e.preventDefault();if(phone)return;if(speech){skipSpeech();return;}if(busy||ended||!state)return;
+  e.preventDefault();if(phone)return;if(speech){skipSpeech();return;}if(!canAct())return;
   const [x,y]=scenePoint(e),h=hotspotAt(x,y);
   pressed=null;if(h)doMain(h,x,y);
 });
@@ -113,10 +113,9 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'||e.key==='.'){skipSpeech();return;}
   if(e.key.toLowerCase()==='m'){Sound.toggle();renderSound();return;}
   if(e.key.toLowerCase()==='f'&&!e.ctrlKey&&!e.metaKey){fullScreen();return;}
-  const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code),choice=n&&$('dialog').style.display==='block'&&$('dialog').children[n[1]-1];
-  if(choice&&$('title').style.display==='none'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){choice.click();return;}
-  if(busy||ended||!state||$('title').style.display!=='none')return;
-  const v=VERB_KEYS[e.code];if(v&&!room().paths)chooseVerb(v,true);
+  const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code),choice=n&&choosing()&&$('dialog').children[n[1]-1];
+  if(choice&&!titleShown()&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){choice.click();return;}
+  const v=VERB_KEYS[e.code];if(v&&canAct()&&!titleShown()&&!room().paths)chooseVerb(v,true);
 });
 
 // sound and voice buttons, and a click for every button

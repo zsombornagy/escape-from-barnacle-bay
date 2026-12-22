@@ -68,3 +68,11 @@ def test_on_the_map_there_are_no_verbs_and_no_names(live):
     live.evaluate("goTo('dock')")
     live.wait_for_function("!document.documentElement.classList.contains('map')")
     assert live.is_visible(".verb >> text=Push")
+
+
+@pytest.mark.parametrize("room,x", [("beach", 319), ("dock", 0), ("jungle", 0)])
+def test_the_whole_side_of_a_scene_leads_to_the_map(game, room, x):
+    """From the top to the bottom, not only where the path is."""
+    ways = game("""([r,x])=>{state.room=r;Object.keys(state.flags).forEach(f=>state.flags[f]=false);
+        return [...Array(H).keys()].map(y=>hotspotAt(x,y)?.exit);}""", [room, x])
+    assert set(ways) == {"island"}

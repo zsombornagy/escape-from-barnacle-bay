@@ -19,6 +19,6 @@ defineRoom('jungle',{
       give:{boot:giveBoot,form:signForm,sform:()=>say('barnaby',"Already signed it, didn't I? Me memory's not THAT bad. Who are you again?"),
         coin:()=>say('barnaby',"Money? What would I spend it on? Bark?"),
         biscuit:()=>say('barnaby',"I've only got three teeth left. I'm not risking them on that.")}},
-    {name:'path to the beach',box:[0,92,14,58],stand:[4,124],exit:'island',look:["The path back down to the beach.","Downhill all the way. My favourite kind of path.","Back to the sand, the sea and the crab."]},
+    {name:'path to the beach',box:[0,0,14,150],stand:[4,124],exit:'island',look:["The path back down to the beach.","Downhill all the way. My favourite kind of path.","Back to the sand, the sea and the crab."]},
   ],
 });

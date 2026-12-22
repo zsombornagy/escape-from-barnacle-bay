@@ -45,7 +45,7 @@ defineRoom('beach',{
       pick:async()=>{flags().stick=true;take('stick');await say('fennimore',"A good stick. Every adventurer needs a good stick.");}},
     {name:'coconut',main:'pick',box:[234,127,14,12],stand:[226,136],when:()=>flags().cocoDown&&!flags().coco,look:["A hard, hairy coconut.","It survived the fall better than my foot did.","Fresh coconut. If I had a kitchen, I'd make a curry."],
       pick:async()=>{flags().coco=true;take('coconut');await say('fennimore',"One coconut, slightly dented by my foot.");}},
-    {name:'path to the docks',box:[296,95,24,55],stand:[314,128],exit:'island',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
+    {name:'path to the docks',box:[296,0,24,150],stand:[314,128],exit:'island',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
   ],
 });
 

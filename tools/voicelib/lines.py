@@ -1,6 +1,5 @@
 """The script: every line the game can speak, found by exploring all reachable states in a headless
 browser, and the id that names each line's clip."""
-import os
 import re
 from pathlib import Path
 
@@ -20,8 +19,6 @@ def line_id(who, text):
 EXPLORE = (ROOT / "tools" / "explore.js").read_text()
 
 
-
-
 def written_lines():
     """Lines spelled out in the source, including rare ones the explorer may not reach."""
     found = []
@@ -32,11 +29,7 @@ def written_lines():
 
 def collect():
     """Every (speaker, line) pair. Uses Playwright's Chromium, or the browser named by $CHROMIUM."""
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        page = browser.new_page()
-        page.goto((ROOT / "index.html").as_uri())
-        lines = page.evaluate(EXPLORE)["lines"]
-        browser.close()
+    from browser import chromium, open_game   # tools/browser.py
+    with chromium() as browser:
+        lines = open_game(browser).evaluate(EXPLORE)["lines"]
     return sorted({tuple(line) for line in lines} | set(written_lines()))

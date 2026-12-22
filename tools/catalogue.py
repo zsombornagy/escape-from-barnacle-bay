@@ -5,14 +5,13 @@ Usage: python tools/catalogue.py      (needs Playwright and Pillow; set CHROMIUM
 
 Writes docs/art.md and the pictures in docs/art/. Run it again after changing the art.
 """
-import os
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
-from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser import chromium, open_game  # noqa: E402
 from screenshots import CLOCK, NOW, SHOT, ROOT, image, strip, grid  # noqa: E402
 
 OUT = ROOT / "docs" / "art"
@@ -328,11 +327,8 @@ def main():
           "changing the art. How the drawing works is in [how-it-works.md](how-it-works.md).\n",
           "- [Rooms](#rooms)\n- [Objects](#objects)\n- [Characters](#characters)\n- [The walk cycle](#the-walk-cycle)\n"
           "- [Animals](#animals)\n- [Items](#items)\n- [Sprite sources](#sprite-sources)\n"]
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        page = browser.new_page(viewport={"width": 960, "height": 800})   # the picture at 3x
-        page.add_init_script(CLOCK)
-        page.goto((ROOT / "index.html").as_uri())
+    with chromium() as browser:
+        page = open_game(browser, script=CLOCK, viewport={"width": 960, "height": 800})   # the picture at 3x
         page.add_script_tag(content=SHOT)
         page.add_script_tag(content=ART)
         objects = rooms_section(page, md)
@@ -341,7 +337,6 @@ def main():
         walk_section(page, md)
         animals_section(page, md)
         items_section(page, md)
-        browser.close()
     sources_section(md)
     DOC.write_text("\n".join(md))
     print("wrote", DOC.relative_to(ROOT), "and", len(list(OUT.iterdir())), "pictures in", OUT.relative_to(ROOT))

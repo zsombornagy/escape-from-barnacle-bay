@@ -7,15 +7,14 @@ Writes docs/images/*.png, and rewrites the charts between the <!-- chart:NAME --
 import base64
 import io
 import json
-import os
 import re
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
-from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from browser import chromium, open_game  # noqa: E402
 from voicelib.lines import ROOT, line_id  # noqa: E402
 
 OUT = ROOT / "docs" / "images"
@@ -156,10 +155,7 @@ def shot(page, selector, name):
 
 
 def interface_shots(browser):
-    page = browser.new_page(viewport={"width": 1000, "height": 760})
-    page.goto((ROOT / "index.html").as_uri())
-    page.evaluate("localStorage.clear()")
-    page.reload()
+    page = open_game(browser, viewport={"width": 1000, "height": 760})
     page.wait_for_timeout(300)
     shot(page, ".panel", "title.png")
     page.click("text=New Game")
@@ -224,11 +220,8 @@ def charts():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        page = browser.new_page(viewport={"width": 960, "height": 800})   # the picture at 3x
-        page.add_init_script(CLOCK)
-        page.goto((ROOT / "index.html").as_uri())
+    with chromium() as browser:
+        page = open_game(browser, script=CLOCK, viewport={"width": 960, "height": 800})   # the picture at 3x
         page.add_script_tag(content=SHOT)
         spots = {"beach": (112, 134), "dock": (180, 116), "tavern": (150, 130), "shop": (150, 126), "jungle": (140, 126),
                  "island": (110, 83)}
@@ -254,7 +247,6 @@ def main():
         grades_chart(page)
         page.close()
         interface_shots(browser)
-        browser.close()
     charts()
 
 

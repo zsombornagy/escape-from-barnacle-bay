@@ -6,24 +6,21 @@ Usage: python tools/floors.py [OUT.png] [late]   (needs Playwright and Pillow)
 
 With late, the rooms are as they are near the end of the game (the crab gone, and so on).
 """
-import os
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
-from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parent.parent
+from browser import chromium, open_game
+
 ROOMS = ("beach", "dock", "jungle", "tavern", "shop")
 LATE = "Object.assign(state.flags,{crabGone:true,bottle:true,stick:true,rod:true,cocoDown:true,happy:true,unchained:true})"
 K, TOP = 4, 80   # 4 times the game's size, from row 80 down: the floors are all below it
 
 
 def main(out, late):
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
-        page = browser.new_page(viewport={"width": 960, "height": 800})
-        page.goto((ROOT / "index.html").as_uri())
+    with chromium() as browser:
+        page = open_game(browser, viewport={"width": 960, "height": 800})
         page.evaluate(f"start(newState(),false);fade=0;hero.hidden=true;{LATE if late else ''}")
         sheet = Image.new("RGB", (2 * 960 + 10, 3 * 210 + 20))
         for i, room in enumerate(ROOMS):
@@ -46,7 +43,6 @@ def main(out, late):
             for x, y in (s[:2] for s in stands):
                 d.ellipse([x * K - 5, (y - TOP) * K - 5, x * K + 5, (y - TOP) * K + 5], fill=(255, 0, 0))
             sheet.paste(img.resize((960, 210)), ((i % 2) * 970, (i // 2) * 220))
-        browser.close()
     sheet.save(out)
     print("wrote", out)
 

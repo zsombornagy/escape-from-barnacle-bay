@@ -7,7 +7,6 @@ through each of its motions, as the boat leaves, and with people speaking, once 
 a folder of its own) and once from the working tree, and lists any whose pixels differ.
 """
 import io
-import os
 import re
 import subprocess
 import sys
@@ -15,9 +14,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from browser import ROOT, chromium, open_game
 
-ROOT = Path(__file__).resolve().parent.parent
 LATE = dict(cocoDown=1, coco=1, crabGone=1, bottle=1, stick=1, plugged=1, unchained=1, rod=1, boot=1, happy=1, fed=1, won=1, keyGiven=1)
 SPEAKERS = (("pruitt", "dock"), ("seagull", "dock"), ("parrot", "tavern"), ("molly", "tavern"), ("hardtack", "tavern"),
             ("quibble", "shop"), ("barnaby", "jungle"), ("fennimore", "beach"))
@@ -48,16 +46,13 @@ def cases(page):
 
 
 def frames(browser, root, todo=None):
-    page = browser.new_page(viewport={"width": 960, "height": 800})
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.add_init_script("window.T0=5000;window.requestAnimationFrame=()=>0;performance.now=()=>T0;")
-    page.goto((root / "index.html").as_uri())
+    frozen = "window.T0=5000;window.requestAnimationFrame=()=>0;performance.now=()=>T0;"
+    page = open_game(browser, root, frozen, viewport={"width": 960, "height": 800})
     page.evaluate("start(newState(),false);fade=0")
     todo = todo or cases(page)
     got = [page.evaluate(FRAME, c) for c in todo]
-    if errors:
-        print(root, errors[:3])
+    if page.errors:
+        print(root, page.errors[:3])
     page.close()
     return todo, got
 
@@ -66,11 +61,9 @@ def main(revision):
     with tempfile.TemporaryDirectory() as folder:
         archive = subprocess.run(["git", "archive", revision], cwd=ROOT, capture_output=True, check=True).stdout
         tarfile.open(fileobj=io.BytesIO(archive)).extractall(folder, filter="data")
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
+        with chromium() as browser:
             todo, now = frames(browser, ROOT)
             _, before = frames(browser, Path(folder), todo)
-            browser.close()
     differ = [c for c, a, b in zip(todo, before, now) if a != b]
     print(f"{len(todo)} frames, {len(differ)} differ from {revision}")
     for c in differ[:20]:

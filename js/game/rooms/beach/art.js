@@ -87,7 +87,8 @@
     for(const [x,y] of [[46,141],[112,146],[214,112],[272,143],[120,104]]){R(x,y,3,2,'#efdcae');R(x+1,y-1,1,1,'#de9a70');R(x,y+2,4,1,'#453320');}
     for(const [x,y] of [[281,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
     still('beach-trail-ferns',()=>{const cols=['#0e3216','#1f6028','#2e7c32','#489a3c'];fern(181,100,11,cols,4);fern(227,100,12,cols,9);broadleaf(176,101,9,['#0e3216','#1f6028','#2e7c32'],6);});
-    shadow(262,131,20,0.35);shadow(58,121,48,0.35);
+    shadow(262,131,20,0.35);
+    const [bx,by,k]=boatAt(now);if(k<0.6)shadow(Math.round(bx+40),Math.round(by+21),48,0.35*(1-k/0.6));   // the boat's goes with it, and is gone once it's afloat
   }
   // The sign to the docks.
   function paintSign(){

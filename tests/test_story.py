@@ -1,7 +1,10 @@
 """The story, played through the game's own actions."""
+from pathlib import Path
+
 import pytest
 
 GOODBYE = "Goodbye."
+HARNESS = Path(__file__).resolve().parent / "harness.js"
 
 
 def solve_beach(game):
@@ -66,6 +69,23 @@ def test_quibble_greets_his_first_customer_at_the_door(game):
     assert game.lines() == []
     game.talk("Mr Quibble", GOODBYE)
     assert game.lines()[0][1].startswith("Back so soon?")
+
+
+def test_quibble_remembers_his_welcome_after_a_reload(game, page):
+    game("runScript(()=>goTo('shop'))")
+    page.reload()
+    page.click("text=Continue")
+    page.add_script_tag(path=str(HARNESS))   # it went with the page
+    game.talk("Mr Quibble", GOODBYE)
+    assert not any(who == "quibble" for who, _ in game.lines()), "he has just welcomed you"
+
+
+def test_quibble_notices_you_left_and_came_back(game):
+    for room in ("shop", "dock", "shop"):
+        game("r=>runScript(()=>goTo(r))", room)
+    game.lines()
+    game.talk("Mr Quibble", GOODBYE)
+    assert ["quibble", "Back so soon? I knew you couldn't resist."] in [list(l) for l in game.lines()]
 
 
 def test_the_boat_needs_everything(game):

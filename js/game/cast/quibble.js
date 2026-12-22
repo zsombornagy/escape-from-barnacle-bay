@@ -11,12 +11,16 @@ defineCharacter('quibble',{
     f.seenBiscuits&&!f.bought?["Can I have a biscuit?",async()=>{if(has('coin')){await say('fennimore',"Here's a doubloon.");return buyBiscuit();}await say('quibble',"Free biscuits? Ha! One doubloon.");await say('quibble',"People are always dropping valuables off that dock. Maybe the sea will make you rich.");}]:null,
     ["Do you buy things?",async()=>{await say('quibble',"Only treasure. And nothing you're carrying is treasure. I can tell by the smell.");}],
     ["Goodbye.",null]],
-    ()=>{const just=welcomed;welcomed=false;if(!just)return welcome();});},
+    ()=>{const just=state.seen['at-the-door'];state.seen['at-the-door']=0;if(!just)return welcome();});},
 });
 
 const welcome=()=>greet('quibble','hi-quibble',["A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't.","Back so soon? I knew you couldn't resist.","Ah, my favourite browser. Buying anything today?","Welcome back! Prices have gone up. Only slightly. Out of habit."]);
-let welcomed=false;   // he called it out as the hero came in, so talking to him needs no greeting
-async function quibbleSeesCustomer(){if(!state.seen['hi-quibble']){welcomed=true;await welcome();}}
+// The first time, he calls it out as the hero comes in, so talking to him on that visit needs no
+// greeting. That's kept with the save (at-the-door), for whoever stops playing in between.
+async function quibbleSeesCustomer(){
+  const first=!state.seen['hi-quibble'];state.seen['at-the-door']=first?1:0;
+  if(first)await welcome();
+}
 
 async function buyBiscuit(){
   if(!has('coin'))return say('quibble',"No doubloon, no biscuit.");

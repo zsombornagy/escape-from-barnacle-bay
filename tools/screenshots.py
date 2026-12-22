@@ -163,7 +163,7 @@ def shot(page, selector, name):
 
 
 def interface_shots(browser):
-    page = open_game(browser, viewport={"width": 960, "height": 626})   # the picture at 3x, and nothing above it
+    page = open_game(browser, viewport={"width": 960, "height": 670})   # the picture at 3x, and nothing above it
     page.wait_for_timeout(300)
     shot(page, ".panel", "title.png")
     page.click("text=New Game")

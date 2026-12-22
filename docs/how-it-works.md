@@ -269,8 +269,8 @@ enlarges the picture by a whole number, to a size a bit larger than needed, and 
 browser shrink it smoothly to fit.
 
 The letters are part of this too. The speech in the picture, the lines you can pick and the names of
-the items all use the same pixel font (`js/gfx/font.js`). They're kept at a size that's easy to read
-whatever the size of the window, with the speech a little larger than the rest.
+the items all use the same pixel font (`js/gfx/font.js`). They're all one size, which stays easy to
+read whatever the size of the window.
 
 ## Rooms, characters and items
 

@@ -175,7 +175,7 @@ def test_the_game_suits_the_window(playing, w, h, full):
     assert playing.evaluate("[document.documentElement.scrollWidth,document.documentElement.scrollHeight]") == [w, h]
     box = playing.locator("#c").bounding_box()
     assert abs(box["width"] / box["height"] - 320 / 150) < 0.01
-    largest = min(w, (h - 176) * 320 / 150)
+    largest = min(w, (h - 220) * 320 / 150)
     assert abs(box["width"] - (largest if full else min(largest, max(960, largest * 0.7)))) < 2
     assert playing.evaluate("cv.width%320") == 0 and playing.evaluate("cv.width") >= box["width"] - 1   # sharp
     playing.click("#menu")
@@ -204,13 +204,23 @@ def test_the_settings_stay_out_of_the_way(playing):
 
 
 @pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970), (1000, 600)])
-def test_speech_is_in_slightly_larger_letters_than_the_choices(playing, w, h):
+def test_speech_and_choices_are_in_letters_of_one_size(playing, w, h):
     playing.set_viewport_size({"width": w, "height": h})
     playing.wait_for_timeout(400)
     playing.evaluate("choose(['Who are you?','Goodbye.'],1);0")
     speech = playing.evaluate("view.text/cv.width*cv.getBoundingClientRect().width")
     choice = playing.evaluate("parseFloat(getComputedStyle(document.querySelector('.opt')).fontSize)/10")
-    assert 2.2 < choice < 2.8 and 1.1 < speech / choice < 1.35
+    assert 2.8 < choice < 3.4 and abs(speech - choice) < 0.01
+
+
+@pytest.mark.parametrize("w,h", [(1440, 790), (1920, 970)])
+def test_the_longest_list_of_choices_needs_no_scrolling(playing, w, h):
+    """Six, one of them the longest there is, which takes two rows unless the window is large."""
+    playing.set_viewport_size({"width": w, "height": h})
+    playing.wait_for_timeout(400)
+    playing.evaluate("choose(['I heard about that. It was a garden hose, and the hose won.',"
+                     "'Who?','Why?','Where?','When?','Goodbye.'],5);0")
+    assert playing.evaluate("$('dialog').scrollHeight<=$('dialog').clientHeight")
 
 
 def test_every_choice_can_be_clicked_all_over(playing):

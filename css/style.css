@@ -3,21 +3,21 @@ html,body{margin:0;min-height:100vh;background:#000;color:#fff;font-family:'Barn
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;}
 button:focus-visible{outline:2px dashed #6cccca;outline-offset:2px;}
 
-/* --largest is the widest picture that fits the window, with the rest of the game (176px high) under
+/* --largest is the widest picture that fits the window, with the rest of the game (220px high) under
    it. It takes 70% of that, to leave some air around it, but 960px if there's room; full
    screen, it takes it all. */
-#wrap{--under:176px;--largest:min(100vw,calc((100vh - var(--under)) * 320 / 150));width:min(var(--largest),max(960px,calc(var(--largest) * .7)));min-width:min(720px,100%);margin:0 auto;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;}
-/* the sentence, the pockets and the lines to pick from are in letters of one size, a little smaller
-   than those people speak in: --letter is the size of one pixel of them (js/engine/window.js) */
-#sentence,.item,.opt{font-size:calc(var(--letter,2.5px) * 10);line-height:1.12;}
+#wrap{--under:220px;--largest:min(100vw,calc((100vh - var(--under)) * 320 / 150));width:min(var(--largest),max(960px,calc(var(--largest) * .7)));min-width:min(720px,100%);margin:0 auto;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;}
+/* the sentence, the pockets and the lines to pick from are in letters of the size people speak in:
+   --letter is the size of one pixel of them (js/engine/window.js) */
+#sentence,.item,.opt{font-size:calc(var(--letter,3px) * 10);line-height:1;}
 html:fullscreen #wrap{width:var(--largest);}
 body{transition:background-color 1s;} /* takes a dark tint of the room's own colour (js/engine/window.js) */
 canvas#c{width:100%;display:block;background:#000;cursor:var(--cursor,crosshair);}
 
-#sentence{color:#34e4e4;text-align:center;height:28px;margin:4px 44px 0;white-space:nowrap;}
+#sentence{color:#34e4e4;text-align:center;height:32px;margin:4px 44px 0;white-space:nowrap;}
 
 #line{position:relative;}
-#ui{height:144px;box-sizing:border-box;display:flex;gap:28px;padding:6px 8px 0;}
+#ui{height:184px;box-sizing:border-box;display:flex;gap:28px;padding:4px 8px 0;}
 #ui,#dialog,canvas{-webkit-user-select:none;user-select:none;} /* clicking and right-clicking the verbs, pockets and lines never selects their text */
 html.map #verbs{visibility:hidden;} /* on the map he only walks */
 #verbs{display:grid;grid-template-columns:repeat(3,auto);grid-auto-rows:40px;column-gap:6px;flex:0 0 clamp(320px,42%,460px);align-content:start;justify-content:space-between;}
@@ -25,14 +25,14 @@ html.map #verbs{visibility:hidden;} /* on the map he only walks */
 .verb.sel{color:#fff290;}
 .verb.main{color:#a4ff8c;}
 
-#inv{flex:1;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));grid-auto-rows:27px;column-gap:10px;align-content:start;}
+#inv{flex:1;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));grid-auto-rows:30px;column-gap:10px;align-content:start;}
 .item{display:flex;align-items:center;gap:8px;padding:0;text-align:left;color:#b050c4;white-space:nowrap;overflow:hidden;}
 .item.sel{color:#fff;}
 .icon{width:28px;height:28px;flex:0 0 28px;image-rendering:pixelated;pointer-events:none;}
 #ui.busy .verb,#ui.busy .item{visibility:hidden;} /* the interface steps aside while people talk */
 
 /* the sentence line is empty while there are lines to pick from, so they begin up there */
-#dialog{display:none;position:relative;height:168px;margin-top:-24px;padding:0 44px 0 8px;box-sizing:border-box;overflow:hidden auto;counter-reset:choice;} /* positioned, so that it's over #line, which it overlaps */
+#dialog{display:none;position:relative;height:212px;margin-top:-28px;padding:0 44px 0 8px;box-sizing:border-box;overflow:hidden auto;counter-reset:choice;} /* positioned, so that it's over #line, which it overlaps */
 .opt{display:block;width:100%;text-align:left;color:#b050c4;padding:0;counter-increment:choice;}
 html:not(.phone) .opt{padding-left:1.3em;}
 html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;width:1.3em;margin-left:-1.3em;} /* the key that picks it */

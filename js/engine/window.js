@@ -8,10 +8,10 @@
 let phone=false;
 const UPRIGHT=matchMedia('(orientation: portrait) and (max-width: 600px)');
 const SIDEWAYS=matchMedia('(orientation: landscape) and (max-height: 500px) and (pointer: coarse)');
-// About the size of a pixel of the letters, in CSS pixels: of what people say, over their heads (on a
-// phone larger than the game's own pixels, or it would be too small to read), and of the page's own
-// letters on a computer: the sentence, the pockets and the lines to pick from.
-const SPEECH=3,PHONE_SPEECH=1.8,LETTER=2.5;
+// About the size of a pixel of the letters, in CSS pixels. On a computer they're all one size: what
+// people say over their heads, the sentence, the pockets and the lines to pick from. On a phone this
+// is only what people say (larger than the game's own pixels, or it would be too small to read).
+const LETTER=3,PHONE_SPEECH=1.8;
 
 // Choose the layout, and give the canvas at least a whole screen pixel for every part of a game
 // pixel, so shrinking it to fit stays even.
@@ -25,8 +25,8 @@ function layout(){
   if(cv.width!==W*scale){cv.width=W*scale;cv.height=H*scale;}
   view.scale=scale;
   const sharp=W*scale/width;   // canvas pixels to a CSS pixel
-  view.text=phone?Math.max(scale,Math.round(PHONE_SPEECH*sharp)):Math.round(SPEECH*sharp);
-  document.documentElement.style.setProperty('--letter',(Math.round(LETTER*sharp)/sharp).toFixed(3)+'px');
+  view.text=phone?Math.max(scale,Math.round(PHONE_SPEECH*sharp)):Math.round(LETTER*sharp);
+  document.documentElement.style.setProperty('--letter',(view.text/sharp).toFixed(3)+'px');
 }
 const titleShown=()=>$('title').style.display!=='none';
 // The title card sits in the middle of the picture: the overlay is padded down to the picture's

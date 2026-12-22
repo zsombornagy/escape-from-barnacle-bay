@@ -181,7 +181,7 @@ Each character is a sprite: a small picture drawn by hand in `art/sprites/<id>.p
 
 ## The walk cycle
 
-Only Fennimore walks. The walk has 6 frames, three a step: contact (the front heel lands, the back heel lifts), passing (the back leg swings by, knee forward) and reaching (its toe up, about to land), first for one leg and then the other. The arms swing against the legs. Each frame is drawn in two sprites: the legs, whole from the hip, in `art/sprites/fennimore-legs.png`, and over them the body, apron and arms, in `art/sprites/fennimore-walk.png`; the body is a pixel lower as each foot lands. The frame follows the distance walked: a new one every 4.66667 pixels, which at his speed of 50 pixels a second is every 93 ms. In each frame the foot on the ground moves back exactly as far as the body moves on, so it stays put. The red line is the point the game moves along.
+Only Fennimore walks. The walk has 6 frames, three a step: contact (the front heel lands, the back heel lifts), passing (the back leg swings by, knee forward) and reaching (its toe up, about to land), first for one leg and then the other. The arms swing against the legs. Each frame is drawn in two sprites: the legs, whole from the hip, in `art/sprites/fennimore-legs.png`, and over them the body, apron and arms, in `art/sprites/fennimore-walk.png`; the body is a pixel lower as each foot lands. The frame follows the distance walked: a new one every 5.6 pixels, which at his speed of 60 pixels a second is every 93 ms. In each frame the foot on the ground moves back almost as far as the body moves on, so it hardly slides. The red line is the point the game moves along.
 
 ![Standing and the walking frames](art/walk-frames.png)
 
@@ -193,7 +193,7 @@ The two sprites, all 6 frames side by side: the body, and below it the legs (whi
 |---|---|
 | ![The walk in place](art/walk.gif) | ![The walk moving](art/walk-moving.gif) |
 
-One cycle frame by frame (the ticks on the ground are 2 pixels apart, the bright ones 10). A foot on the ground stays at the same tick while it's down:
+One cycle frame by frame (the ticks on the ground are 2 pixels apart, the bright ones 10). A foot on the ground stays near the same tick while it's down:
 
 ![The walk, frame by frame](art/walk-film.png)
 

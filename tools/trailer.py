@@ -16,7 +16,7 @@ from PIL import Image
 
 from browser import ROOT, chromium, open_game
 
-SIZE = {"width": 640, "height": 476}   # the picture at 2x, with the verbs and pockets under it
+SIZE = {"width": 640, "height": 520}   # the picture at 2x, with the verbs and pockets under it
 STEP = 80   # milliseconds from one picture to the next
 SETUP = """
 localStorage.setItem('barnacle_bay_voice_v1','off');

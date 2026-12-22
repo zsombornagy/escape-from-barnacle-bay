@@ -92,6 +92,18 @@ def test_the_hero_is_drawn_whole_and_facing_his_way(game, room, x, y, face):
     assert wrong[0] < 10 and wrong[1] < 60, wrong   # his shadow is the stray pixels he may add
 
 
+def test_his_trousers_reach_up_to_his_jacket_in_every_pose():
+    """Standing up with an arm out, he once had sand showing between his jacket and his knees."""
+    from PIL import Image
+    trousers = {(0x60, 0x30, 0x16, 255), (0x7a, 0x40, 0x1c, 255)}
+    art = Path(__file__).resolve().parent.parent / "art" / "sprites" / "fennimore-poses.png"
+    picture = Image.open(art).convert("RGBA")
+    for pose in range(3):   # half, reach and up; in the others he bends or kneels
+        for y in range(39, 47):
+            row = [picture.getpixel((pose * 43 + x, y)) for x in range(43)]
+            assert next(c for c in row if c[3]) in trousers, (pose, y)
+
+
 def test_the_tow_rope_trails_after_the_boat(game):
     """As he rows off, the rope stays tied to the bow and drags behind it, never stretching or standing stiffly out in front."""
     game("()=>T.newGame()")

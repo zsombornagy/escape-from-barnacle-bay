@@ -24,20 +24,7 @@ function restart(){scripts=Promise.resolve();busy=false;forgetSave();start(newSt
 $('restart').onclick=()=>{if(confirm('Start over from the beginning? Your progress will be lost.'))restart();};
 $('again').onclick=restart;
 
-// Walk the hero on by step pixels, along his route.
-function moveHero(step){
-  const dx=hero.tx-hero.x,dy=hero.ty-hero.y,d=Math.hypot(dx,dy);
-  if(d>step){
-    hero.x+=dx/d*step;hero.y+=dy/d*step;hero.walked+=step;
-    if(Math.abs(dx)>0.3)hero.face=dx>0?1:-1;
-    return;
-  }
-  hero.x=hero.tx;hero.y=hero.ty;
-  if(hero.route.length){[hero.tx,hero.ty]=hero.route.shift();return;}
-  hero.walking=false;const arrived=hero.arrive;hero.arrive=null;if(arrived)arrived();
-}
-// One frame: move the hero, time the speech, then draw the room, the people in it (back to
-// front), the atmosphere, and the speech on top.
+// Draw a room: the scene, the people and props in it (back to front), and the atmosphere over them.
 function drawRoom(r,now){
   ctx.clearRect(0,0,W,H);
   r.draw(now);
@@ -46,6 +33,7 @@ function drawRoom(r,now){
   r.atmosphere(now);
   Screen.grade(r.mood);Screen.present(state?fade:0);
 }
+// One frame: move the hero, time the speech, and draw it all, with the speech on top.
 let last=performance.now();
 function frame(now){
   const dt=Math.min(50,now-last);last=now;

@@ -6,7 +6,6 @@
    of path. The places (its hotspots) are known by how they look: pointing at one names it on the
    sentence line. */
 let drawTiny=()=>{};   // how the hero looks from up there, at x,y: set by the game's map
-const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 // The nearest point to p on the paths: {at:[x,y], ends: the two points it lies between}.
 function ontoPath(paths,p){
   let best=null,near=Infinity;
@@ -19,15 +18,11 @@ function ontoPath(paths,p){
 }
 // The shortest way along the paths from one point to another: the points to walk through.
 function routeAlong(paths,from,to){
-  const a=ontoPath(paths,from),b=ontoPath(paths,to);
-  if(String(a.ends)===String(b.ends))return [a.at,b.at];
-  const best=new Map(),todo=a.ends.map(p=>({p,length:far(a.at,p),way:[a.at,p]}));   // point -> the shortest way there
-  while(todo.length){
-    const {p,length,way}=todo.pop(),key=String(p);
-    if(best.has(key)&&best.get(key).length<=length)continue;
-    best.set(key,{length,way});
-    for(const line of paths)line.forEach((q,i)=>{if(String(q)===key)for(const n of [line[i-1],line[i+1]])if(n)todo.push({p:n,length:length+far(p,n),way:[...way,n]});});
-  }
-  const ways=b.ends.map(p=>best.get(String(p))).filter(Boolean).map((w,i)=>({...w,total:w.length+far(w.way.at(-1),b.at)}));
-  return [...ways.sort((v,w)=>v.total-w.total)[0].way,b.at];
+  const a=ontoPath(paths,from),b=ontoPath(paths,to),same=(p,q)=>String(p)===String(q);
+  const onwards=p=>[
+    ...paths.flatMap(line=>line.flatMap((q,i)=>same(p,q)?[line[i-1],line[i+1]].filter(Boolean):[])),
+    ...(same(p,a.at)?a.ends:[]),
+    ...(b.ends.some(q=>same(p,q))||same(p,a.at)&&same(a.ends,b.ends)?[b.at]:[]),
+  ];
+  return [a.at,...shortestWay(a.at,b.at,onwards)];
 }

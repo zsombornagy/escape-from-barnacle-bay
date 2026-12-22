@@ -1,6 +1,6 @@
 "use strict";
 
-/* ---------- scripts, walking, rooms, and what the verbs do ---------- */
+/* ---------- scripts, going from room to room, and what the verbs do ---------- */
 let busy=false; // a script is running: the player can't act until it ends
 
 // Scripts run one after another. While one runs the interface is locked; afterwards the game is saved.
@@ -10,12 +10,6 @@ function runScript(fn){
   return scripts;
 }
 
-// Walk the hero towards x,y, along a map's paths or round what stands on the room's floor; arrive() runs on getting there.
-function walkTo(x,y,arrive){
-  const r=room(),from=[hero.x,hero.y];
-  hero.route=r.paths?routeAlong(r.paths,from,[x,y]):routeRound(from,[x,y]);
-  [hero.tx,hero.ty]=hero.route.shift();hero.arrive=arrive||null;hero.walking=true;
-}
 let fade=0; // how dark the screen still is after entering a room, 1 to 0
 async function goTo(id){
   const was=room(),r=ROOMS[id];

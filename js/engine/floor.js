@@ -34,13 +34,6 @@ function nearestFree(p,all){
 function routeRound(from,to){
   const all=solids(),start=nearestFree(from,all),goal=nearestFree(to,all);   // he may be where something is now
   const corners=all.flatMap(([l,t,r,b])=>[[l,t],[r,t],[l,b],[r,b]]).filter(p=>free(p,all));
-  const todo=[{p:start,length:0,way:far(start,from)>0.5?[start]:[]}],left=new Set([...corners,goal]);
-  while(todo.length){
-    todo.sort((a,b)=>b.length-a.length);
-    const {p,length,way}=todo.pop();
-    if(p===goal)return way;
-    if(p!==start&&!left.delete(p))continue;
-    for(const q of left)if(!all.some(s=>crosses(p,q,s)))todo.push({p:q,length:length+far(p,q),way:[...way,q]});
-  }
-  return [goal];
+  const way=shortestWay(start,goal,p=>[...corners,goal].filter(q=>!all.some(s=>crosses(p,q,s))));
+  return far(start,from)>0.5?[start,...way]:way;
 }

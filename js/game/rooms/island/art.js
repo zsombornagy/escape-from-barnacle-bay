@@ -90,7 +90,7 @@
   // in stretches, and none off the beach's landing or the quay, where boats come and go
   const findReef=()=>ringAt(9).filter(([x,y])=>bumps(x,y,15,71)>-0.35&&!(x>196&&x<270&&y>70)&&Math.hypot(x-34,y-100)>13);
 
-  // the rowboat pulled up on the sand, and the palm by the sign
+  // the dinghy pulled up on the sand, and the palm by the sign
   function paintBeach(){
     R(54,93,9,1,'#24100a');R(53,91,11,2,'#7a401c');R(52,90,13,1,'#dc9e50');R(54,91,9,1,'#36190e');
     R(76,86,1,6,'#945224');R(72,84,9,1,'#2e7c32');R(74,83,5,1,'#70b848');R(71,85,2,2,'#1f6028');R(80,85,2,2,'#1f6028');

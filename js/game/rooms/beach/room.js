@@ -4,7 +4,7 @@
 defineRoom('beach',{
   floor:[98,145],
   solid:[
-    {box:[-10,90,112,31]},                                  // the rowboat, and the rock it's chained to
+    {box:[-10,90,112,31]},                                  // the dinghy, and the rock it's chained to
     {box:[237,130,33,4]},                                   // the palm, as wide as its trunk leans, and the coconut by it
     {box:[140,118,20,6],when:()=>!flags().crabGone},        // the crab
     {box:[160,124,5,3],when:()=>!flags().bottle},           // the bottle
@@ -20,7 +20,7 @@ defineRoom('beach',{
       pick:"I'm a cook, not a lumberjack.",close:"I can't close a tree. I can barely close a jar of pickles.",talk:"'Nice tree.' It rustles. I'll take that as a thank you.",
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
       use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await whackCoconut();await say('fennimore',"Ow! Right on my foot.");}}},
-    {name:'rowboat',main:'use',reach:'bend',standFor:{cork:[70,127]},box:[14,98,88,24],stand:[108,124],
+    {name:'dinghy',main:'use',reach:'bend',standFor:{cork:[70,127]},box:[14,98,88,24],stand:[108,124],
       look:()=>{const f=flags();let s="The Gilded Gull's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":knowsWho()?" Pruitt's chained it to a rock with a padlock.":" Someone's chained it to a rock with a padlock. While I slept!";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",close:"It's an open boat. That's why everything in it is wet.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
       push:()=>tryLaunch(),useAlone:()=>tryLaunch(),

@@ -49,7 +49,7 @@ def test_the_sentence_line_follows_the_pointer_and_the_verb(playing):
 
 def test_the_verb_a_right_click_would_do_lights_up(playing):
     lit = lambda: playing.locator("#verbs .main").all_inner_texts()
-    for name, verb in (("crab", "Look at"), ("driftwood stick", "Pick up"), ("rowboat", "Use"), ("jungle path", "Walk to")):
+    for name, verb in (("crab", "Look at"), ("driftwood stick", "Pick up"), ("dinghy", "Use"), ("jungle path", "Walk to")):
         playing.mouse.move(*centre(playing, name))
         assert lit() == [verb], name
     playing.keyboard.press("d")   # with a verb chosen, that's what counts

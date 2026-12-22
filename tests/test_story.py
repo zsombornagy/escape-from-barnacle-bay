@@ -52,9 +52,9 @@ def test_the_whole_game_can_be_won(game):
     game.act("give", "Dockmaster Pruitt", "sform")
     assert {"key", "oars"} <= set(game.inventory)
     game.go("path to the beach", "the beach")
-    game.act("use", "rowboat", "cork")
+    game.act("use", "dinghy", "cork")
     game.act("use", "padlock", "key")
-    game.act("push", "rowboat")
+    game.act("push", "dinghy")
     assert game("ended") is True
     assert game.page.is_visible("#end")
 
@@ -89,7 +89,7 @@ def test_quibble_notices_you_left_and_came_back(game):
 
 
 def test_the_boat_needs_everything(game):
-    game.act("push", "rowboat")
+    game.act("push", "dinghy")
     assert "hole" in game.lines()[-1][1]
 
 

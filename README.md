@@ -1,91 +1,119 @@
 # Escape from Barnacle Bay
 
-A short point-and-click pirate adventure that runs in the browser, in the style of the classic verb-menu adventure games.
+A short point-and-click pirate adventure that you play in the browser, in the style of the classic adventure games of around 1990.
 
-Fennimore Pike, ship's cook, dozes off in the dinghy his ship is towing, and wakes up washed ashore: the rope came loose in the night, and his crew has sailed on without him. Help him get off the island.
+You are Fennimore Pike, ship's cook. You dozed off in the dinghy your ship was towing, the rope came loose in the night, and you woke up on the beach of a foggy little island. Your crew has sailed on without you. Now you have to talk, trade and boast your way off Barnacle Bay.
 
-![The dock](docs/images/interface.png)
+![A few moments of the game: Fennimore talks to a crab on the beach, crosses the island to the docks, and meets Captain Hardtack in the tavern](docs/images/trailer.gif)
 
 ## Play
 
-**[Play it in your browser](https://zsombornagy.github.io/escape-from-barnacle-bay/)**
+**[Play it in your browser](https://zsombornagy.github.io/escape-from-barnacle-bay/)**, on a computer or a phone.
 
-Or open `index.html` from a copy of this repository. There is nothing to install or build.
+You can also download this repository and open `index.html`. There is nothing to install.
 
-| Action | Control |
+The game saves your progress in the browser as you go, so you can close it and carry on later. Every line is spoken, so turn the sound on if you can.
+
+## The island
+
+| ![The beach, where Fennimore looks up at a coconut](docs/images/room-beach.png) | ![The docks at night, with the dockmaster in his booth](docs/images/room-dock.png) |
 | --- | --- |
-| Choose a verb | Click it, or press the key in its place: `Q` `W` `E` / `A` `S` `D` / `Z` `X` `C` |
-| Walk, or leave the room | Click the floor, or the way out |
-| Look at a person, a thing or an item | Click it |
-| Do the obvious thing: talk, pick up, start using an item (the verb that lights up) | Right-click it, or double-tap on a phone |
-| Skip a line of speech | Click the scene, or press `Esc` |
-| Toggle sound | `M` |
-| Toggle voice-over | "Voice", behind the small button at the right |
-| Full screen | `F`, or behind the same button |
-| Pick what to say, by its number | `1` to `9` |
-| List what was just heard, to find a clip by name | `F2` |
+| ![The Rusty Anchor tavern, with Molly behind the bar](docs/images/room-tavern.png) | ![Quibble's shop, full of curiosities](docs/images/room-shop.png) |
+| ![Old Barnaby in front of his hut in the jungle](docs/images/room-jungle.png) | ![The map of the island, with a tiny Fennimore on the path](docs/images/room-island.png) |
 
-Progress is saved automatically in the browser.
+And the people (and parrot) you'll meet there:
 
-## Under the hood
+![Fennimore, Dockmaster Pruitt, Molly, Captain Hardtack, Polly the parrot, Mr Quibble and Old Barnaby](docs/images/cast.png)
 
-Plain HTML, CSS and JavaScript with no runtime dependencies. **[How it works](docs/how-it-works.md)** explains it all with pictures; in short:
+## How to play
 
-- All art is drawn in code at 320×150 with hard pixel edges, snapped to a fixed palette of 94 colours and scaled up. Each room shows the palette through its own colour grade; lamps light the scene by moving colours up their palette ramps and flicker in held steps.
-- Room textures come from seeded brushes (foliage, ferns, toadstools, boulders, masonry, planks, roofs). Characters are hand-finished pixel sprites made from concept art, with blinking, talking and walking painted over them.
-- Music is synthesised live with the Web Audio API. The sounds of the world (surf, wind, gulls, creaks, the door) are made with [ElevenLabs](https://elevenlabs.io) sound effects from written descriptions.
-- Every line is voiced, with [ElevenLabs](https://elevenlabs.io) voices designed for each character from a written description, so no real person's voice is used. Clips are named after their text, so an edited line never plays stale audio.
-- Classic scripts rather than ES modules, so the game also works straight from disk.
+Click something to look at it, or click the ground to walk there. To do anything else, pick one of the nine verbs first: click "Open", then the door. To use one thing with another, click "Use", then the item in your pockets, then the thing to use it on.
+
+A right-click is a shortcut. It does the most obvious thing, such as talking to a person or picking something up. The verb it will use lights up as you point.
+
+![The verbs and the pockets under the picture, with the sentence "Use fishing rod with water"](docs/images/interface.png)
+
+On a phone, tap instead of clicking, and double-tap instead of right-clicking.
+
+These keys work too:
+
+| Key | What it does |
+| --- | --- |
+| `Q` `W` `E`, `A` `S` `D`, `Z` `X` `C` | Pick a verb. The keys are laid out like the verbs on the screen. |
+| `1` to `9` | Pick a line to say in a conversation |
+| `Esc` | Skip the line being spoken (clicking does this too) |
+| `M` | Sound on or off |
+| `F` | Full screen |
+| `F2` | List the voices and sounds you just heard |
+
+The small button to the right of the sentence opens the settings: voices, sound, volume, full screen and starting over.
+
+## How it's made
+
+The game is plain HTML, CSS and JavaScript. It uses no game engine and no libraries, and there's no build step: the files you see here are the files the browser runs.
+
+- **The pictures** are painted by code while you play, on a small canvas of 320×150 pixels that is then enlarged. Only the characters are ready-made pixel drawings.
+- **The music** is written as text and played live by a small synthesiser.
+- **The voices and the sounds**, like the surf and the creaking boards, were generated with [ElevenLabs](https://elevenlabs.io) from written descriptions. No real person's voice was copied.
+
+**[How it works](docs/how-it-works.md)** explains all of this step by step, with pictures. **[The art catalogue](docs/art.md)** shows everything the game draws. Both give away some of the puzzles, so you may want to play first.
+
+## Working on the game
+
+### Where things are
 
 ```
-index.html
-css/                 page style and the pixel web font
-js/engine/           the adventure engine: rooms, items and characters, verbs and scripts,
-                     speech and conversations, motions, the map, the interface, fitting the
-                     window, touch, saving, the main loop
-js/gfx/              screen and palette, lighting, shapes, brushes, fog, characters, font
-js/audio/            instruments, songs and ambience, recorded sounds (sfx-data.js, built), voice clip player,
-                     manifest and mouth tracks
-js/game/             the game itself (spoilers!): setup, items, replies, music, Boast Battle,
-  cast/              one file per character: speech colour, face, conversation
-  sprites.js         the sprites, made by tools/sprites.py (don't edit)
-  rooms/<room>/      art.js (how it looks) and room.js (hotspots and puzzles)
-art/sprites/         the character sprites, one pixel per game pixel (the source to edit)
-art/concept/         concept art
-assets/voice/        the voice clips
-assets/sfx/          the recorded sounds
-tools/voice.py       voice-over: collect the lines, speak new ones, build the clips
-tools/sfx.py         sound effects: make takes from tools/sounds.json, keep one, build
-tools/sprites.py     turns art/sprites/*.png into js/game/sprites.js
-tools/screenshots.py the pictures and charts in docs/
-tools/catalogue.py   the art catalogue, docs/art.md
-tools/serve.py       serves the game on the local network, to try it on a phone
-tools/make_font.py   builds the web font from js/gfx/font.js
-tests/               the game played in a headless browser
+index.html           the page, which loads everything below
+css/                 how the page looks, and its pixel font
+js/engine/           the adventure engine: rooms, walking, verbs, conversations, saving
+js/gfx/              drawing: the palette, light, brushes, fog, characters, letters
+js/audio/            the synthesiser, the recorded sounds and the voices
+js/game/             the game itself (spoilers!): the puzzles, items, music and replies
+  cast/              one file per character, with their conversation
+  rooms/<room>/      art.js (how the room looks) and room.js (what you can do there)
+art/sprites/         the characters, as pixel pictures you can edit
+art/concept/         the drawings they were based on
+assets/              the voice clips and the recorded sounds
+tools/               scripts that build and check things
+tests/               automatic tests, which play the real game in a browser
+docs/                how it works, and the art catalogue
 ```
 
-## Development
+### Running the tests
+
+You need Python. The first line installs what the tests and tools use, and is only needed once:
 
 ```sh
 pip install -r tests/requirements.txt && playwright install chromium
-pytest                              # every action in every state, story, room pictures, interface, sound, voice clips
-python tools/voice.py update        # after changing text: what voicing it costs (--go to do it)
-python tools/sprites.py             # after editing art/sprites/: rebuild the sprites
-python tools/voicecheck.py          # after voicing: which new clips sound unlike their speaker
-python tools/compare.py [REV]       # after a refactor: are the frames the same as before it?
-python tools/windows.py OUT.png     # after a layout change: the page at six window sizes
-python tools/floors.py OUT.png      # where he can walk in each room, and what he walks round
-python tools/sfx.py takes NAME      # a new sound effect: what takes cost (--go to make them)
-python tools/screenshots.py         # refresh the pictures in docs/
-python tools/catalogue.py           # refresh the art catalogue
-python tools/serve.py               # try it on a phone on the same Wi-Fi
+pytest
 ```
 
-The voice and sound tools need an ElevenLabs API key in `.elevenlabs-key` (git-ignored) and `ffmpeg`. Before publishing, bump `VERSION` in `js/version.js`; it shows under the game.
+The tests take about a minute. They try every action in every situation the game can get into, and check the pictures, the sound and the controls.
+
+### The tools
+
+Run each one with `python tools/<name>`. The comment at the top of each file explains its options.
+
+| Tool | When to use it |
+| --- | --- |
+| `voice.py update` | After changing any spoken text. It shows what recording the new lines would cost. Add `--go` to record them. |
+| `voicecheck.py` | After recording. It lists new clips that sound unlike their speaker, so you know which to listen to. |
+| `sfx.py takes NAME` | To make a new sound effect. It shows the cost first. Add `--go` to make it. |
+| `sprites.py` | After editing a picture in `art/sprites/`, to put it into the game |
+| `make_font.py` | After changing a letter in `js/gfx/font.js`, to rebuild the page's font |
+| `compare.py` | After reorganising the code, to check that every picture is still exactly the same |
+| `windows.py OUT.png` | After changing the layout, to see the page at six window sizes |
+| `floors.py OUT.png` | To see where Fennimore can walk in each room |
+| `serve.py` | To try the game on a phone that's on the same Wi-Fi |
+| `screenshots.py`, `trailer.py`, `catalogue.py` | After changing how the game looks, to refresh the pictures in these pages |
+
+The voice and sound tools need an ElevenLabs API key in a file called `.elevenlabs-key`, which git ignores. They also need `ffmpeg`, and so does `trailer.py`.
+
+Before publishing a change, raise the version number in `js/version.js`. It's shown in the settings, so you can tell which version you are playing.
 
 ## Made with AI
 
-This is a personal project built with AI assistance. The first version was an AI-generated single HTML file; it was then split into modules, given a visual pass, music, an AI-generated voice-over, tests and a reusable engine with Claude Code. The commit history shows each step.
+This is a personal project, built with AI assistance. The first version was a single HTML file written by an AI. Since then it has been reworked step by step with Claude Code: the code was split into parts, and the game got new pictures, music, voices and tests. The commit history shows each step.
 
 ## License
 

@@ -1,70 +1,82 @@
 # How Escape from Barnacle Bay works
 
-A tour of the code: how a room is drawn, how a click becomes a line of dialogue, where the music
-and the voices come from, and how to add a room or a character. Every picture here is made from
-the game itself by `python tools/screenshots.py`, so they stay true as the game changes.
-Everything the game draws, each piece named, is in [art.md](art.md).
+This page explains how the game is made: how a room gets onto the screen, what happens when you
+click something, where the music and the voices come from, and how to add a room or a character of
+your own. You don't need to know the code to follow it. It helps to know a little JavaScript for the
+examples, and the names of files are there for when you want to look something up.
 
-![The dock, with the verb bar and the pockets](images/interface.png)
+It does give away some of the puzzles, so [play the
+game](https://zsombornagy.github.io/escape-from-barnacle-bay/) first if you'd like to be surprised.
 
-**Contents:** [The big picture](#the-big-picture) · [Drawing a frame](#drawing-a-frame) ·
-[Rooms, characters and items](#rooms-characters-and-items) · [From a click to a line of dialogue](#from-a-click-to-a-line-of-dialogue) ·
-[Sound and music](#sound-and-music) · [The voice-over](#the-voice-over) · [Saving](#saving) ·
+All the pictures here are made by the game itself, with `python tools/screenshots.py`. If you want
+to see every single thing the game draws, look at [the art catalogue](art.md).
+
+![The docks, with the verbs and the pockets below the picture](images/interface.png)
+
+**Contents:** [The big picture](#the-big-picture) · [Drawing a room](#drawing-a-room) ·
+[People](#people) · [Fitting the window](#fitting-the-window) ·
+[Rooms, characters and items](#rooms-characters-and-items) · [Walking](#walking) ·
+[From a click to a line of dialogue](#from-a-click-to-a-line-of-dialogue) ·
+[Sound and music](#sound-and-music) · [The voices](#the-voices) · [Saving](#saving) ·
 [Tests](#tests) · [Adding to the game](#adding-to-the-game)
 
 ## The big picture
 
-The game is plain HTML, CSS and JavaScript, with no build step and no libraries. The scripts are
-classic `<script>` tags rather than ES modules, because browsers refuse to load modules from a
-`file://` page, and the game should work when you double-click `index.html`.
+The game is plain HTML, CSS and JavaScript. It uses no libraries, and there's no build step: the
+browser runs the files just as they are in this repository.
 
-The code is split into a small **engine**, which knows nothing about pirates, and the **game**,
-which registers its rooms, characters and items with the engine:
+The code has two halves. The **engine** knows how adventure games work in general: that there are
+rooms to walk around in, things to click, items to carry and people to talk to. It knows nothing
+about pirates. The **game** is everything that makes this particular story: the rooms, the
+characters, the items and what happens with them. The game tells the engine about each of these when
+the page loads, and the engine does the rest.
 
 ```mermaid
 flowchart LR
-  subgraph engine["js/engine — the adventure engine"]
-    world["world.js<br/>registries: ROOMS, CAST, ITEMS"]
-    state["state.js<br/>the saved game, the hero"]
-    actions["actions.js<br/>scripts, walking, verbs"]
-    speech["speech.js<br/>say, choose, conversation"]
-    motion["motion.js<br/>things that move once, poses"]
-    map["map.js<br/>the island: paths"]
-    floor["floor.js<br/>walking round things"]
-    iface["interface.js<br/>verbs, pockets, mouse, keys"]
-    window["window.js<br/>fitting the window, full screen"]
-    phone["phone.js<br/>touch on a phone"]
-    loop["game.js<br/>start, finish, main loop"]
+  subgraph game["js/game: Barnacle Bay"]
+    rooms["rooms/<br/>how each room looks,<br/>and what you can do there"]
+    cast["cast/<br/>the characters<br/>and their conversations"]
+    other["items, replies,<br/>music, the Boast Battle"]
   end
-  subgraph gfx["js/gfx — drawing"]
-    screen["screen.js<br/>palette, light, grade"]
-    draw["draw.js · brushes.js · fog.js<br/>shapes, textures and fog"]
-    people["people.js<br/>characters"]
-    font["font.js<br/>pixel font"]
+  subgraph engine["js/engine: the adventure engine"]
+    world["world.js<br/>the list of all rooms,<br/>characters and items"]
+    actions["actions.js<br/>what the verbs do"]
+    walking["walking.js, floor.js, map.js<br/>finding the way"]
+    speech["speech.js<br/>lines and conversations"]
+    motion["motion.js<br/>poses, and things that<br/>move once"]
+    iface["interface.js, phone.js<br/>mouse, keys and touch"]
+    loop["game.js<br/>starting, ending,<br/>and drawing each frame"]
   end
-  subgraph audio["js/audio — sound"]
-    sound["sound.js<br/>songs, ambience, recorded sounds"]
-    synth["synth.js<br/>instruments"]
-    voice["voice.js<br/>voice clips"]
-    heard["heard.js<br/>the list of what was just heard"]
+  subgraph gfx["js/gfx: drawing"]
+    screen["screen.js<br/>the palette and the light"]
+    draw["draw.js, brushes.js, fog.js<br/>shapes, textures and fog"]
+    people["people.js<br/>the characters"]
   end
-  subgraph game["js/game — Barnacle Bay"]
-    setup["setup.js · replies.js · music.js"]
-    rooms["rooms/&lt;room&gt;/art.js + room.js"]
-    cast["cast/&lt;character&gt;.js"]
-    items["items.js · boast-battle.js"]
+  subgraph audio["js/audio: sound"]
+    sound["sound.js, synth.js<br/>music and sounds"]
+    voice["voice.js<br/>the voices"]
   end
-  game -- "defineRoom · defineCharacter · defineItem" --> world
-  loop --> screen
+  rooms --> world
+  cast --> world
+  other --> world
+  iface --> actions
+  actions --> walking
   actions --> speech --> voice
   actions --> motion
-  actions --> map
-  actions --> floor
-  loop --> sound --> synth
+  loop --> draw --> screen
+  loop --> people --> screen
+  loop --> sound
 ```
 
-`index.html` loads the engine first, then the drawing and sound code, then the game's files
-(which only *register* things), and last the interface and the main loop, which starts the game.
+`index.html` loads the engine first, then the game's own files, and last the ones that listen to the
+mouse and keys and start it all.
+
+The scripts are loaded in the old-fashioned way, one after another, rather than as JavaScript
+modules. That's because browsers refuse to load modules from a file on your own disk, and you should
+be able to play by double-clicking `index.html`.
+
+This is how much code each part takes. The rooms are the largest, because all of their scenery is
+painted by code:
 
 <!-- chart:code -->
 ```mermaid
@@ -76,342 +88,342 @@ xychart-beta
 ```
 <!-- /chart:code -->
 
-## Drawing a frame
+## Drawing a room
 
-Everything is drawn at **320×150** pixels and shown larger to suit the window, with
-hard pixel edges (see [fitting the window](#fitting-the-window)).
-Each frame (`drawRoom` in `js/engine/game.js`) goes through the same steps:
+The whole game is drawn on a small picture of **320×150 pixels**, which is then enlarged to fill the
+space it has on your screen. You're meant to see the pixels, so they need to have hard edges and
+clean colours, as if someone had placed each one by hand. Much of what follows is about that.
+
+The picture is drawn again for every frame, usually 60 times a second. Each time, it goes through
+the same steps:
 
 ```mermaid
 flowchart LR
-  A["room.draw(now)<br/>sky, buildings, props"] --> B["layers, back to front<br/>(people and props by where<br/>they touch the ground)"]
-  B --> C["room.atmosphere(now)<br/>lamps, fireflies, dust"]
-  C --> D["Screen.present<br/>snap to the palette,<br/>light by ramp steps,<br/>colour grade"]
-  D --> E["scale up<br/>onto the page"]
-  E --> F["speech text<br/>at full resolution"]
+  A["paint the room<br/>sky, buildings, things"] --> B["paint the people,<br/>and what they can walk<br/>behind, back to front"]
+  B --> C["add what floats<br/>in the air: birds,<br/>dust, lamplight"]
+  C --> D["tidy the colours,<br/>light up what's near<br/>a lamp, tint the room"]
+  D --> E["enlarge it"]
+  E --> F["write the speech<br/>on top"]
 ```
 
-Each of these steps is small on its own. The palette snap changes a few percent of the pixels,
-a lamp brightens its corner of the room, and the grade shifts every colour slightly. They add up to
-the look of the game. Close-ups of each step, before and after, follow in the sections below.
+The sections below go through them one by one.
 
 ### Shapes
 
-The scenes are painted in code, with a few helpers (`js/gfx/draw.js`):
+There are no picture files for the rooms. Each room is a piece of code that paints it, from the back
+to the front. The docks, for example, start with `paintMoonlitSky`, then `paintOpenSea`, then
+`paintHillside`, and so on until the posts at the front. If you want to change something in a room,
+look for its part in the room's `art.js`.
 
-- `R` fills a rectangle snapped to whole pixels, so no edge is ever half-covered and blurred.
-- `poly`, `line`, `circ`, `oval` and `grad` draw polygons, pixel lines, circles, ellipses and
-  banded gradients.
-- `layer(y, paint)` queues something that can stand in front of or behind the hero. Everything in
-  a layer is painted in order of where it touches the ground, so the hero walks behind the palm
-  tree but in front of the boat.
-- `still(key, paint)` paints scenery that never moves once into its own canvas and reuses it on
-  every frame. The textured cliffs and walls are drawn only once.
+The parts are painted with a few simple helpers from `js/gfx/draw.js`:
 
-A room's `draw` is a list of its parts, back to front: the dock's begins `paintMoonlitSky`, `paintOpenSea`,
-`paintHillside`, `paintAnchor`. To change something in a picture, find its part in the room's `art.js`.
+- `R` paints a rectangle. It always covers whole pixels, so its edges are never blurred.
+- `line`, `poly`, `circ` and `oval` paint lines, polygons, circles and ovals, also with hard edges.
+- `grad` paints a gradual change from one colour to another, like an evening sky.
+- `layer` is for things Fennimore can walk behind, such as the palm tree. They're kept aside and
+  painted together with him in the right order, which depends on where each one touches the ground.
+  Whatever stands lower in the picture is closer to us, so it's painted later.
+- `still` is for scenery that never changes. It's painted once, kept, and copied into every frame
+  after that, which saves a lot of work.
 
-Textures come from **brushes** (`js/gfx/brushes.js`): foliage, ferns, broad leaves, toadstools,
-boulders, masonry, floorboards, wall planks, shingle roofs and mottled plaster. Each brush takes a few colours and a
-*seed*, so no two clumps or stones come out alike, but the same seed paints the same clump on
-every frame. The noise behind them (`noise(i)` in `effects.js`) is a hash, not `Math.random`.
+Leaves, stones and floorboards would take forever to paint one by one, so there are **brushes** for
+them in `js/gfx/brushes.js`. There's a brush for bushes, for ferns, for boulders, for stone walls,
+for wooden planks, for shingled roofs, and so on. You give a brush a place, a few colours and a
+number called the *seed*. A different seed gives a different bush, so no two look alike, and the
+same seed always gives the same bush, so it doesn't change from one frame to the next.
 
-Fog is the reason he needs the compass, so it's always in sight: past the reef on the beach,
-off the dock, and all round the island on the map (`js/gfx/fog.js`). `fogRow` paints a row of billows, lit on top, and
-`paintFog` long soft wisps that thin out through a dither; each is painted once, and `driftFog` moves it
-along. On the beach three rows drift at different speeds, the nearest fastest.
+The fog has a file of its own, `js/gfx/fog.js`, because it matters to the story. It's the reason
+Fennimore can't just row away, so you can see it from the beach, from the docks and on the map. Each
+bank of fog is painted once and then drifts slowly sideways. On the beach there are three of them,
+and the nearest one moves the fastest, which gives a feeling of depth.
 
 ### The palette
 
-`Screen` (`js/gfx/screen.js`) keeps the picture to a fixed palette of 94 colours in 11 **ramps**:
-runs of one hue from dark to light. Every pixel is snapped to its nearest palette colour through a
-32,768-entry lookup table, so snapping a whole frame is one table read per pixel.
+Old games could only show a limited set of colours, and artists chose that set, the **palette**,
+with great care. This game does the same: every pixel you see is one of 94 colours. They're arranged
+in 11 rows called **ramps**, and each ramp goes from dark to light: a ramp of blues, one of greens,
+one of wood browns, and so on.
 
-Dithering (the checkerboard blend of two colours) is not applied to the whole picture. It's only
-used where a scene asks for a smooth blend, like the skies (`grad(..., true)`), as a pixel artist
-would.
+![The palette: 11 ramps, 94 colours in all](images/palette.png)
 
-Each room then shows the palette through its own **colour grade** (its `mood`). Dark colours lean
-towards the room's shadow hue and bright ones towards its highlight hue: purple dusk on the beach,
-deep blue night on the dock, candlelight in the tavern. The scenes and the lighting all work on
-the shared palette; only the colours finally shown change.
+The rooms are painted without worrying about this. Afterwards, `js/gfx/screen.js` replaces each
+pixel with the closest colour in the palette. Here is some sand on the beach, close up, before
+(left) and after (right). A smooth blend has turned into clean bands of colour:
 
-Snapping to the palette, close up on the beach's sand: the drawn gradient (left) becomes clean
-bands of palette colours (right).
+![Sand on the beach, before and after each pixel is replaced by its closest palette colour](images/step-palette.png)
 
-![Sand on the beach, before and after snapping to the palette](images/step-palette.png)
+Finding the closest of 94 colours for 48,000 pixels, 60 times a second, would be slow. So the
+answers are worked out in advance, when the game starts, and kept in a table. After that, each pixel
+only needs to be looked up.
 
-The grade is subtle by design. Here is the dock with the left half ungraded and the right half as
-the game shows it: the shadows lean towards deep blue, the lit wood stays warm.
+Sometimes bands aren't what you want. In the evening sky, for example, the colours should melt into
+each other. There the game uses **dithering**, an old trick: pixels of two colours are mixed in a
+checkerboard pattern, and from a distance they look like a colour in between. It's only used where a
+room asks for it.
 
-![The dock, ungraded on the left and graded on the right](images/grade-split.png)
+Finally, each room has a tint of its own, called its **mood**. The dark colours lean towards one
+colour, and the bright ones towards another. The beach has purple shadows and warm light, and the
+tavern looks as if it's lit by candles. The effect is gentle. Here are the docks, without their mood
+on the left and with it on the right:
 
-The whole palette, as the scenes paint with it: 11 ramps, 94 colours.
+![The docks, without their mood on the left and with it on the right](images/grade-split.png)
 
-![The palette's ramps](images/palette.png)
+A tint is easiest to see on grey. The top row below is the palette's grey ramp as it is, and the
+rows under it show the same greys in each room. The two squares at the end of a row are the colours
+that the room's shadows and highlights lean towards.
 
-Each room's grade, shown on the grey ramp, where a tint is easiest to see. The top row is the grey
-ramp as painted; below it, the same greys as each room shows them, then the hues the room's
-shadows and highlights lean towards. Darker greys take on more of the shadow hue, brighter ones
-more of the highlight.
-
-![Each room's grade on the grey ramp](images/grades.png)
+![The grey ramp in each room, and the colours its shadows and highlights lean towards](images/grades.png)
 
 ### Light
 
-A lamp doesn't paint a glow over the picture. It moves each colour it reaches **up its own ramp**
-by a few steps, fewer the further away it is (`Screen.light`). Wood gets lighter wood, stone
-lighter stone. Only a narrow band where one step meets the next is dithered, like a hand-drawn
-pool of light. A light can also carry a tint, which warms or cools the fairly neutral colours it
-falls on. Lamps flicker in **held steps** (`flicker` in `effects.js`): the brightness jumps a few
-times a second and holds, the way old games cycled their palettes, rather than crawling every frame.
+The simplest way to draw lamplight would be to paint a see-through yellow circle over the picture.
+That would mix new, muddy colours that aren't in the palette. So a lamp here works differently: it
+moves each colour near it a few steps **up its own ramp**. Dark wood becomes lighter wood, and dark
+stone becomes lighter stone. Close to the lamp a colour moves up several steps, and further away
+only one, or none.
 
-The lamps are scenery, behind the hero, so **their light doesn't reach him** (`Screen.unlit`): he's
-drawn on his own first, to know exactly which pixels are his, and those keep their own colours.
-Otherwise a lamp's rings would be painted across him, and where his trousers are the very brown of
-the path, the path's pattern would light up on them. His shadow is still lit, as part of the ground.
+Here is one of the tavern's lamps, before (left) and after (right). Where one step meets the next, a
+narrow band is dithered, so that the edge isn't too hard:
 
-Below, a lamp and the candle-lit wall in the tavern, before and after the light. The wall and the
-beams step up their ramps, with a dithered band at the edge of each step.
+![A lamp in the tavern, before and after its light](images/step-light.png)
 
-![A tavern lamp, before and after its light](images/step-light.png)
+Lamps also flicker. Their brightness jumps a few times a second and stays put in between, as it did
+in old games.
 
-### People
+There's one exception to all this: the lamps don't light up Fennimore. They hang behind him, so
+their light shouldn't draw circles across his apron. The game remembers which pixels are his, and
+leaves those alone.
 
-Characters, unlike the rooms, are pixel sprites. They began as the concept sheet in
-`art/concept/characters.png`; each figure was scaled down to game size, reduced to a few palette
-colours and touched up by hand into `art/sprites/<id>.png`, at one pixel per game pixel. Those
-pictures are the source: edit them in any pixel editor, then run `python tools/sprites.py`, which
-writes them into `js/game/sprites.js` (a script rather than image files, so the game still runs
-from disk, where a canvas that has drawn an image file can't be read back for the palette).
+### Things that move
 
-`drawPerson` (`js/gfx/people.js`) draws a sprite facing right, or mirrored, and paints what moves
-over it: the eye closes now and then, and the mouth opens while they speak, following the
-speech (see the voice-over, below). Where the eye and mouth are is given in each character's file, in the sprite's own pixels. Fennimore, who walks,
-does it in six frames, three a step (contact, passing, reaching), with the arms swinging against
-the legs. Each frame is drawn by hand in two sprites, side by side: the legs, whole from the hip
-(`art/sprites/fennimore-legs.png`), and over them the body, apron and all
-(`art/sprites/fennimore-walk.png`), a pixel lower as each foot lands. The frame follows the distance walked rather than the clock, and
-in each frame the foot on the ground moves back as far as the body moves on, so it never slides.
-Every frame is in [art.md](art.md#the-walk-cycle).
+Waves, fog, fireflies and flickering lamps never stop, so the game simply works out from the clock
+where each of them should be.
 
-He also has five **poses** (`art/sprites/fennimore-poses.png`, described in
-`js/game/cast/fennimore.js`): reaching ahead, reaching up, bending, kneeling, and one halfway there
-that he passes through. When he picks something up, or uses or gives an item, `reachFor`
-(`js/engine/actions.js`) picks one by how high the thing is, and the script runs when his hand gets
-there. A hotspot can name another with `reach`. Each pose says where his hand is, so that he can be
-drawn holding something (`hero.holding`): the stick, or the fishing rod.
-
-### Things that happen once
-
-The sea, the lamps and the fireflies move by the clock. What a script sets off, like the coconut
-falling, is a **motion** (`js/engine/motion.js`). The script starts it by name and waits for it:
+Other things happen once, when the story says so: a coconut falls, or a crab runs away. The engine
+calls such a thing a **motion** (`js/engine/motion.js`). A script gives the motion a name, says how
+many milliseconds it takes, and can wait for it to finish:
 
 ```js
-animate('palm shakes',900);          // goes on by itself
-await animate('coconut falls',1000);
-flags().cocoDown=true;               // from now on it lies in the sand
+animate('palm shakes',900);            // this one starts, and the script goes straight on
+await animate('coconut falls',1000);   // this one is waited for
+flags().cocoDown=true;                 // from now on, the coconut lies in the sand
 ```
 
-and the room's art asks each frame how far it has got, from 0 to 1, or `null` when it isn't going on:
+The code that paints the room asks how far the motion has got. The answer is a number from 0 (it has
+just begun) to 1 (it's done), or `null` if it isn't happening at all:
 
 ```js
 const falling=during('coconut falls');
-if(falling!==null)coconutFalls(falling);
-else if(f.cocoDown&&!f.coco)layer(137,()=>coconut(241,134));
+if(falling!==null)coconutFalls(falling);                                       // on its way down
+else if(flags().cocoDown&&!flags().coco)layer(135,()=>coconut(241,134));       // lying in the sand
 ```
 
-`part(p,a,b)` picks out a stretch of a motion, such as the drop and then each bounce. Motions are
-never saved. The flags hold how things are before and after. The hero's hops (`hop`) are motions too.
+## People
 
-![The cast: Fennimore, Pruitt, Molly, Hardtack, Polly, Quibble and Barnaby](images/cast.png)
+The characters are the one thing that isn't painted by code. Each is a small picture, called a
+**sprite**, drawn pixel by pixel.
 
-Items in the pockets are 14×14 icons, written as lists of boxes in `js/game/items.js`:
+![Fennimore, Pruitt, Molly, Hardtack, Polly the parrot, Quibble and Barnaby](images/cast.png)
 
-![The item icons](images/items.png)
+They began as a sheet of concept art, `art/concept/characters.png`. Each figure was made as small as
+it is in the game, reduced to a few colours, and then touched up by hand. The results are in
+`art/sprites/`, and you can edit them in any program for pixel art. Run `python tools/sprites.py`
+afterwards. It copies the pictures into a script, `js/game/sprites.js`, because of another rule
+browsers have: a game that runs from your own disk isn't allowed to read the pixels of a picture
+file, and this game needs to, for the palette.
 
-Speech is drawn last, at full resolution in the pixel font (`js/gfx/font.js`), over the head of
-whoever speaks. The same font is built into a web font for the interface by `tools/make_font.py`.
+`js/gfx/people.js` draws the sprites, facing right or mirrored to face left. It also adds two small
+things that make them look alive. They blink every few seconds, and their mouth moves while they
+speak.
 
-### Fitting the window
+Fennimore is the only one who walks. His walk has six pictures, three for each step, with his arms
+swinging the opposite way to his legs:
 
-On a computer the picture takes 70% of the largest size that fits the window (but 960 pixels if there's room), above the 176
-CSS pixels of verbs and pockets, so there's some air around it. What's left of the window
-takes a dark tint of the room's shadows (`tintWindow`). F, or the button, is full screen, where the
-picture takes all the room there is. The css does the layout, and `js/engine/window.js` the rest.
+![Fennimore walking](art/walk-moving.gif)
 
-The picture is rarely a whole number of times 320 pixels wide, and then some of the game's pixels
-would come out wider than others. So the canvas is made larger than it's shown, at a whole number of
-canvas pixels to each of the game's, and the browser shrinks it smoothly to fit (`layout`). A phone
-works the same way, with a layout of its own for each way it's held.
+Which picture is shown depends on how far he has walked, not on how much time has passed. In each
+one, the foot on the ground is exactly as far back as he has moved forward. That's why his feet
+don't seem to slide.
 
-`layout` also settles the size of the letters people speak in, and hands it to the css as `--letter`, so
-the lines to pick from, the sentence and the pockets are in letters of the same size. Sound, voice, full
-screen and starting over are behind the small button at the right.
+He also has a few poses for using his hands: reaching forward, reaching up, bending and kneeling.
+When he picks something up, the engine chooses a pose by how high the thing is (`reachFor` in
+`js/engine/actions.js`). Whatever is supposed to happen, happens when his hand gets there.
+
+The items in his pockets are tiny pictures too, of 14×14 pixels. They're so simple that each one is
+just a list of coloured boxes in `js/game/items.js`:
+
+![The items](images/items.png)
+
+## Fitting the window
+
+The browser window can be any size, and the game has to look right in all of them. Most of the
+layout is done by `css/style.css`. On a computer, the picture takes up a good part of the window,
+with the verbs and the pockets under it and some empty space around it. The space takes a dark tint
+of the room you're in. In full screen, the picture gets as large as it can. A phone has two layouts
+of its own, one for each way you can hold it.
+
+One problem needs more than CSS. Say the window has room for a picture 1,000 pixels wide. The game
+is 320 pixels wide, so each of its pixels should be 3⅛ screen pixels wide. That isn't possible, so
+some would become 3 wide and others 4, and you'd notice. To avoid that, `js/engine/window.js` first
+enlarges the picture by a whole number, to a size a bit larger than needed, and then lets the
+browser shrink it smoothly to fit.
+
+The letters are part of this too. The speech in the picture, the lines you can pick and the names of
+the items all use the same pixel font (`js/gfx/font.js`). They're kept at a size that's easy to read
+whatever the size of the window, with the speech a little larger than the rest.
 
 ## Rooms, characters and items
 
-The game describes itself to the engine with three calls (the full field list is at the top of
-`js/engine/world.js`):
+The game describes everything in it with three functions. This is a shortened version of what the
+docks, the dockmaster and a key look like:
 
 ```js
-defineRoom('dock',{               // in js/game/rooms/dock/room.js
-  floor:[104,126],                // where the hero can walk (top and bottom)
-  entrances:{beach:[14,116],tavern:[57,106],default:[60,116]},
+defineRoom('dock',{
+  floor:[104,126],                                        // he can walk between these two heights
+  entrances:{tavern:[57,106],shop:[170,106],default:[60,116]},   // where he appears, by where he came from
   hotspots:[
-    {name:'Dockmaster Pruitt',box:[228,52,62,50],stand:[236,112],person:'pruitt',
-     look:["Dockmaster Pruitt. ...","He's lining up his rubber stamps by size. ..."],
-     give:{sform:async()=>{/* a script */},
-           coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!")}},
-    ...
+    {name:'barrel',box:[196,88,16,20],stand:[195,112],
+     look:["A barrel of salted fish. As a professional cook, I disapprove of the salting.",
+           "The fish are staring at me. Professionally, I find that hurtful."],
+     pick:"Too heavy, too smelly."},
+    {name:'Dockmaster Pruitt',box:[228,52,62,50],stand:[226,114],person:'pruitt',
+     give:{coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!")}},
   ],
 });
-defineCharacter('pruitt',{name:'Dockmaster Pruitt',colour:'#fff290',look:{/* body */},talk(){/* conversation */}});
-defineItem('key',{name:'brass key',icon:[[2,4,5,6,'#d9b43a'],...],look:["A brass key. ..."]});
+defineCharacter('pruitt',{name:'Dockmaster Pruitt',colour:'#fff290',talk(){/* his conversation */}});
+defineItem('key',{name:'brass key',icon:[[2,4,5,6,'#d9b43a'],/* more boxes */],look:["A brass key."]});
 ```
 
-A room's **art** (`art.js`: `draw`, `atmosphere` and `mood`) and its **hotspots** (`room.js`) are
-two halves of the same room, kept in separate files. A hotspot answers each verb with:
+A **hotspot** is a part of the picture you can click. It has a `name`, a `box` that says where it
+is, and a place for Fennimore to `stand` when he uses it. These are all the hotspots at the docks:
 
-- a **string**: the hero says it;
-- a **list**: the hero says the next one each time, round and round, so looking twice doesn't repeat;
-- a **function**: a script, usually `async`, that can speak, wait, give and take items, set flags
-  and change rooms.
+![The hotspots at the docks, each in a box with its name](art/map-dock.png)
 
-What stands on the floor is in the room's `solid`, the patch of ground each thing takes up, such as the
-boat, the crab (until it's gone) or the foot of the palm. A walk goes round them by the shortest way
-(`routeRound` in `js/engine/floor.js`). `tests/test_floor.py` checks that he can still reach everything.
+A hotspot also says what each verb does. There are three kinds of answers:
 
-Anything not covered falls back to the replies in `js/game/replies.js` ("That doesn't open.").
-Story progress is kept in **flags** (`flags().won`, `flags().plugged`, …), which scripts set and
-art reads: the coconut is drawn on the sand only while `flags().cocoDown && !flags().coco`.
+- **A sentence.** Fennimore says it.
+- **A list of sentences.** He says the next one each time, so looking at something twice gives you
+  something new.
+- **A function**, which we call a **script**. This is where the story happens. A script can make
+  people speak, wait for things, and give or take items.
 
-### The map
+Nobody wants to write an answer for every verb on every hotspot. If one is missing, he says
+something general from `js/game/replies.js`, such as "That doesn't open."
 
-The beach, the docks and the jungle lie on an **island** seen from above, a room like the others
-(`js/game/rooms/island/`) except that it has `paths` instead of a floor. Every way out of doors
-leads to it. A click on a place, or anywhere else, sends him there along the paths by the shortest
-way (`routeAlong` in `js/engine/map.js`). He's drawn tiny, and up there he only walks, so the verbs
-step aside. No names are written on it: the places are known by how they look, and pointing at one
-names it on the sentence line. When he
-goes into a place, he comes in from the side of the one he was at before; if it's the same one,
-he's back where he left it.
+The game also has to remember what has happened so far. It keeps a list of **flags**, which are
+simple notes like `won` (the Boast Battle) or `cocoDown` (the coconut has fallen). Scripts set them,
+and everything else can look at them. The code that paints the beach, for instance, checks
+`cocoDown` to know whether the coconut is still up in the tree.
 
-![The island](images/room-island.png)
+Each room is split over two files in `js/game/rooms/`. `art.js` says how it looks, and `room.js`
+says what's in it and what happens there. All the fields you can use are listed at the top of
+`js/engine/world.js`.
 
-The land is painted once, pixel by pixel, from two made-up measures of each spot: how far inside
-the coast it is (`inland`), and how high it lies (`height`). They decide whether it's shoal, sand, cliff,
-rock or trees, and which side of it the moon lights. The surf, the smoke, the lamps and whatever swims past are
-drawn over it on every frame.
+## Walking
+
+When you click somewhere, Fennimore has to find his way there without walking through the furniture.
+Each room lists the patches of ground that are taken, such as the boat, the crab or the foot of the
+palm tree (`solid` in `room.js`).
+
+If nothing is in the way, he walks straight there. If something is, the shortest way round always
+bends at the corners of those patches. (Think of a string pulled tight around a table.) So the game
+only needs to try walks from corner to corner, and picks the shortest one. The search is in
+`js/engine/walking.js`.
+
+Between the beach, the docks and the jungle he walks across the **map** of the island. To the
+engine, the map is a room like any other, except that it has paths instead of a floor. He follows
+them by the shortest way, found by the same search. Walking is all he can do up there, so the verbs
+disappear.
+
+![The map of the island](images/room-island.png)
+
+The island is painted once, pixel by pixel. For each pixel the code works out two things: how far it
+is from the coast, and how high the land is there. From those it decides whether the pixel is
+shallow water, sand, rock or trees, and whether the moon shines on it. The waves, the smoke and the
+lamps are then drawn on top in every frame. If you wait long enough, something swims past.
 
 ## From a click to a line of dialogue
 
+Let's follow one action from beginning to end. You've found the signed form, and you want to give it
+to Pruitt. You click "Give", then the form, then Pruitt:
+
 ```mermaid
 sequenceDiagram
-  actor Player
-  participant UI as interface.js
+  actor You
+  participant I as interface.js
   participant A as actions.js
   participant S as speech.js
   participant V as voice.js
-  Player->>UI: clicks "Give", the signed form, then Pruitt
-  UI->>A: act(hotspot, verb, picked item)
-  A->>A: walkTo(hotspot.stand) — the main loop moves the hero
-  A->>A: runScript(perform('give', Pruitt, 'sform'))
-  Note over A: the interface is locked while a script runs
-  A->>S: say('pruitt', "Approved!")
-  S->>V: play the clip for this line
-  V-->>S: clip ended (or the player clicked to skip)
-  S-->>A: the line is over
-  A->>A: take('key'), take('oars'), save()
+  You->>I: click "Give", the form, and Pruitt
+  I->>A: do "give" to Pruitt, with the form
+  A->>A: walk Fennimore over to him
+  A->>A: start the script for giving him the form
+  Note over I,A: until the script ends, the verbs are hidden
+  A->>S: Pruitt says "Approved!"
+  S->>V: play the recording of that line
+  V-->>S: it's finished (or you clicked to skip it)
+  S-->>A: go on with the script
+  A->>A: put the key and the oars in his pockets
+  A->>A: save the game
 ```
 
-Scripts run one at a time, queued by `runScript`. While one runs, the verbs and pockets step aside,
-a click skips the current line, and when it ends the game is saved. Conversations
-(`conversation(options, greeting)` in `speech.js`) offer the player lines to pick until one without
-a follow-up, usually "Goodbye.", ends the talk. With a keyboard the lines are numbered, and the
-number keys pick them. The options are rebuilt after every answer, so they
-can change as the talk goes on. A question already asked isn't offered again in the same
-conversation, and when only the goodbye is left the hero says it himself. Ask it again in a later conversation and, if
-the answer is the same, the character first remarks on it with one of their `again` lines.
+Only one script runs at a time. While it does, you can't start anything else, but a click skips the
+line being spoken. When it ends, the game is saved and it's your turn again.
 
-Speech is drawn in the scene's own pixel letters, each with a black edge two of their pixels wide
-and a see-through third (`Pixel.halo`), so it reads over the brightest mist.
+In a **conversation** you choose what Fennimore says:
 
-![Talking to Pruitt](images/conversation.png)
+![Talking to Pruitt, with four lines to choose from](images/conversation.png)
+
+The list of choices is put together again after every answer, so new questions can appear once
+you've learned something. A question you've just asked isn't offered again. When only "Goodbye." is
+left, he says it by himself. If you come back later and ask the same thing, people notice. They
+first say something like "I refer you to my previous answer.", and then answer all the same.
+
+The lines appear above the head of whoever is speaking. They need to be readable over a dark forest
+and over bright fog, so the letters have a black outline with a soft shadow around it.
 
 ## Sound and music
 
-The music is synthesised live with the Web Audio API: `js/audio/synth.js` holds the instruments,
-and `js/audio/sound.js` plays the songs on them. The sounds of the
-world are short recordings, and the voice-over is clips. The audio starts on the first click,
-because browsers don't allow sound before one.
+There are three kinds of sound in the game: music, the sounds of the world, and voices.
+
+The **music** isn't recorded. It's written as text in `js/game/music.js`, and a synthesiser
+(`js/audio/synth.js`) plays it while you listen. A song has a few instruments, and each has a line
+of notes. `a4` is a note, `d3+f3+a3` is three notes at once, `.` holds the note before it, and `-`
+is silence. Each place has its own tune, and there are two more, for the Boast Battle and for the
+ending. When the tune changes, the old one fades out as the new one fades in.
+
+Every note has to start at exactly the right moment, but a browser is often busy with something
+else. So the game always plans about a fifth of a second ahead, and hands the notes to the browser's
+audio system early. That has a very precise clock of its own.
+
+The **sounds of the world** are short recordings, made with [ElevenLabs](https://elevenlabs.io) from
+descriptions in `tools/sounds.json`. Some go on all the time, like the surf and the wind. Others
+come now and then, like a gull or a creaking board, and some belong to a moment in the story, like
+the click of a padlock. The ones you hear often are played a little faster or slower each time, so
+that they don't get tiring.
+
+This is how it all comes together:
 
 ```mermaid
 flowchart LR
-  subgraph track["the current song (js/game/music.js)"]
-    I["instruments: drone, choir, squeeze-box,<br/>whistle, lute, bass, bell, marimba, frame drum"]
-    N["ambience (recorded): surf, wind and crickets looping,<br/>gulls, creaks, buoy bell, birds now and then"]
-  end
-  I --> T[track gain] --> MB["music bus<br/>(dips while someone speaks)"]
-  N --> T
-  T --> RV["reverb<br/>(2.8 s of decaying noise)"] --> MB
-  MB --> M[master volume] --> L[limiter] --> OUT((speakers))
-  FX["effects (recorded): door, the seagull's scream,<br/>coconut, fishing, padlock, stamp, the boat leaving"] --> M
-  VO["voice clips<br/>(an audio element)"] --> OUT
+  I["the music"] --> T["this room's sound"]
+  N["surf, wind, gulls<br/>and creaks"] --> T
+  T --> MB["quieter while<br/>someone speaks"]
+  T --> RV["an echo"] --> MB
+  MB --> M["the volume<br/>you've set"]
+  FX["sounds of things<br/>happening"] --> M
+  VO["the voices"] --> M
+  M --> OUT(("your<br/>speakers"))
 ```
 
-The sounds of the world are recordings rather than synthesised: surf, wind, crickets, gulls,
-creaks, the buoy bell, jungle birds, the door, the seagull's scream, and the sounds of the
-puzzles: the coconut falling, the fishing line, the padlock, Pruitt's stamp and the boat
-pushing off. They're made with
-[ElevenLabs](https://elevenlabs.io) sound effects from a description in `tools/sounds.json`:
-`tools/sfx.py takes NAME --go` makes a few takes to listen to, and `tools/sfx.py keep NAME N`
-trims, fades and evens out the chosen one into `assets/sfx/NAME.mp3` and writes them all, as
-base64, into `js/audio/sfx-data.js`, so the game can decode them while running from disk. A looping sound has its end crossfaded into its start,
-so it repeats without a seam. Sounds heard often play a little faster or slower each time. A
-sound without a recording is synthesised instead, as they all once were (the puzzle sounds have
-no stand-in: without their recording they're silent).
+Browsers don't let a page make any sound until you've clicked something, so the music starts with
+your first click.
 
-A song is a few voices written as text, one token per step: a note (`a4`), a chord (`d3+f3+a3`),
-`.` to hold or `-` to rest. A scheduler looks a fifth of a second ahead and books each note on the
-audio clock, so timing stays exact even when the page is busy. Each room has its own theme, and
-`GAME.music()` switches to the battle theme during a Boast Battle and to the ending theme as the
-boat leaves. Songs fade into each other.
+## The voices
 
-## The voice-over
-
-Every line, about 28 minutes of speech in total, is voiced with [ElevenLabs](https://elevenlabs.io)
-text-to-speech, in voices designed for each character from a written description, so no real
-person's voice is used.
-
-```mermaid
-flowchart LR
-  G["the game's code"] -->|"tools/voice.py lines:<br/>play every reachable state"| L["voice-work/lines.json<br/>(speaker, line) pairs"]
-  L -->|"speak: only new or<br/>changed lines"| E["ElevenLabs"] --> W["voice-work/*.wav<br/>takes"]
-  W -->|"build: trim rumble, even out,<br/>one loudness (−18 LUFS), limit"| C["assets/voice/*.mp3"]
-  C --> M["js/audio/voice-manifest.js<br/>clip id → length"]
-  C -->|"mouths: loudness<br/>every 40 ms"| O["js/audio/voice-mouths.js<br/>clip id → mouth track"]
-  M --> P["voice.js plays a line's clip<br/>by its id"]
-  O --> P
-```
-
-A clip is named after its line: a hash of the speaker and the exact text (`lineId` in `voice.js`,
-`line_id` in `tools/voicelib/lines.py`). Change a word and the line's id changes, so an edited line
-never plays stale audio. It just goes unvoiced until the next `tools/voice.py update --go`. To
-find every line, the collector plays the game in a headless browser: every verb on everything in
-every reachable state, every branch of every conversation.
-
-All lines play through one audio element, unlocked on the first click, because Safari only starts
-sound from inside a click and lines start later than that. A line stays on screen until its clip
-has finished playing, so a slow-loading clip isn't cut short.
-
-The speaker's mouth follows the clip. `tools/voice.py mouths` (which `build` also runs) measures
-every clip in steps of 40 ms and compares each step's loudness with the loudest step nearby, so
-the mouth opens on each syllable, shuts in the dips between them and stays shut through pauses:
-0 shut, 1 open, 2 wide, one digit a step, in `js/audio/voice-mouths.js`. While a clip plays,
-`mouthOpen` (`js/engine/speech.js`) reads the digit for the point the clip has reached. A line
-without a clip (voices off, or a line not voiced yet) follows its text as it's read instead:
-open on vowels, wide on a and o, shut on m, b and p, between words and at punctuation.
+Every line in the game is spoken, which comes to about 30 minutes of speech. The voices come from
+[ElevenLabs](https://elevenlabs.io). Each was designed for its character from a written description,
+so no real person's voice was copied.
 
 <!-- chart:voice -->
 ```mermaid
@@ -433,77 +445,123 @@ xychart-beta
 ```
 <!-- /chart:lines -->
 
+Recording is done by `tools/voice.py`, in four steps:
+
+```mermaid
+flowchart LR
+  G["find every line<br/>by playing the game"] --> E["have the new<br/>ones spoken"]
+  E --> C["clean them up and<br/>make them equally loud"]
+  C --> O["measure when the<br/>mouth should open"]
+  O --> P["ready to play<br/>in the game"]
+```
+
+1. **Finding the lines.** The script starts the game in a browser nobody sees, and tries everything
+   in every situation. It writes down each line that's spoken.
+2. **Speaking them.** Only lines that are new or have changed are sent to ElevenLabs, since each one
+   costs money.
+3. **Cleaning up.** Rumble, clicks and stray noises are removed, and all clips are brought to the same loudness.
+4. **Measuring the mouth.** Every clip is measured 25 times a second. Where it's loud the mouth is
+   open, and where it's quiet the mouth is shut. The game follows those measurements as it plays the
+   clip.
+
+The name of a clip is calculated from who speaks and what they say. If you change a single word, the
+name changes too, and the game no longer finds a clip for that line. So you'll never hear an old
+recording with a new text. Until the new line is recorded, it's only shown as text, and the mouth
+follows the letters instead: open for vowels, and shut for m, b and p.
+
 ## Saving
 
-After every script the game saves `state` to the browser's `localStorage`: the room, the items
-carried, the flags, how often each repeatable line has been said, and where the hero stands.
-Nothing else needs saving, because everything on screen is drawn from that state. Saves from
-older versions of the game are converted when they're loaded.
+The game saves by itself after every script. It keeps the save in the browser, in a place called
+`localStorage`. A save is small: the room, the items in your pockets, the flags, which lines you've
+already heard, and where Fennimore stands. That's enough, because everything on the screen follows
+from it.
 
 ## Tests
 
-The tests play the real game in headless Chromium, through one helper file (`tests/harness.js`)
-that knows the engine's internals:
+It's easy to break an adventure game without noticing. One wrong flag, and the player can get stuck
+an hour later. So there are automatic tests that play the real game in a browser and check that all
+is well.
+
+The most thorough one plays through the entire game. It tries every action, with every item, in
+every situation that you could get into. There are about 69,000 such situations. In each of them, it
+checks that nothing fails, that every action gets some answer, and that you can still finish the
+game from there.
+
+That would take very long if it really tried everything. But most actions only depend on a flag or
+two. Looking at the barrel, for example, is the same whether or not you've met Barnaby. So the test
+keeps track of what each action looked at. If none of that has changed, it already knows the result.
+That leaves about 33,000 tries, which take less than 20 seconds. (This is also how `tools/voice.py`
+finds all the lines.)
+
+The other tests are simpler:
 
 | Test | What it checks |
 | --- | --- |
-| `test_explore.py` | The whole game played through: every action in every reachable state (about 13,000 of them), with every conversation explored. No action fails, none says or does nothing, and from every state the game can still be won. |
-| `test_story.py` | The whole game can be won; the puzzles need what they should; a lost battle; saves load, including old ones. |
-| `test_actions.py` | Every verb on every hotspot and item in every room, early and late in the story, gets an answer and no errors. |
-| `test_render.py` | Each room, early and late, still looks exactly like its picture in `tests/golden/`; no lamp lights the hero. |
-| `test_interface.py` | Playing with the mouse and keyboard: the title, the sentence line, right-click, the pockets, clicking away from a conversation, and filling windows of many sizes. |
-| `test_phone.py` | The same on a phone, with real touches, upright and on its side: everything fits and is large enough for a finger. |
-| `test_motion.py` | Things that move once: they finish, and the flags agree with what's drawn. |
-| `test_map.py` | The island: the ways along its paths, where he comes in, and no verbs or names up there. |
-| `test_floor.py` | In every room he gets everywhere without walking through anything. |
-| `test_heard.py` | The F2 list plays and copies what was heard. |
-| `test_sound.py` | Every recorded sound decodes, and every sound plays, both recorded and synthesised. |
-| `test_voice.py` | Clip ids agree between Python and the game; the manifest matches the files; every line the explorer heard has a clip. |
+| `test_explore.py` | The one described above |
+| `test_story.py` | The game can be won, the puzzles can't be skipped, and saved games load, even old ones |
+| `test_actions.py` | Every verb gives an answer on everything, early and late in the story |
+| `test_render.py` | Every room still looks like the picture of it in `tests/golden/`, and the hero is drawn as he should be |
+| `test_interface.py` | Playing with a mouse and a keyboard, in windows of many sizes |
+| `test_phone.py` | Playing on a phone, held upright or sideways, with everything large enough for a finger |
+| `test_motion.py` | Things that move once come to an end, and leave the room as they should |
+| `test_floor.py` | Fennimore can get everywhere in each room, and never walks through anything |
+| `test_map.py` | He finds his way on the map, and arrives on the right side of each place |
+| `test_sound.py` | Every sound plays |
+| `test_voice.py` | Every line has a recording |
+| `test_tails.py` | Clicks and stray noises at the start or end of a recording are removed, and nothing else is |
+| `test_heard.py` | The list of what you just heard (`F2`) works |
+
+To run them:
 
 ```sh
-pip install -r tests/requirements.txt && playwright install chromium
-pytest                  # about a minute, eight at a time (pytest -n 0: one at a time)
-pytest --update-golden  # after a deliberate change to the art: rewrite the pictures, then look at them
+pip install -r tests/requirements.txt && playwright install chromium   # only the first time
+pytest
 ```
 
-The two longest tests, which play through a lot of the game in real time (the whole game by touch,
-and walking the island), are marked `fast`: the game's clock runs four times as fast for them, with
-its walks, motions and the pauses in its scripts quicker, while the taps and clicks stay real (`FAST`
-in `tests/conftest.py`). The rest of the suite then finishes around the same time as they do.
-
-The explorer (`tools/explore.js`) is also how `tools/voice.py` finds the lines to voice. It
-starts from a new game and tries every verb on every hotspot and item, every item on every
-other, following each conversation four choices deep; each new combination of room, items and
-flags is a new state to try everything in again. Thousands of states are reachable, but an
-action does the same thing in every state where the few flags and items it looks at are the
-same: so each run records what it read and what it changed, and where those match, the
-explorer reuses the outcome instead of running it again. Seventy thousand runs cover what would
-otherwise be nearly seven million, in about ten seconds.
+This takes about a minute, with eight tests running at once. (`pytest -n 0` runs them one by one.)
+If you've changed how a room looks on purpose, `test_render.py` will complain. Run `pytest -n 0
+--update-golden` to replace its pictures, and then look at the new ones to see that they're right.
 
 ## Adding to the game
 
-**A room:** make `js/game/rooms/<id>/art.js` (`defineRoom` with `mood`, `draw` and `atmosphere`)
-and `room.js` (`floor`, `entrances` and `hotspots`), add both to `index.html`, add a way in from
-another room (a hotspot with `exit:'<id>'`; out of doors, a place on the island and a path to it), and give it a song in `js/game/music.js`.
+### A room
 
-**A character:** draw them into `art/sprites/<id>.png` and run `python tools/sprites.py`;
-make `js/game/cast/<id>.js` with `defineCharacter`: speech `colour`, where their `eye` and `mouth`
-are in the sprite, and `talk()`. Draw them in a room with `drawPerson('<id>',x,y)`, and give them a hotspot with
-`person:'<id>'`. For their voice, add an entry to `tools/voices.json` (`tools/voice.py design` and
-`keep` cast one).
+1. Make a folder for it in `js/game/rooms/`, with an `art.js` that paints the room and a `room.js`
+   with its floor, entrances and hotspots. The easiest way is to start from an existing room.
+2. Add both files to `index.html`, next to the other rooms.
+3. Make a way in. That's a hotspot in another room with `exit:'<the new room>'`. If the new place is
+   outdoors, put it on the map, with a path to it.
+4. Give it a tune in `js/game/music.js`.
 
-**An item:** add a `defineItem` to `js/game/items.js`, and something that `take`s it.
+### A character
 
-**A sound:** describe it in `tools/sounds.json` (`"loop": true` for one that repeats), make takes
-with `python tools/sfx.py takes <name> --go`, listen to them in `sfx-work/` and keep one with
-`python tools/sfx.py keep <name> <take>`. Give it a volume in `RECORDED` in `js/audio/sound.js`,
-and a synthesised stand-in in `js/audio/synth.js`: `PLACE` (now and then in a room's `ambience`) or
-`EVENTS` (`Sound.sfx('<name>')`).
+1. Draw them, facing right, in `art/sprites/<id>.png`, and run `python tools/sprites.py`.
+2. Make `js/game/cast/<id>.js`. It says what colour their speech is, where their eye and mouth are
+   in the sprite, and what happens when you talk to them. Add it to `index.html`.
+3. Draw them in a room with `drawPerson('<id>',x,y)`, and give them a hotspot with `person:'<id>'`.
+4. For their voice, describe it in `tools/voices.json`. `python tools/voice.py design <id>` then
+   makes three to choose from, and `keep` keeps the one you like.
 
-**If something sounds wrong,** F2 lists the voice clips and sounds just
-heard, to play again or copy the name of (`js/audio/heard.js`). `python tools/voice.py redo <name>`
-speaks a clip again, and `tools/sfx.py takes <name>` makes new takes of a sound.
+### An item
 
-**After changing any text,** run `python tools/voice.py update` to see what voicing it costs, then
-`update --go`. Run `pytest` before publishing, then `python tools/screenshots.py` and
-`python tools/catalogue.py` to refresh the pictures here and in [the art catalogue](art.md).
+Add a `defineItem` to `js/game/items.js`, and call `take('<id>')` in the script where Fennimore gets
+it.
+
+### A sound
+
+1. Describe it in `tools/sounds.json`.
+2. Run `python tools/sfx.py takes <name> --go` to make a few versions, and listen to them in
+   `sfx-work/`.
+3. Run `python tools/sfx.py keep <name> <number>` to keep the best one.
+4. Set its volume in the `RECORDED` list in `js/audio/sound.js`, and play it from a script with
+   `Sound.sfx('<name>')`.
+
+### After any change
+
+- If you've changed what people say, run `python tools/voice.py update`. It tells you what recording
+  the new lines would cost, and `--go` records them.
+- If a voice or a sound comes out wrong, press `F2` in the game. You'll see the names of the last
+  ones you heard. `python tools/voice.py redo <name>` makes a new recording of a line.
+- Run `pytest`.
+- If the game looks different, run `python tools/screenshots.py`, `python tools/trailer.py` and
+  `python tools/catalogue.py` to refresh the pictures in these pages.

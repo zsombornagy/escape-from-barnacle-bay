@@ -241,9 +241,9 @@ swinging the opposite way to his legs:
 
 ![Fennimore walking](art/walk-moving.gif)
 
-Which picture is shown depends on how far he has walked, not on how much time has passed. In each
-one, the foot on the ground is exactly as far back as he has moved forward. That's why his feet
-don't seem to slide.
+Which picture is shown depends on how far he has walked, not on how much time has passed, so his
+legs always keep up with him. From one picture to the next, the foot on the ground moves back almost
+as far as he moves forward. That's why his feet hardly seem to slide.
 
 He also has a few poses for using his hands: reaching forward, reaching up, bending and kneeling.
 When he picks something up, the engine chooses a pose by how high the thing is (`reachFor` in

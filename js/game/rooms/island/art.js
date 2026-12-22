@@ -181,7 +181,7 @@
   // Fennimore from up here: a hat, a jacket and an apron
   drawTiny=(x,y)=>{
     x=Math.round(x);y=Math.round(y);
-    const step=hero.walking?Math.floor(hero.walked/3)%2:0,up=y-step;
+    const step=hero.walking?Math.floor(hero.walked/3.6)%2:0,up=y-step;
     CAST[GAME.hero].at=[x,y-13];
     R(x-2,y,5,1,'#04120a');
     R(x-1,y-1,1,1,'#603016');R(x+1,y-1,1,1,'#603016');

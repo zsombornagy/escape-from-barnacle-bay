@@ -15,9 +15,10 @@
    frame as wide as the character's sprite plus 4 on each side: the legs (walk.legs, from the hip,
    row walk.top) and over them the body down to row walk.hip, with its arms (walk.body); the body
    is a pixel lower as each foot lands. The frame
-   follows the distance walked, not the clock: a step is WALK_STEP pixels, and in each frame the
-   foot on the ground moves back as far as the body moves on, so it stays put on the ground. */
-const DIPS=[0,1,0,0,1,0,0],WALK_FRAMES=6,WALK_STEP=14,WALK_SPEED=0.05;   // speed in pixels a millisecond
+   follows the distance walked, not the clock: a step is WALK_STEP pixels. The legs are drawn for
+   steps of 14; these are a little longer, to get him across a room sooner without hurrying his
+   legs, so the foot on the ground slides a pixel or so a frame. */
+const DIPS=[0,1,0,0,1,0,0],WALK_FRAMES=6,WALK_STEP=16.8,WALK_SPEED=0.06;   // speed in pixels a millisecond
 const walkFrame=walked=>Math.floor(walked/(WALK_STEP/3))%WALK_FRAMES+1;
 
 // Where the hand of someone standing at x,y is in that pose.

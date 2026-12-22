@@ -231,8 +231,8 @@ def walk_section(page, md):
               "and over them the body, apron and arms, in `art/sprites/fennimore-walk.png`; the body is a pixel "
               "lower as each foot lands. The frame follows the distance walked: a "
               f"new one every {step:g} pixels, which at his speed of {speed * 1000:g} pixels a second is every "
-              f"{ms} ms. In each frame the foot on the ground moves back exactly as far as the body moves "
-              "on, so it stays put. The red line is the point the game moves along.\n")
+              f"{ms} ms. In each frame the foot on the ground moves back almost as far as the body moves "
+              "on, so it hardly slides. The red line is the point the game moves along.\n")
     frames = []
     for f in range(n + 1):
         page.evaluate(f"window.__now={NOW}")
@@ -268,7 +268,7 @@ def walk_section(page, md):
               "| ![The walk in place](art/walk.gif) | ![The walk moving](art/walk-moving.gif) |\n")
     film = [labelled(m, f"frame {i % n + 1}, {step * i:g} px on") for i, m in enumerate(moving[:n + 1])]
     md.append("One cycle frame by frame (the ticks on the ground are 2 pixels apart, the bright ones 10). "
-              "A foot on the ground stays at the same tick while it's down:\n")
+              "A foot on the ground stays near the same tick while it's down:\n")
     md.append(f"![The walk, frame by frame]({save(grid(film, 3), 'walk-film.png')})\n")
 
 

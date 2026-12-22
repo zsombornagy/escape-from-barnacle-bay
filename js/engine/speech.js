@@ -48,10 +48,10 @@ function drawSpeech(){
   const s=view.text,r=view.scale/s,wide=W*r;
   const c=CAST[speech.who];let [x,y]=(c.at||[W/2,40]).map(v=>v*r);
   const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=11;
-  if(phone){const half=Math.max(...lines.map(Pixel.width))/2+5;x=Math.min(Math.max(x,half),wide-half);} // near an edge, move them together
+  if(phone){const half=Math.max(...lines.map(Pixel.width))/2+5;x=clamp(x,half,wide-half);} // near an edge, move them together
   let top=Math.round(y)-lines.length*lh;if(top<4)top=4;
   const placed=lines.map((ln,i)=>{
-    const w=Pixel.width(ln),left=Math.round(Math.min(Math.max(x-w/2,5),wide-w-5));
+    const w=Pixel.width(ln),left=Math.round(clamp(x-w/2,5,wide-w-5));
     return [ln,left*s,(top+i*lh)*s,s];
   });
   Pixel.halo(Screen.out,placed);   // all of it first, so that no line's black covers another's letters
@@ -63,10 +63,10 @@ function drawSpeech(){
 let leaving=null;   // the listener for clicks away from them
 function stopChoosing(){removeEventListener('click',leaving,true);$('dialog').style.display='none';$('ui').style.display='flex';}
 function choose(list,leave){return new Promise(res=>{
-  const d=$('dialog');d.innerHTML='';
+  const d=$('dialog');
   const pick=i=>{stopChoosing();res(i);};
   leaving=e=>{if((e.target===cv||e.target.closest('#dialog'))&&!e.target.closest('.opt')){e.stopPropagation();pick(leave);}};
-  list.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(i);d.appendChild(b);});
+  d.replaceChildren(...list.map((t,i)=>newButton(t,()=>pick(i),'opt')));
   if(leave>=0)addEventListener('click',leaving,true);
   $('ui').style.display='none';d.style.display='block';
 });}

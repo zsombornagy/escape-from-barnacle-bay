@@ -16,7 +16,7 @@ function spritePixel(id,x,y){
 function spriteCanvas(id){
   const s=SPRITES[id];
   if(!s.canvas){
-    s.canvas=document.createElement('canvas');s.canvas.width=s.w;s.canvas.height=s.h;
+    s.canvas=newCanvas(s.w,s.h);
     const g=s.canvas.getContext('2d');
     for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++){const c=spritePixel(id,x,y);if(c){g.fillStyle=c;g.fillRect(x,y,1,1);}}
   }
@@ -32,8 +32,6 @@ function drawSpritePart(id,x,y,[sx,sy,w,h],dx,dy){
 
 // Draw sprite id with its bottom middle at x,y, facing right (face 1) or mirrored (face -1).
 function drawSprite(id,x,y,face){
-  const s=SPRITES[id],c=spriteCanvas(id),left=Math.round(x-s.w/2),top=Math.round(y-s.h);
-  if(face<0){ctx.save();ctx.translate(left*2+s.w,0);ctx.scale(-1,1);}
-  ctx.drawImage(c,left,top);
-  if(face<0)ctx.restore();
+  const s=SPRITES[id],left=Math.round(x-s.w/2),top=Math.round(y-s.h);
+  facing(face,left,s.w,()=>ctx.drawImage(spriteCanvas(id),left,top));
 }

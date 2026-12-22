@@ -19,12 +19,17 @@ function oval(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry
 function grad(a,b,y0,y1,dither){
   if(dither){Screen.ditherGrad(a,b,y0,y1);return;}
   // row by row, since the browser's own gradients add faint dither that shows where colours change
-  const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),B=[1,3,5].map(i=>parseInt(b.substr(i,2),16)),h=y1-y0;
+  const A=rgbOf(a),B=rgbOf(b),h=y1-y0;
   for(let y=0;y<h;y++){const f=h>1?y/(h-1):0;ctx.fillStyle='rgb('+A.map((v,k)=>Math.round(v+(B[k]-v)*f))+')';ctx.fillRect(0,y0+y,W,1);}
 }
 function poly(c,...p){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);ctx.closePath();ctx.fill();}
 function line(x0,y0,x1,y1,c,w){const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)R(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,w||1,w||1,c);}
 function beam(x0,y0,x1,y1,w,c,lit){line(x0,y0,x1,y1,c,w);line(x0,y0,x1,y1,lit);}
+// Paint something w wide, its left side at left, that faces right: as it is (face 1) or mirrored where it stands (face -1).
+function facing(face,left,w,paint){
+  if(!(face<0)){paint();return;}
+  ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);paint();ctx.restore();
+}
 function text(t,x,y,c){Pixel.tiny(ctx,t,x,y,c);}
 
 /* ---------- still scenery ----------
@@ -34,6 +39,6 @@ function still(key,paint){paintOnce(key,paint);ctx.drawImage(STILL[key],0,0);}
 // Only paint it, for scenery that's then drawn from STILL[key] in its own way, like the drifting fog.
 function paintOnce(key,paint){
   if(STILL[key])return;
-  const c=STILL[key]=document.createElement('canvas');c.width=W;c.height=H;
+  const c=STILL[key]=newCanvas(W,H);
   const main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
 }

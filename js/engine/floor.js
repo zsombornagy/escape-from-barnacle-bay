@@ -24,7 +24,7 @@ function crosses([px,py],[qx,qy],[l,t,r,b]){
 }
 // The nearest place to p where he can be: p itself, or at the edge of what's there.
 function nearestFree(p,all){
-  p=[Math.max(4,Math.min(W-4,p[0])),Math.max(room().floor[0],Math.min(room().floor[1],p[1]))];
+  p=[clamp(p[0],4,W-4),clamp(p[1],...room().floor)];
   if(free(p,all))return p;
   const edges=all.flatMap(([l,t,r,b])=>[[l,p[1]],[r,p[1]],[p[0],t],[p[0],b],[l,t],[r,t],[l,b],[r,b]]).filter(q=>free(q,all));
   return edges.sort((a,b)=>far(a,p)-far(b,p))[0]||p;

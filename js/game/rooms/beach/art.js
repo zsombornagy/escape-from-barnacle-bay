@@ -257,8 +257,7 @@
   function paintRower(x,y,now){
     const t=now/200,out=Math.sin(t)>0,p=CAST.fennimore.poses,[hx,hy]=handOf('fennimore',out?'reach':'half',x,y+20,-1),dip=Math.cos(t)*3;
     const w=p.w,left=x-Math.floor(w/2),top=y-39;
-    ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);
-    ctx.drawImage(spriteCanvas(p.sprite),p.frames[out?'reach':'half'].n*w,0,w,44,left,top,w,44);ctx.restore();
+    facing(-1,left,w,()=>ctx.drawImage(spriteCanvas(p.sprite),p.frames[out?'reach':'half'].n*w,0,w,44,left,top,w,44));
     line(hx+5,hy-3-dip*0.3,hx-16,hy+12+dip,'#c8823c');R(hx-20,hy+11+dip,5,3,'#ae682e');
   }
 

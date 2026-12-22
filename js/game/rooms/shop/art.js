@@ -30,7 +30,7 @@
   }
   // Each shelf bows under its load, the lowest (and heaviest) most: how far at x on shelf r, and the
   // height at which things stand on it there.
-  const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*Math.max(0,Math.min(1,(x-59)/133))));
+  const bow=(x,r)=>Math.round((0.8+r*0.6)*Math.sin(Math.PI*clamp((x-59)/133,0,1)));
   const base=(x,r)=>34+r*20+bow(x,r);
   // What's on them more than once, standing at x,y.
   const bottle=(x,y,w,h,c,l)=>{R(x,y-h+4,w,h-4,c);R(x+1,y-h+5,1,h-6,l);R(x+(w>>1)-1,y-h+1,2,3,c);R(x+(w>>1)-1,y-h,2,1,'#dc9e50');};

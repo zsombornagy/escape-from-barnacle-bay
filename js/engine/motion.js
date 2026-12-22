@@ -13,7 +13,7 @@ async function animate(name,ms){
 }
 function during(name){const m=motions[name];return m?Math.min(1,(performance.now()-m.start)/m.ms):null;}
 // Part of a motion as a motion of its own: how far p is from a to b, 0 to 1.
-const part=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
+const part=(p,a,b)=>clamp((p-a)/(b-a),0,1);
 
 // The hero takes a pose (see his poses in js/game/cast/fennimore.js), by way of the one halfway to it.
 const HALFWAY={reach:'half',up:'half',bend:'half',kneel:'bend'};

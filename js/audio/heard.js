@@ -17,18 +17,17 @@ const Heard=(()=>{
     el.src=h.who?'assets/voice/'+h.name+'.mp3':'data:audio/mpeg;base64,'+SFX_DATA[h.name];
     el.volume=Math.min(1,Sound.prefs.volume*1.5);el.play().catch(()=>{});
   }
-  async function copy(h,b){
+  async function copy(h,b){   // b: the button that was pressed
     const t=label(h);
     try{await navigator.clipboard.writeText(t);}
     catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();}
     b.textContent='Copied';setTimeout(()=>{b.textContent='Copy';},1200);
   }
-  function button(t,does){const b=document.createElement('button');b.textContent=t;b.onclick=()=>does(b);return b;}
   function show(){
     waiting=false;if(panel.hidden)return;
     rows.replaceChildren(...list.map(h=>{
       const r=document.createElement('div'),s=document.createElement('span');s.textContent=label(h);
-      r.append(button('Play',()=>play(h)),button('Copy',b=>copy(h,b)),s);return r;
+      r.append(newButton('Play',()=>play(h)),newButton('Copy',e=>copy(h,e.target)),s);return r;
     }));
     if(!list.length)rows.textContent='Nothing yet.';
   }

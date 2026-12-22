@@ -15,18 +15,13 @@ let doing='';      // while walking over to do something, the sentence of what w
 function chooseVerb(v,byPlayer=false){verb=v;chosen=byPlayer;picked=null;clearTimeout(lookTimer);lookAt=null;renderVerbs();itemsChanged();}
 function resetVerb(){chooseVerb('walk');}
 function renderVerbs(){
-  const bar=$('verbs');bar.innerHTML='';
-  for(const [id,label] of VERBS){
-    const b=document.createElement('button');b.className='verb'+(verb===id&&(chosen||id!=='walk')?' sel':'');b.textContent=label;
-    b.onclick=()=>{if(!busy&&!ended)chooseVerb(id,true);};
-    bar.appendChild(b);
-  }
+  $('verbs').replaceChildren(...VERBS.map(([id,label])=>
+    newButton(label,()=>{if(!busy&&!ended)chooseVerb(id,true);},'verb'+(verb===id&&(chosen||id!=='walk')?' sel':''))));
 }
 
 // An item's 14x14 pixel icon.
 function icon(id){
-  const c=document.createElement('canvas');c.width=c.height=14;c.className='icon';
-  const g=c.getContext('2d');
+  const c=newCanvas(14,14),g=c.getContext('2d');c.className='icon';
   for(const [x,y,w,h,col] of ITEMS[id].icon||[]){g.fillStyle=col;g.fillRect(x,y,w,h);}
   return c;
 }
@@ -34,8 +29,8 @@ function itemsChanged(){
   if(picked&&!has(picked))picked=null;
   const box=$('inv'),scrolled=box.scrollTop,before=box.children.length;box.innerHTML='';
   for(const id of state?state.items:[]){
-    const b=document.createElement('button');b.className='item'+(picked===id?' sel':'');b.dataset.id=id;b.append(icon(id),ITEMS[id].name);
-    b.onclick=()=>itemClicked(id);b.oncontextmenu=e=>itemRightClicked(e,id);
+    const b=newButton(ITEMS[id].name,()=>itemClicked(id),'item'+(picked===id?' sel':''));b.dataset.id=id;b.prepend(icon(id));
+    b.oncontextmenu=e=>itemRightClicked(e,id);
     b.onmouseenter=()=>{if(phone)return;over=ITEMS[id];updateSentence();};b.onmouseleave=()=>{if(phone)return;over=null;updateSentence();};
     box.appendChild(b);
   }

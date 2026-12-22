@@ -72,7 +72,7 @@ function foliage(cx,cy,rx,ry,cols,seed,lx,ly,dim){
   }
   leaves.sort((a,b)=>a[1]-b[1]);
   for(const [x,y,lit] of leaves){
-    const k=Math.max(1,Math.min(top,Math.round(1+(lit+0.8)/1.8*(top-1))));
+    const k=clamp(Math.round(1+(lit+0.8)/1.8*(top-1)),1,top);
     leaf(x,y,cols[k],cols[k-1],lit>0.55&&k<top?cols[k+1]:null);
   }
 }
@@ -95,7 +95,7 @@ function boulder(cx,cy,rx,ry,cols,seed,lx,ly){
     const grain=(noise(seed+(x>>1)*7.1+(y>>1)*13.3)-0.5)*0.5;
     let s=(nx*lx+ny*ly)*1.0+nz*0.4+grain-(y>base-2?0.6:0);
     if(rim>0.8&&nx*lx+ny*ly<-0.2)s=-1; // a dark rim on the side away from the light
-    R(x,y,1,1,cols[Math.max(0,Math.min(top,Math.round((s+0.4)/1.7*top)))]);
+    R(x,y,1,1,cols[clamp(Math.round((s+0.4)/1.7*top),0,top)]);
   }
 }
 

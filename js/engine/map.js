@@ -12,7 +12,7 @@ function ontoPath(paths,p){
   let best=null,near=Infinity;
   for(const line of paths)for(let i=1;i<line.length;i++){
     const a=line[i-1],b=line[i],dx=b[0]-a[0],dy=b[1]-a[1];
-    const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy))),at=[a[0]+dx*t,a[1]+dy*t];
+    const t=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy),0,1),at=[a[0]+dx*t,a[1]+dy*t];
     if(far(at,p)<near){near=far(at,p);best={at,ends:[a,b]};}
   }
   return best;

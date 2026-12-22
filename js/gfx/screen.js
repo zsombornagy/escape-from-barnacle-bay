@@ -49,10 +49,9 @@ const Screen=(()=>{
   const ORDER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const SPREAD=ORDER.map(v=>Math.round(((v+0.5)/16-0.5)*30)); // a full palette step, for deliberate blends
 
-  const low=document.createElement('canvas');low.width=W;low.height=H;
-  const lc=crisp(low.getContext('2d',{willReadFrequently:true}));
+  const low=newCanvas(W,H),lc=crisp(low.getContext('2d',{willReadFrequently:true}));
   const out=cv.getContext('2d');
-  const clamp=v=>v<0?0:v>255?255:v;
+  const byte=v=>v<0?0:v>255?255:v;
 
   /* Lighting, the palette way: a light doesn't blend a glow over the picture, it moves each
      colour some steps up its own ramp. The steps fade with distance,
@@ -64,7 +63,7 @@ const Screen=(()=>{
      rings painted across him: what paint() draws here keeps its own colours, wherever it's still
      seen in the finished picture. */
   let unlitPixels=null;
-  const alone=document.createElement('canvas');alone.width=W;alone.height=H;const ac=crisp(alone.getContext('2d',{willReadFrequently:true}));
+  const alone=newCanvas(W,H),ac=crisp(alone.getContext('2d',{willReadFrequently:true}));
   function unlit(paint){
     // painted on its own first, to know which pixels are its, even those the colour of what's behind;
     // paint() may draw mirrored, but the whole picture is cleared and put back as it stands
@@ -87,7 +86,7 @@ const Screen=(()=>{
   function step(p,k,t){
     const key=(p*64+k+32)*64+t+1;let v=stepped.get(key);
     if(v===undefined){
-      const ramp=RAMPS[RAMP[p]];v=ramp[Math.max(0,Math.min(ramp.length-1,POS[p]+k))];
+      const ramp=RAMPS[RAMP[p]];v=ramp[clamp(POS[p]+k,0,ramp.length-1)];
       if(t>=0&&k>0&&sat(PAL[v])<0.5){const f=Math.min(0.3,0.1*k),[r,g,b]=PAL[v],c=tints[t].split(',').map(Number);v=near(r+(c[0]-r)*f,g+(c[1]-g)*f,b+(c[2]-b)*f);}
       stepped.set(key,v);
     }
@@ -113,7 +112,7 @@ const Screen=(()=>{
       const o=(y&3)*4+(x&3),j=i*4;
       let p=idx[d[j]>>3<<10|d[j+1]>>3<<5|d[j+2]>>3];
       const L=level[i];
-      if(L&&!(own&&own[i]===px[i])){const n=Math.floor(L),f=Math.min(1,Math.max(0,(L-n-0.5)*4+0.5)),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
+      if(L&&!(own&&own[i]===px[i])){const n=Math.floor(L),f=clamp((L-n-0.5)*4+0.5,0,1),k=n+(f>(ORDER[o]+0.5)/16?1:0);if(k)p=step(p,k,tintOf[i]);}
       px[i]=shown[p];
     }
     lc.putImageData(img,0,0);
@@ -123,7 +122,7 @@ const Screen=(()=>{
 
   // the crosshair pointer: the same over everything, so it gives nothing away (the sentence line names what it's on)
   function crosshair(colour){
-    const c=document.createElement('canvas');c.width=c.height=30;const g=c.getContext('2d');
+    const c=newCanvas(30,30),g=c.getContext('2d');
     for(const [col,grow] of [['#000',2],[colour,0]]){
       g.fillStyle=col;
       for(const [x,y,w,h] of [[14,0,2,10],[14,20,2,10],[0,14,10,2],[20,14,10,2],[14,14,2,2]])g.fillRect(x-grow/2,y-grow/2,w+grow,h+grow);
@@ -134,19 +133,18 @@ const Screen=(()=>{
 
   // A vertical blend from colour a to colour b, dithered between palette colours.
   // Rows are worked out once and kept, since the same blends are painted every frame.
-  const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
   const blends={};
   function ditherGrad(a,b,y0,y1){
     const key=a+b+y0+','+y1;let c=blends[key];
     if(!c){
-      const h=y1-y0,A=hex(a),B=hex(b);
-      c=blends[key]=document.createElement('canvas');c.width=W;c.height=h;
+      const h=y1-y0,A=rgbOf(a),B=rgbOf(b);
+      c=blends[key]=newCanvas(W,h);
       const g=c.getContext('2d'),img=g.createImageData(W,h),px=new Uint32Array(img.data.buffer);
       for(let y=0,i=0;y<h;y++){
         const f=h>1?y/(h-1):0,col=A.map((v,k)=>v+(B[k]-v)*f);
         for(let x=0;x<W;x++,i++){
           const t=SPREAD[((y0+y)&3)*4+(x&3)];
-          px[i]=lut[clamp(col[0]+t)>>3<<10|clamp(col[1]+t)>>3<<5|clamp(col[2]+t)>>3];
+          px[i]=lut[byte(col[0]+t)>>3<<10|byte(col[1]+t)>>3<<5|byte(col[2]+t)>>3];
         }
       }
       g.putImageData(img,0,0);

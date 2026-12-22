@@ -8,7 +8,7 @@
 // When a pixel of fog at x,y gives way, 0 to 1: a 4x4 pattern of thresholds.
 const fogDither=(x,y)=>(Screen.ORDER[(y&3)*4+(x&3)]+0.5)/16;
 // The colour k of the way along cols, 0 to 1 and held at the ends.
-const fogColour=(cols,k)=>cols[Math.max(0,Math.min(cols.length-1,Math.floor(k*cols.length)))];
+const fogColour=(cols,k)=>cols[clamp(Math.floor(k*cols.length),0,cols.length-1)];
 // A smooth noise, 0 to 1, with bumps w wide and h high; it repeats after the picture's width.
 function wisps(x,y,w,h,seed){const n=Math.round(W/w);return smoothNoise(x/W*n,y/h,seed,n);}
 

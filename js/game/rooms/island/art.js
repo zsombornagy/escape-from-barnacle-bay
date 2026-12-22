@@ -22,7 +22,7 @@
   }
   const SAND=['#64492c','#85653c','#a68450','#c4a468','#dcc288'],ROCK=['#0c0a14','#18141f','#26222e','#36323e','#4a4652','#63606c','#807d88','#a19ea8'];
   const TREES=['#04120a','#082010','#0e3216','#15481e','#1f6028','#2e7c32','#489a3c'],SEA=['#05041c','#0a0834','#100e4e','#181468','#0c405a','#12607c','#1c849c'];
-  const pick=(ramp,k)=>ramp[Math.max(0,Math.min(ramp.length-1,Math.round(k)))];
+  const pick=(ramp,k)=>ramp[clamp(Math.round(k),0,ramp.length-1)];
   // The tree whose crown covers x,y: how much its side of the crown catches the moon, -1 to 1, and its own tone.
   function crown(x,y){
     let best=9,lit=0,tone=0;const c=4,i0=Math.floor(x/c),j0=Math.floor(y/c);
@@ -154,7 +154,7 @@
   // The fog that lies all round the island, past the reef: thicker the further out, stirring slowly.
   function paintIslandFog(now){
     for(let i=0;i<2;i++)
-      paintFog('island-fog'+i,(x,y)=>(-inland(Math.max(4,Math.min(W-4,x)),Math.max(4,Math.min(H-4,y)))-15-i*5+Math.max(0,8-Math.min(x,W-x,y,H-y))*1.2)/20*(0.5+0.9*wisps(x,y,32,9,i*23+2)),
+      paintFog('island-fog'+i,(x,y)=>(-inland(clamp(x,4,W-4),clamp(y,4,H-4))-15-i*5+Math.max(0,8-Math.min(x,W-x,y,H-y))*1.2)/20*(0.5+0.9*wisps(x,y,32,9,i*23+2)),
         i?['#4a4652','#63606c','#807d88','#a19ea8']:['#36323e','#4a4652','#63606c','#807d88'],i*9+1);
     for(let i=0;i<2;i++)driftFog('island-fog'+i,Math.sin(now/(5200+i*1700)+i*2)*4);
   }

@@ -8,6 +8,11 @@ const $=id=>document.getElementById(id);
 const cv=$('c');   // the canvas on the page
 let ctx=null;      // where drawing goes: the low-resolution screen (gfx/screen.js), or a sprite being painted
 
+// v, but no less than low and no more than high.
+const clamp=(v,low,high)=>Math.max(low,Math.min(high,v));
+const rgbOf=hex=>[1,3,5].map(i=>parseInt(hex.substr(i,2),16));   // '#ff8a28' as [255,138,40]
+function newCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function newButton(label,pressed,kind=''){const b=document.createElement('button');b.className=kind;b.textContent=label;b.onclick=pressed;return b;}
 function oneOf(list){return list[Math.floor(Math.random()*list.length)];}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 // A pause in a script. If the player starts over meanwhile it never ends, and so neither does the old script.

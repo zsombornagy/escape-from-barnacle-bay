@@ -25,14 +25,13 @@ function handOf(who,pose,x,y,face){
   const s=SPRITES[CAST[who].sprite||who],[hx,hy]=CAST[who].poses.frames[pose].hand;
   return [Math.round(x)+(hx-Math.floor(s.w/2))*(face<0?-1:1),Math.round(y)-s.h+hy];
 }
-const SCRATCH=document.createElement('canvas');SCRATCH.width=64;SCRATCH.height=96;crisp(SCRATCH.getContext('2d'));
+const SCRATCH=newCanvas(64,96);crisp(SCRATCH.getContext('2d'));
 
 // The character's sprite in walking frame `frame`.
 function stride(c,id,frame){
   const s=SPRITES[id],key='walk'+frame;
   if(s[key])return s[key];
-  const out=document.createElement('canvas'),w=s.w+8;out.width=w;out.height=s.h;
-  const g=out.getContext('2d'),{hip,legs,body}=c.walk,top=c.walk.top||hip;
+  const w=s.w+8,out=newCanvas(w,s.h),g=out.getContext('2d'),{hip,legs,body}=c.walk,top=c.walk.top||hip;
   g.drawImage(spriteCanvas(legs),(frame-1)*w,0,w,s.h-top,0,top,w,s.h-top);
   if(body)g.drawImage(spriteCanvas(body),(frame-1)*w,0,w,hip,0,DIPS[frame],w,hip);
   else g.drawImage(spriteCanvas(id),0,0,s.w,hip,4,DIPS[frame],s.w,hip);
@@ -58,8 +57,6 @@ function drawPerson(who,x,y,opts){
   }
   const w=s.w+pad*2,left=x-Math.floor(w/2),top=y-s.h-(o.lift||0);
   shadow(x,y,Math.max(10,s.w*0.6),0.35);
-  if(o.face<0){ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);}
   const paint=()=>ctx.drawImage(SCRATCH,0,0,w,s.h,left,top,w,s.h);
-  if(o.unlit)Screen.unlit(paint);else paint();
-  if(o.face<0)ctx.restore();
+  facing(o.face,left,w,()=>o.unlit?Screen.unlit(paint):paint());
 }

@@ -7,8 +7,7 @@
    The path is copied as it's built; fill() and stroke() trace it on a scratch canvas and
    paint every pixel that's at least half covered, in whole-pixel runs. */
 const crisp=(()=>{
-  const mask=document.createElement('canvas');mask.width=W;mask.height=H;
-  const m=mask.getContext('2d',{willReadFrequently:true});
+  const mask=newCanvas(W,H),m=mask.getContext('2d',{willReadFrequently:true});
   const PATH=['moveTo','lineTo','arc','arcTo','ellipse','rect','quadraticCurveTo','bezierCurveTo','closePath'];
 
   return function(g){

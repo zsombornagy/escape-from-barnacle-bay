@@ -10,9 +10,9 @@ function start(saved,isNew){
   if(isNew)runScript(GAME.intro);
 }
 function showTitle(){
-  const b=$('titleBtns');b.innerHTML='';const saved=load();
-  if(saved){const c=document.createElement('button');c.textContent='Continue';c.onclick=()=>start(saved,false);b.appendChild(c);}
-  const n=document.createElement('button');n.textContent='New Game';n.onclick=()=>start(newState(),true);b.appendChild(n);
+  const saved=load(),buttons=[newButton('New Game',()=>start(newState(),true))];
+  if(saved)buttons.unshift(newButton('Continue',()=>start(saved,false)));
+  $('titleBtns').replaceChildren(...buttons);
   $('title').style.display='flex';placeTitle();
 }
 // The story is over: forget the save and show the ending card.

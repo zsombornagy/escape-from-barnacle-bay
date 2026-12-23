@@ -5,7 +5,7 @@
   function drawDock(now){
     paintMoonlitSky(now);paintOpenSea(now);paintHillside();paintAnchor(now);paintAnchorFront();
     paintQuibbles();paintShopFront();paintBooth();paintBushes();paintQuay();paintWater(now);
-    paintPosts();paintPiling(now);paintBarrelAndRod();paintLantern(now);
+    paintPosts();paintPiling();paintBarrelAndRod();paintLantern(now);
     for(let i=0;i<3;i++)R(drift(now,0.006,i*150,450),114+i*9,60,2,'rgba(120,140,230,0.10)');   // thin mist, low over the quay
   }
   // The night sky, and the moon: a crescent, made of the pixels inside its disc but outside the shadow's,
@@ -129,15 +129,15 @@
   }
   // Close to us, in the corner: a thick old piling, the gull's lookout, standing up out of the water, its edge caught
   // by the lamplight, with a rope wound round it and running off along the quay.
-  function paintPiling(now){
+  function paintPiling(){
     layer(150,()=>{
       R(300,74,20,76,'#24100a');R(300,74,3,76,'#603016');R(303,74,1,76,'#36190e');R(316,74,4,76,'#140806');
       for(const y of [88,101,117,133])R(303,y,13,1,'#140806');
       R(299,72,22,3,'#36190e');R(300,72,20,1,'#7a401c');
       for(let i=0;i<4;i++){const y=108+i*3;R(298,y,22,2,'#453320');R(298,y,22,1,'#a68450');R(298,y,2,2,'#85653c');}
       for(let k=0;k<=20;k++){const u=k/20,x=298-u*42,y=113+u*14+Math.sin(u*Math.PI)*8;R(x,y,2,1,k%2?'#c4a468':'#85653c');}
-      // the gull, keeping watch from the top; it opens its beak to scream
-      const open=mouthOpen('seagull'),gy=72+(Math.floor(now/900)%3===0?1:0),gl=Math.round(310-SPRITES.seagull.w/2),gt=gy-SPRITES.seagull.h;
+      // the gull, keeping watch from the top, quite still; it opens its beak to scream
+      const open=mouthOpen('seagull'),gy=72,gl=Math.round(310-SPRITES.seagull.w/2),gt=gy-SPRITES.seagull.h;
       drawSprite('seagull',310,gy);speaksAt('seagull',310,gt-2);
       if(open){R(gl+1,gt+3,3,open,'#3c0806');R(gl+1,gt+3+open,2,1,'#ff8a28');}
     });

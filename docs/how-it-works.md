@@ -441,7 +441,7 @@ xychart-beta
   title "Lines per speaker"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "lines"
-  bar [323, 37, 33, 35, 23, 22, 5]
+  bar [325, 37, 33, 35, 23, 22, 5]
 ```
 <!-- /chart:lines -->
 

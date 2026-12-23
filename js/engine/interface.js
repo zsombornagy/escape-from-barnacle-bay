@@ -56,12 +56,17 @@ function mainVerb(t){
   return main||(isItem(t)?'use':t.exit?'walk':t.person?'talk':'look');
 }
 
+// What to call something: a person by name only once the hero has heard it (say notes that, in speech.js).
+function nameOf(t){
+  const c=CAST[t.person];
+  return c&&c.stranger?(state.seen['name/'+c.id]?c.name:c.stranger):t.name;
+}
 // The sentence the verb, item and hovered thing make, e.g. "Use brass key with padlock".
 function sentence(){
   if(phone&&verb==='walk'&&!chosen&&!over)return '';
   let s=VERB_NAME[clickVerb()];
   if(picked)s+=' '+ITEMS[picked].name+(verb==='give'?' to':' with');
-  if(over&&over!==ITEMS[picked])s+=' '+over.name;
+  if(over&&over!==ITEMS[picked])s+=' '+nameOf(over);
   return s;
 }
 function updateSentence(){

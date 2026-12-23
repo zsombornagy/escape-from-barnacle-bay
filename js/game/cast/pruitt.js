@@ -2,7 +2,7 @@
 
 /* ---------- Dockmaster Pruitt: keeps the harbour, and its paperwork ---------- */
 defineCharacter('pruitt',{
-  name:'Dockmaster Pruitt',colour:'#fff290',speechHeight:66,
+  name:'Dockmaster Pruitt',stranger:'dockmaster',colour:'#fff290',speechHeight:66,
   eye:[13,7],mouth:[13,11,2,'#3c0806',1], // one row: his chin is short
   again:["I refer you to my previous answer.","Asked and answered. But very well.","I shall say this once. Again.","That was answered in triplicate. Here is a fourth copy.","For the record, and for the record's record...","Repetitions are normally a separate form. I'll waive it."],
   talk(){const f=flags();return conversation(()=>[
@@ -20,5 +20,5 @@ defineCharacter('pruitt',{
       await say('pruitt',"The padlock key and the oars stay with me until I see a properly signed Form 7-B.");},"I refer you to my previous answer."],
     !f.rod?["Is that your fishing rod?",async()=>{await say('pruitt',"It is. Thirty years, never caught a fish. Only junk. Help yourself.");}]:null,
     ["Goodbye.",null]],
-    ()=>f.keyGiven?greet('pruitt','hi-pruitt-after',["You have your key. You have your oars. Why do you still have me?","Is this a complaint? Complaints need Form 12-C. We're out of 12-C.","Still here? The tide waits for no one. Neither do I, ideally."]):greet('pruitt','hi-pruitt',["Dockmaster's office. State your business. Clearly, and in order.","You again. Have you filled anything in since last time?","Back already? The queue starts here. You are the queue.","Dockmaster's office. Please keep your hands where my stamps can see them."]));},
+    ()=>f.keyGiven?greet('pruitt','hi-pruitt-after',["You have your key. You have your oars. Why do you still have me?","Is this a complaint? Complaints need Form 12-C. We're out of 12-C.","Still here? The tide waits for no one. Neither do I, ideally."]):greet('pruitt','hi-pruitt',["Pruitt, dockmaster. State your business. Clearly, and in order.","You again. Have you filled anything in since last time?","Back already? The queue starts here. You are the queue.","Dockmaster's office. Please keep your hands where my stamps can see them."]));},
 });

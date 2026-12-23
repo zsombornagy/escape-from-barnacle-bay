@@ -59,7 +59,7 @@ let fish;   // the script for using the rod on the water
     await cast();
     if(f.boot){await reelIn('seaweed');await say('fennimore',"More seaweed. I think the harbour's run out of junk.");return unpose();}
     if(!f.seaweed){await reelIn('seaweed');f.seaweed=true;await say('fennimore',"Seaweed. The harbour's idea of a salad. There must be something better down there.");}
-    else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. Pruitt was right: only junk. One more try.");}
+    else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. The dockmaster was right: only junk. One more try.");}
     else{
       await Promise.all([animate('bite',1600),say('fennimore',"Something's biting! It's heavy! It's...")]);
       await reelIn('boot');f.boot=true;await say('fennimore',"...a boot. A soggy old left boot. Thrilling.");take('boot');

@@ -2,7 +2,7 @@
 
 /* ---------- Captain Hardtack: Boast Battle champion, owner of the compass ---------- */
 defineCharacter('hardtack',{
-  name:'Captain Hardtack',colour:'#ff8a6a',
+  name:'Captain Hardtack',stranger:'loud pirate',colour:'#ff8a6a',
   mouth:[20,14,3,'#c4c2ca'], // teeth, to show in his black beard; one eye, under the patch
   again:["HAR! Can't get enough of me, can you?","I never tire of telling this!","Listen properly this time, cook!","Again? A man of fine taste in stories!","HAR! An encore! I'll allow it.","I'll tell it slower, for the slow."],
   talk(){const f=flags();

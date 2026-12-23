@@ -17,6 +17,7 @@ function speak(who,t){return new Promise(res=>{
 // word about it first: one of the speaker's own again lines, in turn.
 let asking=null;   // the question now being answered, until the answer starts: {line, again}
 async function say(who,t){
+  if(who!==GAME.hero)for(const id in CAST)if(CAST[id].stranger&&t.includes(CAST[id].name.split(' ').pop()))state.seen['name/'+id]=1;
   if(asking&&t&&who!==GAME.hero){
     const key='asked/'+who+'/'+asking.line,again=asking.again??CAST[who].again;asking=null;
     if(again&&state.seen[key]===t)await speak(who,typeof again==='string'?again:inTurn('again/'+who,again));

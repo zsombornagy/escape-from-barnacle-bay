@@ -290,7 +290,7 @@ defineRoom('dock',{
      give:{coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!")}},
   ],
 });
-defineCharacter('pruitt',{name:'Dockmaster Pruitt',colour:'#fff290',talk(){/* his conversation */}});
+defineCharacter('pruitt',{name:'Dockmaster Pruitt',stranger:'dockmaster',colour:'#fff290',talk(){/* his conversation */}});
 defineItem('key',{name:'brass key',icon:[[2,4,5,6,'#d9b43a'],/* more boxes */],look:["A brass key."]});
 ```
 

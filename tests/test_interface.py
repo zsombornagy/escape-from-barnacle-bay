@@ -117,7 +117,7 @@ def test_right_click_shows_what_it_will_do_while_walking(playing):
     x, y = centre(playing, "Dockmaster Pruitt")
     playing.mouse.move(x, y)
     playing.mouse.click(x, y, button="right")
-    assert playing.inner_text("#sentence") == "Talk to Dockmaster Pruitt"
+    assert playing.inner_text("#sentence") == "Talk to dockmaster"
     playing.wait_for_selector("#dialog .opt")  # he greets, then the choices appear
 
 

@@ -272,7 +272,7 @@ def test_the_whole_game_can_be_won_by_touch(phone):
     p.do(("tap", "the jungle"))
     p.do(("verb", "Give"), ("item", "boot"), ("tap", "old hermit"))
     p.do(("verb", "Give"), ("item", "form"), ("tap", "old hermit"))
-    p.talk("old hermit", "Do you know Captain Hardtack?", "Goodbye")
+    p.talk("old hermit", "Do you know the captain with the Boast Battles?", "Goodbye")
     p.do(("tap", "path to the beach"))
     p.do(("tap", "the beach"))
     p.do(("tap", "path to the docks"))

@@ -1,4 +1,5 @@
 """The story, played through the game's own actions."""
+import re
 from pathlib import Path
 
 import pytest
@@ -32,7 +33,7 @@ def learn_comebacks(game):
     game.go("jungle path", "the jungle")
     game.act("give", "old hermit", "boot")
     game.act("give", "old hermit", "form")
-    game.talk("old hermit", "Do you know Captain Hardtack?", GOODBYE)
+    game.talk("old hermit", "Do you know the captain with the Boast Battles?", GOODBYE)
     game.go("path to the beach", "the beach")
     game.go("path to the docks", "the docks")
     game.go("Quibble's Curios")
@@ -117,7 +118,7 @@ def test_the_boast_battle_is_asked_about_only_once_heard_of(game):
 
 
 def test_each_way_of_hearing_of_the_boast_battle(game):
-    for room, who, ask in [("tavern", "Captain Hardtack", ["Who are you?"]), ("tavern", "Molly", ["Who's the big fellow in the hat?"]),
+    for room, who, ask in [("tavern", "Captain Hardtack", ["Who are you?"]), ("tavern", "Molly", ["What's the story with the big fellow in the hat?"]),
                            ("shop", "Mr Quibble", ["What do you sell?", "Five hundred doubloons for a compass?!"])]:
         game(f"state.flags.heardBattle=false;goTo('{room}')")
         game.talk(who, *ask, GOODBYE)
@@ -128,9 +129,32 @@ def test_barnaby_is_asked_about_hardtack_only_once_heard_of(game):
     game("goTo('jungle')")
     ask = """async()=>{let seen;const c=choose;choose=async l=>{seen=l;return l.length-1;};
         await T.act('talk','old hermit');choose=c;return seen.join(' ');}"""
-    assert "Hardtack" not in game(ask)
+    assert "Boast Battles" not in game(ask)
     game("state.flags.heardBattle=true")
-    assert "Do you know Captain Hardtack?" in game(ask)
+    assert "Do you know the captain with the Boast Battles?" in game(ask)
+
+
+def test_people_go_by_name_once_he_has_heard_it(game):
+    called = """()=>Object.fromEntries(Object.values(ROOMS).flatMap(r=>r.hotspots)
+        .filter(h=>h.person&&h.person!=='parrot').map(h=>[h.person,nameOf(h)]))"""
+    assert game(called) == {"pruitt": "dockmaster", "hardtack": "loud pirate", "molly": "bartender",
+                            "quibble": "Mr Quibble", "barnaby": "old hermit"}   # Quibble's is on his shop
+    game("goTo('tavern')")
+    game.talk("Molly", "Who are you?", "big fellow", "Almost undefeated?", "off this island", GOODBYE)
+    assert game(called) == {"pruitt": "Dockmaster Pruitt", "hardtack": "Captain Hardtack", "molly": "Molly",
+                            "quibble": "Mr Quibble", "barnaby": "Old Barnaby"}
+
+
+def test_he_uses_no_name_before_he_has_heard_it(game):
+    """Everything he can say about anything at the start, and on the way to finding the boot."""
+    lines = game("""async()=>{state.items=['rod','boot','biscuit','coin'];
+        return (await T.tryEverything()).flatMap(tried=>tried[4]);}""")
+    game("goTo('dock');state.flags.rod=true;take('rod')")
+    for _ in range(3):
+        game.act("use", "water", "rod")
+    his = [t for who, t in lines + game.lines() if who == "fennimore"]
+    assert len(his) > 50
+    assert not [t for t in his if re.search("Pruitt|Hardtack|Molly|Barnaby", t)]
 
 
 def test_a_question_is_asked_once_in_a_conversation(game):
@@ -178,7 +202,7 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
     cheered = ask("old hermit", "Why so glum?")
     assert cheered != glum and cheered[0] not in game("CAST.barnaby.again")
     game("state.flags.happy=false;state.flags.heardBattle=true")   # nor when he only refuses
-    for question in ("Do you know Captain Hardtack?",) * 2:
+    for question in ("Do you know the captain with the Boast Battles?",) * 2:
         assert ask("old hermit", question)[0] not in game("CAST.barnaby.again")
     game("goTo('shop')")   # some questions have just one that fits
     fits = game("CAST.quibble.again")[0]

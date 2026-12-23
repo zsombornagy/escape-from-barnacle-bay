@@ -13,7 +13,7 @@ from PIL import Image
 from browser import chromium, open_game
 
 POCKETS = "['stick','cork','note','form','rod','boot','biscuit','key','oars','compass'].forEach(take)"
-TALK = ("state.room='jungle';choose(['Who are you?','Why so glum?','Do you know Captain Hardtack?','Would you sign this form "
+TALK = ("state.room='jungle';choose(['Who are you?','Why so glum?','Do you know the captain with the Boast Battles?','Would you sign this form "
         "for me, please?','What is it like to live here alone?','Goodbye.'],5);busy=true;speech={who:'barnaby',t:'Me feet have "
         "never been warmer! What can I do for you, lad?',until:1e9,start:0,res(){}};updateSentence()")
 CASES = [(1233, 587, ""), (1440, 790, ""), (1440, 790, TALK), (960, 800, ""), (1920, 970, ""), (1000, 600, "menu")]

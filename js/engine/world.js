@@ -22,7 +22,8 @@
                  and give:{item:...} (which Use does too, for items not under use)}.
                  A verb's answer is a line for the hero to say, a list of lines said in turn on each
                  try, or a function (usually async) that runs a script.
-   A character: {name, colour (of their speech), sprite (its id, if not theirs), eye, mouth, walk and
+   A character: {name, stranger (what they're called until the hero has heard their name),
+                 colour (of their speech), sprite (its id, if not theirs), eye, mouth, walk and
                  poses (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
                  the feet their speech is shown, if not just over their head), talk() (what talking
                  to them does), again (what they say, in turn, before giving an answer the

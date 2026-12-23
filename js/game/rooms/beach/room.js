@@ -21,7 +21,7 @@ defineRoom('beach',{
       useAlone:"I tried climbing it. My knees filed a formal complaint.",
       use:{stick:async()=>{if(flags().cocoDown)return say('fennimore',"No more coconuts up there.");await whackCoconut();await say('fennimore',"Ow! Right on my foot.");}}},
     {name:'dinghy',main:'use',reach:'bend',standFor:{cork:[70,127]},box:[14,98,88,24],stand:[108,124],
-      look:()=>{const f=flags();let s="The Gilded Gull's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":knowsWho()?" Pruitt's chained it to a rock with a padlock.":" Someone's chained it to a rock with a padlock. While I slept!";return say('fennimore',s);},
+      look:()=>{const f=flags();let s="The ship's dinghy. My dinghy, now.";s+=f.plugged?" The cork is jammed snugly in the hole.":" It hit a rock on the way in: there's a small round hole in the hull.";s+=f.unchained?" Free as a bird.":knowsWho()?" Pruitt's chained it to a rock with a padlock.":" Someone's chained it to a rock with a padlock. While I slept!";return say('fennimore',s);},
       pick:"It's a bit big for my pockets.",open:"It's a boat, not a cupboard.",close:"It's an open boat. That's why everything in it is wet.",talk:"'Will you carry me away from here?' The boat creaks. Promising.",
       push:()=>tryLaunch(),useAlone:()=>tryLaunch(),
       use:{cork:plugHole,key:unlock,oars:()=>tryLaunch(),compass:()=>tryLaunch(),

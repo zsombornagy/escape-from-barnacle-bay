@@ -9,7 +9,9 @@ GAME={
   async intro(){
     await wait(700);
     await say('fennimore',"Ugh... my head... where is everyone?");
-    await say('fennimore',"The Gilded Gull is GONE! I dozed off in the dinghy, and the tow rope must have come loose!");
+    await say('fennimore',"Where's the ship?!");
+    await say('fennimore',"They left without me! Who do they think makes the soup?");
+    await say('fennimore',"Did I doze off in the dinghy? ...Again?");
     await say('fennimore',"Right. I need to get off this island.");
   },
   // a game saved as the boat was leaving starts again on the beach, boat and all

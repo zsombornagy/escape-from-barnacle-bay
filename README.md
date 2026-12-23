@@ -2,7 +2,7 @@
 
 A short point-and-click pirate adventure that you play in the browser, in the style of the classic adventure games of around 1990.
 
-You are Fennimore Pike, ship's cook. You dozed off in the dinghy your ship was towing, the rope came loose in the night, and you woke up on the beach of a foggy little island. Your crew has sailed on without you. Now you have to talk, trade and boast your way off Barnacle Bay.
+You are Fennimore Pike, ship's cook. You wake up next to a dinghy on the beach of a foggy little island, with a sore head and no idea how you got there. Your ship is gone, and so is everyone on it. Now you have to talk, trade and boast your way off Barnacle Bay.
 
 ![A few moments of the game: Fennimore talks to a crab on the beach, crosses the island to the docks, and meets Captain Hardtack in the tavern](docs/images/trailer.gif)
 

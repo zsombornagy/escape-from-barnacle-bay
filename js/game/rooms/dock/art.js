@@ -171,7 +171,9 @@
   // The lit window behind the dockmaster.
   function boothWindow(){
     R(240,62,38,22,'#ffcc40');R(240,62,38,7,'#fff290');R(240,76,38,8,'#ffac30');
-    R(243,67,8,1,'#945224');R(244,70,8,5,'#c8823c');R(267,64,8,10,'#efdcae');R(269,66,5,1,'#603016');R(269,68,4,1,'#603016');
+    // his record books, up out of the way: anything beside his face looks like a part of it
+    R(240,68,8,1,'#603016');R(241,64,2,4,'#861a10');R(243,63,1,5,'#12607c');R(244,65,2,3,'#221c84');
+    R(267,64,8,10,'#efdcae');R(269,66,5,1,'#603016');R(269,68,4,1,'#603016');
   }
 
   defineRoom('dock',{

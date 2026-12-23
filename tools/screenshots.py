@@ -24,7 +24,7 @@ CLOCK = f"window.__now={NOW};performance.now=()=>window.__now;window.requestAnim
 
 # The pictures of the rooms in the README: where he stands, which way he faces, and who says what.
 SCENES = [("beach", 218, 136, 1, "fennimore", "That coconut is just hanging there. Smugly."),
-          ("dock", 226, 114, 1, "pruitt", "Dockmaster's office. State your business. Clearly, and in order."),
+          ("dock", 226, 114, 1, "pruitt", "Pruitt, dockmaster. State your business. Clearly, and in order."),
           ("tavern", 236, 116, 1, "molly", "Evening, love. You look like something the tide dragged in."),
           ("shop", 192, 118, 1, "quibble", "A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't."),
           ("jungle", 128, 124, 1, "barnaby", "Who's there?! Can't you read the sign? Go away! I'm in mourning!"),

@@ -226,8 +226,8 @@ The things Fennimore can carry, as they appear in his pockets. Each icon is a fe
 | soggy boot (`boot`) | ![soggy boot](art/item-boot.png) |
 | gold doubloon (`coin`) | ![gold doubloon](art/item-coin.png) |
 | ship's biscuit (`biscuit`) | ![ship's biscuit](art/item-biscuit.png) |
-| Form 7-B (`form`) | ![Form 7-B](art/item-form.png) |
-| signed Form 7-B (`sform`) | ![signed Form 7-B](art/item-sform.png) |
+| blank form (`form`) | ![blank form](art/item-form.png) |
+| signed form (`sform`) | ![signed form](art/item-sform.png) |
 | brass key (`key`) | ![brass key](art/item-key.png) |
 | oars (`oars`) | ![oars](art/item-oars.png) |
 | compass (`compass`) | ![compass](art/item-compass.png) |

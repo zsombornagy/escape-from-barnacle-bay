@@ -72,10 +72,10 @@ defineItem('coin',{name:'gold doubloon',
 defineItem('biscuit',{name:"ship's biscuit",
   icon:[[3,4,8,7,'#d9b46a'],[4,3,6,9,'#d9b46a'],[5,5,1,1,'#8a6a3a'],[8,5,1,1,'#8a6a3a'],[6,7,1,1,'#8a6a3a'],[5,9,1,1,'#8a6a3a'],[8,9,1,1,'#8a6a3a']],
   look:["A ship's biscuit. Hard enough to stop a cannonball.","I tapped it on my head. My head lost.","No human could eat this. A beak, on the other hand..."],useAlone:"I'd break my teeth. And I have standards."});
-defineItem('form',{name:'Form 7-B',
+defineItem('form',{name:'blank form',
   icon:[[3,1,8,12,'#f0f0e8'],[4,3,6,1,'#555'],[4,5,6,1,'#999'],[4,7,4,1,'#999'],[4,11,6,1,'#555']],
   look:["Form 7-B: Application for Departure. Requires the signature of the island's most senior resident.","There's a box for 'reason for leaving'. I'd write 'everything', but it's a very small box.","'Most senior resident.' Someone very old, then. Probably somewhere out of the way."]});
-defineItem('sform',{name:'signed Form 7-B',
+defineItem('sform',{name:'signed form',
   icon:[[3,1,8,12,'#f0f0e8'],[4,3,6,1,'#555'],[4,5,6,1,'#999'],[4,7,4,1,'#999'],[4,11,6,1,'#555'],[5,9,4,2,'#6a4a2a'],[8,7,3,3,'#c03020']],
   look:["Form 7-B, signed by old Barnaby. It's mostly a muddy thumbprint, but it counts.","I hold it up to the light. Yes. Still mostly thumb.","A signed form! Pruitt is going to be thrilled. Or as thrilled as Pruitt gets."]});
 defineItem('key',{name:'brass key',

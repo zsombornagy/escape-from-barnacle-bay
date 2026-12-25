@@ -5,10 +5,16 @@ let fish;   // the script for using the rod on the water
 {
   const FLOAT=[186,141];   // where the float lands
   let hooked='';           // what is on the hook as it comes up: an item, or one of the CATCHES
-  const CATCHES={
-    seaweed:[[6,0,2,13,'#2e7c32'],[3,3,2,9,'#1f6028'],[9,2,2,10,'#1f6028'],[4,1,6,2,'#489a3c'],[2,10,2,4,'#489a3c'],[11,9,1,5,'#2e7c32'],[7,11,2,3,'#70b848']],
-    fork:[[4,0,1,5,'#c4c2ca'],[6,0,1,5,'#c4c2ca'],[8,0,1,5,'#a19ea8'],[4,5,5,1,'#c4c2ca'],[6,6,1,4,'#a19ea8'],[7,9,1,4,'#807d88'],[8,12,2,1,'#807d88']],
+  const CATCHES={          // what goes straight back in, drawn like the items' icons
+    tin:[[3,3,8,11,'#a19ea8'],[4,3,2,11,'#c4c2ca'],[3,6,8,4,'#ae2818'],[4,6,2,4,'#d24024'],[3,3,8,1,'#e4e2e8'],[3,13,8,1,'#807d88'],[10,0,2,4,'#c4c2ca']],
+    bones:[[5,0,4,4,'#e4e2e8'],[6,1,1,1,'#26222e'],[6,4,2,8,'#c4c2ca'],[4,5,6,1,'#e4e2e8'],[3,7,8,1,'#e4e2e8'],[4,9,6,1,'#e4e2e8'],[5,12,4,1,'#e4e2e8'],[3,13,3,1,'#e4e2e8'],[8,13,3,1,'#e4e2e8']],
   };
+  // Once the boot is out there's nothing left worth keeping, whatever comes up: these in turn, each with its line.
+  const HAUL=['seaweed','tin','bones','seaweed','fork','seaweed','tin','seaweed'];
+  const HAUL_LINES=["More seaweed. Back it goes. One is plenty.","A tin can. Empty. Even the junk down there has been eaten.",
+    "A fish! ...The bones of one, anyway. Somebody got here first.","Seaweed again. I'm almost sure this one waved.",
+    "Another fork. Somewhere down there is a very messy dinner party.","Seaweed. It must be on special today.",
+    "The same tin. I think it likes me.","Seaweed, seaweed, seaweed. The fish must be laughing themselves sick."];
   // Back over his shoulder, then out over the water; the line flies out, hangs there, and is pulled in.
   function drawRod(x,y,face){
     const cast=during('cast'),bite=during('bite'),reel=during('reel'),swing=cast===null?1:part(cast,0.25,0.5);
@@ -53,13 +59,13 @@ let fish;   // the script for using the rod on the water
     Sound.sfx('splash');hooked=what;await animate('reel',800);
   }
 
-  // Junk first: the boot is the third thing on the hook. Once it's out there's only seaweed.
+  // Junk first: the boot is the third thing on the hook. He keeps all three; the first two are only good for jokes.
   fish=async()=>{
     const f=flags();
     await cast();
-    if(f.boot){await reelIn('seaweed');await say('fennimore',"More seaweed. I think the harbour's run out of junk.");return unpose();}
-    if(!f.seaweed){await reelIn('seaweed');f.seaweed=true;await say('fennimore',"Seaweed. The harbour's idea of a salad. There must be something better down there.");}
-    else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. The dockmaster was right: only junk. One more try.");}
+    if(f.boot){const t=inTurn('fishing',HAUL_LINES);await reelIn(HAUL[HAUL_LINES.indexOf(t)]);await say('fennimore',t);return unpose();}
+    if(!f.seaweed){await reelIn('seaweed');f.seaweed=true;await say('fennimore',"Seaweed. The harbour's idea of a salad. I'll keep it. I've cooked with worse.");take('seaweed');}
+    else if(!f.fork){await reelIn('fork');f.fork=true;await say('fennimore',"A bent fork. The dockmaster was right: only junk. Still, a cook never leaves a fork behind.");take('fork');}
     else{
       await Promise.all([animate('bite',1600),say('fennimore',"Something's biting! It's heavy! It's...")]);
       await reelIn('boot');f.boot=true;await say('fennimore',"...a boot. A soggy old left boot. Thrilling.");take('boot');

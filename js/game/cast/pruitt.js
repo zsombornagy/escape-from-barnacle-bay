@@ -18,7 +18,7 @@ defineCharacter('pruitt',{
       await heroSays("I was ASLEEP at three in the morning!");
       await say('pruitt',"Sleeping at the oars. That's a separate form.");
       await say('pruitt',"The padlock key and the oars stay with me until I see a properly signed Form 7-B.");},"I refer you to my previous answer."],
-    !f.rod?["Is that your fishing rod?",async()=>{await say('pruitt',"It is. Thirty years, never caught a fish. Only junk. Help yourself.");}]:null,
+    !f.rod?["Is that your fishing rod?",async()=>{f.offeredRod=true;await say('pruitt',"It is. Thirty years, never caught a fish. Only junk. Help yourself.");}]:null,
     ["Goodbye.",null]],
     ()=>f.keyGiven?greet('pruitt','hi-pruitt-after',["You have your key. You have your oars. Why do you still have me?","Is this a complaint? Complaints need Form 12-C. We're out of 12-C.","Still here? The tide waits for no one. Neither do I, ideally."]):greet('pruitt','hi-pruitt',["Pruitt, dockmaster. State your business. Clearly, and in order.","You again. Have you filled anything in since last time?","Back already? The queue starts here. You are the queue.","Dockmaster's office. Please keep your hands where my stamps can see them."]));},
 });

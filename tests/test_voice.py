@@ -37,3 +37,9 @@ def test_every_line_has_a_clip(explored):
     missing = [(who, text) for who, text in lines if who in voiced() and line_id(who, text) not in clips]
     assert len(lines) > 400
     assert not missing, f"{len(missing)} lines have no clip, e.g. {missing[:3]}"
+
+
+def test_every_line_can_be_written_in_the_pixel_letters(explored, page):
+    letters = set(page.evaluate("Object.keys(GLYPHS)"))
+    strange = {(ch, text) for _, text in explored["lines"] for ch in text if ch not in letters}
+    assert not strange, f"no such letters in js/gfx/font.js: {sorted(strange)[:3]}"

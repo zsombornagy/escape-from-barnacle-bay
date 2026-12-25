@@ -10,7 +10,7 @@ const BOASTS=[
   {b:"My ship is the fastest vessel on the seven seas!",c:'c3',r:"It's not running away! It's... strategically retreating!"},
 ];
 const COMEBACK={c1:"I heard about that. It was a garden hose, and the hose won.",c2:"That's because they're trying so hard not to laugh.",c3:"Pity it spends all its time running away."};
-const LAME=["Oh yeah? Well... so's your face!","I'm rubber, you're glue!","...Nice hat, though.","I know you are, but what am I?","My mum says I'm very brave."];
+const LAME=["Oh yeah? Well... so's your face!","Well, I once peeled forty onions without crying!","...Nice hat, though.","That's nothing. You should see my soufflé.","My mum says I'm very brave."];
 let dueling=false; // true during a Boast Battle, so the music can change
 async function battle(){dueling=true;try{await duel();}finally{dueling=false;}}
 async function duel(){

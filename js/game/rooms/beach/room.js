@@ -75,7 +75,7 @@ async function whackCoconut(){
 async function plugHole(){if(flags().plugged)return say('fennimore',"It's already plugged.");drop('cork');flags().plugged=true;await animate('boat rocks',700);await say('fennimore',"A perfect fit! Well... a fit.");}
 // Whether Fennimore knows who chained up his dinghy: Pruitt told him it's impounded, or gave him the key.
 const knowsWho=()=>flags().heardImpound||flags().keyGiven;
-async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;Sound.sfx('padlock');await animate('chain falls',800);await say('fennimore',"Regulation 14, I could kiss you.");}
+async function unlock(){if(flags().unchained)return say('fennimore',"It's already unlocked.");drop('key');flags().unchained=true;Sound.sfx('padlock');await animate('chain falls',800);await say('fennimore',"All that paperwork for one little click.");}
 async function tryLaunch(){
   const f=flags();
   if(!f.plugged)return say('fennimore',"There's a hole in the hull. I'd sink before I got my socks wet.");

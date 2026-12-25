@@ -441,7 +441,7 @@ xychart-beta
   title "Lines per speaker"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "lines"
-  bar [422, 41, 38, 39, 27, 27, 9]
+  bar [423, 41, 38, 39, 27, 27, 9]
 ```
 <!-- /chart:lines -->
 
@@ -461,7 +461,7 @@ flowchart LR
    costs money.
 3. **Cleaning up.** Rumble, clicks and stray noises are removed, and all clips are brought to the same loudness.
    Long pauses are shortened, because the voices like to stop for a whole second after a full stop.
-   Lines that stop dead while the last sound is still loud get a short fade, so that they end the way speech does.
+   Every line gets a very short fade on its last sound, because the voices stop dead where a person would trail off.
 4. **Measuring the mouth.** Every clip is measured 25 times a second. Where it's loud the mouth is
    open, and where it's quiet the mouth is shut. The game follows those measurements as it plays the
    clip.
@@ -510,7 +510,7 @@ The other tests are simpler:
 | `test_map.py` | He finds his way on the map, and arrives on the right side of each place |
 | `test_sound.py` | Every sound plays |
 | `test_voice.py` | Every line has a recording |
-| `test_tails.py` | Clicks and stray noises at the start or end of a recording are removed, and nothing else is; a line that was chopped off dies away |
+| `test_tails.py` | Clicks and stray noises at the start or end of a recording are removed, and nothing else is; the last sound of a line dies away |
 | `test_heard.py` | The list of what you just heard (`F2`) works |
 
 To run them:

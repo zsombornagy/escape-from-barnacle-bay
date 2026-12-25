@@ -11,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 from voicelib.mastering import master  # noqa: E402
-from voicelib.tails import chopped, soften, stray  # noqa: E402
+from voicelib.tails import soften, stray  # noqa: E402
 
 SPEECH = [-20] * 100
 
@@ -29,14 +29,12 @@ def test_a_late_final_consonant_is_kept():
     assert stray(SPEECH + [-70] * 12 + [-40, -35], "That's me mark.") is None
 
 
-def hum(steps, end=1.0):
-    """A hum in steps of 10 ms, whose last tenth of a second goes from full to end, and then silence."""
-    last = steps * 240
-    loud = lambda i: 1 if i < last - 2400 else end ** ((i - last + 2400) / 2400)
-    return array.array("h", [int(12000 * loud(i) * math.sin(i * 0.05)) for i in range(last)] + [0] * 1200)
+def hum(steps):
+    """A hum in steps of 10 ms, and then silence."""
+    return array.array("h", [int(12000 * math.sin(i * 0.05)) for i in range(steps * 240)] + [0] * 1200)
 
 
-def test_a_line_chopped_off_while_loud_dies_away():
+def test_a_line_that_stops_while_loud_dies_away():
     sound = hum(100)
     before = sound[:]
     soften(sound, 24000)
@@ -45,12 +43,13 @@ def test_a_line_chopped_off_while_loud_dies_away():
     assert max(map(abs, sound[95 * 240:96 * 240])) > 12000 * 0.5, "the last sound is gone"
 
 
-@pytest.mark.parametrize("end, is_chopped", [(1.0, True), (0.01, False)])
-def test_only_a_line_that_stops_while_loud_counts_as_chopped(tmp_path, end, is_chopped):
-    with wave.open(str(tmp_path / "take.wav"), "wb") as w:
-        w.setparams((1, 2, 24000, 0, "NONE", ""))
-        w.writeframes(hum(100, end).tobytes())
-    assert chopped(tmp_path / "take.wav") is is_chopped
+def test_a_short_last_sound_is_kept():
+    """The t of "it", 20 ms long after a moment of silence."""
+    sound = hum(100)[:24000] + array.array("h", [0] * 1920) + hum(100)[:480] + array.array("h", [0] * 1200)
+    before = sound[:]
+    soften(sound, 24000)
+    assert sound[:25920] == before[:25920], "it touched the word before"
+    assert max(map(abs, sound[25920:26160])) > 12000 * 0.7, "the last sound is gone"
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")

@@ -12,7 +12,8 @@ const BOASTS=[
 const COMEBACK={c1:"I heard about that. It was a garden hose, and the hose won.",c2:"That's because they're trying so hard not to laugh.",c3:"Pity it spends all its time running away."};
 const LAME=["Oh yeah? Well... so's your face!","Well, I once peeled forty onions without crying!","...Nice hat, though.","That's nothing. You should see my soufflé.","My mum says I'm very brave.","Oh yeah? Well... I own three ladles!"];
 let dueling=false; // true during a Boast Battle, so the music can change
-async function battle(){dueling=true;try{await duel();}finally{dueling=false;}}
+// Won or lost, there's nothing more to say after it: it ends the conversation it was started from.
+async function battle(){dueling=true;try{await duel();}finally{dueling=false;}return 'over';}
 async function duel(){
   await say('hardtack',"HAR! A challenger! Prepare yourself, cook, to be out-bragged by Captain Hardtack!");
   for(const b of BOASTS){

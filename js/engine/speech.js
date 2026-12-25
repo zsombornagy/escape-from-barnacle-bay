@@ -82,7 +82,7 @@ function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;ret
 // [what the hero says, async script], and null entries are left out. What has been said isn't
 // offered again until the next conversation (see say for what happens then), which
 // a third entry can change: the one again line that fits this question, or false for none. And once
-// only the goodbye is left it says itself.
+// only the goodbye is left it says itself. A script that returns 'over' ends the conversation too.
 async function conversation(options,greeting){
   const said=new Set();
   if(greeting)await greeting();
@@ -92,6 +92,6 @@ async function conversation(options,greeting){
     said.add(opts[i][0]);await heroSays(opts[i][0]);
     if(!opts[i][1])return;
     asking={line:opts[i][0],again:opts[i][2]};
-    try{await opts[i][1]();}finally{asking=null;}
+    try{if(await opts[i][1]()==='over')return;}finally{asking=null;}
   }
 }

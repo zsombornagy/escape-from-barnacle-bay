@@ -376,7 +376,7 @@ In a **conversation** you choose what Fennimore says:
 
 The list of choices is put together again after every answer, so new questions can appear once
 you've learned something. A question you've just asked isn't offered again. When only "Goodbye." is
-left, he says it by himself. If you come back later and ask the same thing, people notice. They
+left, he says it by himself. A Boast Battle ends the conversation too. If you come back later and ask the same thing, people notice. They
 first say something like "I refer you to my previous answer.", and then answer all the same.
 
 The lines appear above the head of whoever is speaking. They need to be readable over a dark forest

@@ -47,7 +47,7 @@ def test_the_whole_game_can_be_won(game):
     learn_comebacks(game)
     assert {game.flags.get(k) for k in ("know_c1", "know_c2", "know_c3")} == {True}
     game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", "garden hose",
-              "trying so hard not to laugh", "running away")   # with nothing left to ask, the goodbye says itself
+              "trying so hard not to laugh", "running away")   # and that ends the conversation
     assert "compass" in game.inventory
     game.go("door")
     game.act("give", "Dockmaster Pruitt", "sform")
@@ -96,9 +96,18 @@ def test_the_boat_needs_everything(game):
 
 def test_a_wrong_comeback_loses_the_battle(game):
     game("goTo('tavern')")
-    game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", {"not": ["garden hose"]}, GOODBYE)
+    game.talk("Captain Hardtack", "Who are you?", "What's a Boast Battle?", "I challenge you", {"not": ["garden hose"]})
     assert not game.flags.get("won")
     assert "compass" not in game.inventory
+
+
+def test_the_battle_ends_the_conversation_even_with_questions_left(game):
+    learn_comebacks(game)
+    game("state.flags.knowBattle=true;goTo('tavern')")
+    game.talk("Captain Hardtack", "I challenge you", {"not": ["garden hose"]})   # lost
+    assert game.lines()[-1][1].startswith("Come back when")
+    game.talk("Captain Hardtack", "I challenge you", "garden hose", "trying so hard not to laugh", "running away")
+    assert game.lines()[-1] == ["fennimore", "Got the compass!"]
 
 
 def hardtack_options(game, flags):
@@ -212,7 +221,7 @@ def test_a_question_asked_again_gets_a_word_about_it(game):
     game("goTo('tavern');state.flags.knowBattle=true")
     for _ in range(2):   # a challenge is not a question
         game.lines()
-        game.talk("Captain Hardtack", "I challenge you", {"not": ["garden hose"]}, GOODBYE)
+        game.talk("Captain Hardtack", "I challenge you", {"not": ["garden hose"]})
         assert not set(game("CAST.hardtack.again")) & {t for _, t in game.lines()}
 
 

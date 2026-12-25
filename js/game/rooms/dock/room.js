@@ -3,7 +3,7 @@
 /* ---------- dock: what's here, and what happens ---------- */
 defineRoom('dock',{
   floor:[104,126],
-  solid:[{box:[195,100,21,6]},{box:[205,100,23,8],when:()=>!flags().rod}],   // the barrel, and the rod leaning on it
+  solid:[{box:[195,100,21,6]},{box:[195,100,29,8],when:()=>!flags().rod}],   // the barrel, and the rod leaning on it
   entrances:{beach:[14,116],tavern:[57,106],shop:[170,106],default:[60,116]},
   hotspots:[
     {name:'water',reach:false,box:[0,128,320,22],stand:[150,126],look:["Deep, dark harbour water. People have been dropping things in there for centuries.","Something glints down there. Probably a fish. Possibly a fork.","Murky as my old head chef's soup. Slightly better smell."],
@@ -18,9 +18,9 @@ defineRoom('dock',{
         form:()=>say('pruitt',"It isn't signed. Senior resident. Old Barnaby. In the jungle. Chop chop."),
         coin:()=>say('pruitt',"Is that a BRIBE? Sir, this is a regulated dock!"),
         oars:()=>say('pruitt',"No take-backs. Regulation 9.")}},
-    {name:'barrel',box:[196,88,16,20],stand:[195,112],look:["A barrel of salted fish. As a professional cook, I disapprove of the salting.","The fish are staring at me. Professionally, I find that hurtful.","Salt, fish, more salt. Not a complicated recipe."],open:"The smell alone could knock out a seagull.",close:"I press the lid down. The smell gets out anyway. It's very determined.",pick:"Too heavy, too smelly."},
-    {name:'fishing rod',main:'pick',box:[209,66,18,42],stand:[205,112],when:()=>!flags().rod,look:["A fishing rod, leaning against the barrel.","It's seen better days. And worse fish.","Thirty years of trying, by the look of it. Patience is a virtue. So is bait."],
+    {name:'fishing rod',main:'pick',box:[201,66,22,42],stand:[205,112],when:()=>!flags().rod,look:["A fishing rod, leaning against the barrel.","It's seen better days. And worse fish.","Thirty years of trying, by the look of it. Patience is a virtue. So is bait."],
       pick:async()=>{flags().rod=true;take('rod');await say('pruitt',"Take it if you like. Thirty years, never caught a single fish. Only junk.");}},
+    {name:'barrel',box:[196,88,16,20],stand:[195,112],look:["A barrel of salted fish. As a professional cook, I disapprove of the salting.","The fish are staring at me. Professionally, I find that hurtful.","Salt, fish, more salt. Not a complicated recipe."],open:"The smell alone could knock out a seagull.",close:"I press the lid down. The smell gets out anyway. It's very determined.",pick:"Too heavy, too smelly."},
     {name:'seagull',box:[300,52,20,22],stand:[286,116],look:["A seagull. It's looking at me like I owe it money.","It hasn't blinked once. I think it's planning something.","If I look away, I just know it'll steal something. Possibly my shoe."],talk:async()=>{await heroSays("Hello, gull.");Sound.sfx('skraw');await say('seagull',"SKRAW!");await heroSays("...Charming.");},pick:"It's not that kind of bird.",push:"I'm not picking a fight with a seagull. They hold grudges.",close:"Close its beak? It would close it on me first."},
     {name:'path to the beach',box:[0,0,14,150],stand:[3,114],exit:'island',look:["Back to the beach where I was so rudely abandoned.","Sand, a boat and a crab. All waiting for me back there.","The beach. My first home on this island. I don't miss it."]},
   ],

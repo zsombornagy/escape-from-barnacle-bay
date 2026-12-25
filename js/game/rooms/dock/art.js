@@ -142,13 +142,13 @@
       if(open){R(gl+1,gt+3,3,open,'#3c0806');R(gl+1,gt+3+open,2,1,'#ff8a28');}
     });
   }
-  // The barrel, and the fishing rod leaning by it until he takes it.
+  // The barrel, and the fishing rod leaning on its rim until he takes it.
   function paintBarrelAndRod(){
     layer(106,()=>{
       shadow(205,107,12,0.4);
       poly('#7a401c',199,90,211,90,213,94,213,102,211,106,199,106,197,102,197,94);R(200,90,3,16,'#ae682e');R(197,93,16,2,'#26222e');R(197,101,16,2,'#26222e');R(199,89,12,2,'#c4c2ca');
     });
-    if(!flags().rod)layer(108,()=>{line(214,108,224,68,'#c8823c');line(215,108,225,68,'#603016');circ(214,101,2,'#a19ea8');line(224,68,226,92,'#c4c2ca');});
+    if(!flags().rod)layer(108,()=>{line(220,108,202,68,'#c8823c');line(221,108,203,68,'#603016');circ(218,102,2,'#a19ea8');line(202,68,200,87,'#c4c2ca');});
   }
   // An oil lantern hanging from an iron bracket on the tavern's corner, and its light on the quay.
   function paintLantern(now){

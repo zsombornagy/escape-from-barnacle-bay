@@ -3,10 +3,11 @@
 Usage: python tools/voicecheck.py [ID ...]   (needs numpy and ffmpeg)
 
 With no ids it checks the clips in assets/voice/ that are new or changed since the last commit.
-Each clip's sound, its share of energy in five bands from the low voice to the hiss, is compared
+Each clip's sound, its share of energy in six bands from the low voice to the hiss, is compared
 with the speaker's other clips in voice-work/. The distance is in the speaker's own spread: most
 clips are under 1; one past the speaker's usual 90% is marked, and is worth a listen (some are just
-read in a different mood, as the line asks). A measure can't hear a wrong word or a slurred one.
+read in a different mood, as the line asks). The top band is there because a take sometimes comes back
+without it, and sounds dull beside the others. A measure can't hear a wrong word or a slurred one.
 """
 import json
 import subprocess
@@ -20,7 +21,7 @@ from voicelib.lines import line_id  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "voice-work"
-BANDS = ((60, 250), (250, 1000), (1000, 4000), (4000, 8000), (8000, 12000))
+BANDS = ((60, 250), (250, 1000), (1000, 4000), (4000, 8000), (8000, 10300), (10300, 12000))
 
 
 def sound(wav):

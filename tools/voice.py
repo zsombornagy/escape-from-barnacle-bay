@@ -7,7 +7,7 @@ Or step by step:
   python tools/voice.py lines           # collect the script from the game (needs Playwright)
   python tools/voice.py speak [WHO...] [--go]   # speak every line that is new or changed
   python tools/voice.py missing         # list the lines that have no clip yet
-  python tools/voice.py build           # master the takes into assets/voice/ and write the manifest
+  python tools/voice.py build [--all]   # master the new takes (or all) into assets/voice/ and write the manifest
   python tools/voice.py mouths          # measure the clips for the speakers' mouths (build does this too)
 
 Casting and auditioning:
@@ -57,7 +57,7 @@ def main(command, rest):
     elif command == "speak":
         elevenlabs.speak(WORK, rest)
     elif command == "build":
-        build(WORK)
+        build(WORK, "--all" in rest)
         mouths.build()
     elif command == "mouths":
         mouths.build()

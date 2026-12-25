@@ -421,7 +421,7 @@ your first click.
 
 ## The voices
 
-Every line in the game is spoken, which comes to about 35 minutes of speech. The voices come from
+Every line in the game is spoken, which comes to about 38 minutes of speech. The voices come from
 [ElevenLabs](https://elevenlabs.io). Each was designed for its character from a written description,
 so no real person's voice was copied.
 
@@ -484,14 +484,14 @@ an hour later. So there are automatic tests that play the real game in a browser
 is well.
 
 The most thorough one plays through the entire game. It tries every action, with every item, in
-every situation that you could get into. There are about 74,000 such situations. In each of them, it
+every situation that you could get into. There are about 175,000 such situations. In each of them, it
 checks that nothing fails, that every action gets some answer, and that you can still finish the
 game from there.
 
 That would take very long if it really tried everything. But most actions only depend on a flag or
 two. Looking at the barrel, for example, is the same whether or not you've met Barnaby. So the test
 keeps track of what each action looked at. If none of that has changed, it already knows the result.
-That leaves about 33,000 tries, which take less than 20 seconds. (This is also how `tools/voice.py`
+That leaves about 10,000 tries, which take about half a minute. (This is also how `tools/voice.py`
 finds all the lines.)
 
 The other tests are simpler:

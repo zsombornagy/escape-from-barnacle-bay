@@ -14,7 +14,7 @@ const LAME=["Oh yeah? Well... so's your face!","I'm rubber, you're glue!","...Ni
 let dueling=false; // true during a Boast Battle, so the music can change
 async function battle(){dueling=true;try{await duel();}finally{dueling=false;}}
 async function duel(){
-  await say('hardtack',"HAR! A challenger! Prepare to be out-bragged by Captain Hardtack, cook!");
+  await say('hardtack',"HAR! A challenger! Prepare yourself, cook, to be out-bragged by Captain Hardtack!");
   for(const b of BOASTS){
     await say('hardtack',b.b);
     const known=['c1','c2','c3'].filter(k=>flags()['know_'+k]).map(k=>({t:COMEBACK[k],k}));

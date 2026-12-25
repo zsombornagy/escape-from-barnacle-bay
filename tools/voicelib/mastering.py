@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .elevenlabs import config
 from .lines import ROOT, line_id
+from .tails import chopped, soften
 
 OUT = ROOT / "assets" / "voice"
 MANIFEST = ROOT / "js" / "audio" / "voice-manifest.js"
@@ -54,8 +55,8 @@ def tighten(samples, longest):
 
 
 def master(source, target, text=""):
-    """Polish a take, bring it to exactly LOUDNESS with one fixed gain, catch peaks with a limiter, and
-    shorten its long pauses. A fixed gain keeps the delivery intact, where loudnorm's automatic gain
+    """Polish a take, bring it to exactly LOUDNESS with one fixed gain, catch peaks with a limiter,
+    shorten its long pauses, and let a chopped ending die away. A fixed gain keeps the delivery intact, where loudnorm's automatic gain
     rides misjudge short lines."""
     gain = LOUDNESS - loudness(["-i", str(source)])
     pcm = ["-f", "s16le", "-ac", "1", "-ar", str(RATE)]
@@ -63,6 +64,8 @@ def master(source, target, text=""):
                           f"{START},{POLISH},volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=false",
                           *pcm, "-"], capture_output=True, check=True).stdout
     samples = tighten(array.array("h", raw), PAUSE_WITH_DOTS if "..." in text else PAUSE)
+    if chopped(source):
+        soften(samples, RATE)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *pcm, "-i", "-", "-b:a", "48k", str(target)],
                    input=samples.tobytes(), check=True)
 

@@ -19,7 +19,7 @@ defineItem('note',{name:'soggy note',
 defineItem('rod',{name:'fishing rod',
   icon:[[2,11,3,2,'#555'],[4,9,2,2,'#a07a40'],[6,7,2,2,'#a07a40'],[8,5,2,2,'#a07a40'],[10,3,1,2,'#a07a40'],[11,1,1,2,'#a07a40'],[12,3,1,7,'#ddd'],[11,10,2,1,'#ddd']],
   look:["A fishing rod. Never caught a fish, apparently. Only junk.","The line's tangled, the hook's rusty and the reel squeaks. Perfect.","Thirty years of junk. Maybe I'll be the one to land a fish. Or more junk."],useAlone:"I need to use it WITH some water."});
-// The two things from the harbour that are good for nothing but jokes.
+// The things from the harbour that are good for nothing but jokes.
 defineItem('seaweed',{name:'seaweed',
   icon:[[6,0,2,13,'#2e7c32'],[3,3,2,9,'#1f6028'],[9,2,2,10,'#1f6028'],[4,1,6,2,'#489a3c'],[2,10,2,4,'#489a3c'],[11,9,1,5,'#2e7c32'],[7,11,2,3,'#70b848']],
   look:["Seaweed. Cold, limp and clammy. Like a handshake from my old head chef.","It's still dripping. My pocket has its own tide now.","Fresh, green and locally sourced. I could charge double."],
@@ -42,6 +42,27 @@ defineItem('fork',{name:'bent fork',
     bottle:"A fork is no corkscrew. My old head chef has the scar to prove it.",
     boot:"I've served tougher steaks than this. Nobody ever came back.",
     stick:"A fork on a stick. Behold: Neptune, god of leftovers."}});
+defineItem('tin',{name:'empty tin',
+  icon:[[3,3,8,11,'#a19ea8'],[4,3,2,11,'#c4c2ca'],[3,6,8,4,'#ae2818'],[4,6,2,4,'#d24024'],[3,3,8,1,'#e4e2e8'],[3,13,8,1,'#807d88'],[10,0,2,4,'#c4c2ca']],
+  look:["An empty tin. The label says 'best before', and then it's washed off. I'd say it's after.","I look inside. Still empty. I don't know what I expected.","Tinned food. The sworn enemy of every cook."],
+  open:"It's already open. It's the only thing around here that is.",close:"I bend the lid down. It springs back up. It's got spirit.",
+  push:"It rattles around my pocket. I sound like a very cheap knight.",talk:"'Hello?' Hello, says the tin. At last, some proper conversation.",
+  useAlone:"I hold it to my ear, like a seashell. I can hear beans.",
+  use:{fork:"I eat an imaginary dinner. Not bad. Could use salt.",
+    seaweed:"Tinned seaweed. I couldn't eat it, but I bet I could sell it.",
+    bones:"Fish in a tin. Somebody had this idea before me. With more fish.",
+    stick:"I bang the tin with the stick. That's the whole orchestra, I'm afraid.",
+    biscuit:"The biscuit would only dent the tin.",
+    coin:"The doubloon goes clink. Now I look like I'm begging. I take it out again.",
+    rod:"I only just got it OFF the hook."}});
+defineItem('bones',{name:'fish bones',
+  icon:[[5,0,4,4,'#e4e2e8'],[6,1,1,1,'#26222e'],[6,4,2,8,'#c4c2ca'],[4,5,6,1,'#e4e2e8'],[3,7,8,1,'#e4e2e8'],[4,9,6,1,'#e4e2e8'],[5,12,4,1,'#e4e2e8'],[3,13,3,1,'#e4e2e8'],[8,13,3,1,'#e4e2e8']],
+  look:["Fish bones, picked clean. Whoever ate this knew what they were doing.","It's grinning at me. It has nothing left to worry about.","An hour in a pot and that would make a lovely stock. I miss my kitchen."],
+  open:"There's nothing left to open. It's all out there.",push:"It clatters. Like a very small ghost.",talk:"'Have you lost weight?' It takes that well.",
+  useAlone:"I play a little tune on the ribs. I can't find the scales.",
+  use:{fork:"There's nothing left on it to put a fork in.",
+    seaweed:"Fish bones on a bed of seaweed. In the right restaurant, that costs a fortune.",
+    rod:"I only just got it OFF the hook."}});
 defineItem('boot',{name:'soggy boot',main:()=>flags().bootEmpty?'use':'open',
   icon:[[4,2,5,8,'#5a3a24'],[4,9,9,3,'#5a3a24'],[4,2,5,2,'#8a6238'],[4,12,9,1,'#24140a']],
   look:()=>say('fennimore',flags().bootEmpty?inTurn('boot-empty',["A soggy, empty old boot. A left one, if that matters to anyone.","It squelches. I'd rather it didn't.","Somewhere out there is a cold right foot that misses this."]):inTurn('boot',["A soggy old left boot. Something rattles around inside it.","It rattles again when I shake it. Either treasure or a very small crab.","Still rattling. Curiosity is getting the better of me."])),open:openBoot,useAlone:openBoot,close:"Boots don't have lids. I've wished this one did."});

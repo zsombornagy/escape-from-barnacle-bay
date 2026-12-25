@@ -8,7 +8,7 @@ SCENES = [
     ("beach", {"cocoDown": True, "coco": True}, ["coconut"], "give", "crab", "coconut", ["crab takes coconut", "crab runs"], "crabGone"),
     ("beach", {}, ["key"], "use", "padlock", "key", ["chain falls"], "unchained"),
     ("beach", {}, ["cork"], "use", "dinghy", "cork", ["boat rocks"], "plugged"),
-    ("dock", {"rod": True}, ["rod"], "use", "water", "rod", ["cast", "bite", "reel"], "seaweed"),
+    ("dock", {"rod": True}, ["rod"], "use", "water", "rod", ["cast", "bite", "reel"], None),
     ("dock", {}, ["sform"], "give", "Dockmaster Pruitt", "sform", ["stamp"], None),
     ("tavern", {}, ["biscuit"], "give", "parrot", "biscuit", ["parrot eats"], None),
     ("jungle", {"bootEmpty": True}, ["boot"], "give", "old hermit", "boot", ["barnaby jigs"], "happy"),

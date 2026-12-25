@@ -21,19 +21,31 @@ def test_he_keeps_the_junk_and_the_boot(game):
     assert game.inventory == ["rod", "seaweed", "fork", "boot"]
 
 
-def test_after_the_boot_he_says_something_new_each_time_and_keeps_nothing_more(game):
+def test_after_the_boot_come_a_tin_and_some_bones_to_keep(game):
     go_fishing(game)
-    fish(game, 3)
+    fish(game, 5)
+    assert game.inventory == ["rod", "seaweed", "fork", "boot", "tin", "bones"]
+
+
+def test_then_he_says_something_new_each_time_and_keeps_nothing_more(game):
+    go_fishing(game)
+    fish(game, 5)
     carried = game.inventory
-    said = fish(game, 8)
-    assert len(set(said)) == 8, said
+    said = fish(game, 7)
+    assert len(set(said)) == 7, said
     assert game.inventory == carried
+
+
+def test_a_game_from_before_he_kept_things_can_still_fish_them_up(game):
+    go_fishing(game)
+    game("Object.assign(state.flags,{seaweed:true,fork:true,boot:true})")
+    fish(game, 4)
+    assert game.inventory == ["rod", "seaweed", "fork", "tin", "bones"]
 
 
 def test_the_picture_on_the_hook_is_what_he_talks_about(game):
     go_fishing(game)
-    fish(game, 3)
-    for line in fish(game, 8):
+    for line in fish(game, 2) + fish(game, 10)[1:]:   # all but the boot
         assert any(word in line.lower() for word in ("seaweed", "tin", "fish", "fork")), line
 
 

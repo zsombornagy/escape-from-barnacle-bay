@@ -5,7 +5,8 @@ defineRoom('beach',{
   floor:[98,145],
   solid:[
     {box:[-10,90,112,31]},                                  // the dinghy, and the rock it's chained to
-    {box:[237,130,33,4]},                                   // the palm, as wide as its trunk leans, and the coconut by it
+    {box:[237,130,33,4]},                                   // the palm, as wide as its trunk leans
+    {box:[241,130,5,8],when:()=>flags().cocoDown&&!flags().coco},   // the coconut by it
     {box:[140,118,20,6],when:()=>!flags().crabGone},        // the crab
     {box:[160,124,5,3],when:()=>!flags().bottle},           // the bottle
     {box:[286,131,34,2]},                                   // the sign, as wide as its board
@@ -51,7 +52,7 @@ defineRoom('beach',{
       open:()=>say('fennimore',flags().crabGone?"I'd better pick it up first.":"Not with that crab watching."),close:"It's corked tighter than my old head chef's wallet."},
     {name:'driftwood stick',main:'pick',box:[188,131,28,9],stand:[187,139],when:()=>!flags().stick,look:["A long piece of driftwood. Sturdy, too.","Whatever tree it came from, it's had quite a journey.","It's practically begging to be picked up."],
       pick:async()=>{flags().stick=true;take('stick');await say('fennimore',"A good stick. Every adventurer needs a good stick.");}},
-    {name:'coconut',main:'pick',box:[234,127,14,12],stand:[226,136],when:()=>flags().cocoDown&&!flags().coco,look:["A hard, hairy coconut.","It survived the fall better than my foot did.","Fresh coconut. If I had a kitchen, I'd make a curry."],
+    {name:'coconut',main:'pick',box:[236,127,14,12],stand:[226,136],when:()=>flags().cocoDown&&!flags().coco,look:["A hard, hairy coconut.","It survived the fall better than my foot did.","Fresh coconut. If I had a kitchen, I'd make a curry."],
       pick:async()=>{flags().coco=true;take('coconut');await say('fennimore',"One coconut, slightly dented by my foot.");}},
     {name:'path to the docks',box:[296,0,24,150],stand:[314,128],exit:'island',look:["The sign says DOCKS. Civilisation! Sort of.","I can hear gulls and people over there. Mostly gulls.","The docks. Where ships come and go. Mostly go, in my experience."]},
   ],

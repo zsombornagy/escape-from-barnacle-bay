@@ -108,7 +108,7 @@
     if(!flags().bottle)layer(127,()=>{R(160,119,5,8,'#2e7c32');R(161,117,3,2,'#1f6028');R(161,115,3,2,'#dc9e50');R(160,121,1,5,'#a4d458');R(161,122,3,3,'#efdcae');});
     if(!flags().stick){line(192,138,211,135,'#603016',2);line(192,137,210,134,'#c8823c');line(202,136,206,132,'#945224');}
     const falling=during('coconut falls');
-    if(falling!==null)coconutFalls(falling);else if(flags().cocoDown&&!flags().coco)layer(135,()=>coconut(241,134));   // within the palm's patch, so he's never half behind it
+    if(falling!==null)coconutFalls(falling);else if(flags().cocoDown&&!flags().coco)layer(138,()=>coconut(243,134));   // in front of his foot, where it fell
   }
   // Close to us: a big dark rock in each corner, wreck timbers, and fronds of a palm out of the picture.
   function paintForeground(now){
@@ -120,11 +120,11 @@
     });
   }
   function coconut(x,y){circ(x,y,3.5,'#4a2412');R(x-2,y-2,2,1,'#c8823c');R(x+1,y,1,1,'#140806');}
-  // From the crown onto his foot, then two bounces to where it comes to rest.
+  // From the crown onto his foot, then a roll and a last little bounce to where it comes to rest.
   function coconutFalls(p){
     const drop=part(p,0,0.5),first=part(p,0.5,0.82),last=part(p,0.82,1);
-    const x=263-13*drop-7*first-2*last,y=43+(drop<1?88*drop*drop:88+3*first-48*first*(1-first)-12*last*(1-last));
-    layer(137,()=>coconut(x,y));
+    const x=263-13*drop-7*first,y=43+(drop<1?88*drop*drop:88+3*first-48*first*(1-first)-12*last*(1-last));
+    layer(138,()=>coconut(x,y));
   }
   // The crab makes off with the coconut held over its head, sideways, in front of the palm and behind the rock in the corner.
   function crabRuns(p){

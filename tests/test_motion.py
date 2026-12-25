@@ -28,3 +28,12 @@ def test_a_motion_plays_and_ends(live, room, flags, items, verb, name, item, mot
     assert live.evaluate("[Object.keys(motions),hero.pose,hero.holding]") == [[], "", None]
     if sets:
         assert live.evaluate("f=>state.flags[f]", sets)
+
+
+def test_the_coconut_comes_to_rest_in_front_of_his_shoe(live):
+    live.evaluate("""()=>{start(newState(),false);state.room='beach';fade=0;
+        flags().stick=flags().cocoDown=true;Object.assign(hero,{x:234,y:136,tx:234,ty:136,face:1});}""")
+    live.wait_for_timeout(200)
+    # the light spot on its shell
+    red = live.evaluate("(()=>{const s=cv.width/320;return cv.getContext('2d').getImageData(241.5*s,132.5*s,1,1).data[0]})()")
+    assert red > 120

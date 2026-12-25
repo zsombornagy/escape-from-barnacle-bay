@@ -42,8 +42,8 @@ def soften(data, rate):
     levels = levels_of(data, rate)
     speech = sorted(levels)[-max(1, len(levels) // 10)]
     end = len(levels)
-    while end and levels[end - 1] < speech - 45:
-        end -= 1                                     # the silence at the very end
+    while end and levels[end - 1] < speech - QUIET:
+        end -= 1                                     # the silence at the very end, or a faint hiss
     start = end
     while start and end - start < SOFTEN and levels[start - 1] >= speech - QUIET:
         start -= 1                                   # a short last sound, like a t, isn't faded before it starts

@@ -43,6 +43,12 @@ def test_a_line_that_stops_while_loud_dies_away():
     assert max(map(abs, sound[95 * 240:96 * 240])) > 12000 * 0.5, "the last sound is gone"
 
 
+def test_a_faint_hiss_after_the_last_sound_doesnt_count_as_the_end():
+    sound = hum(100)[:24000] + array.array("h", [100, -100] * 480) + array.array("h", [0] * 1200)
+    soften(sound, 24000)
+    assert max(map(abs, sound[99 * 240:])) < 12000 * 0.03, "it still stops dead"
+
+
 def test_a_short_last_sound_is_kept():
     """The t of "it", 20 ms long after a moment of silence."""
     sound = hum(100)[:24000] + array.array("h", [0] * 1920) + hum(100)[:480] + array.array("h", [0] * 1200)

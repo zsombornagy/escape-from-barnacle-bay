@@ -221,6 +221,8 @@ The things Fennimore can carry, as they appear in his pockets. Each icon is a fe
 | fishing rod (`rod`) | ![fishing rod](art/item-rod.png) |
 | seaweed (`seaweed`) | ![seaweed](art/item-seaweed.png) |
 | bent fork (`fork`) | ![bent fork](art/item-fork.png) |
+| empty tin (`tin`) | ![empty tin](art/item-tin.png) |
+| fish bones (`bones`) | ![fish bones](art/item-bones.png) |
 | soggy boot (`boot`) | ![soggy boot](art/item-boot.png) |
 | gold doubloon (`coin`) | ![gold doubloon](art/item-coin.png) |
 | ship's biscuit (`biscuit`) | ![ship's biscuit](art/item-biscuit.png) |

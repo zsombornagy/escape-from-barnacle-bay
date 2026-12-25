@@ -184,6 +184,18 @@ def test_the_game_suits_the_window(playing, w, h, full):
         assert b["x"] >= 0 and b["x"] + b["width"] <= w + 1 and b["y"] + b["height"] <= h + 1, what
 
 
+@pytest.mark.parametrize("w,h", [(960, 670), (1100, 640), (1440, 900), (1920, 1080), (2560, 1300)])
+def test_every_name_fits_in_the_pockets(playing, w, h):
+    playing.set_viewport_size({"width": w, "height": h})
+    playing.wait_for_timeout(200)
+    assert playing.evaluate("""()=>{
+        Object.keys(ITEMS).forEach(take);
+        const gap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--letter'));   // after the last letter
+        return [...document.querySelectorAll('.item')].filter(e=>{
+            const r=document.createRange();r.selectNodeContents(e);
+            return r.getBoundingClientRect().right-gap>e.getBoundingClientRect().right;}).map(e=>e.textContent)}""") == []
+
+
 def test_f_is_full_screen(playing):
     playing.evaluate("window.asked=0;document.documentElement.requestFullscreen=async()=>{asked++;};0")
     playing.keyboard.press("f")

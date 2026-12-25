@@ -25,7 +25,7 @@ html.map #verbs{visibility:hidden;} /* on the map he only walks */
 .verb.sel{color:#fff290;}
 .verb.main{color:#a4ff8c;}
 
-#inv{flex:1;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));grid-auto-rows:30px;column-gap:10px;align-content:start;}
+#inv{flex:1;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--letter,3px) * 72 + 36px)),1fr));grid-auto-rows:30px;column-gap:6px;align-content:start;} /* a column is as wide as an icon and the longest name */
 .item{display:flex;align-items:center;gap:8px;padding:0;text-align:left;color:#b050c4;white-space:nowrap;overflow:hidden;}
 .item.sel{color:#fff;}
 .icon{width:28px;height:28px;flex:0 0 28px;image-rendering:pixelated;pointer-events:none;}

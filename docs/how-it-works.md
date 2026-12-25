@@ -84,7 +84,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [40, 45, 20, 109, 13, 57]
+  bar [40, 45, 20, 113, 13, 59]
 ```
 <!-- /chart:code -->
 
@@ -421,7 +421,7 @@ your first click.
 
 ## The voices
 
-Every line in the game is spoken, which comes to about 30 minutes of speech. The voices come from
+Every line in the game is spoken, which comes to about 35 minutes of speech. The voices come from
 [ElevenLabs](https://elevenlabs.io). Each was designed for its character from a written description,
 so no real person's voice was copied.
 
@@ -431,7 +431,7 @@ xychart-beta
   title "Voice-over per speaker (minutes)"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "minutes"
-  bar [19.2, 2.8, 2.5, 2.4, 1.9, 1.5, 0.3]
+  bar [22.4, 2.9, 2.6, 2.6, 2.1, 1.7, 0.4]
 ```
 <!-- /chart:voice -->
 
@@ -441,7 +441,7 @@ xychart-beta
   title "Lines per speaker"
   x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
   y-axis "lines"
-  bar [325, 37, 33, 35, 23, 23, 5]
+  bar [383, 39, 36, 37, 25, 25, 7]
 ```
 <!-- /chart:lines -->
 
@@ -460,6 +460,7 @@ flowchart LR
 2. **Speaking them.** Only lines that are new or have changed are sent to ElevenLabs, since each one
    costs money.
 3. **Cleaning up.** Rumble, clicks and stray noises are removed, and all clips are brought to the same loudness.
+   Long pauses are shortened, because the voices like to stop for a whole second after a full stop.
 4. **Measuring the mouth.** Every clip is measured 25 times a second. Where it's loud the mouth is
    open, and where it's quiet the mouth is shut. The game follows those measurements as it plays the
    clip.
@@ -483,7 +484,7 @@ an hour later. So there are automatic tests that play the real game in a browser
 is well.
 
 The most thorough one plays through the entire game. It tries every action, with every item, in
-every situation that you could get into. There are about 69,000 such situations. In each of them, it
+every situation that you could get into. There are about 74,000 such situations. In each of them, it
 checks that nothing fails, that every action gets some answer, and that you can still finish the
 game from there.
 

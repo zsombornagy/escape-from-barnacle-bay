@@ -117,8 +117,8 @@ Every hotspot, cut out of its room. A few only appear partway through the game; 
 | Rusty Anchor tavern | ![Rusty Anchor tavern](art/object-dock-Rusty-Anchor-tavern.png) | way to the tavern |
 | Quibble's Curios | ![Quibble's Curios](art/object-dock-Quibbles-Curios.png) | way to Quibble's shop |
 | Dockmaster Pruitt | ![Dockmaster Pruitt](art/object-dock-Dockmaster-Pruitt.png) | object |
-| barrel | ![barrel](art/object-dock-barrel.png) | object |
 | fishing rod | ![fishing rod](art/object-dock-fishing-rod.png) | object |
+| barrel | ![barrel](art/object-dock-barrel.png) | object |
 | seagull | ![seagull](art/object-dock-seagull.png) | object |
 | path to the beach | ![path to the beach](art/object-dock-path-to-the-beach.png) | way to the map of the island |
 
@@ -219,6 +219,8 @@ The things Fennimore can carry, as they appear in his pockets. Each icon is a fe
 | cork (`cork`) | ![cork](art/item-cork.png) |
 | soggy note (`note`) | ![soggy note](art/item-note.png) |
 | fishing rod (`rod`) | ![fishing rod](art/item-rod.png) |
+| seaweed (`seaweed`) | ![seaweed](art/item-seaweed.png) |
+| bent fork (`fork`) | ![bent fork](art/item-fork.png) |
 | soggy boot (`boot`) | ![soggy boot](art/item-boot.png) |
 | gold doubloon (`coin`) | ![gold doubloon](art/item-coin.png) |
 | ship's biscuit (`biscuit`) | ![ship's biscuit](art/item-biscuit.png) |

@@ -20,8 +20,11 @@ function finish(){
   ended=true;forgetSave();
   $('end').style.display='flex';
 }
-function restart(){scripts=Promise.resolve();busy=false;forgetSave();start(newState(),true);}
-$('restart').onclick=()=>{if(confirm('Start over from the beginning? Your progress will be lost.'))restart();};
+function restart(){
+  if(jumped){location.reload();return;}   // back to the title, and to the player's own save
+  scripts=Promise.resolve();busy=false;forgetSave();start(newState(),true);
+}
+$('restart').onclick=()=>{if(jumped||confirm('Start over from the beginning? Your progress will be lost.'))restart();};
 $('again').onclick=restart;
 
 // Draw a room: the scene, the people and props in it (back to front), and the atmosphere over them.

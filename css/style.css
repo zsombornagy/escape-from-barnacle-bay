@@ -69,12 +69,20 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 #heardList span{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere;}
 #heard button{color:#34e4e4;padding:0;flex:none;}
 
+/* the moments of the story to jump to (js/engine/moments.js) */
+#moments{position:fixed;left:8px;top:8px;width:min(620px,calc(100% - 16px));max-height:calc(100% - 16px);overflow-y:auto;box-sizing:border-box;padding:8px 12px;background:#05041c;border:2px solid #4650d0;color:#c4c2ca;z-index:7;}
+#moments>div:first-child{display:flex;justify-content:space-between;color:#ffcc40;margin-bottom:6px;}
+#moments button{color:#34e4e4;padding:0;text-align:left;}
+#momentList button{display:block;width:100%;padding:4px 0;line-height:22px;}
+#jumpedNote{margin-top:6px;padding-top:8px;border-top:2px solid #18141f;}
+
 /* only with a mouse: on a touchscreen hover colours stick after a tap */
 @media(hover:hover){
 .verb:hover{color:#a4ff8c;}
 .item:hover{color:#f4a8f4;}
 .opt:hover{color:#fff;}
 #bar button:hover{color:#fff;}
+#moments button:hover{color:#fff;}
 #menu:hover::before{background:#c4c2ca;box-shadow:0 6px #c4c2ca,0 12px #c4c2ca;}
 .panel button:hover{color:#fff;}
 }

@@ -7,6 +7,7 @@
    he went onto the map: {room, x, y})}.        */
 let state=null;
 let ended=false; // the story is over and the ending is showing
+let jumped=false; // trying out a moment of the story (moments.js): nothing is saved, so the player's own save stays as it was
 const hero={x:0,y:0,tx:0,ty:0,face:1,walking:false,arrive:null,hidden:false,walked:0,pose:'',holding:null,hop:null,route:[]};
 // walked: how far, for the legs; route: the points still to walk through after tx,ty; pose, holding and hop: see motion.js
 const flags=()=>state?state.flags:{}; // the title screen draws a room before any game has started
@@ -21,7 +22,7 @@ function inTurn(key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;return
 
 function newState(){const s=GAME.start;return {room:s.room,items:[],flags:{},seen:{},x:s.x,y:s.y};}
 function save(){
-  if(!state||ended)return;
+  if(!state||ended||jumped)return;
   state.x=hero.x;state.y=hero.y;
   try{localStorage.setItem(GAME.saveKey,JSON.stringify(state));}catch(e){}
 }
@@ -32,4 +33,4 @@ function load(){
     return s&&s.room&&s.flags?s:null;
   }catch(e){return null;}
 }
-function forgetSave(){try{localStorage.removeItem(GAME.saveKey);}catch(e){}}
+function forgetSave(){if(!jumped)try{localStorage.removeItem(GAME.saveKey);}catch(e){}}

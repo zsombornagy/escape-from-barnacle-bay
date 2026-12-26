@@ -84,7 +84,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [40, 45, 20, 114, 13, 61]
+  bar [42, 45, 20, 114, 13, 63]
 ```
 <!-- /chart:code -->
 
@@ -478,6 +478,11 @@ The game saves by itself after every script. It keeps the save in the browser, i
 already heard, and where Fennimore stands. That's enough, because everything on the screen follows
 from it.
 
+It also makes it easy to jump ahead, which is handy when you've changed something late in the story.
+Press `F4` for a list of moments, and click one or press its number. The list is in
+`js/game/moments.js`. After a jump nothing is saved until you load the page again, so your own game
+is safe.
+
 ## Tests
 
 It's easy to break an adventure game without noticing. One wrong flag, and the player can get stuck
@@ -512,6 +517,7 @@ The other tests are simpler:
 | `test_voice.py` | Every line has a recording |
 | `test_tails.py` | Clicks and stray noises at the start or end of a recording are removed, and nothing else is; the last sound of a line dies away |
 | `test_heard.py` | The list of what you just heard (`F2`) works |
+| `test_moments.py` | Each moment you can jump to (`F4`) is one you can really get to by playing, and a jump leaves the saved game alone |
 
 To run them:
 

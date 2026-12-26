@@ -45,6 +45,7 @@ These keys work too:
 | `M` | Sound on or off |
 | `F` | Full screen |
 | `F2` | List the voices and sounds you just heard |
+| `F4` | Jump to another point in the story. The list gives things away! Your saved game stays as it was. |
 
 The small button to the right of the sentence opens the settings: voices, sound, volume, full screen and starting over.
 

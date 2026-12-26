@@ -55,6 +55,42 @@
       "description": "Young ship's lookout in his twenties with a bright, friendly Yorkshire accent. Cheerful, open-hearted and not very clever, light tenor voice, says silly things completely sincerely. Clear, close, studio-quality recording.",
       "preview": "Morning, captain! I've counted the sails and there's still four of them. Or three. One of them might be a tablecloth. Anyway, all's well up here, and I can see the sea from every side!",
       "voice_id": "LV2kvBBz8XEfP3obATzt"
+    },
+    "grimsby": {
+      "name": "Barnacle Bay - Grimsby",
+      "description": "Woman in her fifties, a severe government inspector with a cool, precise upper-class English accent. Low, dry and unhurried, completely deadpan, never raises her voice, faintly bored by everything. Clear, close, studio-quality recording.",
+      "preview": "Good evening. I am here about the window. You have declared one window. I count two. The second window is open, which makes it a door. Doors are extra. Please don't cry on the paperwork.",
+      "voice_id": "nKWPSPaN4DcDi7ggZajv"
+    },
+    "percy": {
+      "name": "Barnacle Bay - Percy",
+      "description": "Elderly but sprightly man with a small, thin, reedy high voice and a plummy, old-fashioned English accent. Quick, witty and a little vain, like a retired head waiter gossiping. Clear, close, studio-quality recording.",
+      "preview": "Oh, thank heavens, somebody with manners! Do you know how long I've been up here? They put a teapot next to me once. We didn't get on. Would you turn me round? I'd like to see the window.",
+      "voice_id": "UHQ67x9z0ekoDvgBAsV6"
+    },
+    "granny": {
+      "name": "Barnacle Bay - Granny",
+      "description": "Very old, fierce little woman with a loud, crackly voice and a strong West Country pirate accent. Bossy, gruff and warm underneath, shouts because she is a bit deaf. Clear, studio-quality recording.",
+      "preview": "Stand up straight, boy! Call that a hat? I've seen better hats on a haddock! Come here and let me look at you. You're too thin. You're all too thin. Has anybody fed you?",
+      "voice_id": "Ep3bTsL25p3y0gBJScA0"
+    },
+    "agatha": {
+      "name": "Barnacle Bay - Agatha",
+      "description": "Sweet, chatty elderly woman with a soft Welsh accent. Gentle, breathy and lonely, delighted to have company, wanders off in her own sentences. Clear, close, studio-quality recording.",
+      "preview": "Oh, hello, dear! Sit down, sit down, I'll move the wool. I don't get many visitors. There was a man in the spring, but he was looking for somewhere else. Will you have a biscuit? I've got one.",
+      "voice_id": "4Z0WkoQW6y4BXQwvmIzS"
+    },
+    "mortimer": {
+      "name": "Barnacle Bay - Mortimer",
+      "description": "Man in his fifties with a bright, jolly Irish accent. Wildly cheerful and enthusiastic, warm and eager to please, tenor voice, delighted by everything. Clear, close, studio-quality recording.",
+      "preview": "Ah, there you are, come in, come in! Lovely weather for it! Now, would you like the one with the view, or the one by the wall? They're both very quiet. I've had no complaints at all!",
+      "voice_id": "2xNEnUH6jJ8UFZlLAkqQ"
+    },
+    "barnacle": {
+      "name": "Barnacle Bay - Barnacle",
+      "description": "Old sea captain and ship's cook with a big, rich, hearty voice and a Yorkshire accent. Impatient, theatrical and loud like a head chef in a busy kitchen, warm-hearted, a slight gravelly rasp. Clear, studio-quality recording.",
+      "preview": "Who's been touching my onions? You there! Never mind the captain, the captain can wait! Soup waits for nobody! Now stir it properly, lad, from the bottom, like you mean it!",
+      "voice_id": "sGtMcDqtwiK5UxpuenbR"
     }
   }
 }

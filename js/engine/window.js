@@ -29,19 +29,19 @@ function layout(){
   document.documentElement.style.setProperty('--letter',(view.text/sharp).toFixed(3)+'px');
 }
 const titleShown=()=>$('title').style.display!=='none';
-// The title card sits in the middle of the picture, and the one at the end in the middle of its left
-// part, where the last scene leaves room for it: the overlay is padded down to that box (wide: how much
-// of the picture's width it takes), unless the card doesn't fit there (a phone held upright), when it
+// The title card sits in the middle of the picture, and the one at the end in the middle of its top left
+// part, where the last scene leaves room for it: the overlay is padded down to that box (how much of the
+// picture's width and height it takes), unless the card doesn't fit there (a phone held upright), when it
 // takes the middle of the screen.
-function placeCard(id,wide){
+function placeCard(id,wide,high){
   const t=$(id);if(t.style.display==='none')return;
   t.style.padding='';
-  const r=cv.getBoundingClientRect(),p=t.firstElementChild,right=r.left+r.width*wide;
-  if(p.offsetHeight+8>r.height||p.offsetWidth+8>r.width*wide)return;
-  t.style.padding=`${r.top}px ${innerWidth-right}px ${innerHeight-r.bottom}px ${r.left}px`;
+  const r=cv.getBoundingClientRect(),p=t.firstElementChild,right=r.left+r.width*wide,bottom=r.top+r.height*high;
+  if(p.offsetHeight+8>r.height*high||p.offsetWidth+8>r.width*wide)return;
+  t.style.padding=`${r.top}px ${innerWidth-right}px ${innerHeight-bottom}px ${r.left}px`;
 }
-function placeTitle(){placeCard('title',1);}
-function placeEnd(){placeCard('end',0.44);}
+function placeTitle(){placeCard('title',1,1);}
+function placeEnd(){placeCard('end',0.56,0.47);}
 // An iPhone can report its old size while it's being turned, and say nothing once the new one is
 // right: so look again now and then.
 function fitWindow(){layout();placeTitle();placeEnd();}

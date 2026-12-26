@@ -3,7 +3,7 @@
 /* ---------- beach: the beach at sunset, where Fennimore wakes up ---------- */
 {
   function drawBeach(now){
-    paintSunset(now);paintSea(now);paintFogBank(now);paintRowingOut(72,80,now);paintReef(now);paintRowingOut(80,H,now);paintCompassGlow(now);paintCliff();paintTrail();
+    paintSunset(now);paintSea(now);paintFogBank(now);paintRowingOut(72,80,now);paintReef(now);paintRowingOut(80,H,now);paintCliff();paintTrail();
     paintArch();paintSand(now);paintSign();paintThings(now);paintForeground(now);
   }
   // The evening sky: the setting sun, long clouds, and a far headland with peaks.
@@ -101,7 +101,8 @@
   // The boat and the palm, and the things that come and go: the crab, the bottle, the stick, the coconut.
   function paintThings(now){
     if(voyage==='ashore')towRope(ROPE);
-    if(voyage==='ashore'||voyage==='afloat')layer(voyage==='ashore'?121:95,()=>drawBoat(now));
+    if(voyage==='afloat')layer(95,()=>drawBoat(now));else if(onSand())layer(121,()=>drawBoat(now));   // afloat, he hops in behind its near side
+    if(voyage==='home')paintSupper(now);
     layer(121,paintMooring);
     if(crabBack)layer(126,()=>crabSaysGoodbye(now));
     layer(134,()=>drawPalm(now));
@@ -133,18 +134,14 @@
   function crabRuns(p){
     const x=150+163*p,y=124+18*part(p,0.1,0.6)+14*part(p,0.85,1),step=Math.floor(p*44)%2;
     layer(Math.min(149,y),()=>{
-      if(p<0.9)shadow(x,y,9,0.3);
-      drawSpritePart('crab',x,y,[0,6,19,7],0,-step);drawSpritePart('crab',x,y,[5,0,9,6],0,-step);
-      drawSpritePart('crab',x,y,[0,0,5,6],2,-step-2);drawSpritePart('crab',x,y,[14,0,5,6],-2,-step-2);
+      paintCrab(x,y,crabCarries(step));
       coconut(x,y-15-step);
     });
   }
-  // At the very end it's back, with its coconut: it puts it down where the boat was and waves a claw.
+  // When he has left it's back, with its coconut: it puts it down where the boat was and waves a claw.
   function crabSaysGoodbye(now){
-    const p=during('crab comes back')??1,x=Math.round(330-226*p),y=126,step=p<1?Math.floor(p*60)%2:0,waving=during('crab waves'),wave=waving===null?0:Math.floor(waving*10)%2*3+2;
-    shadow(x,y,9,0.3);
-    drawSpritePart('crab',x,y,[0,6,19,7],0,-step);drawSpritePart('crab',x,y,[5,0,9,6],0,-step);
-    drawSpritePart('crab',x,y,[0,0,5,6],p<1?2:0,p<1?-step-2:-wave);drawSpritePart('crab',x,y,[14,0,5,6],p<1?-2:0,p<1?-step-2:0);
+    const p=during('crab comes back')??1,x=Math.round(330-226*p),y=126,step=p<1?Math.floor(p*60)%2:0,waving=during('crab waves');
+    paintCrab(x,y,p<1?crabCarries(step):waving===null?{}:{left:[[-2,-1,1,-1][Math.floor(waving*16)%4],3]});
     if(p<1)coconut(x,y-15-step);else coconut(x+15,y-3);
   }
   function drawPalm(now){
@@ -179,14 +176,12 @@
     // it sits, snaps its claws now and then, and every few seconds shuffles two pixels sideways
     const t=now%6000,there=t<3000,step=Math.floor(t%3000/75),moving=step<4,dx=there?(moving?step-2:2):(moving?2-step:-2);
     const snap=!moving&&(t%3000>1200&&t%3000<1500)?1:0,lift=moving&&step%2?1:0;x+=dx;
-    shadow(x,y,9,0.3);
-    drawSpritePart('crab',x,y,[0,6,19,7],0,-lift);
-    drawSpritePart('crab',x,y,[5,0,9,6],0,-lift);
-    drawSpritePart('crab',x,y,[0,0,5,6],0,-lift-snap);drawSpritePart('crab',x,y,[14,0,5,6],0,-lift-snap);
+    paintCrab(x,y,{step:lift,left:[0,snap],right:[0,snap]});
   }
   // Where the boat is: on the sand, and at the end sliding down it (k of the way, 0 to 1) until it's afloat.
   const ASHORE=[18,100],AFLOAT=[10,75];
-  const slid=()=>voyage==='ashore'?0:part(during('boat slides')??1,0,1)**1.7;
+  const onSand=()=>voyage==='ashore'||voyage==='home';
+  const slid=()=>onSand()?0:part(during('boat slides')??1,0,1)**1.7;
   function boatAt(k=slid()){return [0,1].map(i=>ASHORE[i]+(AFLOAT[i]-ASHORE[i])*k);}
   function drawBoat(now){
     const k=slid(),rocking=during('boat rocks'),budging=during('boat budges');let [bx,by]=boatAt(k);
@@ -207,11 +202,6 @@
     const [x,y,k]=outAt(p);if(y<near||y>=far)return;
     paintFarDinghy(x,y+Math.sin(now/600)*k,k,now);
     for(let i=0;i<4;i++)R(x-46*k-6*k*i,y-1+i%2,5*k,1,'#7894ec');                       // the wake
-  }
-  // The compass, glowing in the boat, and for a moment still through the fog when there's nothing else to see.
-  function paintCompassGlow(now){
-    const p=during('rows out');if(p===null)return;
-    const [x,y,k]=outAt(p),r=3+6*k;if(p<0.97)glow(x+17*k,y-14*k-1,r*(0.9+0.1*Math.sin(now/300)),['#b0ece4','#6cccca','#34aab4','#1c849c']);
   }
   // The reef the dinghy hit on the way in: black rocks just out of the water, in two stretches with a
   // way through between them, and the swell breaking white over each in turn.
@@ -263,6 +253,7 @@
     mood:{shadow:[48,18,100], dark:0.46,light:[255,196,140],bright:0.18}, // sunset: dusk purple, the warmth only in the light
     draw:drawBeach,
     atmosphere(now){ // drawn over the characters
+      if(voyage==='home')for(const [r,a] of [[130,0.08],[85,0.09],[45,0.12]])light(POT[0],POT[1]-6,r,'255,150,50',a*flicker(now,6));   // from the fire
       for(let i=0;i<3;i++){
         const x=drift(now,0.012+i*0.003,i*130,440),y=14+i*8+Math.sin(now/500+i)*2,u=Math.floor(now/260+i)%2;
         R(x,y,2,1,'#05041c');R(x-3,y-1+u*2,3,1,'#05041c');R(x+2,y-1+u*2,3,1,'#05041c');

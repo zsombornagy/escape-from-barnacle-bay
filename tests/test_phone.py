@@ -293,7 +293,7 @@ def test_the_whole_game_can_be_won_by_touch(phone):
     p.do(("verb", "Use"), ("item", "key"), ("tap", "padlock"))
     p.verb("Push")
     p.tap("dinghy")
-    p.page.wait_for_function("()=>{hero.x=hero.tx;hero.y=hero.ty;skipSpeech();return ended;}", polling=30, timeout=40000)
+    p.page.wait_for_function("()=>{hero.x=hero.tx;hero.y=hero.ty;skipSpeech();return ended;}", polling=30, timeout=60000)
     assert p.page.is_visible("#again")
 
 

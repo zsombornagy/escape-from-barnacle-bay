@@ -48,11 +48,27 @@ const SONGS={
     {inst:'squeeze',vol:0.05,notes:"d4+f4 - - d4+f4 - - | e4+g4 - f4+a4 . - - | d4+f4 - - d4+f4 - - | c#4+e4 . . . - - | d5 e5 f5 a5 . f5 | c5 . f5 a5 g5 f5 | a#4 d5 g5 f5 d5 a#4 | c#5 . e5 a5 . ."},
     {inst:'drum',vol:0.2,notes:"d - t d s t | d - t d t t | d - t d s t | d - t d t t | d - t d s t | d - t d t t | d - t d s t | d t t d d d"},
   ]},
-  ending:{step:0.24,reverb:0.45,ambience:{surf:0.11,gull:7},voices:[ // away on the morning tide
-    {inst:'bass',vol:0.17,notes:"d2 . . a2 . . | g2 . . d2 . . | d2 . . a2 . . | a1 . . e2 . . | d2 . . a2 . . | b1 . . f#2 . . | g2 . . a2 . . | d2 . . . . . "},
-    {inst:'choir',vol:0.045,notes:"d3+a3+f#4 . . . . . | g3+b3+d4 . . . . . | d3+a3+f#4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f#4 . . . . . | b2+f#3+d4 . . . . . | g3+b3+d4 . . a2+e3+c#4 . . | d3+a3+f#4 . . . . ."},
-    {inst:'squeeze',vol:0.055,notes:"a4 . d5 f#5 . a5 | b5 . a5 g5 . d5 | f#5 . e5 d5 . a4 | e5 . . . . . | a4 . d5 f#5 . a5 | b5 . c#6 d6 . f#5 | g5 . b5 a5 . c#5 | d5 . . . . ."},
-    {inst:'lute',vol:0.08,notes:"d3 a3 d4 f#4 d4 a3 | g3 b3 d4 g4 d4 b3 | d3 a3 d4 f#4 d4 a3 | a2 e3 a3 c#4 a3 e3 | d3 a3 d4 f#4 d4 a3 | b2 f#3 b3 d4 b3 f#3 | g3 b3 d4 a3 c#4 e4 | d4 a3 f#3 d3 - -"},
-    {inst:'drum',vol:0.13,notes:"d - s t - s | d - s t - s | d - s t - s | d - s t t t | d - s t - s | d - s t - s | d - s t - s | d - - - - -"},
+  leaving:{step:0.27,reverb:0.55,ambience:{surf:0.11,gull:8},voices:[ // the title's tune in a major key, softly, over the oars
+    {inst:'bass',vol:0.12,notes:"d2 . . a2 . . | d2 . . a2 . . | d2 . . a2 . . | a1 . . e2 . . | f#2 . . c#3 . . | d2 . . a2 . . | g2 . . d3 . . | b1 . . f#2 . . | a1 . . e2 . . | d2 . . a2 . . | a1 . . e2 . . | d2 . . a2 . . | b1 . . f#2 . . | g2 . . d3 . . | a1 . . e2 . . | d2 . . a2 . ."},
+    {inst:'choir',vol:0.035,notes:"d3+a3+f#4 . . . . . | . . . . . . | d3+a3+f#4 . . . . . | a2+e3+c#4 . . . . . | f#3+a3+c#4 . . . . . | d3+a3+f#4 . . . . . | g3+b3+d4 . . . . . | b2+f#3+d4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f#4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f#4 . . . . . | b2+f#3+d4 . . . . . | g3+b3+d4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f#4 . . . . ."},
+    {inst:'lute',vol:0.09,notes:"d3 a3 d4 f#4 d4 a3 | d3 a3 d4 e4 d4 a3 | d3 a3 d4 f#4 d4 a3 | a2 e3 a3 c#4 a3 e3 | f#3 a3 c#4 f#4 c#4 a3 | d3 a3 d4 f#4 d4 a3 | g3 b3 d4 g4 d4 b3 | b2 f#3 b3 d4 b3 f#3 | a2 e3 a3 c#4 a3 e3 | d3 a3 d4 f#4 d4 a3 | a2 e3 a3 c#4 a3 e3 | d3 a3 d4 f#4 d4 a3 | b2 f#3 b3 d4 b3 f#3 | g3 b3 d4 g4 d4 b3 | a2 e3 a3 c#4 e4 c#4 | d3 a3 d4 f#4 d4 a3"},
+    {inst:'whistle',vol:0.06,notes:"- - - - - - | - - - - - - | d5 . . a5 . . | g5 . f#5 e5 . . | f#5 . . c#5 . . | a4 . . . . . | b4 . . d5 . g5 | f#5 . e5 d5 . b4 | c#5 . . b4 . c#5 | d5 . . . . . | e5 . . . d5 c#5 | a4 . . . . . | f#4 . . b4 . d5 | e5 . d5 b4 . . | c#5 . . e5 . c#5 | d5 . . . . ."},
+    {inst:'drum',vol:0.09,notes:"d - - - - s | d - - - - s | d - - - - s | d - - - - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s | d - - t - s"},
+  ]},
+  fog:{step:0.42,reverb:0.75,ambience:{surf:0.09,creak:9},voices:[ // nothing to steer by
+    {inst:'drone',vol:0.07,notes:"d2 . . . . . . . | . . . . . . . . | a#1 . . . . . . . | a1 . . . . . . ."},
+    {inst:'choir',vol:0.035,notes:"d3+a3+e4 . . . . . . . | . . . . . . . . | d3+a#3+f4 . . . . . . . | c#3+a3+e4 . . . . . . ."},
+    {inst:'bell',vol:0.045,notes:"d5 - - - a5 - - - | - - - g5 - - - - | f5 - - - - - a5 - | e5 - - - - - - -"},
+  ]},
+  hush:{step:0.5,reverb:0,ambience:{surf:0.12},voices:[]},   // only the sea: somebody has said something awful
+  finale:{step:0.2,reverb:0.55,once:true,ambience:{surf:0.11,gull:9},voices:[ // the tune once more, with everybody, and a proper end
+    {inst:'bass',vol:0.18,notes:"d2 . . a2 . . | a1 . . e2 . . | f#2 . . c#3 . . | d2 . . a2 . . | g2 . . d3 . . | b1 . . f#2 . . | g2 . . a2 . . | a1 . . a1 b1 c#2 | d2 . . . . . | . . . . . . | d2 - - - - -"},
+    {inst:'choir',vol:0.05,notes:"d3+a3+f#4 . . . . . | a2+e3+c#4 . . . . . | f#3+a3+c#4 . . . . . | d3+a3+f#4 . . . . . | g3+b3+d4 . . . . . | b2+f#3+d4 . . . . . | g3+b3+d4 . . a3+c#4+e4 . . | a2+e3+g4 . . . . . | d3+a3+f#4+d5 . . . . . | . . . . . . | - - - - - -"},
+    {inst:'squeeze',vol:0.06,notes:"d5 . . a5 . . | g5 . f#5 e5 . . | f#5 . . c#5 . . | a4 . . . . . | b4 . . d5 . g5 | f#5 . e5 d5 . b4 | b4 . d5 c#5 . e5 | g5 . f#5 e5 . c#5 | d5+f#5+a5 . . . . . | . . . . . . | d5+f#5+d6 - - - - -"},
+    {inst:'whistle',vol:0.05,notes:"d5 . . a5 . . | g5 . f#5 e5 . . | f#5 . . c#5 . . | a4 . . . . . | b4 . . d5 . g5 | f#5 . e5 d5 . b4 | b4 . d5 c#5 . e5 | g5 . f#5 e5 . c#5 | d6 . . . . . | . . . . . . | - - - - - -"},
+    {inst:'lute',vol:0.09,notes:"d3 a3 d4 f#4 d4 a3 | a2 e3 a3 c#4 a3 e3 | f#3 a3 c#4 f#4 c#4 a3 | d3 a3 d4 f#4 d4 a3 | g3 b3 d4 g4 d4 b3 | b2 f#3 b3 d4 b3 f#3 | g3 b3 d4 a3 c#4 e4 | a2 e3 a3 c#4 e4 g4 | d3+a3+d4+f#4 - a4 d5 f#5 a5 | d6 . . . . . | d3+a3+d4+f#4 - - - - -"},
+    {inst:'drum',vol:0.17,notes:"d - s t - s | d - s t - s | d - s t - s | d - s t t t | d - s t - s | d - s t - s | d - s t - s | d t t d t t | d - - - - - | - - - - t t | d - - - - -"},
   ]},
 };
+// How long the finale takes to reach its last chord, in milliseconds.
+const FINALE_CHORD=8*6*SONGS.finale.step*1000;

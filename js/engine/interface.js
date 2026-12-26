@@ -75,7 +75,7 @@ function updateSentence(){
   const main=over&&!chosen&&verb==='walk'&&!busy?mainVerb(over):''; // light up what a right-click would do
   [...$('verbs').children].forEach((b,i)=>b.classList.toggle('main',VERBS[i][0]===main));
 }
-function interfaceChanged(){if(phone)over=null;$('ui').classList.toggle('busy',busy);updateSentence();}
+function interfaceChanged(){if(phone)over=null;$('ui').classList.toggle('busy',busy||ended);updateSentence();}
 
 // the scene: a click does the chosen verb, or else walks, or looks at what it's on; a right-click
 // or a double tap does the main verb of what it's on

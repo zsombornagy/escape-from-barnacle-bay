@@ -49,6 +49,12 @@
       "description": "Shrill, raspy, squawking cartoon parrot. High-pitched, cackling and mischievous, comic. Clear, studio-quality recording.",
       "preview": "Squawk! Pretty bird! Pretty bird! Who's a clever bird then? Me! Me! Give us a cracker! Squawk! No crackers? Then give us two crackers! Hahaha! Squawk!",
       "voice_id": "270T0GD3BNtM5RlvtEwi"
+    },
+    "sailor": {
+      "name": "Barnacle Bay - Sailor",
+      "description": "Young ship's lookout in his twenties with a bright, friendly Yorkshire accent. Cheerful, open-hearted and not very clever, light tenor voice, says silly things completely sincerely. Clear, close, studio-quality recording.",
+      "preview": "Morning, captain! I've counted the sails and there's still four of them. Or three. One of them might be a tablecloth. Anyway, all's well up here, and I can see the sea from every side!",
+      "voice_id": "LV2kvBBz8XEfP3obATzt"
     }
   }
 }

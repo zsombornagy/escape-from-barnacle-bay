@@ -18,7 +18,7 @@ function showTitle(){
 // The story is over: forget the save and show the ending card.
 function finish(){
   ended=true;forgetSave();
-  $('end').style.display='flex';
+  $('end').style.display='flex';placeEnd();
 }
 function restart(){
   if(jumped){location.reload();return;}   // back to the title, and to the player's own save

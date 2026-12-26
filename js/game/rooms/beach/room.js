@@ -4,7 +4,7 @@
 defineRoom('beach',{
   floor:[98,145],
   solid:[
-    {box:[-10,90,112,31]},                                  // the dinghy, and the rock it's chained to
+    {box:[-10,90,112,31],when:()=>voyage==='ashore'},       // the dinghy, and the rock it's chained to
     {box:[237,130,33,4]},                                   // the palm, as wide as its trunk leans
     {box:[241,130,5,8],when:()=>flags().cocoDown&&!flags().coco},   // the coconut by it
     {box:[140,118,20,6],when:()=>!flags().crabGone},        // the crab
@@ -84,8 +84,5 @@ async function tryLaunch(){
   if(!has('compass'))return say('fennimore',"In that fog I'd just row in circles. I need some way to find my way.");
   await say('fennimore',"Hole plugged. Chain off. Oars ready. Compass glowing.");
   await say('fennimore',"Barnacle Bay... it's been damp.");
-  await hop(60,118,16,600);
-  hero.hidden=true;f.launched=true;f.boatT=performance.now();Sound.sfx('launch');
-  await wait(4600);
-  finish();
+  await sailAway();
 }

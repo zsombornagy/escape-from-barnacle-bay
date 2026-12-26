@@ -3,7 +3,7 @@
 /* ---------- beach: the beach at sunset, where Fennimore wakes up ---------- */
 {
   function drawBeach(now){
-    paintSunset(now);paintSea(now);paintFogBank(now);paintReef(now);paintCliff();paintTrail();
+    paintSunset(now);paintSea(now);paintFogBank(now);paintRowingOut(72,80,now);paintReef(now);paintRowingOut(80,H,now);paintCompassGlow(now);paintCliff();paintTrail();
     paintArch();paintSand(now);paintSign();paintThings(now);paintForeground(now);
   }
   // The evening sky: the setting sun, long clouds, and a far headland with peaks.
@@ -30,7 +30,8 @@
     fogRow('beach-fog-far',59,7,['#eca0d8','#d474bc','#b050a4','#8a3a98'],11);
     fogRow('beach-fog-mid',63,7,['#fcd8b4','#eca0d8','#d474bc','#b050a4','#8a3a98'],47);
     fogRow('beach-fog-near',68,6,['#e4e2e8','#c4c2ca','#a19ea8','#807d88','#642a8c'],83);
-    driftFog('beach-fog-far',now*0.0008);driftFog('beach-fog-mid',now*0.0018);driftFog('beach-fog-near',now*0.0034);
+    driftFog('beach-fog-far',now*0.0008);driftFog('beach-fog-mid',now*0.0018);
+    paintRowingOut(0,72,now);driftFog('beach-fog-near',now*0.0034);
     light(64,54,34,'255,190,110',0.35);   // the sun through it
   }
   // The jungle, climbing away from the sand, with boulders at its foot.
@@ -88,7 +89,7 @@
     for(const [x,y] of [[281,98]])for(let i=-4;i<5;i++)line(x,y,x+i*1.6,y-6+Math.abs(i),i%2?'#2e7c32':'#15481e');
     still('beach-trail-ferns',()=>{const cols=['#0e3216','#1f6028','#2e7c32','#489a3c'];fern(181,100,11,cols,4);fern(227,100,12,cols,9);broadleaf(176,101,9,['#0e3216','#1f6028','#2e7c32'],6);});
     shadow(262,131,20,0.35);
-    const [bx,by,k]=boatAt(now);if(k<0.6)shadow(Math.round(bx+40),Math.round(by+21),48,0.35*(1-k/0.6));   // the boat's goes with it, and is gone once it's afloat
+    const k=slid(),[bx,by]=boatAt(k);if(k<0.6)shadow(Math.round(bx+40),Math.round(by+21),48,0.35*(1-k/0.6));   // the boat's goes with it, and is gone once it's afloat
   }
   // The sign to the docks.
   function paintSign(){
@@ -99,8 +100,10 @@
   }
   // The boat and the palm, and the things that come and go: the crab, the bottle, the stick, the coconut.
   function paintThings(now){
-    if(!flags().launched)towRope(ROPE);
-    layer(121,()=>drawBoat(now));
+    if(voyage==='ashore')towRope(ROPE);
+    if(voyage==='ashore'||voyage==='afloat')layer(voyage==='ashore'?121:95,()=>drawBoat(now));
+    layer(121,paintMooring);
+    if(crabBack)layer(126,()=>crabSaysGoodbye(now));
     layer(134,()=>drawPalm(now));
     const taking=during('crab takes coconut'),running=during('crab runs');
     if(running!==null)crabRuns(running);
@@ -135,6 +138,14 @@
       drawSpritePart('crab',x,y,[0,0,5,6],2,-step-2);drawSpritePart('crab',x,y,[14,0,5,6],-2,-step-2);
       coconut(x,y-15-step);
     });
+  }
+  // At the very end it's back, with its coconut: it puts it down where the boat was and waves a claw.
+  function crabSaysGoodbye(now){
+    const p=during('crab comes back')??1,x=Math.round(330-226*p),y=126,step=p<1?Math.floor(p*60)%2:0,waving=during('crab waves'),wave=waving===null?0:Math.floor(waving*10)%2*3+2;
+    shadow(x,y,9,0.3);
+    drawSpritePart('crab',x,y,[0,6,19,7],0,-step);drawSpritePart('crab',x,y,[5,0,9,6],0,-step);
+    drawSpritePart('crab',x,y,[0,0,5,6],p<1?2:0,p<1?-step-2:-wave);drawSpritePart('crab',x,y,[14,0,5,6],p<1?-2:0,p<1?-step-2:0);
+    if(p<1)coconut(x,y-15-step);else coconut(x+15,y-3);
   }
   function drawPalm(now){
     const shaking=during('palm shakes'),shake=shaking===null?0:Math.sin(shaking*40)*3*(1-shaking);
@@ -173,32 +184,34 @@
     drawSpritePart('crab',x,y,[5,0,9,6],0,-lift);
     drawSpritePart('crab',x,y,[0,0,5,6],0,-lift-snap);drawSpritePart('crab',x,y,[14,0,5,6],0,-lift-snap);
   }
-  // Where the boat is, and how far on its course from the sand into the fog (0 to 1).
-  function boatAt(now){
-    const f=flags(),k=f.launched?Math.min(1,(now-f.boatT)/4200):0;
-    return [18+k*60,100-k*44,k];
-  }
+  // Where the boat is: on the sand, and at the end sliding down it (k of the way, 0 to 1) until it's afloat.
+  const ASHORE=[18,100],AFLOAT=[10,75];
+  const slid=()=>voyage==='ashore'?0:part(during('boat slides')??1,0,1)**1.7;
+  function boatAt(k=slid()){return [0,1].map(i=>ASHORE[i]+(AFLOAT[i]-ASHORE[i])*k);}
   function drawBoat(now){
-    const f=flags();let [bx,by,k]=boatAt(now);
-    const rocking=during('boat rocks');if(rocking!==null)by+=Math.round(Math.sin(rocking*20)*1.4*(1-rocking));
-    if(f.launched)paintRower(Math.round(bx+42),Math.round(by+5),now);
-    // drawn column by column: the gunwale sags in the middle and rises to bow and stern
-    const keel=[[-6,3],[4,16],[14,21],[66,21],[78,17],[86,3]];
-    const bottom=u=>{for(let i=1;i<keel.length;i++)if(u<=keel[i][0]){const [a0,b0]=keel[i-1],[a1,b1]=keel[i];return b0+(b1-b0)*(u-a0)/(a1-a0);}return 3;};
-    for(let u=-6;u<=86;u++){
-      const m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2))-(u<-2||u>82?1:0),bot=by+bottom(u),x=bx+u;
-      R(x,top,1,bot-top,'#4a2412');
-      if(bot-top>4)R(x,top+4,1,Math.min(4,bot-top-4),'#7a401c');             // two strakes of planking
-      if(bot-top>9)R(x,top+9,1,Math.min(4,bot-top-9),'#603016');
-      R(x,top,1,3,'#ae682e');R(x,top,1,1,'#dc9e50');                       // the gunwale, lit
-    }
-    for(let i=1;i<5;i++){const u=i*17,m=(u+6)/92,top=by+3+3*(1-Math.pow(2*m-1,2));R(bx+u,top+3,1,by+bottom(u)-top-4,'#24100a');R(bx+u+2,top+4,1,1,'#c4c2ca');}
-    R(bx+58,by+13,6,3,'#85653c');R(bx+58,by+13,6,1,'#a68450');R(bx+59,by+14,1,1,'#24100a');R(bx+62,by+14,1,1,'#24100a');   // a patch, nailed on
-    if(f.launched)towRope(ropeDragged(k));
-    {const c=f.plugged?'#dc9e50':'#000000';R(bx+41,by+10,3,1,c);R(bx+40,by+11,5,2,c);R(bx+41,by+13,3,1,c);}  // the round hole the rock knocked in
-    if(f.plugged){R(bx+41,by+10,3,1,'#f6da9c');R(bx+41,by+13,3,1,'#b07a3c');}   // and the cork in it, lit from above
-    paintMooring();
-    if(f.launched)rollInFog(k);
+    const k=slid(),rocking=during('boat rocks'),budging=during('boat budges');let [bx,by]=boatAt(k);
+    if(rocking!==null)by+=Math.round(Math.sin(rocking*20)*1.4*(1-rocking));
+    else if(k===1)by+=Math.round(Math.sin(now/600)*0.8);                              // the swell
+    if(budging!==null){const p=Math.sin(Math.PI*budging);bx-=3*p;by-=1.4*p;}           // it gives a little, and slides back
+    paintDinghy(Math.round(bx),Math.round(by),now,{plugged:!!flags().plugged,sunk:Math.round(4*part(k,0.7,1)),rower:voyage==='afloat'&&hero.hidden?{rowing:false}:null});
+    if(k===1)for(let u=-5;u<84;u+=3)if(noise(u+Math.floor(now/400))<0.55)R(bx+u+2,AFLOAT[1]+17,3,1,'#a0bcf4');   // the water along it
+    if(k)towRope(ropeDragged(k));
+  }
+  // On its way out, at p of the way: the middle of it at the water, and its size.
+  function outAt(p){const y=66+26*(1-p)**1.15;return [50+42*p,y,0.12+0.88*((y-66)/26)**2];}
+  // Rowing out, it gets smaller as it gets further away: up the picture, through the gap in the reef and
+  // on into the fog bank. Painted between the things it's in front of and those it's behind: only if
+  // the water it's on is between near and far down the picture.
+  function paintRowingOut(near,far,now){
+    const p=during('rows out');if(p===null)return;
+    const [x,y,k]=outAt(p);if(y<near||y>=far)return;
+    paintFarDinghy(x,y+Math.sin(now/600)*k,k,now);
+    for(let i=0;i<4;i++)R(x-46*k-6*k*i,y-1+i%2,5*k,1,'#7894ec');                       // the wake
+  }
+  // The compass, glowing in the boat, and for a moment still through the fog when there's nothing else to see.
+  function paintCompassGlow(now){
+    const p=during('rows out');if(p===null)return;
+    const [x,y,k]=outAt(p),r=3+6*k;if(p<0.97)glow(x+17*k,y-14*k-1,r*(0.9+0.1*Math.sin(now/300)),['#b0ece4','#6cccca','#34aab4','#1c849c']);
   }
   // The reef the dinghy hit on the way in: black rocks just out of the water, in two stretches with a
   // way through between them, and the swell breaking white over each in turn.
@@ -223,12 +236,12 @@
     line(b[0]+1,b[1],c[0],c[1]-1,'#2a1e12');
     const [x,y]=d;R(x+1,y-1,1,1,'#85653c');R(x+1,y+1,1,1,'#85653c');R(x+2,y,1,1,'#64492c');
   }
-  // The rope with the boat k of the way on its course: the bow takes one end along, and each length of rope
+  // The rope with the boat k of the way down the sand: the bow takes one end along, and each length of rope
   // stays where it lies until the one before it pulls it taut, so it swings round and trails after the boat.
   function ropeDragged(k){
     const rope=ROPE.map(p=>[...p]),steps=Math.ceil(k*60);
     for(let s=1;s<=steps;s++){
-      const at=k*s/steps;rope[0]=[ROPE[0][0]+60*at,ROPE[0][1]-44*at];
+      const [x,y]=boatAt(k*s/steps);rope[0]=[ROPE[0][0]+x-ASHORE[0],ROPE[0][1]+y-ASHORE[1]];
       for(let i=1;i<rope.length;i++){
         const [x,y]=rope[i],[px,py]=rope[i-1],far=Math.hypot(x-px,y-py),length=Math.hypot(ROPE[i][0]-ROPE[i-1][0],ROPE[i][1]-ROPE[i-1][1]);
         if(far>length)rope[i]=[px+(x-px)*length/far,py+(y-py)*length/far];
@@ -244,21 +257,6 @@
     const p=part(open,0.3,0.8)**2,y=112+9*p,up=Math.round(part(open,0,0.1)*2);
     for(let i=0;i<5;i++)R(10+i*2+(i-4)*p,109+(i%2)+15*p,2,p<1?2:1,'#a19ea8');
     R(5,y,7,6,'#ffac30');R(5,y,7,1,'#fff290');R(6,y-4-up,1,up?3:4,'#dc9e50');R(10,y-4-up,1,4+up,'#dc9e50');R(7,y-4-up,3,1,'#dc9e50');R(8,y+2,1,2,'#000000');
-  }
-  // Into the fog he goes: it rolls in over the boat, k of the way on its course.
-  function rollInFog(k){
-    for(let i=0;i<3;i++){
-      const come=part(k,0.2+i*0.2,0.6+i*0.2),key='beach-fog-over'+i;if(!come)continue;
-      paintFog(key,(x,y)=>Math.min((y-30-i*9-8*wisps(x,0,32,1,i*7))/12,(82+i*5-y)/9,(170-x)/22)*(0.7+0.7*wisps(x,y,40,7,i*11)),['#807d88','#a19ea8','#c4c2ca','#c4c2ca','#e4e2e8'],i*5);
-      ctx.globalAlpha=come;ctx.drawImage(STILL[key],Math.round((come-1)*20),0);ctx.globalAlpha=1;
-    }
-  }
-  // Fennimore at the oars, his back to where he's going: he leans into each stroke, his arm out and back.
-  function paintRower(x,y,now){
-    const t=now/200,out=Math.sin(t)>0,p=CAST.fennimore.poses,[hx,hy]=handOf('fennimore',out?'reach':'half',x,y+20,-1),dip=Math.cos(t)*3;
-    const w=p.w,left=x-Math.floor(w/2),top=y-39;
-    facing(-1,left,w,()=>ctx.drawImage(spriteCanvas(p.sprite),p.frames[out?'reach':'half'].n*w,0,w,44,left,top,w,44));
-    line(hx+5,hy-3-dip*0.3,hx-16,hy+12+dip,'#c8823c');R(hx-20,hy+11+dip,5,3,'#ae682e');
   }
 
   defineRoom('beach',{

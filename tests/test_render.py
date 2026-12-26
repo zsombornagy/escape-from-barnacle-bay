@@ -20,6 +20,7 @@ SHOTS = {
     "shop": ("shop", {}, 30, 120, None),
     "shop-late": ("shop", LATE, 150, 126, None),
     "island": ("island", {}, 110, 83, None),
+    "sea": ("sea", {}, -60, 120, ["sailor", "Fennimore? We thought you were in the galley!"]),
     "jungle": ("jungle", {}, 18, 124, None),
     "jungle-late": ("jungle", LATE, 140, 126, ["barnaby", "Me feet have never been warmer! What can I do for you, lad?"]),
 }
@@ -105,22 +106,28 @@ def test_his_trousers_reach_up_to_his_jacket_in_every_pose():
 
 
 def test_the_tow_rope_trails_after_the_boat(game):
-    """As he rows off, the rope stays tied to the bow and drags behind it, never stretching or standing stiffly out in front."""
+    """As it slides into the water, the rope stays tied to the bow and drags behind it, never stretching."""
     game("()=>T.newGame()")
     ropes = game("""()=>{
-      state.room='beach';hero.hidden=true;Object.assign(flags(),{plugged:true,unchained:true,launched:true,boatT:100000});
+      state.room='beach';Object.assign(flags(),{plugged:true,unchained:true});voyage='afloat';
       const paint=line,seen=[];
-      for(const k of [0,0.25,0.5,1]){
+      for(const k of [0.02,0.4,0.7,1]){
         const parts=[];line=(...a)=>{if(a[4]==='#64492c')parts.push(a.slice(0,4));paint(...a);};
-        drawRoom(room(),100000+4200*k);line=paint;seen.push([k,parts]);
+        motions={'boat slides':{start:performance.now()-1000*k,ms:1000}};drawRoom(room(),100000);line=paint;seen.push(parts);
       }
-      return seen;}""")
-    lengths = [((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 for x0, y0, x1, y1 in ropes[0][1]]
-    for k, parts in ropes:
+      motions={};voyage='ashore';return seen;}""")
+    lengths = [((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 for x0, y0, x1, y1 in ropes[0]]
+    for parts in ropes:
         assert len(parts) == 3, "three lengths of rope"
-        bow = (102 + 60 * k, 104 - 44 * k)
-        assert parts[0][:2] == pytest.approx(bow), f"tied to the bow at {k}"
         for i, (x0, y0, x1, y1) in enumerate(parts):
-            assert ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= lengths[i] + 0.01, f"stretched at {k}"
-    assert ropes[0][1][-1][2] > 102, "it lies out in front before he leaves"
-    assert ropes[-1][1][-1][2] < 162 - 10, "and trails behind by the end"
+            assert ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= lengths[i] + 0.1, "stretched"
+    assert ropes[0][0][:2] == pytest.approx((102, 104), abs=0.5) and ropes[-1][0][:2] == pytest.approx((94, 79)), "tied to the bow"
+    assert ropes[-1][-1][3] > 90, "and trails behind by the end"
+
+
+def test_the_cork_is_in_the_dinghy_only_once_he_has_put_it_there(game):
+    """The hole is a puzzle: it has to be seen until then."""
+    game("()=>T.newGame()")
+    at = """plugged=>{state.room='beach';flags().plugged=plugged;fade=0;drawRoom(room(),1000);
+        return Math.max(...Screen.ctx.getImageData(59,112,1,1).data.slice(0,3));}"""
+    assert game(at, False) < 60 and game(at, True) > 120

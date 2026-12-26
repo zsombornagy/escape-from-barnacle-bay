@@ -52,6 +52,15 @@ function fogRow(key,foot,h,cols,seed){
   });
 }
 
+// A glow in the fog round something that shines, r wide: from the first of cols at its middle to the
+// last at its edge, thinning out through the same dither.
+function glow(cx,cy,r,cols){
+  for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++){
+    const d=Math.hypot(x+0.5-cx,y+0.5-cy)/r,t=fogDither((x+16)&15,(y+16)&15);
+    if(d<1&&(1-d)*1.7>t)R(x,y,1,1,fogColour(cols,d*1.05+(t-0.5)*0.22));
+  }
+}
+
 // Draw that layer moved along by `by` pixels, round and round: it drifts without a seam.
 function driftFog(key,by){
   const c=STILL[key],x=Math.round(((by%W)+W)%W);

@@ -49,6 +49,10 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 
 .overlay{position:fixed;inset:0;overflow:auto;display:flex;background:rgba(2,1,12,.62);z-index:5;}
 .panel{margin:10px auto auto;max-width:640px;padding:16px 30px;text-align:center;line-height:24px;background:rgba(5,4,28,.94);border:4px solid #4650d0;box-shadow:0 0 0 4px #000;}
+/* the end: the last picture stays in view behind it */
+#end{background:none;}
+#end .panel{margin:auto;padding:16px 36px 10px;white-space:nowrap;}
+#end .panel button{margin:0;}
 #title .panel{margin:auto;max-width:none;padding:52px 84px 40px;}
 #title h1{font-size:60px;line-height:66px;margin-bottom:34px;text-shadow:6px 6px 0 #861a10;}
 #titleBtns{display:flex;justify-content:center;gap:36px;}
@@ -149,8 +153,8 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 .sideways .overlay{padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left));}
 .sideways .panel{max-width:none;padding:6px 16px;line-height:22px;}
 .sideways .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
-.phone #title .panel{width:auto;max-width:100%;padding:6px 18px;}
-.phone #title .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
-.phone #title .panel button{margin:4px;padding:4px 8px;white-space:nowrap;}
+.phone #title .panel,.phone #end .panel{width:auto;max-width:100%;padding:6px 18px;}
+.phone #title .panel h1,.phone #end .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
+.phone #title .panel button,.phone #end .panel button{margin:4px;padding:4px 8px;white-space:nowrap;}
 .phone #titleBtns{gap:0;flex-wrap:wrap;}
 .sideways .panel p{margin:5px 0;}

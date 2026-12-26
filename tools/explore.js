@@ -25,9 +25,9 @@ async()=>{
   Object.values(CAST).forEach(c=>(c.again||[]).forEach(t=>add(c.id,t)));   // only on asking again, in a later conversation
   LAME.forEach(t=>add(GAME.hero,t));
 
-  // Flags left out of a state: those that only time a picture (boatT), or change wording that's
-  // reached another way too (heardImpound: Pruitt giving the key does the same).
-  const IGNORE=['boatT','heardImpound'];
+  // Flags left out of a state: those that only change wording that's reached another way too
+  // (heardImpound: Pruitt giving the key does the same).
+  const IGNORE=['heardImpound'];
   const key=s=>JSON.stringify([s.room,[...s.items].sort(),Object.keys(s.flags).filter(k=>s.flags[k]&&!IGNORE.includes(k)).sort()]);
 
   // While an action runs, the state's flags and items note what it reads (before writing) and writes.

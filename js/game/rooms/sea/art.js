@@ -78,7 +78,6 @@
       R(x,y,1,1,d<3?'#945224':d<5?'#4a2412':d>=11&&d<13?'#dc9e50':edge<1?'#140806':noise(plank*31+Math.floor((x+plank*17)/23))>0.5?'#4a2412':'#36190e');
     }
     for(let y=60;y<116;y++)R(stem(y),y,2,1,'#7a401c');                                 // the stem
-    text('GRAVY BOAT',236,78,'#f6da9c');
     for(const x of [262,292]){circ(x,92,5,'#140806');circ(x,92,3.5,'#ffac30');R(x-3,92,7,1,'#4a2412');R(x,89,1,7,'#4a2412');}   // portholes, somebody's in
     paintRail(180,W,0);
   }

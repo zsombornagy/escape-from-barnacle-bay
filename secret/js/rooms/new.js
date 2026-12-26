@@ -103,7 +103,7 @@
       if(!flags().kitchenOpen){const y=100+Math.round(Math.sin(now/700)*2);layer(111,()=>{ctx.globalAlpha=0.75;drawPerson('barnacle',200,y,{face:-1});ctx.globalAlpha=1;});}
       if(flags().tombOpen&&!flags().forkBack)layer(123,()=>{R(204,95,8,1,'#ffffff');R(204,94,1,3,'#ffffff');});
     },
-    atmosphere(now){light(198,86,40,'255,190,90',0.3*flicker(now,3));if(!flags().kitchenOpen)light(200,74,40,'140,180,255',0.22);},
+    atmosphere(now){light(198,90,20,'255,190,90',0.2*flicker(now,3));},
     hotspots:[
       {name:'steps',box:[0,20,52,96],stand:[40,116],exit:'graveyard',look:"Back up to the living. Such as they are."},
       {name:'pans',box:[120,18,120,20],stand:[180,128],look:"He was buried with his pans. I'd want the same.",pick:"He'd know. He'd really know."},

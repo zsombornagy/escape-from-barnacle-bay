@@ -19,9 +19,12 @@ from browser import ROOT, chromium, open_game
 LATE = dict(cocoDown=1, coco=1, crabGone=1, bottle=1, stick=1, plugged=1, unchained=1, rod=1, boot=1, happy=1, fed=1, won=1, keyGiven=1)
 SPEAKERS = (("pruitt", "dock"), ("seagull", "dock"), ("parrot", "tavern"), ("molly", "tavern"), ("hardtack", "tavern"),
             ("quibble", "shop"), ("barnaby", "jungle"), ("fennimore", "beach"))
-FRAME = """([id,flags,t,motion,part,who])=>{window.T0=t;state.room=id;state.flags={...flags};hero.hidden=!!flags.launched;
+# the ending: which room, where the boat is on its voyage (see js/game/ending.js), and the motion
+ENDING = (("beach", "ashore", "boat budges"), ("beach", "afloat", "boat slides"), ("beach", "rowing", "rows out"), ("beach", "gone", "crab comes back"),
+          ("beach", "gone", "crab waves"), ("sea", "in the fog", "rows in"), ("sea", "in the fog", "ship looms"), ("sea", "turning back", "rows off"))
+FRAME = """([id,flags,t,motion,part,who,way])=>{if(!ROOMS[id])return null;window.T0=t;state.room=id;state.flags={...flags};
   motions=motion?{[motion]:{start:t-part*1000,ms:1000}}:{};
-  speech=who?{who,t:'Ahoy there, matey! Mind the oars.',start:t-500,until:1e9,voiced:false,res(){}}:null;
+  voyage=way||'ashore';crabBack=way==='gone';hero.hidden=!!way;speech=who?{who,t:'Ahoy there, matey! Mind the oars.',start:t-500,until:1e9,voiced:false,res(){}}:null;
   drawRoom(room(),t);drawRoom(room(),t);if(speech)drawSpeech();
   const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let h=0;for(let i=0;i<d.length;i++)h=Math.imul(h^d[i],16777619)>>>0;return h;}"""
 
@@ -30,6 +33,8 @@ def cases(page):
     # every motion the game starts, by name, in the room it's in: animate('name',ms) in js/game
     motions = {}
     for path in (ROOT / "js" / "game").rglob("*.js"):
+        if path.name == "ending.js":
+            continue
         room = path.parent.name if path.parent.parent.name == "rooms" else None
         for name in re.findall(r"animate\('([^']+)'", path.read_text()):
             motions.setdefault(room or "beach", set()).add(name)
@@ -39,7 +44,7 @@ def cases(page):
             out += [[room, flags, t, None, 0, None] for t in (5000, 12345, 20500, 33333, 47777)]
     for room, names in motions.items():
         out += [[room, {}, 9000, m, p, None] for m in sorted(names) for p in (0.02, 0.25, 0.5, 0.75, 0.99)]
-    out += [["beach", dict(LATE, launched=1, boatT=9000 - ms), 9000, None, 0, None] for ms in range(100, 4600, 500)]   # the boat leaving
+    out += [[room, LATE, 9000, m, p, None, way] for room, way, m in ENDING for p in (0.02, 0.25, 0.5, 0.75, 0.99)]
     for who, room in SPEAKERS:
         out += [[room, {}, t, None, 0, who] for t in range(60000, 61000, 150)]
     return out

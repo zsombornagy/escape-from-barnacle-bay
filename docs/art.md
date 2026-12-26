@@ -90,6 +90,12 @@ Nothing here looks different near the end.
 
 ![The hotspots: The map of the island](art/map-island.png)
 
+### Out at sea, in the fog (`sea`)
+
+Drawn in `js/game/rooms/sea/art.js`. Only the ending is played here (`js/game/ending.js`).
+
+![Out at sea, in the fog](art/room-sea.png)
+
 ## Objects
 
 Every hotspot, cut out of its room. A few only appear partway through the game; they are shown at a moment when they're there.

@@ -21,7 +21,7 @@ BG = (54, 50, 62)
 LATE = {"cocoDown": True, "coco": True, "crabGone": True, "bottle": True, "stick": True, "plugged": True,
         "unchained": True, "rod": True, "boot": True, "happy": True, "fed": True, "won": True, "keyGiven": True}
 ROOM_NAMES = {"beach": "The beach", "dock": "The dock", "tavern": "The tavern", "shop": "Quibble's shop",
-              "jungle": "Barnaby's clearing in the jungle", "island": "The map of the island"}
+              "jungle": "Barnaby's clearing in the jungle", "island": "The map of the island", "sea": "Out at sea, in the fog"}
 
 # In the page: a room without Fennimore, its hotspots, and one character on a plain background.
 ART = r"""
@@ -141,6 +141,10 @@ def rooms_section(page, md):
             d.rectangle([tx, ty, tx + tw, ty + 11], fill=(24, 20, 31))
             d.text((tx + 2, ty), s["name"], fill=colour)
         md.append(f"### {title} (`{room}`)\n")
+        if not spots:   # nothing to do there
+            md.append(f"Drawn in `js/game/rooms/{room}/art.js`. Only the ending is played here (`js/game/ending.js`).\n")
+            md.append(f"![{title}]({save(big(start, 2), f'room-{room}.png')})\n")
+            continue
         md.append(f"Drawn in `js/game/rooms/{room}/art.js`; its hotspots are in `js/game/rooms/{room}/room.js`.\n")
         md.append(f"![{title} at the start]({save(big(start, 2), f'room-{room}.png')})\n")
         changes = changed_spots(start, late, list(spots.values()))
@@ -173,6 +177,8 @@ def objects_section(page, md, objects):
         if key not in shots:
             shots[key] = small(page.evaluate("a=>Art.room(...a)", [room, f]))
     for room, title in ROOM_NAMES.items():
+        if not any(r == room for r, _, _ in objects):
+            continue
         md.append(f"### {title}\n")
         md.append("| Name | Picture | Kind |\n|---|---|---|")
         for r, s, f in objects:

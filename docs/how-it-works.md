@@ -84,7 +84,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [42, 45, 20, 114, 13, 63]
+  bar [42, 45, 20, 122, 14, 72]
 ```
 <!-- /chart:code -->
 
@@ -389,8 +389,9 @@ There are three kinds of sound in the game: music, the sounds of the world, and 
 The **music** isn't recorded. It's written as text in `js/game/music.js`, and a synthesiser
 (`js/audio/synth.js`) plays it while you listen. A song has a few instruments, and each has a line
 of notes. `a4` is a note, `d3+f3+a3` is three notes at once, `.` holds the note before it, and `-`
-is silence. Each place has its own tune, and there are two more, for the Boast Battle and for the
-ending. When the tune changes, the old one fades out as the new one fades in.
+is silence. Each place has its own tune, and there are a few more, for the Boast Battle and for the
+ending. When the tune changes, the old one fades out as the new one fades in. They all go round and
+round, except the very last one: it's marked `once`, so it's played to its final chord and stops.
 
 Every note has to start at exactly the right moment, but a browser is often busy with something
 else. So the game always plans about a fifth of a second ahead, and hands the notes to the browser's
@@ -429,9 +430,9 @@ so no real person's voice was copied.
 ```mermaid
 xychart-beta
   title "Voice-over per speaker (minutes)"
-  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
+  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot", "sailor"]
   y-axis "minutes"
-  bar [24.8, 3.0, 2.7, 2.7, 2.4, 1.8, 0.4]
+  bar [25.1, 3.1, 2.8, 2.7, 2.4, 1.9, 0.4, 0.1]
 ```
 <!-- /chart:voice -->
 
@@ -439,9 +440,9 @@ xychart-beta
 ```mermaid
 xychart-beta
   title "Lines per speaker"
-  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot"]
+  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot", "sailor"]
   y-axis "lines"
-  bar [423, 41, 38, 39, 27, 27, 9]
+  bar [430, 42, 40, 40, 27, 28, 9, 4]
 ```
 <!-- /chart:lines -->
 
@@ -516,6 +517,7 @@ The other tests are simpler:
 | `test_sound.py` | Every sound plays |
 | `test_voice.py` | Every line has a recording |
 | `test_tails.py` | Clicks and stray noises at the start or end of a recording are removed, and nothing else is; the last sound of a line dies away |
+| `test_ending.py` | The ending plays through to its last chord, and the next game starts afresh |
 | `test_heard.py` | The list of what you just heard (`F2`) works |
 | `test_moments.py` | Each moment you can jump to (`F4`) is one you can really get to by playing, and a jump leaves the saved game alone |
 
@@ -531,6 +533,9 @@ If you've changed how a room looks on purpose, `test_render.py` will complain. R
 --update-golden` to replace its pictures, and then look at the new ones to see that they're right.
 
 ## Adding to the game
+
+The ending is one long script of these, in `js/game/ending.js`. It moves from room to room by itself,
+and each part waits for the lines and the motions of the one before.
 
 ### A room
 

@@ -35,9 +35,9 @@ const Sound=(()=>{
   function startTrack(name){
     const song=SONGS[name],t=ac.currentTime;
     const out=ac.createGain(),wet=ac.createGain();
-    out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.4);
+    out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+(song.once?0.02:1.4));   // one that's played once starts right on its first note
     out.connect(musicBus);out.connect(wet);wet.gain.value=song.reverb;wet.connect(hall);
-    const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:Synth.parse(v.notes)})),i:0,next:t+0.15,loops:[],sounds:[]};
+    const tr={name,out,wet,step:song.step,voices:song.voices.map(v=>({inst:v.inst,vol:v.vol,events:Synth.parse(v.notes)})),i:0,next:t+0.15,once:song.once,loops:[],sounds:[]};
     // the song's ambience: surf and wind loop (their volume), the rest come now and then (the
     // average seconds between them); each is its recording, or synthesised if it has none
     const amb=song.ambience||{};
@@ -60,7 +60,7 @@ const Sound=(()=>{
     if(!track)return;
     const now=ac.currentTime;
     if(track.next<now)track.next=now+0.05; // the tab was throttled: skip ahead rather than burst
-    while(track.next<now+0.2){
+    while(track.next<now+0.2&&!(track.once&&track.i>=track.voices[0].events.length)){
       for(const v of track.voices){
         const e=v.events[track.i%v.events.length];if(!e)continue;
         if(v.inst==='drum')Synth.drum(track.out,e.n,track.next,v.vol);

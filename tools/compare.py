@@ -21,7 +21,8 @@ SPEAKERS = (("pruitt", "dock"), ("seagull", "dock"), ("parrot", "tavern"), ("mol
             ("quibble", "shop"), ("barnaby", "jungle"), ("fennimore", "beach"))
 # the ending: which room, where the boat is on its voyage (see js/game/ending.js), and the motion
 ENDING = (("beach", "ashore", "boat budges"), ("beach", "afloat", "boat slides"), ("beach", "rowing", "rows out"), ("beach", "gone", "crab comes back"),
-          ("beach", "gone", "crab waves"), ("sea", "in the fog", "rows in"), ("sea", "in the fog", "ship looms"), ("sea", "turning back", "rows off"))
+          ("beach", "gone", "crab waves"), ("sea", "in the fog", "rows in"), ("sea", "in the fog", "ship looms"), ("sea", "turning back", "rows off"),
+          ("beach", "home", "supper"))
 FRAME = """([id,flags,t,motion,part,who,way])=>{if(!ROOMS[id])return null;window.T0=t;state.room=id;state.flags={...flags};
   motions=motion?{[motion]:{start:t-part*1000,ms:1000}}:{};
   voyage=way||'ashore';crabBack=way==='gone';hero.hidden=!!way;speech=who?{who,t:'Ahoy there, matey! Mind the oars.',start:t-500,until:1e9,voiced:false,res(){}}:null;

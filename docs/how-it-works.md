@@ -84,7 +84,7 @@ xychart-beta
   title "Code by part (KB)"
   x-axis ["engine", "graphics", "audio", "rooms", "cast", "other game"]
   y-axis "KB"
-  bar [42, 45, 20, 122, 14, 72]
+  bar [42, 45, 20, 121, 14, 77]
 ```
 <!-- /chart:code -->
 
@@ -217,6 +217,9 @@ const falling=during('coconut falls');
 if(falling!==null)coconutFalls(falling);                                       // on its way down
 else if(flags().cocoDown&&!flags().coco)layer(135,()=>coconut(241,134));       // lying in the sand
 ```
+
+The ending is one long script of these, in `js/game/ending.js`. It moves from room to room by itself,
+and each part waits for the lines and the motions of the one before.
 
 ## People
 
@@ -422,7 +425,7 @@ your first click.
 
 ## The voices
 
-Every line in the game is spoken, which comes to about 38 minutes of speech. The voices come from
+Every line in the game is spoken, which comes to about 39 minutes of speech. The voices come from
 [ElevenLabs](https://elevenlabs.io). Each was designed for its character from a written description,
 so no real person's voice was copied.
 
@@ -430,9 +433,9 @@ so no real person's voice was copied.
 ```mermaid
 xychart-beta
   title "Voice-over per speaker (minutes)"
-  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot", "sailor"]
+  x-axis ["fennimore", "barnaby", "hardtack", "pruitt", "quibble", "molly", "parrot", "sailor"]
   y-axis "minutes"
-  bar [25.1, 3.1, 2.8, 2.7, 2.4, 1.9, 0.4, 0.1]
+  bar [25.2, 3.1, 2.8, 2.8, 2.4, 1.9, 0.4, 0.1]
 ```
 <!-- /chart:voice -->
 
@@ -440,9 +443,9 @@ xychart-beta
 ```mermaid
 xychart-beta
   title "Lines per speaker"
-  x-axis ["fennimore", "barnaby", "pruitt", "hardtack", "quibble", "molly", "parrot", "sailor"]
+  x-axis ["fennimore", "barnaby", "hardtack", "pruitt", "quibble", "molly", "parrot", "sailor"]
   y-axis "lines"
-  bar [430, 42, 40, 40, 27, 28, 9, 4]
+  bar [432, 42, 42, 40, 27, 28, 9, 4]
 ```
 <!-- /chart:lines -->
 
@@ -533,9 +536,6 @@ If you've changed how a room looks on purpose, `test_render.py` will complain. R
 --update-golden` to replace its pictures, and then look at the new ones to see that they're right.
 
 ## Adding to the game
-
-The ending is one long script of these, in `js/game/ending.js`. It moves from room to room by itself,
-and each part waits for the lines and the motions of the one before.
 
 ### A room
 

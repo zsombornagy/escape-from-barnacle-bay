@@ -53,6 +53,7 @@ def test_each_moment_is_one_the_story_gets_to(game):
 
 
 def test_a_jump_leaves_the_saved_game_alone(live):
+    live.goto(live.url + "?debug")
     live.evaluate("()=>{const s=newState();s.items=['fork'];start(s,false);save();}")
     own = live.evaluate(SAVED)
     live.keyboard.press("F4")
@@ -73,6 +74,7 @@ def test_a_jump_leaves_the_saved_game_alone(live):
 
 def test_a_jump_works_in_the_middle_of_anything(live):
     """While somebody talks, or offers lines to say: what was going on is dropped."""
+    live.goto(live.url + "?debug")
     live.click("text=New Game")
     live.wait_for_function("!!speech")
     live.keyboard.press("F4")

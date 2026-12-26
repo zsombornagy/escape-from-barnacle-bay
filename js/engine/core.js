@@ -4,6 +4,8 @@
 const W=320,H=150; // the game's own resolution; everything is drawn at this size
 // How many canvas pixels a pixel of the game, and of the speech's letters, takes (see layout in window.js).
 const view={scale:3,text:3};
+// Whether the keys for working on the game are on, F2 (js/audio/heard.js) and F4 (moments.js): with ?debug at the end of the page's address.
+const DEBUG=new URLSearchParams(location.search).has('debug');
 const $=id=>document.getElementById(id);
 const cv=$('c');   // the canvas on the page
 let ctx=null;      // where drawing goes: the low-resolution screen (gfx/screen.js), or a sprite being painted

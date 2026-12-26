@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- what was just heard: a list for finding a clip or a sound that's wrong ----------
-   F2 shows the latest voice clips and sounds, newest first, to play again or to
+   In debug mode (?debug, see core.js) F2 shows the latest voice clips and sounds, newest first, to play again or to
    copy the name of, which is what tools/voice.py redo and tools/sfx.py take. */
 const Heard=(()=>{
   const KEEP=40,list=[],el=new Audio(),panel=$('heard'),rows=$('heardList');
@@ -32,7 +32,7 @@ const Heard=(()=>{
     if(!list.length)rows.textContent='Nothing yet.';
   }
   function toggle(){panel.hidden=!panel.hidden;inside=false;if(panel.hidden)el.pause();show();}
-  addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();toggle();}});$('heardClose').onclick=toggle;
+  addEventListener('keydown',e=>{if(DEBUG&&e.key==='F2'){e.preventDefault();toggle();}});$('heardClose').onclick=toggle;
   panel.addEventListener('pointerenter',()=>{inside=true;});
   panel.addEventListener('pointerleave',()=>{inside=false;if(waiting)show();});
   return {add,list};

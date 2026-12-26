@@ -1,7 +1,17 @@
 """The list, on F2, of what was just heard (js/audio/heard.js)."""
 
 
+def test_the_keys_for_working_on_the_game_need_debug_mode(live):
+    """Players don't come upon the lists by accident: ?debug at the end of the address turns the keys on."""
+    for address, on in ((live.url, False), (live.url + "?debug", True)):
+        live.goto(address)
+        for key, panel in (("F2", "#heard"), ("F4", "#moments")):
+            live.keyboard.press(key)
+            assert live.is_visible(panel) is on, (key, address)
+
+
 def test_what_was_heard_can_be_played_and_copied(live):
+    live.goto(live.url + "?debug")
     live.evaluate("""()=>{
       window.copied=[];window.played=[];
       Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{copied.push(t);}}});

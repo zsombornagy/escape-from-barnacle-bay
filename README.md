@@ -44,8 +44,6 @@ These keys work too:
 | `Esc` | Skip the line being spoken (clicking does this too) |
 | `M` | Sound on or off |
 | `F` | Full screen |
-| `F2` | List the voices and sounds you just heard |
-| `F4` | Jump to another point in the story. The list gives things away! Your saved game stays as it was. |
 
 The small button to the right of the sentence opens the settings: voices, sound, volume, full screen and starting over.
 
@@ -60,6 +58,13 @@ The game is plain HTML, CSS and JavaScript. It uses no game engine and no librar
 **[How it works](docs/how-it-works.md)** explains all of this step by step, with pictures. **[The art catalogue](docs/art.md)** shows everything the game draws. Both give away some of the puzzles, so you may want to play first.
 
 ## Working on the game
+
+Add `?debug` to the end of the game's address, and two more keys work:
+
+| Key | What it does |
+| --- | --- |
+| `F2` | List the voices and sounds you just heard |
+| `F4` | Jump to another point in the story. The list gives things away! Your saved game stays as it was. |
 
 ### Where things are
 

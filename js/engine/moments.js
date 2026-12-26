@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- jumping to a moment of the story: a list for trying things out ----------
-   F4 shows the moments the game lists in GAME.moments; a click on one, or its number, starts the
+   In debug mode (?debug, see core.js) F4 shows the moments the game lists in GAME.moments; a click on one, or its number, starts the
    game there. From then on nothing is saved until the page is loaded again (see jumped in state.js),
    so the player's own game is still there afterwards. */
 {
@@ -25,7 +25,7 @@
   rows.replaceChildren(...GAME.moments.map((m,i)=>newButton(i+1+'. '+m.name,()=>jumpTo(i))));
   $('momentsClose').onclick=()=>toggle(false);
   $('ownGame').onclick=()=>location.reload();
-  addEventListener('keydown',e=>{
+  if(DEBUG)addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     if(e.key==='F4')toggle();

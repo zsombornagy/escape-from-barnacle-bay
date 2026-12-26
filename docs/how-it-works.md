@@ -483,9 +483,9 @@ already heard, and where Fennimore stands. That's enough, because everything on 
 from it.
 
 It also makes it easy to jump ahead, which is handy when you've changed something late in the story.
-Press `F4` for a list of moments, and click one or press its number. The list is in
-`js/game/moments.js`. After a jump nothing is saved until you load the page again, so your own game
-is safe.
+Open the game with `?debug` at the end of its address and press `F4` for a list of moments, then
+click one or press its number. The list is in `js/game/moments.js`. After a jump nothing is saved
+until you load the page again, so your own game is safe.
 
 ## Tests
 
@@ -573,8 +573,8 @@ it.
 
 - If you've changed what people say, run `python tools/voice.py update`. It tells you what recording
   the new lines would cost, and `--go` records them.
-- If a voice or a sound comes out wrong, press `F2` in the game. You'll see the names of the last
-  ones you heard. `python tools/voice.py redo <name>` makes a new recording of a line.
+- If a voice or a sound comes out wrong, open the game with `?debug` at the end of its address
+  and press `F2`. You'll see the names of the last ones you heard. `python tools/voice.py redo <name>` makes a new recording of a line.
 - Run `pytest`.
 - If the game looks different, run `python tools/screenshots.py`, `python tools/trailer.py` and
   `python tools/catalogue.py` to refresh the pictures in these pages.

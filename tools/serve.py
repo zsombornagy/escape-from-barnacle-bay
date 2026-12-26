@@ -12,7 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ("css", "js", "assets")
+PUBLIC = ("css", "js", "assets", "secret")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -30,8 +30,8 @@ class Handler(SimpleHTTPRequestHandler):
     def reply(self, body):
         # translate_path decodes the address and drops any "..": resolve() then follows links
         path = Path(self.translate_path(self.path)).resolve()
-        if path == ROOT:
-            path = ROOT / "index.html"
+        if path in (ROOT, ROOT / "secret"):
+            path = path / "index.html"
         inside = path.relative_to(ROOT).parts if path.is_relative_to(ROOT) else ()
         allowed = inside == ("index.html",) or inside and inside[0] in PUBLIC and not any(p.startswith(".") for p in inside)
         if not allowed or not path.is_file():

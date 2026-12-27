@@ -21,7 +21,7 @@ from voicelib.lines import ROOT, line_id
 FIRST = ROOT / "voice-work"
 GAME, WORK, EARLIER = ROOT / "secret", FIRST / "secret", [FIRST]   # its folder, its takes, and those of the games before it
 SPEAKING = ("tell", "say", "greet", "of")
-UNVOICED = {"goat", "seagull", "goose", "owl"}
+UNVOICED = {"goat", "seagull", "goose", "owl", "kitten", "sheep"}
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|"(?:[^"\\]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`[^`]*`|\w+\s*\(|again:\[|[()\[\]]""", re.S)
 CAST = re.compile(r"(?:defineCharacter|recast)\('(\w+)'")
 

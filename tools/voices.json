@@ -115,6 +115,24 @@
       "description": "Young woman with a light, bright, high and quick cartoon voice, playing a clever, cheeky character in an animated film. Confident, matter-of-fact and curious, clear English accent. Clear, close, studio-quality recording.",
       "preview": "Hello! Mind the screws. I'm mending this, but first I had to break it a bit more. Don't worry, I do it all the time. Can you hold this? No, not like that. Like THIS.",
       "voice_id": "pZBFyAXSaQJp0vlqqdwE"
+    },
+    "pim": {
+      "name": "Barnacle Bay - Pim",
+      "description": "Small, timid older man who whispers softly but clearly, a night watchman afraid of making noise. Gentle, nervous and kind, breathy voice, clear English accent. Quiet, close to the microphone, studio-quality recording.",
+      "preview": "Shh. Please, walk on your toes. I have been a night watchman for forty years, and I have never once made a noise. Well, once. I sneezed. We don't talk about that night.",
+      "voice_id": "5xZ9RDpWen9NfLjWr1jg"
+    },
+    "lull": {
+      "name": "Barnacle Bay - Lull",
+      "description": "Calm, soothing woman in her fifties with a low, soft, velvety voice, a night nurse who speaks very quietly and slowly, as if to a sleeping child. Warm and wise, light Caribbean accent, easy to understand. Close, studio-quality recording.",
+      "preview": "Good evening, my dear. Come and sit down. There is no hurry here. Listen. Can you hear him breathing? In, and out. In, and out. That's the sound of everything being all right.",
+      "voice_id": "SOJ2IWQAWTuz7IHQYmNl"
+    },
+    "bo": {
+      "name": "Barnacle Bay - Bo",
+      "description": "Soft, small, innocent and sleepy cartoon voice, light and high, performed by a young woman for an animated film, playing a shy little character. Sincere, a bit sad, sweet and curious. Clear English accent, close, studio-quality recording.",
+      "preview": "Hello. Are you real? I'm never sure in here. Once there was a talking horse, and he wasn't real at all. You can sit down, if you like. There's room on my rock.",
+      "voice_id": "sqzJVK6WvQTBVlbn69wy"
     }
   }
 }

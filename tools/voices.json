@@ -91,6 +91,30 @@
       "description": "Old sea captain and ship's cook with a big, rich, hearty voice and a Yorkshire accent. Impatient, theatrical and loud like a head chef in a busy kitchen, warm-hearted, a slight gravelly rasp. Clear, studio-quality recording.",
       "preview": "Who's been touching my onions? You there! Never mind the captain, the captain can wait! Soup waits for nobody! Now stir it properly, lad, from the bottom, like you mean it!",
       "voice_id": "sGtMcDqtwiK5UxpuenbR"
+    },
+    "odo": {
+      "name": "Barnacle Bay - Odo",
+      "description": "Man in his fifties, a stiff and proud harbour guard with a clear, neutral English accent. Upright, formal and very serious, slow and exact, unintentionally funny, a light baritone. Clear, close, studio-quality recording.",
+      "preview": "Good morning. It is five to twelve. I open the gate at twelve o'clock, and not one second before. Rules are rules, sir. Without rules, we would all be standing somewhere else.",
+      "voice_id": "czaXg2nuni2Gm8Ihysqm"
+    },
+    "mayor": {
+      "name": "Barnacle Bay - Mayor",
+      "description": "Cheerful, pompous older man, the mayor of a very small town. Round, rich, plummy voice, makes a speech out of everything, warm and a little breathless, clear English accent. Clear, close, studio-quality recording.",
+      "preview": "Ladies and gentlemen! Dear friends! What a wonderful day for our little town! I have prepared a speech. It's only nineteen pages long. Please, do sit down, and hold on to your hats!",
+      "voice_id": "09lL3gjeogN3YaclnvmW"
+    },
+    "brioche": {
+      "name": "Barnacle Bay - Brioche",
+      "description": "Warm, motherly baker woman in her fifties with a full, round, lively voice and a light French accent, easy to understand. Dramatic about bread, generous and affectionate. Clear, close, studio-quality recording.",
+      "preview": "Hello, my dear! Come in, come in, but do not touch anything! The bread is sleeping. You look hungry. Everybody looks hungry. Sit down, and I will find you a little something.",
+      "voice_id": "FaS2nDEtonYUHX5hShc3"
+    },
+    "tilda": {
+      "name": "Barnacle Bay - Tilda",
+      "description": "Young woman with a light, bright, high and quick cartoon voice, playing a clever, cheeky character in an animated film. Confident, matter-of-fact and curious, clear English accent. Clear, close, studio-quality recording.",
+      "preview": "Hello! Mind the screws. I'm mending this, but first I had to break it a bit more. Don't worry, I do it all the time. Can you hold this? No, not like that. Like THIS.",
+      "voice_id": "pZBFyAXSaQJp0vlqqdwE"
     }
   }
 }

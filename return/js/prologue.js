@@ -42,6 +42,7 @@ async function outToSea(){
   await tell("Five minutes, he said. That was an hour ago.","Never mind. I've got the rope.");
   flags().slack=true;await wait(900);await tell("...Why is the rope so loose?");
   flags().adrift=true;flags().slack=false;await animate('rope comes in',2600);await wait(500);
+  take('bow');
   await tell("That's the end of the rope. It's still got a bow in it.","All right. Don't panic. I'll just turn round and row home.");
   await wait(900);await tell("Which way is home?");
   flags().crabSeen=true;await animate('crab looks out',700);await wait(500);

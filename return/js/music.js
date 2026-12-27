@@ -30,6 +30,15 @@ Object.assign(SONGS,{
     {inst:'squeeze',vol:0.045,notes:"- - - - - - | e4 . c4 g3 . . | - - - - - - | b3 . d4 g4 . . | - - - - - - | g4 . e4 c4 . . | f#4 . e4 d4 . c4 | b3 . . . . ."},
     {inst:'bass',vol:0.14,notes:"g2 . . d2 . . | c2 . . g2 . . | d2 . . a2 . . | g2 . . d2 . . | e2 . . b1 . . | c2 . . g2 . . | d2 . . d2 . . | g2 . . . . ."},
     {inst:'drum',vol:0.1,notes:"d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - - t - -"}]},
+  market:{step:0.22,reverb:0.45,ambience:{surf:0.04,creak:8},voices:[   // quick and quiet, on tiptoe
+    {inst:'bass',vol:0.15,notes:"e2 - - b2 - - | e2 - - b2 - - | f2 - - c3 - - | e2 - - b2 - - | a2 - - e2 - - | d2 - - a2 - - | f2 - - c3 - - | e2 - - e2 - -"},
+    {inst:'lute',vol:0.08,notes:"e4 f4 g#4 b4 - g#4 | a4 g#4 f4 e4 - - | f4 a4 c5 a4 - f4 | g#4 f4 e4 - - - | c5 b4 a4 e4 - a4 | f4 - d4 f4 a4 - | a4 g#4 f4 a4 c5 - | b4 - g#4 e4 - -"},
+    {inst:'marimba',vol:0.05,notes:"- - e3 - - g#3 | - - e3 - - b3 | - - f3 - - a3 | - - e3 - - g#3 | - - a3 - - c4 | - - d3 - - f3 | - - f3 - - a3 | - - e3 - - g#3"},
+    {inst:'drum',vol:0.09,notes:"d - s w s - | d - s w - s | d - s w s - | d - w w s - | d - s w s - | d - s w - s | d - s w s - | d w - d - s"}]},
+  show:{step:0.24,reverb:0.5,ambience:{},voices:[   // a little barrel organ
+    {inst:'squeeze',vol:0.05,notes:"c5 - e5 g5 - e5 | f5 - d5 b4 - - | c5 - e5 a5 - g5 | g5 . . . - - | a5 - f5 c5 - f5 | g5 - e5 c5 - e5 | d5 - f5 b4 - d5 | c5 . . . - -"},
+    {inst:'bell',vol:0.03,notes:"c6 - - - - - | b5 - - - - - | c6 - - - - - | g5 - - e5 - - | f5 - - - - - | e5 - - - - - | d5 - - - - - | c5 - - g5 - -"},
+    {inst:'bass',vol:0.14,notes:"c3 - g3+e4 g2 - g3+e4 | g2 - g3+f4 d3 - g3+f4 | a2 - a3+e4 e2 - a3+e4 | g2 - g3+e4 c3 - g3+e4 | f2 - a3+f4 c3 - a3+f4 | c3 - g3+e4 g2 - g3+e4 | g2 - g3+f4 d3 - g3+f4 | c3 - g3+e4 c3 - -"}]},
   baddream:{step:0.55,reverb:0.9,ambience:{wind:0.07},voices:[
     {inst:'drone',vol:0.11,notes:"c2 . . . . . . . | c#2 . . . . . . ."},
     {inst:'choir',vol:0.04,notes:"c3+d#3+f#3 . . . . . . . | c#3+e3+g3 . . . . . . ."},

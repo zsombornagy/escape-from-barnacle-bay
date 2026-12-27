@@ -67,6 +67,27 @@ STEPS = [
     ("roots", "push", "blue wheel"),
     ("roots", "push", "blue wheel"),
     ("tree", "use", "my boat"),
+    # the fourth island: the swaps
+    ("knot", "pick", "shell"),
+    ("knot", "talk", "Bruna", None, "bit of rope", "Goodbye"),
+    ("lane", "pick", "button"),
+    ("lane", "give", "trader with a cat mask", "shell"),
+    ("lane", "give", "trader with a sun mask", "fish"),
+    ("bridge", "give", "trader with a fox mask", "scarf4"),
+    ("theatre", "use", "stage", "drum"),
+    ("lane", "give", "trader with a bird mask", "button"),
+    ("bridge", "give", "trader with a star mask", "scarf4"),
+    ("theatre", "use", "stage", "mirror"),
+    ("lane", "give", "trader with a fish mask", "twine"),
+    ("bridge", "give", "trader with an owl mask", "fish"),
+    ("theatre", "use", "stage", "fireflies"),
+    # the show
+    ("theatre", "talk", "Fitz", None, "pull the ropes"),
+    ("backstage", "push", "blue rope"),
+    ("backstage", "push", "yellow rope"),
+    ("backstage", "push", "red rope"),
+    ("backstage", "push", "crab"),
+    ("knot", "use", "my boat"),
     # what comes next isn't there yet
     ("nextisland", "look", "horizon"),
 ]

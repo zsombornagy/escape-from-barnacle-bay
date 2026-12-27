@@ -153,6 +153,6 @@ async function sleepNow(){
       {name:'door',main:'use',box:[8,78,26,48],stand:[24,130],reach:false,look:"A door, standing there all by itself. There's morning light behind it.",walk:wake,useAlone:wake,open:wake,push:wake},
     ],
   });
-  defineChapter({card:'THE SLEEPING ISLAND',room:'hand',at:[60,132,1],keeps:['jar','bell','stone'],
+  defineChapter({card:'THE SLEEPING ISLAND',room:'hand',at:[60,132,1],keeps:['jar','bow','bell','stone'],
     opening:async()=>{Sound.sfx('coconut');await wait(600);await tell("Ow. What did we hit?","A beach. It's dark. And it's soft. ...Why is my boat stuck?",'pim',"SHHHHH!");}});
 }

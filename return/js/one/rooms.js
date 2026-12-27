@@ -203,6 +203,6 @@
       {name:'window',box:[268,54,40,38],stand:[288,126],reach:'up',look:()=>heroSays(flags().owls?"Two owls in a top hat, looking at the view.":"I can see the whole island from here. It's nice and high, and there's a wide ledge."),open:"It's always open.",use:{hat:()=>moveOwls(),anchor:"It's a long way down, and the Mayor's right under it."}},
     ],
   });
-  defineChapter({before:outToSea,card:'THE ISLAND OF BELLS',room:'quay',at:[72,124,1],keeps:['jar','bell'],
+  defineChapter({before:outToSea,card:'THE ISLAND OF BELLS',room:'quay',at:[72,124,1],keeps:['jar','bow','bell'],
     opening:async()=>{Sound.sfx('padlock');await wait(700);await tell("Land! Lovely, dry land!","And something just went 'clang' behind me.",'odo',"Welcome! It's five to twelve!");}});
 }

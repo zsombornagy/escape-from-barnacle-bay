@@ -178,6 +178,6 @@
       {name:'tunnel back',box:[0,30,14,120],stand:[4,132],exit:'under',look:"Back to June's kitchen."},
     ],
   });
-  defineChapter({card:'THE UPSIDE-DOWN ISLAND',room:'tree',at:[60,134,1],keeps:['jar','bell','stone','mint'],
+  defineChapter({card:'THE UPSIDE-DOWN ISLAND',room:'tree',at:[60,134,1],keeps:['jar','bow','bell','stone','mint'],
     opening:async()=>{Sound.sfx('coconut');await wait(500);await tell("I'm alive. I flew. I don't want to do that again.","Where's my boat? It was right under me when we...");await wait(900);await tell("...Oh.");}});
 }

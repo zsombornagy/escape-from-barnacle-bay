@@ -6,6 +6,9 @@ defineItem('jar',{name:'empty salt jar',
   look:["My salt jar. It's empty. That's how all of this started.","I turn it over. Nothing. Not one grain."],open:"I look inside. Still no salt.",
   useAlone:"I shake it over nothing. Nothing gets nothing on it."});
 
+defineItem('bow',{name:'rope with a bow',icon:[[1,3,5,4,'#c4a468'],[2,4,3,2,'#64492c'],[8,3,5,4,'#c4a468'],[9,4,3,2,'#64492c'],[5,4,4,4,'#dcc288'],[4,8,2,5,'#a68450'],[8,8,2,4,'#a68450']],
+  look:["The end of the rope that was meant to bring me home. It's still got Wilf's bow in it.","It's a very pretty bow. It's a very bad knot."],open:"It comes undone if you look at it. I'd better not.",useAlone:"I pull it. It would come undone. I stop pulling it."});
+
 // the island of bells
 defineItem('crumbs',{name:'bag of crumbs',
   icon:[[5,1,4,2,'#a68450'],[4,3,6,1,'#ae2818'],[3,4,8,8,'#dcc288'],[2,6,10,5,'#c4a468'],[5,6,2,1,'#64492c'],[8,8,2,1,'#64492c']],
@@ -59,3 +62,14 @@ defineItem('glasses',{name:'glasses',icon:[[1,5,5,5,'#dc9e50'],[2,6,3,3,'#cce0fc
 defineItem('lettersM',{name:'pink letters',icon:[[2,4,9,7,'#eca0d8'],[3,3,9,7,'#d474bc'],[3,3,9,1,'#ffffff'],[6,5,3,2,'#b050a4'],[1,7,11,1,'#2e7c32']],look:"A bundle of pink letters. 'To June, from May.' There must be a hundred."});
 defineItem('lettersJ',{name:'blue letters',icon:[[2,4,9,7,'#a0bcf4'],[3,3,9,7,'#7894ec'],[3,3,9,1,'#ffffff'],[6,5,3,2,'#4650d0'],[1,7,11,1,'#ae682e']],look:"A bundle of blue letters. 'To May, from June.' There must be a hundred."});
 defineItem('mint',{name:'pot of mint',icon:[[4,8,6,5,'#ae682e'],[4,8,6,1,'#dc9e50'],[3,3,3,3,'#489a3c'],[6,1,3,4,'#70b848'],[9,3,3,3,'#489a3c'],[5,5,5,3,'#2e7c32']],look:["A little pot of mint. It's grown since I last looked.","It smells fresh and green. You could find it in the dark."],useAlone:"I smell it. For a moment, I'm not lost at all."});
+
+// the night market
+defineItem('shell',{name:'pink shell',icon:[[4,3,6,3,'#fcd8b4'],[2,6,10,4,'#eca0d8'],[4,10,6,2,'#d474bc'],[4,4,1,7,'#b050a4'],[7,3,1,8,'#b050a4'],[10,5,1,5,'#b050a4']],look:"A pink shell.",useAlone:"I hold it to my ear. It says 'shhh'. Everybody says 'shhh' to me lately."});
+defineItem('button',{name:'gold button',icon:[[4,3,6,8,'#ffcc40'],[3,4,8,6,'#ffcc40'],[4,3,5,2,'#fff290'],[5,6,1,2,'#603016'],[8,6,1,2,'#603016']],look:"A gold button. It's not mine. Mine are wood."});
+defineItem('twine',{name:'bit of rope',icon:[[2,3,9,2,'#c4a468'],[10,5,2,2,'#c4a468'],[3,7,8,2,'#a68450'],[2,9,2,2,'#a68450'],[3,11,8,1,'#c4a468']],look:"A bit of rope from Bruna. It's short, but it's strong. The opposite of her."});
+defineItem('fish',{name:'fish',icon:[[2,5,8,4,'#7894ec'],[3,4,6,6,'#7894ec'],[3,5,5,1,'#cce0fc'],[10,3,2,3,'#4650d0'],[10,8,2,3,'#4650d0'],[4,6,1,1,'#0c0a14']],look:"A fresh fish. Any other day, I'd cook it.",useAlone:"It's looking at me. I'm looking at it. We're both sorry."});
+defineItem('scarf4',{name:'striped scarf',icon:[[1,2,5,4,'#1c849c'],[3,4,5,4,'#d24024'],[5,6,5,4,'#1c849c'],[7,8,5,3,'#d24024'],[9,10,4,3,'#1c849c'],[1,5,2,2,'#12607c']],look:"A warm scarf with stripes. It smells of oranges."});
+defineItem('drum',{name:'drum',icon:[[2,2,10,1,'#603016'],[2,3,10,3,'#ffffff'],[2,6,10,6,'#d24024'],[3,6,1,6,'#ffcc40'],[7,6,1,6,'#ffcc40'],[10,6,1,6,'#ffcc40'],[2,11,10,1,'#603016']],look:"A small red drum. It's got a big voice.",useAlone:"Boom. A hundred masks turn round. I put it away."});
+defineItem('mirror',{name:'round mirror',icon:[[3,0,8,11,'#ae682e'],[2,1,10,9,'#dc9e50'],[4,2,6,7,'#cce0fc'],[3,3,8,5,'#cce0fc'],[4,3,3,3,'#ffffff'],[8,7,2,1,'#a0bcf4'],[6,11,2,3,'#ae682e']],look:"A round, bright mirror, as big as a plate. There's a tired cook in it."});
+defineItem('kite',{name:'kite',icon:[[6,0,2,2,'#d24024'],[4,2,6,3,'#d24024'],[3,4,8,2,'#ffcc40'],[4,6,6,2,'#34aab4'],[6,8,2,2,'#34aab4'],[7,10,1,1,'#c4c2ca'],[8,11,2,1,'#c4c2ca'],[9,12,2,1,'#c4c2ca']],look:"A kite. It's lovely. I've got no idea what to do with it."});
+defineItem('fireflies',{name:'jar of fireflies',icon:[[4,1,6,2,'#ae682e'],[3,3,8,10,'#181468'],[4,5,1,1,'#fff290'],[8,4,1,1,'#ffe45c'],[6,7,2,2,'#ffffff'],[9,9,1,1,'#fff290'],[4,10,1,1,'#ffe45c'],[3,3,1,10,'#a0bcf4'],[10,3,1,10,'#5a6ee0']],look:["A jar full of fireflies. They shine for people who are lost.","They're very bright today. I'm trying not to take it personally."],open:"Not here. They'd be gone, and I'd be in the dark.",useAlone:"I shake it, very gently. They shine at me, quite hard."});

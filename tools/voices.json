@@ -133,6 +133,39 @@
       "description": "Soft, small, innocent and sleepy cartoon voice, light and high, performed by a young woman for an animated film, playing a shy little character. Sincere, a bit sad, sweet and curious. Clear English accent, close, studio-quality recording.",
       "preview": "Hello. Are you real? I'm never sure in here. Once there was a talking horse, and he wasn't real at all. You can sit down, if you like. There's room on my rock.",
       "voice_id": "sqzJVK6WvQTBVlbn69wy"
+    },
+    "may": {
+      "name": "Barnacle Bay - May",
+      "description": "Cheerful, busy older countrywoman in her sixties, a gardener with a bright, sunny, bouncy voice. Chatty, warm and a little scatterbrained, soft West Country English accent, easy to understand. Close, studio-quality recording.",
+      "preview": "Hello, hello! Come in, but mind the beans, they're shy. I was just telling the carrots about the weather. They don't get out much. Would you like a tomato? Have two. Have a bucket.",
+      "voice_id": "uqcf1elypQyH7EQYCIrd"
+    },
+    "june": {
+      "name": "Barnacle Bay - June",
+      "description": "Dry, grumpy but good-hearted older countrywoman in her sixties with a lower, flat, gravelly voice. Deadpan and stubborn, short sentences, soft West Country English accent, easy to understand. Close, studio-quality recording.",
+      "preview": "What do you want? I'm busy. The potatoes won't count themselves. No, I'm not angry. This is my face. You can sit down, if you can find a chair that's the right way up for you.",
+      "voice_id": "BzMOEfgJHS3TV1Fe5q3a"
+    },
+    "mole": {
+      "name": "Barnacle Bay - Mole",
+      "description": "Polite, mild, muddled little old gentleman with a soft, snuffly, nasal voice. Very courteous, short-sighted and confused, sweet and earnest, upper-class English accent. Close, studio-quality recording.",
+      "preview": "Good evening, madam. Or sir. Or wardrobe. Do forgive me, I left my lamp somewhere, and I can't find it without a lamp. May I offer you a worm? They're very fresh today.",
+      "voice_id": "kQqfzTftNjnWxPvD4ITN"
+    },
+    "bruna": {
+      "name": "Barnacle Bay - Bruna",
+      "description": "Big, strong, hearty woman in her forties with a deep, loud, husky voice, a harbour worker. Blunt, funny and good-hearted, slight Eastern European accent, easy to understand. Close, studio-quality recording.",
+      "preview": "Hey! You! Don't touch that rope! Good. Now we can be friends. I've lifted boats, I've lifted horses, and once I lifted a piano, because it was in my way. Are you hungry?"
+    },
+    "fitz": {
+      "name": "Barnacle Bay - Fitz",
+      "description": "Thin, sensitive, theatrical man in his thirties, a puppeteer with a quick, trembling, emotional tenor voice. Melodramatic, sweet and self-pitying, comic, clear English accent. Close, studio-quality recording.",
+      "preview": "Oh, it's hopeless. Completely hopeless! The curtain's too short, the chairs are too hard, and last night a seagull fell asleep in the front row. But the SHOW! Oh, the show is beautiful."
+    },
+    "moon": {
+      "name": "Barnacle Bay - Moon",
+      "description": "Mysterious, elegant older woman with a rich, smoky, slow and playful voice, a fortune teller at a night market. Amused, warm and theatrical, light Italian accent, easy to understand. Close, studio-quality recording.",
+      "preview": "Come closer, my darling. Closer. I won't bite, I've eaten. Everybody who comes here is looking for something. The clever ones know what it is. The lucky ones find something else."
     }
   }
 }

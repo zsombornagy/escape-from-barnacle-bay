@@ -12,7 +12,7 @@ GAME={
   start:{room:'card',x:160,y:130},
   titleRoom:'card',
   intro:()=>opening(),
-  onStart(){tune='';voyage='ashore';trying=null;turnsWas=turnsNow();resumeChapter();},
+  onStart(){tune='';voyage='ashore';trying=null;turnsWas=turnsNow();stageNow();resumeChapter();},
   music(){const m=room().music;return tune||(typeof m==='function'?m():m)||'title';},   // a room names its own tune, or says which
 };
 let tune='';   // what plays instead, during a scene

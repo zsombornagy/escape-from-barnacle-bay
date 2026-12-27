@@ -138,3 +138,46 @@ tunnel**. The idea to discover: what's below moves what's above.
 They give him mint, which grows on both sides.
 
 Keeps: jar, bell, stone, mint.
+
+## A thread through all five: the bow
+
+The rope's end from the opening, with Wilf's bow in it, stays in his pocket (`bow`) from the first scene on.
+Everybody looks at it and has something to say; nobody knows what it's for. On Salt Rock it proves to
+Wilf's grandmother that Wilf is alive: she taught him to tie his shoes.
+
+## Chapter four: the Night Market
+
+A hundred boats tied together, lanterns, masks. Nobody talks and nobody pays: the traders point at their
+signs, which show two pictures: what they want, and what they give. Every swap can be swapped back, so
+nothing's ever lost. His own boat is tied into the middle of the great knot. **Bruna** keeps the knot, and
+unties it for nobody before the show is over; and the show has had no ending for three years.
+**Fitz** the puppeteer: his moon broke, his lamp went out, his drum has a hole. **Madame Moon** explains
+the market, and keeps fireflies.
+
+Rooms: **knot** - **lane** - **bridge** (more stalls) - **theatre** - **backstage**.
+
+1. THE SWAPS. Three things to start with: a shell (in the boat), a button (between the planks), a bit of
+   rope (Bruna). Three to end with: a mirror (the moon), fireflies (the light), a drum (the thunder).
+   lane: shell>fish, rope>fish, button>scarf, fish>scarf; bridge: scarf>mirror, scarf>drum, fish>fireflies,
+   and a trap that isn't one: mirror>kite.
+2. THE SHOW. Three ropes backstage: blue (the sea rises), yellow (the moon falls), red (the storm). The
+   poster in front of the theatre shows the order, and Fitz tells the story as they're pulled. The last
+   picture is torn off. "And then...": the crab. It walks on stage and lifts the moon back up.
+He gets the fireflies in a jar.
+
+Keeps: jar, bow, bell, stone, mint, fireflies.
+
+## Chapter five: Salt Rock, and home
+
+White, flat and silent. **Pearl**, Wilf's grandmother, who has a lamp in the window and won't let anybody
+into the fog again, since it took her grandson.
+Rooms: **salt** (shore, pillars, the pickaxe stuck in salt), **mill**, **hut**; then the **fog**, and the **beach**.
+
+1. THE BOW. She holds his oars until he shows her the bow. She packs.
+2. THE SALT. Pickaxe: salt melts in warm water (kettle). A lump from the pillar. The mill has lost one of
+   its four sails: a sheet from the line. The jar under the spout. The brake.
+3. THE FOG. Four times it's the right souvenir: the bell (an echo tells where the rocks are), the stone
+   (his fingers are too cold to row), the fireflies (it gets dark), the mint (his nose is blocked by the
+   fog; then he smells soup, burning).
+4. HOME. Wilf and Pearl. The salt goes in. Everybody tastes. Silence. "...It was better before."
+   And he laughs, and puts the lid on the jar.

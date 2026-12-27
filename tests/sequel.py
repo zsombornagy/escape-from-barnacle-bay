@@ -35,7 +35,7 @@ def fumble_through(pg, steps, seed, tries=40):
         if pg.evaluate("P.ended"):
             return
         try_step(pg, step)
-    for _ in range(4):
+    for _ in range(8):
         for step in steps:
             if not pg.evaluate("P.ended"):
                 try_step(pg, step)

@@ -133,7 +133,7 @@
       still('two-tree',()=>{bareTree(62,112,70,-1.35,8,5,['#0c0a14','#24100a','#4a2412']);line(66,44,122,36,'#24100a',4);line(66,43,122,35,'#4a2412');for(let i=0;i<9;i++)foliage(48+i*9,34-noise(i)*12,11,7,MOSS,i*5);});
       const tip=during('the hive tips'),k=tip===null?0:Math.sin(Math.min(1,tip*2)*Math.PI/2)*(tip>0.85?(1-tip)/0.15:1);
       paintOnce('two-face',face);ctx.drawImage(STILL['two-face'],0,Math.round(breath(now)));
-      ctx.save();ctx.translate(108,38);ctx.rotate(k*0.9);R(0,-3,1,7,'#c4a468');for(let i=0;i<7;i++){const w=[4,7,9,10,10,8,5][i];R(-w,4+i*3,w*2,3,i%2?'#ae682e':'#dc9e50');R(-w,4+i*3,w*2,1,'#f6da9c');}circ(1,18,2.4,'#24100a');ctx.restore();
+      tilted(108,38,k*0.9,24,30,12,3,()=>{R(12,0,1,7,'#c4a468');for(let i=0;i<7;i++){const w=[4,7,9,10,10,8,5][i];R(12-w,7+i*3,w*2,3,i%2?'#ae682e':'#dc9e50');R(12-w,7+i*3,w*2,1,'#f6da9c');}circ(13,21,2.4,'#24100a');});
       if(tip!==null&&tip>0.25&&tip<0.95)for(let y=58;y<98;y++)R(109+Math.sin(y/6+now/200),y,3,1,y%3?'#ffcc40':'#fff290');
       if(f.fed){R(104,97,9,2,'#ffcc40');}
       // breath, warm out of his nose

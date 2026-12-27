@@ -5,6 +5,7 @@ const lullaby2=()=>'giant';
 // In the ear, with the tea: off into his dream.
 async function sleepNow(){
   const f=flags(),first=!f.dreamt;
+  if(f.handOpen)return heroSays("I've slept enough. He's got a good dream now, and he doesn't need me in it.");
   if(has('tea')){drop('tea');await tell("Good night, crab, wherever you are.");}else await tell("I'm still so tired. That's strong tea.");
   tune='hush';hero.hidden=true;trying='asleep';await wait(2400);trying=null;
   f.dreamt=true;tune='';putHero('dream',44,134,1);Sound.sfx('buoy');await wait(500);

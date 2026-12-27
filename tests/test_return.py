@@ -37,7 +37,8 @@ def test_every_line_has_its_voice(three):
 def test_everything_can_be_clicked_and_walked_to(three):
     one = ["gooseFed", "towerKey", "towerOpen", "odoWet", "umbrella", "anchor", "bucket", "ovenAnchor", "hatGiven", "crumbs", "owls", "weight", "cog"]
     two = ["dreamt", "cupT", "kettleT", "spoonT", "clothT", "sockT", "clothFlag", "crookT", "sun", "warm", "fed", "handOpen", "lanternT", "shroom"]
-    assert three.evaluate(REACH, [["gooseFed", "odoWet", "sun"], one + ["fed"], one + ["noon"] + two]) == []
+    assert three.evaluate(REACH, [["gooseFed", "odoWet", "sun"], one + ["fed"], one + ["noon"] + two,
+        ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen"], ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen", "ringOn", "glassesT", "moleSpecs", "moleReads", "sisters", "boatFree", "trowelT", "canT", "boneDug"]]) == []
 
 
 def test_every_room_can_be_drawn(three):

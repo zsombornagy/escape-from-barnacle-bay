@@ -35,3 +35,9 @@ function shutUmbrella(x,y){for(let i=0;i<24;i++){const w=1+Math.round(Math.sin(M
 function anchor(x,y){R(x-1,y-17,3,15,'#4a4652');R(x-1,y-17,1,15,'#a19ea8');R(x-5,y-14,11,2,'#63606c');R(x-2,y-20,5,1,'#807d88');R(x-3,y-19,1,3,'#807d88');R(x+3,y-19,1,3,'#4a4652');R(x-2,y-16,5,1,'#4a4652');
   for(let i=-8;i<=8;i++){const u=y-Math.round((i*i)/11);R(x+i,u-2,1,3,i<0?'#807d88':'#4a4652');}for(const s of [-1,1]){R(x+s*8-1,y-10,3,3,'#63606c');R(x+s*7,y-8,2,2,'#4a4652');}}
 function pail(x,y,full){for(let j=0;j<11;j++){const h=6-j*0.18;R(x-h,y-11+j,h*2,1,j===2||j===8?'#4a4652':'#945224');R(x-h,y-11+j,2,1,j===2||j===8?'#a19ea8':'#c8823c');R(x+h-2,y-11+j,2,1,'#4a2412');}oval(x,y-11,6,1.6,'#24100a');if(full)oval(x,y-11,5,1.2,'#7894ec');line(x-6,y-12,x,y-18,'#807d88');line(x+5,y-12,x,y-18,'#807d88');}
+// Something painted upright on a picture of its own, w by h, and shown turned by a round its point px,py, which lands on x,y.
+const TURNED=newCanvas(160,160);let turnedCtx=null;
+function tilted(x,y,a,w,h,px,py,paint){
+  const main=ctx;turnedCtx??=crisp(TURNED.getContext('2d'));turnedCtx.clearRect(0,0,160,160);ctx=turnedCtx;paint();ctx=main;
+  ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(Math.round(x),Math.round(y));ctx.rotate(a);ctx.drawImage(TURNED,0,0,w,h,-px,-py,w,h);ctx.restore();ctx.imageSmoothingEnabled=true;
+}

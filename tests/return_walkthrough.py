@@ -44,6 +44,29 @@ STEPS = [
     ("ear", "use", "mossy bed"),
     ("dream", "talk", "Bo", None, "a cook", "kind boy", "had soup"),
     ("hand", "use", "my boat"),
+    # the third island: the enormous turnip
+    ("garden", "pick", "pumpkin"),
+    ("garden", "use", "scarecrow", "pumpkin"),
+    ("garden", "pick", "trowel"),
+    ("garden", "use", "crooked flowers", "trowel"),
+    ("tree", "give", "dog", "bone"),
+    ("well", "pick", "watering can"),
+    ("well", "use", "well", "can"),
+    ("tree", "use", "tub", "canfull"),
+    ("garden", "pick", "turnip"),
+    # the letters
+    ("tunnel", "use", "tap", "ring"),
+    ("tunnel", "use", "tap"),
+    ("tunnel", "pick", "glasses"),
+    ("tunnel", "give", "the Mole", "glasses"),
+    ("under", "give", "June", "lettersM"),
+    ("garden", "give", "May", "lettersJ"),
+    # the tree
+    ("roots", "push", "red wheel"),
+    ("roots", "push", "red wheel"),
+    ("roots", "push", "blue wheel"),
+    ("roots", "push", "blue wheel"),
+    ("tree", "use", "my boat"),
     # what comes next isn't there yet
     ("nextisland", "look", "horizon"),
 ]

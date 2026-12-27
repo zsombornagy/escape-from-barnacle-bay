@@ -113,3 +113,28 @@ Each one changes the dream at once: sun, spring, and the monster is a kitten wit
    his pebble, which is always warm. The hand opens. A snore blows the boat out to sea.
 
 Keeps: jar, bell, stone.
+
+## Chapter three: the Upside-Down Island
+
+A garden in the golden afternoon. Twin sisters: **May** lives on top, **June** underneath, where she
+walks on the ceiling: the two of them have been standing foot to foot for years without a word, because
+each thinks the other stopped writing. **The Mole** has made his bed out of the letters: he can't see,
+and thought they were leaves. The snore has blown the boat into the top of a tree.
+
+Every place above has its twin below: **tree** / **roots**, **garden** / **June's kitchen**, **well** / **mole's
+tunnel**. The idea to discover: what's below moves what's above.
+
+1. THE ENORMOUS TURNIP (the old tale). It fills the way down. He pulls: no. It takes everybody, and the
+   smallest decides it: May (can't leave her seeds to the crows: the scarecrow needs a head, the pumpkin),
+   the dog (wants his bone: it's buried where the flowers grow crooked, trowel; he drops the red ring he
+   was carrying), the crab (up in the boat: it lets itself fall if there's water in the tub: watering can,
+   well). Then all pull.
+2. THE LETTERS. The mole needs glasses. May's fell down the well. Down below, the well ends in a big tap
+   whose wheel is missing: the dog's red ring. Water out, glasses out. The mole reads, is ashamed, and
+   gives back two bundles: May's letters to June, June's letters to May.
+3. THE TREE. With the sisters talking again (through the hole the turnip left), June lets him at the root
+   wheels. Left and right: each turn tilts the tree above. The boat has to slide down on the left, into
+   the sea; on the right are May's tomatoes.
+They give him mint, which grows on both sides.
+
+Keeps: jar, bell, stone, mint.

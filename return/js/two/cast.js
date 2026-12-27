@@ -34,9 +34,7 @@ defineCharacter('lull',{name:'Nurse Lull',stranger:'nurse',colour:'#cce0fc',mout
 
 defineCharacter('bo',{name:'Bo',stranger:'little boy',colour:'#ffe45c',mouth:[11,12,3],eye:[10,7,2,4],
   again:["I said that already.","You forgot? It's all right. I forget things in dreams, too.","Again? All right."],
-  talk(){const f=flags(),good=f.sun&&f.warm&&f.fed;if(good&&!f.handOpen)return bedtime();return conversation(()=>f.handOpen?[
-    ["Are you all right now?",()=>tell('bo',"The cat is asleep on my feet. I can't move. It's great.")],
-    ["Goodbye.",null]]:[
+  talk(){const f=flags(),good=f.sun&&f.warm&&f.fed;if(good)return bedtime();return conversation(()=>[
     ["Who are you?",()=>tell('bo',"I'm Bo. I'm the biggest boy in the world. But not in here. In here I'm small.")],
     ["What's wrong?",()=>tell('bo',...[!f.sun&&"It's so dark. It's been dark for ever.",!f.warm&&"And I'm cold. My foot is so cold. Only the one.",!f.fed&&"And IT is over there. It growls. I think it's hungry."].filter(Boolean))],
     f.sun?["Is the light better?",()=>tell('bo',f.fed?"Yes! I can see everything! And look, it's only a CAT!":"Yes! There's a sun! It smells a bit of lamp.")]:null,

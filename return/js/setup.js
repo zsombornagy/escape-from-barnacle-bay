@@ -12,10 +12,12 @@ GAME={
   start:{room:'card',x:160,y:130},
   titleRoom:'card',
   intro:()=>opening(),
-  onStart(){tune='';resumeChapter();},
-  music(){return tune||room().music||'title';},   // a room names its own tune
+  onStart(){tune='';voyage='ashore';trying=null;resumeChapter();},
+  music(){const m=room().music;return tune||(typeof m==='function'?m():m)||'title';},   // a room names its own tune, or says which
 };
 let tune='';   // what plays instead, during a scene
+let voyage='ashore',crabBack=false,alongside=false,dawn=false;   // the first game's beach asks for these
+let trying=null;   // what's being tried out in a machine just now, for its picture
 const opening=()=>nextChapter();
 
 // Several lines in a row: whoever is named says what follows, until the next name.

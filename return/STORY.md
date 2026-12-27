@@ -1,0 +1,89 @@
+# SPOILERS: the whole story of part three
+
+Don't open this if you mean to play it.
+
+## In short
+
+It's foggy at Barnacle Bay again, and Fennimore cooks. The one thing nobody on the island has is SALT:
+the old salt pig on his shelf is empty. He rows out "for five minutes" to the next rock to fetch some,
+with a rope tied to the beach so that he can find his way back. The knot was tied by Wilf. The fog that
+hides the island from everybody now hides it from him: he can't find home, because he helped to make it
+impossible to find. That is the joke and the engine of the whole game.
+
+**Why he can't go back:** the currents round the bay run one way, in a great ring of five islands, like
+water round a plug. Every island can only be left on the side where the current runs away from it. The
+ring ends where it began: Barnacle Bay is the last island in it. So he does get home, by going forward.
+
+**What he needs to get in through the fog:** something from each island. He doesn't know that he's
+collecting anything. He keeps one souvenir from each, because somebody gives it to him as a thank you,
+and each is an ordinary thing. In the fog at the end the five senses find the way that the eyes can't:
+  1. a bell          (hearing)   from the Island of Bells
+  2. a warm stone    (touch)     from the Sleeping Island
+  3. a sprig of mint (smell)     from the Upside-Down Island
+  4. a firefly jar   (sight)     from the Night Market
+  5. salt            (taste)     from Salt Rock, and it was next door to home all along
+Last scene: supper. The soup has salt in it. Everybody goes quiet. "It was better before."
+
+## Tone and language
+
+The players are children who don't speak English at home. Short sentences. Everyday words. No puzzle
+depends on a pun, a rhyme or a rare word: what to do can always be SEEN in the picture or found out by
+trying. Jokes may be dry, but the line has to work for someone who misses the joke. No strong accents
+in the spelling. Nobody is cruel, nobody dies, nobody is a villain; people are stuck, and he helps.
+
+## The islands
+
+1. **The Island of Bells.** Everybody lives by the bells, and the great clock has stopped at five to
+   twelve. It's been five to twelve for years: lunch is at twelve, so nobody has had lunch. The harbour
+   gate opens at noon. He has to make it noon.
+2. **The Sleeping Island.** A giant sleeps here; the hills are his knees and nose. The boat lies in his
+   closed hand. Nobody may wake him, all is done in whispers. He has a bad dream; mend the dream.
+3. **The Upside-Down Island.** A garden island run by two sisters who haven't talked for years, one
+   above ground and one below it. What's done upstairs changes things downstairs. Bring them together.
+4. **The Night Market.** A hundred boats tied together. Nobody uses money: everything is swapped. A long
+   chain of swaps, and a sad puppet theatre that needs an ending for its play.
+5. **Salt Rock.** White, empty and quiet; one old woman, Wilf's grandmother, who has been waiting for a
+   letter. All the threads meet: the rope's end with Wilf's knot is here. Then the fog, and home.
+
+A companion for the whole trip: **the crab** that pinched him in part one. It's in the boat's bucket.
+It never talks (it claps), but it points at nothing and gives no hints; it only has opinions.
+
+## Chapter one: the Island of Bells
+
+Rooms: **quay** - **square** - **bakery**, **workshop**, **clock tower (inside, at the top)**.
+
+People: **Odo**, the gatekeeper (stands at the harbour gate, does everything by the clock);
+**Madame Brioche**, the baker (her loaves have been "nearly ready" for years);
+**Tilda**, a girl of nine who mends things in her grandfather's workshop (her grandfather is asleep in
+his chair, because nap time ends at twelve); **the Mayor**, up a ladder in the square, holding a pair of
+scissors in front of a ribbon, about to open the new fountain "at twelve o'clock sharp".
+
+What's wrong with the clock, all of it to be seen from inside the tower:
+  * a cog is missing (an empty axle between two cogs)
+  * the weight is gone from its rope (an empty hook; the counterweight's place)
+  * a family of owls has a nest between the hammer and the bell
+
+Puzzles:
+  1. TOWER KEY. The tower door is locked. The key hangs round the neck of the Mayor's goose, which
+     guards the door and chases him off. The goose follows bread. Madame Brioche gives nobody bread
+     before twelve; but there are crumbs in the tray under her cooling rack (pick: a bag of crumbs).
+     Give the goose the crumbs: it eats, and the key can be taken.
+  2. THE COG. In the workshop there are three cogs on the wall, big, middle, small. The empty axle can be
+     seen in the tower, and so can the gap round it. Tilda lets him borrow one at a time: he brings it
+     back for another. The wrong ones are visibly too big or too small when tried. (Middle.)
+  3. THE WEIGHT. Something heavy with a ring on it. The baker's dough bucket: Madame Brioche would part
+     with it if she had something else to hold her oven door shut. He swaps it for the boat's anchor
+     (quay). The bucket alone is too light: it has to be filled. At the fountain in the square? It's dry:
+     it opens at twelve. The pump on the quay works: a bucket of water hangs on the hook, just right.
+  4. THE OWLS. They won't leave, they need somewhere better: a box, high up. The Mayor's top hat: he
+     keeps it on because of the sun, and would swap it for shade: Odo's striped umbrella, which Odo uses
+     for rain only, and it hasn't rained since. The pump again: the handle sprays Odo when it's pushed
+     with the sluice on the other side open ... he puts up his other hat and lends the umbrella away.
+     (Simplified in the building of it: spray Odo, he goes in to change, the umbrella is left behind.)
+     Hat in the tower's window: the owls move in.
+  5. Then push the pendulum. The hands go: twelve. The bell. The whole island wakes up at once: bread out,
+     ribbon cut, fountain on, grandfather awake, gate open. Everybody eats lunch.
+     Tilda gives him the small brass bell. He leaves by the gate, and the current takes the boat. Odo:
+     "It only goes one way, you know." "Now you tell me."
+
+Keeps: bell, ladle.

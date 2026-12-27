@@ -1,8 +1,13 @@
 """Part three, in return/: it can be played to the end, whatever is tried on the way, and its chapters
 leave behind what they should."""
+import sys
+
 import pytest
+from conftest import ROOT
 from return_walkthrough import STEPS
-from sequel import REACH, fumble_through, open_sequel, play
+from sequel import REACH, fumble_through, open_sequel, play, silent_lines
+
+sys.path.insert(0, str(ROOT / "tools"))
 
 
 @pytest.fixture
@@ -24,8 +29,13 @@ def test_nothing_that_is_tried_spoils_it(three, seed):
     fumble_through(three, STEPS, seed)
 
 
+def test_every_line_has_its_voice(three):
+    from secret import UNVOICED
+    assert not silent_lines(three, STEPS, "return", UNVOICED)
+
+
 def test_everything_can_be_clicked_and_walked_to(three):
-    assert three.evaluate(REACH, []) == []
+    assert three.evaluate(REACH, [["gooseFed", "odoWet"], ["gooseFed", "towerKey", "towerOpen", "odoWet", "umbrella", "anchor", "bucket", "ovenAnchor", "hatGiven", "crumbs", "owls", "weight", "cog"], ["gooseFed", "towerKey", "towerOpen", "odoWet", "umbrella", "anchor", "bucket", "ovenAnchor", "hatGiven", "crumbs", "owls", "weight", "cog", "noon"]]) == []
 
 
 def test_every_room_can_be_drawn(three):

@@ -191,15 +191,3 @@ const wilfsLog=(x,y)=>{R(x,y-30,8,10,'#2c28a0');R(x+1,y-29,6,2,'#f0f0e8');R(x+7,
 
 // Percy's face, wherever he is: the head from Quibble's shelf
 function paintPercy(x,y){circ(x,y,5,'#85653c');R(x-5,y-6,11,3,'#18141f');R(x-6,y-4,2,6,'#18141f');R(x-3,y-2,2,1,'#fff290');R(x+2,y-2,2,1,'#fff290');R(x-1,y-1,2,3,'#a68450');R(x-3,y+3,6,mouthOpen('percy')?2:1,'#24100a');}
-
-// The goat: shaggy, brown and white, with a great deal of horn. chewing moves its jaw.
-function paintGoat(x,y,now,{chewing=false,combed=false}={}){
-  shadow(x,y,18,0.35);const c=['#453320','#85653c','#c4a468','#dcc288'],jaw=chewing&&Math.floor(now/180)%2;
-  for(const u of [-13,-8,6,11]){R(x+u,y-11,3,11,c[0]);R(x+u,y-2,3,2,'#0c0a14');}
-  for(let u=-16;u<16;u++){const t=1-(u/17)**2,top=y-28-Math.round(3*t),end=y-10+(combed?0:Math.round(noise(u*3.1)*6));R(x+u,top,1,end-top,noise(u*7.7)<0.35?c[1]:noise(u*5.1)<0.5?c[2]:c[3]);R(x+u,top,1,2,'#efdcae');}
-  R(x-22,y-38,9,14,c[2]);R(x-27,y-36,8,8,c[2]);R(x-27,y-36,8,2,c[3]);R(x-28,y-32+jaw,5,3,c[1]);R(x-27,y-33,1,1,'#0c0a14');   // the head, to the left
-  R(x-20,y-35,2,2,'#ffe45c');R(x-20,y-34,2,1,'#0c0a14');R(x-23,y-28+jaw,3,6,'#efdcae');R(x-14,y-37,5,3,c[1]);
-  line(x-19,y-38,x-15,y-46,'#807d88',2);line(x-15,y-46,x-9,y-46,'#a19ea8',2);line(x-9,y-45,x-7,y-41,'#807d88',2);
-  R(x+15,y-31,4,3,c[3]);
-  speaksAt('goat',x-20,y-52);
-}

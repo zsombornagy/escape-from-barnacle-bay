@@ -104,7 +104,7 @@ def keep(who, n, keep_old=False):
     saved = call("POST", "/v1/text-to-voice", {
         "voice_name": v["name"], "voice_description": chosen["description"], "generated_voice_id": chosen["id"],
         "played_not_selected_voice_ids": [m["id"] for m in made if m is not chosen]})
-    old = v["voice_id"]
+    old = v.get("voice_id")   # none yet, for somebody new
     v["voice_id"], v["description"] = saved["voice_id"], chosen["description"]
     save_config(cfg)
     if old and not keep_old:

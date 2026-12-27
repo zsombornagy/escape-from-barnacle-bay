@@ -20,6 +20,30 @@ STEPS = [
     ("tower", "use", "window", "hat"),
     ("tower", "push", "pendulum"),
     ("quay", "use", "my boat"),
+    # the second island: into the dream
+    ("belly", "pick", "cup"),
+    ("belly", "pick", "kettle"),
+    ("belly", "pick", "wooden spoon"),
+    ("belly", "pick", "blue flowers"),
+    ("face", "use", "nose", "kettle"),
+    ("item", "use", "cup", "flower"),
+    ("item", "use", "flowercup", "hot"),
+    ("ear", "pick", "glowing mushroom"),
+    ("ear", "use", "mossy bed", "tea"),
+    ("dream", "use", "door"),
+    # light
+    ("hand", "give", "Pim", "shroom"),
+    ("face", "use", "eye", "lantern2"),
+    # warmth
+    ("belly", "pick", "tablecloth"),
+    ("hand", "use", "flag", "cloth2"),
+    ("feet", "use", "bare foot", "sock"),
+    # and something to eat
+    ("belly", "use", "crook", "spoon2"),
+    ("face", "use", "beehive", "crook"),
+    ("ear", "use", "mossy bed"),
+    ("dream", "talk", "Bo", None, "a cook", "kind boy", "had soup"),
+    ("hand", "use", "my boat"),
     # what comes next isn't there yet
     ("nextisland", "look", "horizon"),
 ]

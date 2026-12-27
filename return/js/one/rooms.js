@@ -28,7 +28,7 @@
       {name:'sea',box:[0,70,134,24],stand:[60,118],look:["It's blue. I'd forgotten that the sea is blue. At home it's mostly grey, and wet.","No fog at all. It feels a bit rude, not having any fog."],talk:"'Which way is home?' It just waves."},
       {name:'harbour gate',box:[134,42,72,46],stand:[140,116],look:()=>heroSays(flags().noon?"The gate's open! There's the sea, and it's going somewhere.":"Big iron bars, right down into the water. That's the only way out, and it's shut."),
         open:()=>flags().noon?heroSays("It's open already."):tell('odo',"At TWELVE, sir!",'fennimore',"It was worth a try."),push:"It's iron, and it's over there."},
-      {name:'my boat',box:[24,88,96,22],stand:[74,115],reach:false,useAlone:leave,walk:leave,
+      {name:'my boat',main:'use',box:[24,88,96,22],stand:[74,115],reach:false,useAlone:leave,walk:leave,
         look:()=>heroSays(flags().anchor?"My boat. It hasn't got an anchor now. I hope it stays.":"My boat. It's tired. So am I."),
         push:leave,pick:"I came here in it. I'm not carrying it."},
       {name:'crab',box:[50,78,24,16],stand:[62,115],look:["The crab from Barnacle Bay. It's sitting in my boat as if it had paid for it.","It's watching the gate. It doesn't like gates."],

@@ -87,3 +87,29 @@ Puzzles:
      "It only goes one way, you know." "Now you tell me."
 
 Keeps: bell, ladle.
+
+## Chapter two: the Sleeping Island
+
+Night, a big moon, everybody whispers. The island is a giant asleep on his back. The idea to discover:
+**what happens to him outside happens in his dream.** In the dream he's a small boy, Bo, on a rock in the
+cold and the dark, and something growls at him.
+
+Rooms: **hand** (shore; his fist has shut round the boat), **belly** (the middle: table, flowers, sheep),
+**feet**, **face**, **ear**, and the **dream**.
+People: **Pim** (night watchman, by the flagpole in the hand room, afraid of the dark); **Nurse Lull** (at
+the tea table on the belly); **Bo** (in the dream).
+
+1. INTO THE DREAM. Lull says you share the dream of whoever you sleep next to. In the ear there's a bed
+   of moss. He isn't sleepy: tea. Cup and kettle from Lull's table; the flower the bees have fallen
+   asleep on (three kinds grow there); the water is heated in the warm breath from the nose.
+2. IT'S DARK in the dream: a light on his closed eye. Pim's lantern, for a glowing mushroom (from the ear).
+3. IT'S SNOWING: one foot is bare. The other sock is the island's flag. Pim wants a flag for a flag: the
+   tablecloth, which comes off once cup, kettle and spoon are off the table.
+4. IT GROWLS: that's his empty stomach (the belly growls at the same moments). A beehive hangs over his
+   open mouth: tip it with the shepherd's crook, which holds the sheep's gate shut. The wooden spoon from
+   the table holds it as well.
+Each one changes the dream at once: sun, spring, and the monster is a kitten with a big shadow.
+5. THE STORY. Bo wants a story before he lets go: three choices, nothing frightening in it. He gives him
+   his pebble, which is always warm. The hand opens. A snore blows the boat out to sea.
+
+Keeps: jar, bell, stone.

@@ -4,7 +4,8 @@
    A character is a sprite (js/gfx/sprites.js), drawn facing right and mirrored when needed, with
    x,y the point between the feet. Over it go the things that move: the eye blinks, the mouth opens
    while they speak, and a character who walks swings their legs. Where these are is part of the
-   character (see defineCharacter in js/engine/world.js), in the sprite's pixels: eye [x,y,height],
+   character (see defineCharacter in js/engine/world.js), in the sprite's pixels: eye [x,y,height,
+   and how far to the right a second one is, if they have two],
    mouth [x,y,width,colour,how many rows it opens], and walk {hip, legs}: the row the legs start
    at, and the sprite with their walking legs. Poses, if they have any, are whole pictures of them
    reaching for something, side by side in one sprite (poses, see js/game/cast/fennimore.js). */
@@ -50,7 +51,7 @@ function drawPerson(who,x,y,opts){
   g.clearRect(0,0,SCRATCH.width,SCRATCH.height);
   if(pose)g.drawImage(spriteCanvas(c.poses.sprite),pose.n*c.poses.w,0,c.poses.w,s.h,0,0,c.poses.w,s.h);
   else g.drawImage(frame?stride(c,id,frame):spriteCanvas(id),0,0);
-  if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1]=c.eye;g.fillStyle=spritePixel(id,ex,ey+eh)||'#000';g.fillRect(headx+ex,ey+dip,1,eh);}
+  if(c.eye&&(now+x*97)%3700<140){const [ex,ey,eh=1,other]=c.eye;for(const at of other?[ex,ex+other]:[ex]){g.fillStyle=spritePixel(id,at,ey+eh)||'#000';g.fillRect(headx+at,ey+dip,1,eh);}}
   const open=c.mouth?mouthOpen(who):0;   // see speech.js: it follows the voice clip, or the text
   if(open){
     const [mx,my,mw,colour='#3c0806',tall=2]=c.mouth;g.fillStyle=colour;g.fillRect(headx+mx,my+dip,mw,1);

@@ -1,71 +1,192 @@
 "use strict";
 
-/* ---------- the new people, painted by code at the game's scale: a first version ----------
+/* ---------- the new people, painted by code at the game's scale ----------
    figure(id,w,h,paint) makes a sprite like those in ../js/game/sprites.js, facing right. */
 function figure(id,w,h,paint){
-  const c=newCanvas(w,h),main=ctx;ctx=crisp(c.getContext('2d'));paint();ctx=main;
-  SPRITES[id]={w,h,rows:[],colours:[],canvas:c};
+  const c=newCanvas(w,h),main=ctx,g=c.getContext('2d',{willReadFrequently:true});ctx=crisp(g);paint();ctx=main;
+  // its pixels' colours, as a drawn sprite has them: people.js asks for the skin round an eye, to blink with
+  const d=g.getImageData(0,0,w,h).data,colours=[],rows=[];
+  for(let y=0;y<h;y++){let row='';for(let x=0;x<w;x++){const k=(y*w+x)*4;if(!d[k+3]){row+='.';continue;}
+    const hex='#'+[0,1,2].map(n=>d[k+n].toString(16).padStart(2,'0')).join('');let at=colours.indexOf(hex);if(at<0)at=colours.push(hex)-1;row+='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[at]||'a';}rows.push(row);}
+  SPRITES[id]={w,h,rows,colours,canvas:c};
 }
-// a head: skin in three tones, x,y its top left, 9 wide and 11 high, the face to the right
-function head(x,y,[dark,mid,lit]){
-  R(x+1,y,7,11,mid);R(x,y+2,1,6,dark);R(x+8,y+2,1,3,lit);R(x+4,y+1,4,4,lit);R(x+8,y+5,2,2,lit);R(x+9,y+7,1,1,mid);   // the nose sticks out
-  R(x+1,y+7,2,4,dark);R(x+3,y+10,4,1,dark);R(x+6,y+4,1,2,'#0c0a14');R(x+5,y+3,3,1,dark);R(x+6,y+8,2,1,'#5a2c22');
-  R(x+2,y+11,4,2,dark);   // the neck
+// Cloth: the shape paint() draws, in the colours of ramp (dark to light), rounded by the light from
+// the upper left, with folds hanging down it. deep is how strong the folds are.
+const CLOTH=newCanvas(64,80);
+function cloth(ramp,seed,paint,deep=0.5){
+  const main=ctx,g=CLOTH.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,64,80);ctx=crisp(g);paint();ctx=main;
+  const d=g.getImageData(0,0,64,80).data,on=(x,y)=>x>=0&&y>=0&&x<64&&y<80&&d[(y*64+x)*4+3]>127,top=ramp.length-1;
+  for(let y=0;y<80;y++)for(let l=0;l<64;l++){
+    if(!on(l,y))continue;
+    let r=l;while(on(r+1,y))r++;
+    for(let x=l;x<=r;x++){
+      const u=(x-l+0.5)/(r-l+1);let v=0.98-Math.abs(u-0.36)*1.5+(smoothNoise(x/2.2+y*0.08,y/9,seed)-0.5)*deep;
+      if(!on(x,y-1))v+=0.25;if(!on(x,y+1))v-=0.3;if(x===r&&r-l>3)v-=0.4;
+      R(x,y,1,1,ramp[clamp(Math.round(v*top),0,top)]);
+    }
+    l=r;
+  }
 }
-const PALE=['#c47a54','#f0ba90','#fcd8b4'],TAN=['#7c4030','#c47a54','#de9a70'],PINK=['#c47a54','#de9a70','#f0ba90'];
+// A small picture drawn by hand: a letter a pixel, '.' is clear.
+function pixels(x,y,colours,...rows){rows.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')R(x+i,y+j,1,1,colours[c]);}));}
+const SKIN={d:'#7c4030',m:'#c47a54',l:'#de9a70',k:'#0c0a14',r:'#a05a40',R:'#5a2c22'},FAIR={d:'#a05a40',m:'#de9a70',l:'#f0ba90',L:'#fcd8b4',k:'#0c0a14',r:'#a05a40',R:'#5a2c22',p:'#d24024'};
+const COAL=['#0c0a14','#18141f','#26222e','#36323e','#4a4652'];
 
-// Inspector Grimsby: a black coat buttoned up to the chin, grey hair in a hard bun, a ledger under her arm
-figure('grimsby',22,58,()=>{
-  R(2,3,5,5,'#63606c');R(2,3,3,2,'#a19ea8');head(7,3,PALE);
-  R(6,1,9,3,'#807d88');R(6,1,8,1,'#c4c2ca');R(6,4,3,6,'#807d88');R(7,4,1,5,'#a19ea8');
-  R(12,6,4,3,'#0c0a14');R(13,7,2,1,'#cce0fc');   // spectacles
-  R(7,14,8,3,'#ffffff');R(9,15,4,1,'#c4c2ca');
-  poly('#18141f',5,17,16,17,18,30,17,54,4,54,4,30);R(5,18,3,34,'#26222e');R(15,20,2,32,'#0c0a14');
-  for(let y=20;y<48;y+=5)R(11,y,1,2,'#ffcc40');
-  R(4,31,14,2,'#36323e');R(3,18,4,15,'#26222e');R(3,18,1,14,'#4a4652');R(4,32,4,3,'#f0ba90');
-  R(6,25,9,10,'#5e100a');R(6,25,9,1,'#861a10');R(14,26,1,9,'#efdcae');R(8,28,5,2,'#ffcc40');   // the ledger
-  R(5,54,5,4,'#0c0a14');R(12,54,6,4,'#0c0a14');R(5,54,4,1,'#36323e');R(12,54,4,1,'#36323e');
+// Inspector Grimsby: a black coat buttoned up to the chin, an iron-grey bun with a pencil in it, a ledger held close
+figure('grimsby',26,60,()=>{
+  R(8,54,5,5,'#0c0a14');R(8,54,1,4,'#26222e');R(7,58,7,1,'#0c0a14');R(15,54,5,5,'#0c0a14');R(15,54,1,4,'#36323e');R(15,58,8,1,'#0c0a14');   // boots
+  cloth(COAL,3,()=>poly('#000000',8,17,17,17,19,22,18,31,21,54,5,54,8,31,6,22),0.7);     // the coat, down to her ankles
+  R(5,53,17,1,'#0c0a14');R(13,33,1,20,'#0c0a14');for(let y=36;y<52;y+=4)R(15,y,1,1,'#ffcc40');
+  R(8,31,10,1,'#4a4652');R(8,32,10,1,'#0c0a14');R(14,31,2,2,'#dc9e50');                     // a belt
+  cloth(COAL,8,()=>poly('#000000',5,19,9,18,10,30,8,35,4,31));                           // her near arm
+  cloth(['#24100a','#5e100a','#861a10','#ae2818'],5,()=>poly('#000000',9,23,19,22,20,33,10,34),0.2);   // the ledger
+  R(19,23,1,10,'#efdcae');R(10,33,10,1,'#efdcae');R(12,26,5,1,'#ffcc40');R(12,28,4,1,'#ffcc40');
+  pixels(8,32,FAIR,'mllm','dllm','.dd.');pixels(17,27,FAIR,'ml','dl','ml');
+  pixels(8,14,{w:'#ffffff',g:'#c4c2ca',k:'#26222e'},'.gwwwwwg.','kgwwkwwgk','kkgwkwgkk');   // a starched collar
+  pixels(5,1,{G:'#807d88',g:'#4a4652',W:'#c4c2ca',w:'#a19ea8',...FAIR,c:'#a0bcf4',C:'#ffffff',y:'#ffcc40'},
+    '.....wWWWw......',
+    '.gg.wWwwwGGG....',
+    'gGWgGwwGGGGGG...',
+    'gGwGgGGGgmllLm..',
+    'ggGgGGGmmlLLLm..',
+    'yygggGmmkkllkk..',
+    '..ygggmkCckkCck.',
+    '....gddkcckkcckl',
+    '....mdmmkklllkkL',
+    '....mmmmlllmlllm',
+    '.....dmmlllmmm..',
+    '.....ddmllRRRR..',
+    '......dmmllllm..',
+    '......dddmmmd...');
 });
-// Agatha Wick: small and round, a shawl, white hair, needles, and the end of a scarf
-figure('agatha',24,46,()=>{
-  circ(8,4,3.6,'#e4e2e8');R(6,1,3,2,'#ffffff');head(8,5,PINK);
-  R(7,4,9,3,'#c4c2ca');R(7,4,8,1,'#ffffff');R(7,6,2,6,'#c4c2ca');
-  R(12,8,2,3,'#807d88');R(15,8,2,3,'#807d88');R(13,9,1,1,'#cce0fc');R(16,9,1,1,'#cce0fc');
-  poly('#46207a',5,18,17,18,20,30,21,43,3,43,4,30);poly('#642a8c',6,19,13,19,13,42,5,42);
-  poly('#b050a4',4,18,18,18,20,26,11,31,3,26);poly('#d474bc',5,18,13,18,12,24,6,24);for(let i=0;i<5;i++)R(5+i*3,26+i%2,1,3,'#8a3a98');
-  R(14,28,6,3,'#f0ba90');line(16,31,23,25,'#e4e2e8');line(15,26,23,31,'#a19ea8');
-  for(let i=0;i<8;i++)R(18,30+i*2,5,2,i%2?'#ae2818':'#ffcc40');
-  R(6,43,5,3,'#4a2412');R(13,43,6,3,'#4a2412');
+// Agatha Wick: small and round in a fringed shawl, sitting, her hair in a cloud
+figure('agatha',26,46,()=>{
+  cloth(['#180c34','#321458','#46207a','#642a8c'],4,()=>poly('#000000',6,25,18,25,21,30,24,42,3,42,4,30),0.8);   // skirts
+  R(14,42,6,3,'#7a401c');R(14,42,5,1,'#ae682e');R(14,44,8,1,'#24100a');R(6,42,5,3,'#4a2412');                       // slippers
+  cloth(['#642a8c','#8a3a98','#b050a4','#d474bc','#eca0d8'],9,()=>poly('#000000',5,17,17,17,21,24,20,30,12,33,4,30,2,24));   // the shawl
+  for(let i=0;i<8;i++)R(4+i*2,30+[0,1,2,2,2,2,1,0][i],1,3,i%2?'#8a3a98':'#d474bc');
+  R(9,18,1,11,'#8a3a98');R(13,18,1,3,'#eca0d8');circ(13,20,1.4,'#ffcc40');
+  pixels(17,26,FAIR,'.mll','mlLl','dmll');
+  R(9,16,5,3,'#a05a40');R(11,16,3,2,'#de9a70');
+  pixels(3,1,{w:'#ffffff',g:'#e4e2e8',G:'#c4c2ca',h:'#a19ea8',...FAIR,c:'#cce0fc',C:'#ffffff',b:'#5a6ee0',f:'#807d88'},
+    '....gwg.........',
+    '..gGwwwwg.......',
+    '..hGgwwggwwg....',
+    '.gwgGGgwwwwwg...',
+    'gwwwgGwwgggwwg..',
+    'GgwwgGwggllLgg..',
+    'hGggGGgglllLLl..',
+    '.hGgGhmmlllLlL..',
+    '..hGhdfffllfff..',
+    '...hmdfCcffCcfl.',
+    '....dmfcbffcbfLl',
+    '....mmmfffllffLm',
+    '.....mpplllllll.',
+    '.....dmpllRRRl..',
+    '......dmllllll..',
+    '.......ddmmmm...');
 });
 // Mortimer: long and thin, all in black with a very tall hat, and the happiest face on the island
-figure('mortimer',22,66,()=>{
-  R(6,0,9,10,'#18141f');R(6,0,2,10,'#36323e');R(6,8,9,2,'#642a8c');R(3,10,16,2,'#26222e');R(3,10,12,1,'#4a4652');
-  head(7,12,PINK);R(6,12,3,7,'#ae682e');R(13,20,3,1,'#5a2c22');R(12,19,1,1,'#5a2c22');R(15,18,1,1,'#d24024');
-  R(8,24,6,3,'#ffffff');R(10,25,2,3,'#642a8c');
-  poly('#18141f',5,26,16,26,17,46,4,46);R(5,27,3,18,'#36323e');R(12,29,1,14,'#4a4652');
-  R(3,27,3,18,'#26222e');R(3,27,1,17,'#4a4652');R(3,45,3,3,'#f0ba90');R(15,28,3,14,'#0c0a14');R(16,41,3,3,'#f0ba90');
-  R(6,46,4,17,'#26222e');R(11,46,4,17,'#18141f');R(6,46,1,17,'#36323e');
-  R(5,63,6,3,'#4a2412');R(11,63,7,3,'#4a2412');R(5,65,13,1,'#24100a');
+figure('mortimer',26,68,()=>{
+  pixels(7,62,{k:'#0c0a14',b:'#26222e',B:'#36323e'},'bBBk..bBBk...','bbbk..bbbk...','bbbbk.bbbbbk.','kkkkkkkkkkkkk');
+  cloth(COAL,2,()=>poly('#000000',8,45,13,45,12,62,8,62),0.2);cloth(COAL,6,()=>poly('#000000',13,45,17,45,17,62,13,62),0.2);
+  cloth(['#0c0a14','#18141f','#26222e','#36323e','#4a4652'],5,()=>poly('#000000',7,26,17,26,18,33,16,43,14,46,8,46,6,54,4,52,6,36),0.5);   // the tail coat
+  poly('#c4c2ca',11,26,16,26,15,35,13,36);R(12,26,3,9,'#ffffff');for(const y of [31,33])R(14,y,1,1,'#26222e');
+  pixels(11,26,{p:'#642a8c',P:'#b050a4'},'pP.pP','.PpP.','pP.pp');                       // a purple cravat, for a gravedigger's best day
+  line(10,27,13,38,'#4a4652');line(17,27,15,38,'#0c0a14');
+  cloth(COAL,9,()=>poly('#000000',5,28,9,27,10,38,14,41,13,43,7,42,5,37));                // his arm, hands together
+  pixels(13,39,FAIR,'.mll','mLLl','dmml');
+  pixels(4,0,{k:'#0c0a14',K:'#18141f',b:'#26222e',B:'#36323e',G:'#4a4652',q:'#46207a',Q:'#8a3a98',h:'#7a401c',H:'#ae682e',...FAIR},
+    '....bBGGbbKKk...',
+    '....bBGbbbKKk...',
+    '....bBGbbbKKk...',
+    '....bBGbbbKKk...',
+    '....bBBbbbKKk...',
+    '....bBGbbbKKk...',
+    '....bBBbbKKKk...',
+    '....qQQqqqqqq...',
+    '....qQQqqqqqq...',
+    '....qQQqqqqqqk..',
+    '.bBGGBBbbbbbbKKk',
+    '..kkkkkkkkkkkkk.',
+    '.....hHHmllLl...',
+    '....hHHmmlLLLl..',
+    '....hHhmkkllkk..',
+    '....hHmmlkllkl..',
+    '....hHdmllllLLl.',
+    '....hHmmlllmLLLl',
+    '....hHHppllllmm.',
+    '....hHHmRlllRl..',
+    '.....hHmlRRRl...',
+    '......ddmllll...',
+    '......dmmmlm....',
+    '.......ddmm.....',
+    '.......dmmm.....');
 });
-// Captain Barnacle: a ghost, with a cook's hat, a captain's beard and nothing much below the knees
-figure('barnacle',30,58,()=>{
-  const g=['#3838bc','#5a6ee0','#7894ec','#a0bcf4','#cce0fc'];
-  circ(13,5,5,g[4]);circ(19,5,4.5,g[4]);circ(9,7,3.5,g[3]);R(8,8,14,5,g[3]);R(9,8,6,5,g[4]);R(8,12,14,1,g[1]);
-  R(10,13,11,9,g[3]);R(17,14,4,4,g[4]);R(21,17,2,2,g[4]);R(17,16,2,2,'#100e4e');R(16,14,4,1,g[1]);
-  poly(g[2],7,16,11,20,22,19,23,26,18,34,10,32,7,26);poly(g[3],9,20,12,21,20,21,20,26,15,31,11,28);R(17,21,4,1,'#221c84');
-  poly(g[1],5,28,23,28,27,42,25,50,21,46,18,56,14,48,10,55,8,47,3,51,4,40);poly(g[2],8,29,20,29,22,44,18,47,14,44,10,46,7,43);
-  R(10,31,9,12,g[4]);R(10,31,9,1,g[3]);R(12,34,5,1,g[2]);
-  R(22,30,5,3,g[2]);R(25,29,4,4,g[4]);R(2,31,4,10,g[2]);R(2,40,4,3,g[4]);
+// Captain Barnacle: a ghost, with a cook's hat, a captain's coat and beard, and nothing much below the knees.
+// Four pictures of him, his tatters waving a little further along in each.
+const HAUNT=['#221c84','#3838bc','#5a6ee0','#7894ec','#a0bcf4','#cce0fc'];
+for(let n=0;n<4;n++)figure(n?'barnacle-'+n:'barnacle',34,62,()=>{
+  const g=HAUNT;
+  cloth(g.slice(0,5),4,()=>{poly('#000000',8,24,22,24,26,30,27,44,7,44,6,32);
+    for(let i=0;i<5;i++){const w=[0,2,0,-2][(n+i)%4],x=7+i*4;poly('#000000',x,43,x+5,43,x+3+w,50+noise(i*3+1)*9+(n+i)%2);}},0.9);   // the coat, in tatters
+  cloth(g.slice(2),7,()=>poly('#000000',13,28,22,28,23,42,20,46,17,43,15,46,12,42),0.3);R(14,30,8,1,g[3]);R(16,34,4,1,g[2]);   // his apron over it
+  for(const y of [27,31,35,39])R(24,y,1,1,'#ffffff');
+  pixels(5,23,{a:g[4],b:g[5],c:g[2]},'.abba.','abbbba','cacaca');pixels(22,23,{a:g[4],b:g[5],c:g[2]},'.abba.','abbbba','cacaca');   // epaulettes
+  cloth(g.slice(1,5),2,()=>poly('#000000',4,26,9,26,9,36,6,42,3,40));pixels(3,40,{a:g[4],b:g[5]},'abb.','bbba','.ba.');
+  cloth(g.slice(1,5),3,()=>poly('#000000',23,26,28,28,31,33,29,37,24,33));pixels(28,34,{a:g[4],b:g[5]},'.bb','abb','bba','.a.');
+  cloth(['#7894ec','#a0bcf4','#cce0fc','#ffffff'],1,()=>{circ(11,6,5,'#000000');circ(17,4,5,'#000000');circ(23,6,4.5,'#000000');R(10,7,14,8,'#000000');},0.5);   // the hat
+  R(10,13,14,2,g[3]);R(10,15,14,1,g[1]);
+  pixels(8,15,{a:g[1],b:g[2],c:g[3],d:g[4],e:g[5],w:'#ffffff',k:'#100e4e'},
+    '..cbddddddd.....',
+    '..cbdeeeeed.....',
+    '..ccdkkeekkd....',
+    '..cbdekeekeed...',
+    '..cbddeeeeeeed..',
+    '..cccdddeedeec..',
+    '.cdeecddwwwwwc..',
+    '.ceedddwwkkkwwc.',
+    '.cdeeddeewwwwee.',
+    '..ceeedddeeeeec.',
+    '..cdeeedeedeec..',
+    '...cdeeddeeec...',
+    '....cdeeedec....',
+    '.....cdeedc.....',
+    '......cdec......',
+    '.......cc.......');
 });
-// Wilf: the lookout, in a striped jersey and a cap with a bobble
-figure('wilf',20,56,()=>{
-  R(7,1,9,5,'#2c28a0');R(7,1,8,1,'#5a6ee0');R(6,5,11,2,'#4650d0');circ(11,1,1.6,'#ffffff');
-  head(7,6,PINK);R(6,8,3,5,'#ec6630');R(15,10,1,1,'#ff8a28');R(13,14,3,1,'#5a2c22');
-  R(5,19,11,17,'#e4e2e8');for(let y=20;y<36;y+=4)R(5,y,11,2,'#2c28a0');R(5,19,2,17,'#a19ea8');
-  R(3,20,3,13,'#c4c2ca');for(let y=21;y<33;y+=4)R(3,y,3,2,'#221c84');R(3,33,3,3,'#f0ba90');
-  R(5,36,5,17,'#453320');R(11,36,5,17,'#64492c');R(5,36,1,17,'#64492c');
-  R(4,53,6,3,'#24100a');R(11,53,7,3,'#24100a');
+// Wilf: the lookout, in a striped jersey and a bobble hat, hugging his logbook
+figure('wilf',22,58,()=>{
+  pixels(4,53,{k:'#0c0a14',b:'#36190e',B:'#603016'},'bBBb..bBBb....','bBbb..bBbb....','bbbbk.bbbbbk..','kkkkk.kkkkkkk.');
+  cloth(['#140806','#2a1e12','#453320','#64492c'],3,()=>poly('#000000',5,36,11,36,10,54,4,54),0.4);cloth(['#2a1e12','#453320','#64492c','#85653c'],8,()=>poly('#000000',10,36,16,36,16,54,11,54),0.4);
+  cloth(['#807d88','#a19ea8','#c4c2ca','#e4e2e8','#ffffff'],5,()=>poly('#000000',5,19,14,19,17,23,17,37,4,37,3,24),0.3);
+  for(let y=21;y<37;y+=4)for(let x=3;x<18;x++){const c=spriteAt(x,y);if(c)R(x,y,1,2,c>400?'#4650d0':c>300?'#2c28a0':'#181468');}
+  R(4,36,13,2,'#36190e');R(11,36,3,2,'#dc9e50');
+  cloth(['#807d88','#a19ea8','#c4c2ca','#e4e2e8'],2,()=>poly('#000000',3,21,7,21,8,30,14,31,14,34,5,34,2,29));for(const [x,y,w] of [[2,24,6],[2,28,6],[8,31,2],[11,31,2]])R(x,y,w,x>7?3:2,'#2c28a0');
+  pixels(14,31,FAIR,'mll','lLl','dml');
+  pixels(4,0,{b:'#181468',B:'#2c28a0',c:'#4650d0',C:'#5a6ee0',w:'#ffffff',g:'#c4c2ca',o:'#ae682e',O:'#ec6630',...FAIR},
+    '......gwg.......',
+    '......www.......',
+    '....bBcCcBb.....',
+    '...bBcCcccBb....',
+    '..bBBcCccBBBb...',
+    '..bbccccccccb...',
+    '..BcCCccccccB...',
+    '..bbbbbbbbbbb...',
+    '..oOOmOOllOOl...',
+    '..oOOmmlllLLl...',
+    '..oOdmmkllkll...',
+    '..oOdmmkllkLpp..',
+    '...ommmlllLlppp.',
+    '...odmmllllllp..',
+    '....dmmlRRRRl...',
+    '....ddmmllll....',
+    '.....dddmmm.....',
+    '......dmmm......',
+    '.....gwwwwg.....');
 });
+// how bright the pixel just painted at x,y is, 0 if there's none: for stripes that follow the folds
+function spriteAt(x,y){const d=ctx.getImageData(x,y,1,1).data;return d[3]?d[0]+d[1]+d[2]>640?500:d[0]+d[1]+d[2]>480?350:100:0;}
 const wilfsLog=(x,y)=>{R(x,y-30,8,10,'#2c28a0');R(x+1,y-29,6,2,'#f0f0e8');R(x+7,y-29,1,9,'#efdcae');R(x+5,y-24,4,3,'#f0ba90');line(x-9,y-34,x,y-25,'#c4c2ca',3);};
 
 // Percy's face, wherever he is: the head from Quibble's shelf

@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- who's new, and what everybody has to say now ---------- */
-defineCharacter('grimsby',{name:'Inspector Grimsby',stranger:'stern woman',colour:'#e4e2e8',mouth:[13,11,2],
+defineCharacter('grimsby',{name:'Inspector Grimsby',stranger:'stern woman',colour:'#e4e2e8',mouth:[15,12,4],
   again:["I have already answered that. It's in the minutes.","Repetition. I shall charge it as two questions.","The answer has not changed. Neither has your deadline."],
   talk(){return flags().showdown?showdownTalk():conversation(()=>[
     ["Who are you?",()=>tell('grimsby',"Inspector Philippa Grimsby. I find islands that nobody has taxed.","It's the only thing that makes me smile. This is me smiling.")],
@@ -37,7 +37,7 @@ recast('pruitt',{
     ()=>greet('pruitt','hi-pruitt-2',f.crying?["*sob* Good evening! *sob* Lovely to see you!","*sniff* You again! How marvellous! *sob*"]:["Please be quick. I'm watching her sharpen a pencil.","Do you have an appointment? She'd want me to ask.","Stand up straight. She's looking."]));},
 });
 
-recast('sailor',{name:'Wilf',stranger:'lookout',sprite:'wilf',mouth:[14,14,2],
+recast('sailor',{name:'Wilf',stranger:'lookout',sprite:'wilf',mouth:[12,14,4],eye:[11,10,2,3],
   again:["Did I not say? I meant to say.","Oh, I know this one! You asked it before."],
   talk(){const f=flags();return conversation(()=>[
     ["Why are you all still here, Wilf?",()=>tell('sailor',"The crew had a vote. Go home, or stay for the soup. It was close. The soup won by a bowl.")],
@@ -147,7 +147,7 @@ defineCharacter('granny',{name:'Granny',stranger:'figurehead',colour:'#ffac30',
     ()=>greet('granny','hi-granny',["Who'sh that? Shpeak up! I've got a knife in my teeth!","Shtill here? Shtand where I can shee you! I can't turn round!"]));},
 });
 
-defineCharacter('agatha',{name:'Agatha',stranger:'lighthouse keeper',colour:'#eca0d8',mouth:[14,13,2],
+defineCharacter('agatha',{name:'Agatha',stranger:'lighthouse keeper',colour:'#eca0d8',mouth:[13,14,3],
   again:["I'll tell you again, dear. It's nice to have somebody to tell.","Where was I? Oh yes.","I do like it when people ask twice."],
   talk(){const f=flags();return conversation(()=>[
     ["Who are you?",()=>tell('agatha',"Agatha Wick, dear. I keep the light. My mother kept it, and her mother. Nobody else ever wanted to.")],
@@ -161,7 +161,7 @@ defineCharacter('agatha',{name:'Agatha',stranger:'lighthouse keeper',colour:'#ec
     ()=>greet('agatha','hi-agatha',["A visitor! Come in, come in! Mind the scarf, dear. It starts at the front door.","You came back! That's twice this year!","Hello, dear! Don't trip. No, that's still the scarf."]));},
 });
 
-defineCharacter('mortimer',{name:'Mortimer',stranger:'gravedigger',colour:'#a4d458',mouth:[13,20,3],
+defineCharacter('mortimer',{name:'Mortimer',stranger:'gravedigger',colour:'#a4d458',mouth:[13,20,3],eye:[13,15,1,3],
   again:["Again? I've nowhere to be. Ever.","With pleasure! It's so quiet here otherwise.","Same answer, I'm afraid. Things don't change much down here."],
   talk(){const f=flags();return conversation(()=>[
     ["Who are you?",()=>tell('mortimer',"Mortimer! Gravedigger! Forty years in the trade, and not one customer. Nobody here will die. It's the sea air.")],
@@ -173,7 +173,7 @@ defineCharacter('mortimer',{name:'Mortimer',stranger:'gravedigger',colour:'#a4d4
     ()=>greet('mortimer','hi-mortimer',["Welcome, welcome! Are you dead? No? Oh, well. Never mind.","Still alive? Don't you worry. There's time.","Come for a browse? The ones on the left get the evening sun."]));},
 });
 
-defineCharacter('barnacle',{name:'Captain Barnacle',colour:'#a0bcf4',mouth:[17,21,4,'#100e4e',2],
+defineCharacter('barnacle',{name:'Captain Barnacle',colour:'#a0bcf4',mouth:[17,23,3,'#100e4e',2],eye:[14,19,1,3],
   again:["I've been dead three hundred years, and I remember it better than you do!","Write it down this time, lad!","Again? Fine. I'm not going anywhere."],
   talk(){const f=flags();if(f.showdown)return tell('barnacle',"I'm not here, lad. I'm a draught.");
     return conversation(()=>[

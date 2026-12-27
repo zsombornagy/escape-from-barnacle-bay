@@ -155,17 +155,25 @@
     "bruna": {
       "name": "Barnacle Bay - Bruna",
       "description": "Big, strong, hearty woman in her forties with a deep, loud, husky voice, a harbour worker. Blunt, funny and good-hearted, slight Eastern European accent, easy to understand. Close, studio-quality recording.",
-      "preview": "Hey! You! Don't touch that rope! Good. Now we can be friends. I've lifted boats, I've lifted horses, and once I lifted a piano, because it was in my way. Are you hungry?"
+      "preview": "Hey! You! Don't touch that rope! Good. Now we can be friends. I've lifted boats, I've lifted horses, and once I lifted a piano, because it was in my way. Are you hungry?",
+      "voice_id": "LX2gKAR9JEboco1kLTdl"
     },
     "fitz": {
       "name": "Barnacle Bay - Fitz",
       "description": "Thin, sensitive, theatrical man in his thirties, a puppeteer with a quick, trembling, emotional tenor voice. Melodramatic, sweet and self-pitying, comic, clear English accent. Close, studio-quality recording.",
-      "preview": "Oh, it's hopeless. Completely hopeless! The curtain's too short, the chairs are too hard, and last night a seagull fell asleep in the front row. But the SHOW! Oh, the show is beautiful."
+      "preview": "Oh, it's hopeless. Completely hopeless! The curtain's too short, the chairs are too hard, and last night a seagull fell asleep in the front row. But the SHOW! Oh, the show is beautiful.",
+      "voice_id": "6Ae4jrpA3YwYvoKsPPSK"
     },
     "moon": {
       "name": "Barnacle Bay - Moon",
       "description": "Mysterious, elegant older woman with a rich, smoky, slow and playful voice, a fortune teller at a night market. Amused, warm and theatrical, light Italian accent, easy to understand. Close, studio-quality recording.",
-      "preview": "Come closer, my darling. Closer. I won't bite, I've eaten. Everybody who comes here is looking for something. The clever ones know what it is. The lucky ones find something else."
+      "preview": "Come closer, my darling. Closer. I won't bite, I've eaten. Everybody who comes here is looking for something. The clever ones know what it is. The lucky ones find something else.",
+      "voice_id": "ny9gDkGnbmGQxy4JlK7a"
+    },
+    "pearl": {
+      "name": "Barnacle Bay - Pearl",
+      "description": "Kind, sturdy, plain-spoken old grandmother with a warm, slightly cracked voice and a soft Yorkshire accent, easy to understand. Practical, dry and loving, unhurried. Close, studio-quality recording.",
+      "preview": "Come in out of the wind, love, you'll catch your death. There's tea in the pot, and there's a biscuit, if you don't mind them hard. I knitted that hat myself. It's meant to have two holes."
     }
   }
 }

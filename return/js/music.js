@@ -39,6 +39,10 @@ Object.assign(SONGS,{
     {inst:'squeeze',vol:0.05,notes:"c5 - e5 g5 - e5 | f5 - d5 b4 - - | c5 - e5 a5 - g5 | g5 . . . - - | a5 - f5 c5 - f5 | g5 - e5 c5 - e5 | d5 - f5 b4 - d5 | c5 . . . - -"},
     {inst:'bell',vol:0.03,notes:"c6 - - - - - | b5 - - - - - | c6 - - - - - | g5 - - e5 - - | f5 - - - - - | e5 - - - - - | d5 - - - - - | c5 - - g5 - -"},
     {inst:'bass',vol:0.14,notes:"c3 - g3+e4 g2 - g3+e4 | g2 - g3+f4 d3 - g3+f4 | a2 - a3+e4 e2 - a3+e4 | g2 - g3+e4 c3 - g3+e4 | f2 - a3+f4 c3 - a3+f4 | c3 - g3+e4 g2 - g3+e4 | g2 - g3+f4 d3 - g3+f4 | c3 - g3+e4 c3 - -"}]},
+  saltrock:{step:0.44,reverb:0.9,ambience:{wind:0.04,surf:0.05},voices:[   // almost nothing: white, and a long way off, the tune from home
+    {inst:'choir',vol:0.035,notes:"d3+a3+f#4 . . . . . | g3+b3+d4 . . . . . | b2+f#3+d4 . . . . . | a2+e3+c#4 . . . . ."},
+    {inst:'bell',vol:0.045,notes:"- - - - - - | d5 . - a5 . - | g5 . f#5 e5 . - | f#5 . - c#5 . -"},
+    {inst:'lute',vol:0.05,notes:"d3 - a3 - - d4 | g3 - b3 - - d4 | b2 - f#3 - - b3 | a2 - e3 - - c#4"}]},
   baddream:{step:0.55,reverb:0.9,ambience:{wind:0.07},voices:[
     {inst:'drone',vol:0.11,notes:"c2 . . . . . . . | c#2 . . . . . . ."},
     {inst:'choir',vol:0.04,notes:"c3+d#3+f#3 . . . . . . . | c#3+e3+g3 . . . . . . ."},

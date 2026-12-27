@@ -1,6 +1,7 @@
 "use strict";
 
 /* ---------- the first island: who lives there, and what they say ---------- */
+defineCharacter('grimsby',{name:'Inspector Grimsby',colour:'#e4e2e8',mouth:[15,12,4]});
 Object.assign(CAST.sailor,{name:'Wilf',sprite:'wilf',mouth:[12,14,4],eye:[11,10,2,3]});
 
 defineCharacter('odo',{name:'Odo',stranger:'man in uniform',colour:'#a0bcf4',mouth:[13,17,3],eye:[12,11,2,3],

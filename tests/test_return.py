@@ -39,7 +39,8 @@ def test_everything_can_be_clicked_and_walked_to(three):
     two = ["dreamt", "cupT", "kettleT", "spoonT", "clothT", "sockT", "clothFlag", "crookT", "sun", "warm", "fed", "handOpen", "lanternT", "shroom"]
     assert three.evaluate(REACH, [["gooseFed", "odoWet", "sun"], one + ["fed"], one + ["noon"] + two,
         ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen"], ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen", "ringOn", "glassesT", "moleSpecs", "moleReads", "sisters", "boatFree", "trowelT", "canT", "boneDug"],
-        ["showing", "drumOn", "shellT", "buttonT"], ["showDone", "drumOn"]]) == []
+        ["showing", "drumOn", "shellT", "buttonT"], ["showDone", "drumOn"],
+        ["bowSeen", "pickFree", "sheetT"], ["bowSeen", "pickT", "sailOn", "saltT", "kettleT5"]]) == []
 
 
 def test_every_room_can_be_drawn(three):

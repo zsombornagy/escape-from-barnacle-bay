@@ -5,7 +5,7 @@
   paintOverBeach();
   function paintOverBeach(){
     const {draw}=ROOMS.beach;
-    defineRoom('beach',{floor:[98,145],entrances:{default:[126,138]},hotspots:[],draw(now){
+    defineRoom('beach',{plain:draw,floor:[98,145],entrances:{default:[126,138]},hotspots:[],draw(now){
       draw(now);layer(131,()=>paintPot(now));
       layer(128,()=>drawPerson('barnaby',176,129,{face:-1,sprite:'barnaby-booted'}));layer(130,()=>drawPerson('molly',202,131,{face:-1}));layer(129,()=>drawPerson('sailor',98,130,{face:1}));
     }});

@@ -88,6 +88,21 @@ STEPS = [
     ("backstage", "push", "red rope"),
     ("backstage", "push", "crab"),
     ("knot", "use", "my boat"),
-    # what comes next isn't there yet
-    ("nextisland", "look", "horizon"),
+    # salt rock
+    ("salt", "give", "Pearl", "bow"),
+    ("hut", "pick", "kettle"),
+    ("salt", "use", "pickaxe", "kettle5"),
+    ("salt", "pick", "pickaxe"),
+    ("salt", "use", "pillar of salt", "pickaxe"),
+    ("mill", "pick", "washing"),
+    ("mill", "use", "bare sail", "sheet"),
+    ("mill", "use", "funnel", "lump"),
+    ("mill", "use", "spout", "jar"),
+    ("mill", "push", "lever"),
+    ("salt", "use", "my boat"),
+    # the way home
+    ("fog", "use", "fog", "bell"),
+    ("fog", "use", "fog", "stone"),
+    ("fog", "use", "fog", "fireflies"),
+    ("fog", "use", "fog", "mint"),
 ]

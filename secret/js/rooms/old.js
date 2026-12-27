@@ -140,15 +140,13 @@ async function reunion(){
 /* ---------- the tavern ---------- */
 paintOver('tavern',now=>{
   const f=flags();
+  paintHardtack(now);
   if(!f.fork){line(40,45,47,38,'#c4c2ca');line(41,45,48,38,'#a19ea8');for(const d of [-2,0,2])line(40+d*0.7,46+d*0.7,37+d*0.7,49+d*0.7,'#e4e2e8');}
   if(!f.feather){line(160,113,168,110,'#2e7c32',2);line(160,113,167,110,'#a4d458');R(158,114,2,1,'#c4c2ca');}
-  if(f.closed)layer(123,()=>{   // flat on his back beside the table, hat on his face
-    const up=Math.floor(now/900)%2;shadow(92,127,26,0.4);R(70,119-up,34,7+up,'#ae2818');R(70,119-up,34,1,'#d24024');R(84,118-up,3,8+up,'#ffcc40');R(56,121,15,5,'#36190e');R(50,117,5,9,'#18141f');
-    circ(110,121,5,'#c47a54');R(105,113,14,6,'#18141f');R(103,118,18,2,'#26222e');R(110,113,3,3,'#e4e2e8');speaksAt('hardtack',108,104);});
 });
 defineRoom('tavern',{
   floor:[114,145],
-  solid:[{box:[29,104,73,18]},{box:[92,117,26,8],when:()=>flags().hardUp}],
+  solid:[{box:[29,104,73,18]},{box:[101,115,24,8],when:()=>flags().hardUp||flags().closed},{box:[58,124,26,6],when:()=>flags().hardUp}],
   entrances:{default:[133,118,-1]},
   onEnter:async()=>{flags().hardUp=false;},
   hotspots:[
@@ -172,15 +170,15 @@ defineRoom('tavern',{
         if(flags().granny)return tell('parrot',"SQUAWK! GOOD COOK! GOOD COOK!");
         flags().pollyOut=true;take('polly');await tell('parrot',"SQUAWK! GOOD COOK! GOOD COOK!",'molly',"Well, look at that. She likes you. Bring her back before closing, love.");}}},
     {name:'green feather',main:'pick',box:[156,107,15,9],stand:[150,118],when:()=>!flags().feather,look:"One of Polly's feathers, under her perch.",pick:async()=>{flags().feather=true;take('feather');await tell("She won't miss it. She's got plenty more.");}},
-    {name:'chair',box:[44,84,26,20],stand:[108,136],face:-1,when:()=>flags().hardUp,look:"Hardtack's chair. The seat's worn as flat as a pancake. That's what thirty years of Hardtack does to a thing.",pick:"It's heavy. And it's warm.",
+    {name:'chair',box:[98,76,28,47],stand:[137,126],face:-1,reach:'reach',when:()=>flags().hardUp,look:"Hardtack's chair. The seat's worn as flat as a pancake. That's what thirty years of Hardtack does to a thing.",pick:"It's heavy. And it's warm.",
       push:"If I hide it, he'll only sit on somebody.",useAlone:"It's still warm. No, thank you.",
-      use:{fork:async()=>{drop('fork');await tell("Captain, you must be exhausted. Do sit down.",'hardtack',"I AM a bit puffed. It was a very big serpent.");
-        flags().hardUp=false;Sound.sfx('creak');await wait(500);await tell('hardtack',"YEEEOWCH!");take('sfork');await tell('hardtack',"That chair BIT me!",'fennimore',"Straight as an arrow. Thank you, Captain.");},
+      use:{fork:async()=>{drop('fork');forkUp=true;await wait(500);await tell("Captain, you must be exhausted. Do sit down.",'hardtack',"I AM a bit puffed. It was a very big serpent.");
+        await hardtackBitten();take('sfork');await tell('hardtack',"That chair BIT me!",'fennimore',"Straight as an arrow. Thank you, Captain.");await hardtackBack();},
         bones:"Poor thing's flat enough already.",sfork:"It's as straight as it's going to get.",percy:()=>tell('percy',"I've been shrunk once already!")}},
     {name:'Captain Hardtack',box:[57,64,30,42],stand:[112,130],person:'hardtack',face:-1,when:()=>!flags().hardUp&&!flags().closed,look:["Captain Hardtack. He's telling the wall how he nearly won.","You could park a cart under that hat. He sits like a sack of anchors."],
       give:hardtackGifts()},
-    {name:'Captain Hardtack',box:[90,68,28,56],stand:[130,130],person:'hardtack',face:-1,when:()=>!!flags().hardUp,look:"He's on his feet, wrestling the air. The air's putting up a good fight.",give:hardtackGifts()},
-    {name:'Captain Hardtack',box:[50,111,72,16],stand:[112,134],face:-1,when:()=>!!flags().closed,look:"He's flat on his back, sucking his thumb. I'll never be able to unsee that.",talk:()=>tell('hardtack',"...night night... zzz..."),pick:"I'd need a crane.",push:"He'll keep."},
+    {name:'Captain Hardtack',box:[55,72,32,58],stand:[98,133],person:'hardtack',face:-1,when:()=>!!flags().hardUp,look:"He's on his feet, wrestling the air. The air's putting up a good fight.",give:hardtackGifts()},
+    {name:'Captain Hardtack',box:[64,106,64,24],stand:[112,134],face:-1,when:()=>!!flags().closed,look:"He's flat on his back, sucking his thumb. I'll never be able to unsee that.",talk:()=>tell('hardtack',"...night night... zzz..."),pick:"I'd need a crane.",push:"He'll keep."},
     {name:'table',box:[30,99,70,22],stand:[112,130],look:"Somebody's carved 'HARDTACK IS THE BEST'. Under that, somebody's carved 'AT LOSING TO COOKS'."},
   ],
 });

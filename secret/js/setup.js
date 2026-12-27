@@ -25,6 +25,7 @@ GAME={
 const SONG_OF={island:'title',lighthouse:'lamp',graveyard:'crypt',crypt:'crypt',wreck:'beach',ledge:'jungle',kitchen:'kitchen'};
 let voyage='ashore',crabBack=false,alongside=false,tune='';   // the first game's beach asks for these (js/game/ending.js there)
 let dueling=false;
+let closing=false;     // Molly is on her way to bed
 let dawn=false;        // the sun is coming up, at the end
 
 // Several lines in a row: whoever is named says what follows, until the next name.
@@ -44,14 +45,14 @@ function putHero(id,x,y,face=1){state.room=id;fade=1;Object.assign(hero,{x,y,tx:
 /* Who isn't where the first game's paintings put them: a function that gives null (not here), or
    where they are instead, [x,y,what else drawPerson takes]. */
 const STAGE={
-  molly:()=>state?.room==='tavern'&&flags().closed?null:undefined,
-  hardtack:()=>state?.room!=='tavern'?undefined:flags().closed?null:flags().hardUp?[104,124,{face:1}]:undefined,
+  molly:()=>state?.room==='tavern'&&flags().closed&&!closing?null:undefined,
+  hardtack:()=>state?.room==='tavern'&&hardtackNow(0).he!==undefined||flags().closed&&state?.room==='tavern'?null:undefined,   // js/rooms/hardtack.js draws him, unless he's at his table
   quibble:()=>state?.room==='shop'&&flags().audit&&!flags().reunited?null:undefined,
   pruitt:()=>state?.room==='dock'&&flags().showdown?null:undefined,
 };
 drawPerson=(draw=>function(who,x,y,o){
   const now=STAGE[who]?.();
-  if(now===null)return;
+  if(now===null&&!o?.placed)return;
   if(now&&!o?.placed){[x,y]=now;o={...o,...now[2]};}
   draw(who,x,y,o);
   if(who===GAME.hero)for(const id of ['percy','polly'])if(state&&has(id))CAST[id==='polly'?'parrot':id].at=[x+6,y-44];   // they speak from his pocket

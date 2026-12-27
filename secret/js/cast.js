@@ -68,7 +68,7 @@ recast('hardtack',{
   talk(){const f=flags();return conversation(()=>[
     ["What do you make of the inspector?",()=>tell('hardtack',"I've fought krakens, cook. A kraken never asked me for my last six years of receipts!")],
     ["What's the Secret of Barnacle Bay?",()=>tell('hardtack',"A cursed sword! I've fought it! TWICE!")],
-    !f.hardUp?["Did you REALLY wrestle a sea serpent?",async()=>{f.hardUp=true;Sound.sfx('creak');await tell('hardtack',"DID I?! Stand back, cook, and I'll SHOW you!","This is me! And this is the serpent! And WHOOMPH! And I never even dropped my drink!");}]:null,
+    !f.hardUp?["Did you REALLY wrestle a sea serpent?",async()=>{const up=hardtackUp();await tell('hardtack',"DID I?! Stand back, cook, and I'll SHOW you!");await up;await tell('hardtack',"This is me! And this is the serpent! And WHOOMPH! And I never even dropped my drink!");}]:null,
     f.hardUp?["And then what happened?",()=>tell('hardtack',"Then it cried! And then I got my breath back! HAR! ...Give me a moment.")]:null,
     f.cutlery&&!f.granny?["Do the Hardtacks own a silver knife?",async()=>{f.toldGranny=true;await tell('hardtack',"The founder's knife? Granny's got it. She never lets go of it. She's never let go of anything.","She's the figurehead on my old ship. In the cove, on the south side.");}]:null,
     f.toldGranny&&!f.granny?["When did you last visit your granny?",()=>tell('hardtack',"...I'm a very busy man, cook. Next question.")]:null,
@@ -81,8 +81,9 @@ async function lullaby(){
   const f=flags();
   await tell('hardtack',"SING? To ME? HAR! Go on, then! Make me laugh!",'fennimore',"'Hush, little pirate, don't you roar. The rats are asleep, and so is the oar.'",'hardtack',"That's... where did you... that's MY song...",
     'fennimore',"'Your ship's full of holes and your socks are the same. But Granny still loves you, and that is a shame.'",'hardtack',"...Night night, Granny.");
-  Sound.sfx('coconut');f.closed=true;f.hardUp=false;await animate('thud',700);
+  closing=true;await hardtackAsleep();await wait(400);
   await tell('molly',"And that's the last pirate down. Closing time! Mind the step on your way out, love.");
+  fade=0.7;closing=false;
   return 'over';
 }
 

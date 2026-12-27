@@ -1,12 +1,13 @@
-"""The voice-over of part two, in secret/. Its lines are read straight from its files: whatever is in
+"""The voice-over of a later game, in a folder of its own: part two, in secret/, unless --game says another. Its lines are read straight from its files: whatever is in
 double quotes is spoken, by whoever the call it's in names (tell, say, greet, of), or else by the hero.
 
   python tools/secret.py lines          # collect the script; prints how much is new
   python tools/secret.py speak          # speak what's new or changed (spends credits)
   python tools/secret.py build          # master the takes into secret/assets/voice/ and write the manifest
   python tools/secret.py redo ID...     # speak those clips again, with another seed
+  python tools/secret.py --game FOLDER lines   # the same for the game in that folder
 
-Lines that the first game already has are taken from there. Nothing here prints dialogue.
+Lines that an earlier game already has are taken from there. Nothing here prints dialogue.
 """
 import json
 import re
@@ -17,13 +18,21 @@ from concurrent.futures import ThreadPoolExecutor
 from voicelib import elevenlabs, mastering, mouths
 from voicelib.lines import ROOT, line_id
 
-GAME = ROOT / "secret"
 FIRST = ROOT / "voice-work"
-WORK = FIRST / "secret"
+GAME, WORK, EARLIER = ROOT / "secret", FIRST / "secret", [FIRST]   # its folder, its takes, and those of the games before it
 SPEAKING = ("tell", "say", "greet", "of")
 UNVOICED = {"goat", "seagull"}
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|"(?:[^"\\]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`[^`]*`|\w+\s*\(|again:\[|[()\[\]]""", re.S)
 CAST = re.compile(r"(?:defineCharacter|recast)\('(\w+)'")
+
+
+def use_game(folder):
+    """Work on the game in that folder from here on."""
+    global GAME, WORK, EARLIER
+    if not (ROOT / folder / "index.html").is_file():
+        sys.exit(f"There's no game in {folder}/")
+    GAME, WORK = ROOT / folder, FIRST / folder
+    EARLIER = [FIRST] if folder == "secret" else [FIRST, FIRST / "secret"]
 
 
 def spoken(source, cast, hero="fennimore"):
@@ -81,9 +90,10 @@ def lines():
     cfg, new = elevenlabs.config(), []
     for who, text in found:
         name = line_id(who, text)
-        for ext in ("wav", "json"):   # the first game has it already
-            if (FIRST / f"{name}.{ext}").exists() and not (WORK / f"{name}.{ext}").exists():
-                shutil.copy2(FIRST / f"{name}.{ext}", WORK / f"{name}.{ext}")
+        for ext in ("wav", "json"):   # an earlier game may have it already
+            for before in EARLIER:
+                if (before / f"{name}.{ext}").exists() and not (WORK / f"{name}.{ext}").exists():
+                    shutil.copy2(before / f"{name}.{ext}", WORK / f"{name}.{ext}")
         if not (WORK / f"{name}.wav").exists():
             new.append((who, text))
     (WORK / "lines.json").write_text(json.dumps(found))
@@ -130,4 +140,7 @@ def main(command, rest):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--game"]:
+        use_game(sys.argv[2] if len(sys.argv) > 2 else "")
+        del sys.argv[1:3]
     main(sys.argv[1] if len(sys.argv) > 1 else "", sys.argv[2:])

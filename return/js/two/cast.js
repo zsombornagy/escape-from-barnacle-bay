@@ -50,11 +50,11 @@ async function bedtime(){
   const no=()=>tell('bo',inTurn('scary',["No, no! That's scary! Say another one!","I'd have a bad dream from that! Another one, please!"]));
   const pickOne=async list=>{for(;;){const i=await choose(list.map(l=>l[0]));await heroSays(list[i][0]);if(list[i][1])return tell('bo',list[i][1]);await no();}};
   await tell("All right. Once upon a time, there was...");
-  await pickOne([["...a monster with a hundred teeth.",null],["...a cook in a little boat.","A cook! Like you! Go on!"],["...a deep, dark hole.",null]]);
+  await pickOne([["...a monster with a hundred teeth.",null],["...a cook in a little boat.",of('bo',"A cook! Like you! Go on!")],["...a deep, dark hole.",null]]);
   await tell("He was looking for something. And in the middle of the sea, he found...");
-  await pickOne([["...a big storm.",null],["...something with very cold fingers.",null],["...a very big, very kind boy.","That's ME! I'm in it!"]]);
+  await pickOne([["...a big storm.",null],["...something with very cold fingers.",null],["...a very big, very kind boy.",of('bo',"That's ME! I'm in it!")]]);
   await tell("And in the end...");
-  await pickOne([["...everybody went home and had soup.","Soup... that's a good end. That's the best end."],["...nobody was ever seen again.",null],["...the lights went out.",null]]);
+  await pickOne([["...everybody went home and had soup.",of('bo',"Soup... that's a good end. That's the best end.")],["...nobody was ever seen again.",null],["...the lights went out.",null]]);
   await tell('bo',"Thank you. You can have your stick back. I mean your boat.","And this is for you. It's my stone. It's always warm. I hold it when I'm lost, and then I'm not so lost.");
   take('stone');await tell("Thank you, Bo. Sleep well.",'bo',"I AM asleep, silly.");
   tune='hush';await lookIn('hand');Sound.sfx('creak');const opens=animate('hand opens',3600);f.handOpen=true;await opens;await wait(500);

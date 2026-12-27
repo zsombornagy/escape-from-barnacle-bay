@@ -2,7 +2,7 @@
 
 /* ---------- Salt Rock: what can be done there ---------- */
 {
-  const still5=()=>flags().bowSeen?'saltrock':'saltrock';
+  const still5='saltrock';
   async function rowHome(){
     const f=flags();
     if(!f.bowSeen)return tell("There aren't any oars. The old woman's got them.",'pearl',"And I'm keeping them!");
@@ -98,7 +98,7 @@
     music:'fogbound',floor:[112,145],entrances:{default:[160,130]},
     hotspots:[
       spot('fog',[0,0,320,150],{look:where,use:{...senses,bow:"Wilf's bow. It won't show me the way. But it's coming home, too.",salt5:"I'm not salting the fog."},talk:"'Hello?' ...Hello, says the fog. Or somebody."}),
-      spot('Pearl',[164,56,24,42],{person:'pearl',look:"Pearl's sitting at the front, with her bag on her knees. She isn't afraid at all.",talk:()=>tell('pearl',inTurn('pearlfog',["If your eyes don't work, use something else, love. You've got more than eyes.","What have you got in those pockets? You rattle when you row.","I'm not worried. I've waited three years. I can wait till you've thought of something."])),give:senses}),
+      spot('Pearl',[164,56,24,42],{person:'pearl',look:"Pearl's sitting at the front, with her bag on her knees. She isn't afraid at all.",talk:()=>tell('pearl',inTurn('pearlfog',["If your eyes don't work, use something else, love. You've got more than eyes.","What have you got in those pockets? You rattle when you row.","I'm not worried. I've waited since the spring. I can wait till you've thought of something."])),give:senses}),
       spot('crab',[102,78,26,18],{look:"The crab's got its eyes shut. That's one way to do it.",talk:"'Any ideas?' It points at my pockets. That's the first time it's ever pointed at anything.",give:senses}),
     ],
   });

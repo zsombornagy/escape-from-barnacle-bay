@@ -91,7 +91,7 @@
     if(to==='june'){drop('lettersM');f.juneRead=true;await tell('june',"Letters? For me? 'Dear June. I miss you. The beans are good this year. Love, May.'","'Dear June. Why don't you answer?' There are HUNDREDS of them! She... she DID write!");}
     else{drop('lettersJ');f.mayRead=true;await tell('may',"What's this? 'Dear May. My lamp broke, and I thought of you.' That's June's writing!","'Dear May. Are you angry with me?' Oh, June! No! I never got one of these!");}
     if(f.juneRead&&f.mayRead)await reunion();
-    else await tell(to==='june'?"I think there's somebody upstairs who should read hers, too.":"There's somebody downstairs who has to read hers, too.");
+    else await heroSays(to==='june'?"I think there's somebody upstairs who should read hers, too.":"There's somebody downstairs who has to read hers, too.");
   }
   async function reunion(){
     const f=flags();trying='reunion';tune='hush';f.sisters=true;putHero('garden',214,134,-1);await wait(900);

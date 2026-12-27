@@ -2,7 +2,7 @@
 
 /* ---------- the night market: what can be done there ---------- */
 {
-  const market=()=>flags().showDone?'market':'market',KEEP=['jar','bow','bell','stone','mint'];
+  const market='market',KEEP=['jar','bow','bell','stone','mint'];
   /* ---------- the great knot ---------- */
   async function leave4(){
     const f=flags();if(!f.showDone)return tell(inTurn('tied',["My boat's tied up in the middle of all that. I count nine ropes, and I stop counting.","I pull at the rope. Somewhere, far away, somebody says 'Hey!'"]));
@@ -71,9 +71,9 @@
   /* ---------- the theatre ---------- */
   const showing=()=>!!flags().showing;
   async function fix(item,flag,...lines){drop(item);flags()[flag]=true;Sound.sfx('padlock');await tell(...lines);const f=flags();if(f.moonOn&&f.lampOn&&f.drumOn)await tell('fitz',"I've got everything! A moon, a light, a drum! I could... we could... Oh, I'm so nervous.");}
-  const hang=()=>fix('mirror','moonOn',"I'll hang it on the string.",'fitz',"A new moon! It's even got a face in it! Oh. That's me."),
-    shine=()=>fix('fireflies','lampOn',"There. A lamp that can't burn anything down.",'fitz',"Fireflies! They're all looking at the stage! I've never had such a good audience!"),
-    beat=()=>fix('drum','drumOn',"One drum, no holes.",'fitz',"BOOM! Did you hear that? That's not rain! That's THUNDER!");
+  const hang=()=>fix('mirror','moonOn',"I'll hang it on the string.",'fitz',of('fitz',"A new moon! It's even got a face in it! Oh. That's me.")),
+    shine=()=>fix('fireflies','lampOn',"There. A lamp that can't burn anything down.",'fitz',of('fitz',"Fireflies! They're all looking at the stage! I've never had such a good audience!")),
+    beat=()=>fix('drum','drumOn',"One drum, no holes.",'fitz',of('fitz',"BOOM! Did you hear that? That's not rain! That's THUNDER!"));
   defineRoom('theatre',{
     music:()=>showing()?'show':'market',floor:[121,145],solid:[{box:[36,121,32,6]}],entrances:{backstage:[262,134,-1],bridge:[16,136],default:[16,136]},
     hotspots:[

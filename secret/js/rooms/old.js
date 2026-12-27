@@ -64,11 +64,21 @@ paintOver('dock',now=>{
   const f=flags();if(!state)return;
   if(!f.showdown&&!state.away){
     layer(107,()=>drawPerson('grimsby',129,109,{face:-1}));
-    layer(110,()=>{R(112,97,32,3,'#ae682e');R(112,97,32,1,'#ecbc70');R(114,100,28,9,'#4a2412');R(114,100,28,1,'#24100a');for(let i=0;i<4;i++)R(116+i*7,102,5,6,'#603016');
-      R(115,92,8,5,'#f0f0e8');R(115,92,8,1,'#c4c2ca');R(116,90,8,2,'#ffffff');R(137,91,3,6,'#36323e');R(136,90,5,1,'#807d88');});
+    layer(110,()=>{
+      // her folding desk: papers squared off, an inkwell, a lamp, and a stamp that never rests for long
+      R(111,97,34,3,'#ae682e');R(111,97,34,1,'#ecbc70');R(111,99,34,1,'#603016');planks(113,100,30,9,WOOD.slice(1,6),3,true);R(113,100,30,1,'#24100a');R(127,102,4,2,'#dc9e50');
+      for(let i=0;i<7;i++)R(114+(i%2),96-i,9,1,i%2?'#c4c2ca':'#ffffff');R(125,94,3,3,'#26222e');R(125,94,3,1,'#4a4652');line(127,94,130,88,'#e4e2e8');
+      R(139,90,4,6,'#ffe45c');R(140,91,2,4,'#ffffff');R(138,88,6,2,'#36323e');R(138,96,6,1,'#36323e');R(140,86,2,2,'#36323e');
+      const t=now%5200,down=t<900&&Math.floor(t/150)%2;R(132,down?92:88,3,4,'#603016');R(131,down?95:91,5,2,'#861a10');R(131,96,6,1,'#ffffff');});
   }
-  layer(112,()=>{crate(149,111,18,13,'FORM');for(let i=0;i<3;i++)R(151+i*4,95+i%2,4,3,'#f0f0e8');});
-  if(f.audit&&!f.reunited)layer(121,()=>{drawPerson('quibble',84,118,{face:1});R(70,110,16,10,'#7a401c');R(70,110,16,1,'#c8823c');R(76,107,4,3,'#36190e');R(70,114,16,1,'#24100a');});
+  if(!state.away)layer(112,()=>{crate(149,111,18,13,'FORM');for(let i=0;i<4;i++){R(150+i*4,96-i%2,5,4,'#f0f0e8');R(150+i*4,96-i%2,5,1,'#ffffff');R(151+i*4,98-i%2,3,1,'#a19ea8');}R(170,111,6,1,'#f0f0e8');R(172,112,3,1,'#c4c2ca');});
+  if(f.audit&&!f.reunited)layer(120,()=>{   // Quibble, thrown out with his suitcase, looking for a receipt
+    shadow(74,120,13,0.35);planks(63,109,20,11,WOOD.slice(2,7),4,true);R(63,109,20,1,'#dc9e50');R(70,106,6,3,'#36190e');R(71,107,4,2,'#000000');for(const x of [66,78])R(x,112,2,3,'#dc9e50');
+    for(const [x,y] of [[60,119],[66,122],[86,121]]){R(x,y,4,1,'#f0f0e8');}
+    drawPerson('quibble',92,119,{face:now%7000<2600?-1:1});});
+  if(f.crying)for(let i=0;i<7;i++){   // Pruitt, thirty years of it, over his counter and down the wall
+    const t=(now/900+i/7)%1,x=[252,254,258,253,257,251,255][i],y=71+t*t*34;R(x,y,1,2,'#cce0fc');if(t>0.85){R(x-2,103,1,1,'#a0bcf4');R(x+2,102,1,1,'#a0bcf4');}}
+  if(f.crying)layer(103,()=>{oval(256,104,16+Math.sin(now/600),2,'#4650d0');oval(254,103.6,9,1,'#a0bcf4');});
 });
 defineRoom('dock',{
   floor:[104,126],
@@ -199,7 +209,7 @@ async function tavernPolly(){
 paintOver('shop',()=>{
   if(state&&state.away)layer(122,()=>drawPerson('grimsby',176,122,{face:1}));
   if(flags().audit&&!flags().reunited)layer(112,()=>{R(206,97,76,3,'#ffcc40');for(let x=208;x<280;x+=8)R(x,97,4,3,'#ae2818');});
-  if(flags().reunited)paintPercy(244,80);if(flags().reunited)speaksAt('percy',244,68);
+  if(flags().reunited){R(236,85,17,3,'#ae2818');R(236,85,17,1,'#ec6630');R(235,86,1,2,'#dc9e50');R(253,86,1,2,'#dc9e50');paintPercy(244,76,-1);speaksAt('percy',244,62);}
 });
 defineRoom('shop',{
   floor:[114,145],
@@ -220,7 +230,7 @@ defineRoom('shop',{
       give:{complaint:()=>tell('quibble',"A form? In MY shop? I came out in spots just looking at it."),bones:()=>tell('quibble',"I've already got a skeleton. He's still very private about it."),
         fork:()=>tell('quibble',"Bent. I could sell it as a sculpture. I won't, but I could."),filled:()=>tell('quibble',"What does it say? Why are you hiding it?"),soup:()=>tell('quibble',"I'd have to charge you for me eating that."),
         spoon:()=>tell('quibble',"Silver! I'll give you... no. No, I can't even pretend. It's beautiful.")}},
-    {name:'Percy',main:'talk',box:[238,73,13,13],stand:[232,118],person:'percy',when:()=>!!flags().reunited,look:"Percy, on the counter, in the middle of a very long story.",talk:()=>tell('percy',inTurn('percy-home',["Go on, chef! That soup won't light itself!","He's got me a cushion. A cushion! What a boy."]))},
+    {name:'Percy',main:'talk',box:[235,66,19,20],stand:[232,118],person:'percy',when:()=>!!flags().reunited,look:"Percy, on the counter, in the middle of a very long story.",talk:()=>tell('percy',inTurn('percy-home',["Go on, chef! That soup won't light itself!","He's got me a cushion. A cushion! What a boy."]))},
     {name:'biscuit jar',box:[169,68,20,20],stand:[180,118],look:["The biscuits. 1712. They've outlived everybody who baked them.","Hard, dry and full of dates. Like the inspector."],
       pick:async()=>{const f=flags();
         if(!f.audit)return tell('quibble',"One doubloon a biscuit, my good man. No doubloon, no biscuit.");
@@ -295,5 +305,5 @@ paintOver('island',now=>{
     // the iron door on the ledge
     R(86,49,8,8,'#36323e');R(88,50,5,7,'#0c0a14');R(88,50,5,1,'#807d88');R(82,57,16,1,'#a19ea8');
   });
-  if(Math.floor(now/500)%6===0)R(255,86,30,3,'rgba(255,240,150,0.5)');
-},now=>{light(270,88,16,'255,220,120',0.4*flicker(now,5));});
+},now=>{   // the light goes round, out over the sea and the fog
+  light(270,88,14,'255,220,120',0.4*flicker(now,5));const a=now/1500;for(let i=1;i<8;i++)light(270+Math.cos(a)*i*11,88+Math.sin(a)*i*4.5,5+i*1.6,'255,240,170',0.34*(1-i/9));});

@@ -189,5 +189,24 @@ figure('wilf',22,58,()=>{
 function spriteAt(x,y){const d=ctx.getImageData(x,y,1,1).data;return d[3]?d[0]+d[1]+d[2]>640?500:d[0]+d[1]+d[2]>480?350:100:0;}
 const wilfsLog=(x,y)=>{R(x,y-30,8,10,'#2c28a0');R(x+1,y-29,6,2,'#f0f0e8');R(x+7,y-29,1,9,'#efdcae');R(x+5,y-24,4,3,'#f0ba90');line(x-9,y-34,x,y-25,'#c4c2ca',3);};
 
-// Percy's face, wherever he is: the head from Quibble's shelf
-function paintPercy(x,y){circ(x,y,5,'#85653c');R(x-5,y-6,11,3,'#18141f');R(x-6,y-4,2,6,'#18141f');R(x-3,y-2,2,1,'#fff290');R(x+2,y-2,2,1,'#fff290');R(x-1,y-1,2,3,'#a68450');R(x-3,y+3,6,mouthOpen('percy')?2:1,'#24100a');}
+// Percy: a head no bigger than a fist, brown as a nut, his hair in a tail and his lips stitched, once.
+// He looks right (face 1) or left, and his eyes shut now and then.
+figure('percy',17,19,()=>{
+  shaded(['#24100a','#5a2c22','#7c4030','#a05a40','#c47a54'],2,4,14,14,(x,y)=>{const dx=(x+0.5-9)/6,dy=(y+0.5-10.5)/6.6;return dx*dx+dy*dy>1?null:0.62-(dx*-0.3+dy*0.35)+(smoothNoise(x/2,y/2,4)-0.5)*0.4;});
+  cloth(['#0c0a14','#18141f','#36323e','#4a4652'],3,()=>{poly('#000000',2,9,3,4,8,2,14,4,15,7,10,6,5,8,5,14,2,16);circ(4,3,2.4,'#000000');R(0,3,3,8,'#000000');},0.8);R(4,4,2,2,'#ae2818');
+  R(8,8,2,2,'#fff290');R(12,8,2,2,'#fff290');R(9,8,1,2,'#0c0a14');R(13,8,1,2,'#0c0a14');R(7,7,3,1,'#24100a');R(12,7,3,1,'#24100a');
+  R(11,10,2,3,'#c47a54');R(11,12,3,1,'#5a2c22');R(9,14,5,1,'#24100a');for(const x of [9,11,13])R(x,13,1,3,'#dcc288');
+});
+// Polly, riding along on somebody's shoulder, her feet at x,y
+function paintPolly(x,y,face){
+  const now=performance.now(),s=SPRITES.parrot,left=Math.round(x-s.w/2),top=Math.round(y-s.h),bob=now%3900<600&&Math.floor(now/150)%2,{eye:[ex,ey],mouth:[mx,my,mw,mc]}=CAST.parrot,open=mouthOpen('parrot');
+  Screen.unlit(()=>facing(face,left,s.w,()=>{ctx.drawImage(spriteCanvas('parrot'),left,top+(bob?1:0));
+    if(now%3700<140)R(left+ex,top+ey+(bob?1:0),1,1,spritePixel('parrot',ex,ey+1));if(open)R(left+mx,top+my+(bob?1:0),mw,1,mc);}));
+  speaksAt('parrot',x,top-4);
+}
+function paintPercy(x,y,face=1){
+  const left=Math.round(x)-8,top=Math.round(y)-9,open=mouthOpen('percy');
+  facing(face,left,17,()=>{ctx.drawImage(spriteCanvas('percy'),left,top);
+    if((performance.now()+900)%3300<150){R(left+8,top+8,2,2,'#7c4030');R(left+12,top+8,2,2,'#7c4030');}
+    if(open){R(left+9,top+14,5,1+open,'#3c0806');}});
+}

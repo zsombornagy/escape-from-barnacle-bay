@@ -49,7 +49,7 @@
   });
   figure('goat-head',36,34,()=>{   // without its lower jaw
     const horn=(dx,dy,[dark,mid,lit])=>{for(let i=0;i<34;i++){const a=-2.2+i*0.115,r=9.5-i*0.07,x=22+dx+Math.cos(a)*r,y=12+dy+Math.sin(a)*r,w=Math.max(1,Math.round(4.4-i*0.1));R(x,y,w,w,i%3===2?dark:mid);if(i%3!==2)R(x,y,w,1,lit);}};
-    horn(4,-1,['#26222e','#4a4652','#63606c']);horn(0,0,['#4a4652','#a19ea8','#e4e2e8']);
+    horn(3,2,['#26222e','#4a4652','#63606c']);horn(-1,3,['#4a4652','#a19ea8','#e4e2e8']);
     shaded(FLEECE,1,8,23,18,(x,y)=>{const t=(x-1)/21,mid=20-t*6,half=3+Math.min(1,t*1.5)*2.6+(t>0.6?0.8:0);return t<0||t>1||Math.abs(y-mid)>half||t>0.96&&Math.abs(y-mid)>3?null:0.78-(y-mid)/half*0.26+(t<0.2?-0.15:0)+(noise(x*3+y*7)-0.5)*0.1;});
     R(1,18,3,3,'#a05a40');R(1,18,2,1,'#0c0a14');R(3,21,6,1,'#64492c');
     R(12,11,5,1,'#64492c');R(12,12,4,3,'#ffe45c');R(12,13,4,1,'#0c0a14');R(12,15,4,1,'#a68450');R(16,12,1,3,'#64492c');

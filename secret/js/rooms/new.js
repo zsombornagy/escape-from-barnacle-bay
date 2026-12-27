@@ -92,8 +92,8 @@
         give:{polly:async()=>{
             const f=flags();if(f.granny)return pollySays();
             await tell('parrot',"SQUAWK! 'I MISS ME GRANNY!' BOO HOO HOO!",'granny',"That'sh Horatio! That'sh my BOY!",'parrot',"SQUAWK! 'SHE ALWAYS SANG TO ME!' SNIFF!",'granny',"Oh... oh, the great SOFT LUMP!");
-            f.granny=true;animate('knife falls',500);await wait(500);Sound.sfx('padlock');take('knife');drop('polly');f.pollyOut=false;
-            await tell("She dropped the knife!",'granny',"Keep it! I can TALK again! Twenty years of things to say! Send him here! I'll start with his HAT!");Sound.sfx('skraw');animate('polly flies home',2600);await tell("And there goes Polly. Straight home to the bar.");},
+            f.granny=true;animate('knife falls',500);await wait(500);Sound.sfx('padlock');take('knife');
+            await tell("She dropped the knife!",'granny',"Keep it! I can TALK again! Twenty years of things to say! Send him here! I'll start with his HAT!");drop('polly');f.pollyOut=false;Sound.sfx('skraw');animate('polly flies home',2600);await tell("And there goes Polly. Straight home to the bar.");},
           soup:()=>tell('granny',"I'm made of wood, boy. It'd warp me."),percy:()=>tell('percy',"Beatrix! You haven't aged a day!",'granny',"Pershy Quibble! You've let yourshelf go!"),
           ladle:"I'm not spoon-feeding a boat.",log:()=>tell('granny',"I can't read that! I'm fashing the wrong way!")}},
       {name:'path',box:[0,0,14,150],stand:[4,134],exit:'island',look:"The way back out."},

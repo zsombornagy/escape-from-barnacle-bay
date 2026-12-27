@@ -54,7 +54,10 @@ drawPerson=(draw=>function(who,x,y,o){
   const now=STAGE[who]?.();
   if(now===null&&!o?.placed)return;
   if(now&&!o?.placed){[x,y]=now;o={...o,...now[2]};}
+  const f=o?.face<0?-1:1,along=who===GAME.hero&&state;
+  if(along&&has('percy'))CAST.percy.at=[x+12*f,y-46-(o?.lift||0)];
+  if(along&&has('polly'))paintPolly(x-8*f,y-41-(o?.lift||0),f);   // on his shoulder, behind his head
   draw(who,x,y,o);
-  if(who===GAME.hero)for(const id of ['percy','polly'])if(state&&has(id))CAST[id==='polly'?'parrot':id].at=[x+6,y-44];   // they speak from his pocket
+  if(along&&has('percy')&&speech?.who==='percy')Screen.unlit(()=>{paintPercy(x+12*f,y-30-(o?.lift||0),f);R(x+9*f-(f<0?1:0),y-22-(o?.lift||0),4,4,'#c47a54');});   // held up, to have his say
 })(drawPerson);
 drawSpritePart=(draw=>function(id,...rest){if(id==='parrot'&&state&&flags().pollyOut)return;draw(id,...rest);})(drawSpritePart);

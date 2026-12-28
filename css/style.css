@@ -62,6 +62,8 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 #title .panel{margin:auto;max-width:none;padding:52px 84px 40px;}
 #title h1{font-size:60px;line-height:66px;margin-bottom:34px;text-shadow:6px 6px 0 #861a10;}
 #titleBtns{display:flex;justify-content:center;gap:36px;}
+#c64{display:inline-block;margin-top:26px;color:#807d88;text-decoration:none;}
+#c64:focus-visible{outline:2px dashed #6cccca;outline-offset:2px;}
 .panel h1{color:#ffcc40;font-size:50px;font-weight:normal;line-height:52px;margin:0 0 10px;text-shadow:5px 5px 0 #861a10;}
 .panel h2{color:#34e4e4;font-size:20px;font-weight:normal;margin:0 0 16px;}
 .panel p{color:#c4c2ca;text-align:left;}
@@ -94,7 +96,7 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 #bar button:hover{color:#fff;}
 #moments button:hover{color:#fff;}
 #menu:hover::before{background:#c4c2ca;box-shadow:0 6px #c4c2ca,0 12px #c4c2ca;}
-.panel button:hover{color:#fff;}
+.panel button:hover,#c64:hover{color:#fff;}
 }
 
 .touch,#top{display:none;}
@@ -163,4 +165,5 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 .phone #title .panel h1,.phone #end .panel h1{font-size:30px;line-height:32px;margin:0;text-shadow:3px 3px 0 #861a10;}
 .phone #title .panel button,.phone #end .panel button{margin:4px;padding:4px 8px;white-space:nowrap;}
 .phone #titleBtns{gap:0;flex-wrap:wrap;}
+.phone #c64{margin:0;padding:10px 8px;}
 .sideways .panel p{margin:5px 0;}

@@ -5,7 +5,7 @@ import sys
 import pytest
 from conftest import ROOT
 from return_walkthrough import STEPS
-from sequel import REACH, fumble_through, open_sequel, play, silent_lines
+from sequel import REACH, TINY, fumble_through, open_sequel, play, silent_lines
 
 sys.path.insert(0, str(ROOT / "tools"))
 
@@ -41,6 +41,16 @@ def test_everything_can_be_clicked_and_walked_to(three):
         ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen"], ["pumpkinOn", "dogHelps", "crabDown", "tubFull", "turnipOut", "tapOpen", "ringOn", "glassesT", "moleSpecs", "moleReads", "sisters", "boatFree", "trowelT", "canT", "boneDug"],
         ["showing", "drumOn", "shellT", "buttonT"], ["showDone", "drumOn"],
         ["bowSeen", "pickFree", "sheetT"], ["bowSeen", "pickT", "sailOn", "saltT", "kettleT5"]]) == []
+
+
+def test_nothing_is_too_small_to_find(three):
+    """At every step of the story, everything there is a big enough target."""
+    three.evaluate("P.begin()")
+    bad = set(three.evaluate(TINY))
+    for step in STEPS[:-1]:
+        play(three, [step])
+        bad |= set(three.evaluate(TINY))
+    assert not bad
 
 
 def test_every_room_can_be_drawn(three):

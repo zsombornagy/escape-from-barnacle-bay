@@ -58,6 +58,16 @@ def silent_lines(pg, steps, folder, unvoiced, seeds=(101, 102)):
     return silent
 
 
+# The things in the rooms he can get to now that are too small a target, or nearly all behind others: nobody should have to hunt for them.
+TINY = """()=>{const bad=[],was=state.room,got=[was];
+  for(const id of got)for(const h of ROOMS[id].hotspots)if(h.exit&&visible(h)&&!got.includes(h.exit))got.push(h.exit);
+  for(const id of got){state.room=id;const seen={};
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const h=hotspotAt(x,y);if(!h)continue;const s=seen[h.name]??={n:0,x0:x,x1:x,y0:y,y1:y};
+      s.n++;s.x0=Math.min(s.x0,x);s.x1=Math.max(s.x1,x);s.y0=Math.min(s.y0,y);s.y1=Math.max(s.y1,y);}
+    for(const name of new Set(ROOMS[id].hotspots.filter(visible).map(h=>h.name))){const s=seen[name];
+      if(!s||s.n<250||s.x1-s.x0<13||s.y1-s.y0<13)bad.push(`${id}: ${name} ${s?`${s.x1-s.x0+1}x${s.y1-s.y0+1}, ${s.n} pixels`:'cannot be clicked'}`);}}
+  state.room=was;return bad;}"""
+
 # What can't be clicked or walked to, as things are at the start and with each of these sets of flags.
 REACH = """sets=>{const bad=[];start(newState(),false);
   for(const set of [[],...sets])for(const id in ROOMS){

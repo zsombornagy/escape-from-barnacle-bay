@@ -10,8 +10,9 @@ function start(saved,isNew){
   if(isNew)runScript(GAME.intro);
 }
 function showTitle(){
-  const saved=load(),buttons=[newButton('New Game',()=>start(newState(),true))];
-  if(saved)buttons.unshift(newButton('Continue',()=>start(saved,false)));
+  const saved=load(),buttons=[newButton(word('New Game'),()=>start(newState(),true))];
+  if(saved)buttons.unshift(newButton(word('Continue'),()=>start(saved,false)));
+  if(typeof otherLanguage==='function')buttons.push(newButton(otherLanguage().name,changeLanguage));   // only in a game that has another
   $('titleBtns').replaceChildren(...buttons);
   $('title').style.display='flex';placeTitle();
 }
@@ -24,7 +25,7 @@ function restart(){
   if(jumped){location.reload();return;}   // back to the title, and to the player's own save
   scripts=Promise.resolve();busy=false;forgetSave();start(newState(),true);
 }
-$('restart').onclick=()=>{if(jumped||confirm('Start over from the beginning? Your progress will be lost.'))restart();};
+$('restart').onclick=()=>{if(jumped||confirm(word('Start over from the beginning? Your progress will be lost.')))restart();};
 $('again').onclick=restart;
 
 // Draw a room: the scene, the people and props in it (back to front), and the atmosphere over them.

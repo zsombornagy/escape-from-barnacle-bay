@@ -16,7 +16,7 @@ function chooseVerb(v,byPlayer=false){verb=v;chosen=byPlayer;picked=null;clearTi
 function resetVerb(){chooseVerb('walk');}
 function renderVerbs(){
   $('verbs').replaceChildren(...VERBS.map(([id,label])=>
-    newButton(label,()=>{if(canAct())chooseVerb(id,true);},'verb'+(verb===id&&(chosen||id!=='walk')?' sel':''))));
+    newButton(word(label),()=>{if(canAct())chooseVerb(id,true);},'verb'+(verb===id&&(chosen||id!=='walk')?' sel':''))));
 }
 
 // An item's 14x14 pixel icon.
@@ -29,7 +29,7 @@ function itemsChanged(){
   if(picked&&!has(picked))picked=null;
   const box=$('inv'),scrolled=box.scrollTop,before=box.children.length;box.innerHTML='';
   for(const id of state?state.items:[]){
-    const b=newButton(ITEMS[id].name,()=>itemClicked(id),'item'+(picked===id?' sel':''));b.dataset.id=id;b.prepend(icon(id));
+    const b=newButton(word(ITEMS[id].name),()=>itemClicked(id),'item'+(picked===id?' sel':''));b.dataset.id=id;b.prepend(icon(id));
     b.oncontextmenu=e=>itemRightClicked(e,id);
     b.onmouseenter=()=>{if(phone)return;over=ITEMS[id];updateSentence();};b.onmouseleave=()=>{if(phone)return;over=null;updateSentence();};
     box.appendChild(b);
@@ -64,6 +64,10 @@ function nameOf(t){
 // The sentence the verb, item and hovered thing make, e.g. "Use brass key with padlock".
 function sentence(){
   if(phone&&verb==='walk'&&!chosen&&!over)return '';
+  if(Language){
+    const forms=n=>Language.names[state.room+'/'+n]||Language.names[n]||[n,n,n,n,n];
+    return Language.sentence(clickVerb(),picked&&forms(ITEMS[picked].name),over&&over!==ITEMS[picked]?forms(nameOf(over)):null);
+  }
   let s=VERB_NAME[clickVerb()];
   if(picked)s+=' '+ITEMS[picked].name+(verb==='give'?' to':' with');
   if(over&&over!==ITEMS[picked])s+=' '+nameOf(over);
@@ -126,9 +130,9 @@ document.addEventListener('keydown',e=>{
 // sound and voice buttons, and a click for every button
 function renderSound(){
   const p=Sound.prefs,b=$('mute');
-  b.textContent=p.muted?'Sound: off':'Sound: on';b.setAttribute('aria-pressed',String(!p.muted));
+  b.textContent=word(p.muted?'Sound: off':'Sound: on');b.setAttribute('aria-pressed',String(!p.muted));
   $('volume').value=p.volume*100;
-  const v=$('voice');v.textContent=Voice.on?'Voice: on':'Voice: off';v.setAttribute('aria-pressed',String(Voice.on));
+  const v=$('voice');v.textContent=word(Voice.on?'Voice: on':'Voice: off');v.setAttribute('aria-pressed',String(Voice.on));
   Voice.refresh();
 }
 $('voice').onclick=()=>{Voice.toggle();renderSound();};

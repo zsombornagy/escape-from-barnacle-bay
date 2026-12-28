@@ -28,6 +28,11 @@ html.map #verbs{visibility:hidden;} /* on the map he only walks */
 #inv{flex:1;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--letter,3px) * 72 + 36px)),1fr));grid-auto-rows:30px;column-gap:6px;align-content:start;} /* a column is as wide as an icon and the longest name */
 .item{display:flex;align-items:center;gap:8px;padding:0;text-align:left;color:#b050c4;white-space:nowrap;overflow:hidden;}
 .item.sel{color:#fff;}
+/* Polish names are a little longer: a bit less room for the verbs, and more for them */
+html:not(.phone):lang(pl) #ui{gap:20px;}
+html:not(.phone):lang(pl) #verbs{flex-basis:clamp(320px,40%,460px);}
+html:not(.phone):lang(pl) #inv{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--letter,3px) * 78 + 32px)),1fr));column-gap:4px;}
+html:not(.phone):lang(pl) .item{gap:4px;}
 .icon{width:28px;height:28px;flex:0 0 28px;image-rendering:pixelated;pointer-events:none;}
 #ui.busy .verb,#ui.busy .item{visibility:hidden;} /* the interface steps aside while people talk */
 
@@ -35,6 +40,7 @@ html.map #verbs{visibility:hidden;} /* on the map he only walks */
 #dialog{display:none;position:relative;height:212px;margin-top:-28px;padding:0 44px 0 8px;box-sizing:border-box;overflow:hidden auto;counter-reset:choice;} /* positioned, so that it's over #line, which it overlaps */
 .opt{display:block;width:100%;text-align:left;color:#b050c4;padding:0;counter-increment:choice;}
 html:not(.phone) .opt{padding-left:1.3em;}
+html:not(.phone) #dialog.many .opt{line-height:.87;} /* eight still fit */
 html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;width:1.3em;margin-left:-1.3em;} /* the key that picks it */
 
 /* sound, voice and the rest, in a panel that opens just above a small button; usable on the title and end screens too */
@@ -43,7 +49,7 @@ html:not(.phone) .opt::before{content:counter(choice) '.';display:inline-block;w
 #bar{display:none;position:absolute;right:8px;bottom:calc(100% + 12px);z-index:6;padding:12px 16px;background:#05041c;border:2px solid #4650d0;color:#807d88;flex-direction:column;gap:10px;white-space:nowrap;}
 .menu #bar{display:flex;}
 #controls{display:grid;grid-template-columns:auto auto;gap:6px 12px;align-items:center;justify-content:start;}
-#voice,#full,#restart{grid-column:1/-1;justify-self:start;}
+#language,#voice,#full,#restart{grid-column:1/-1;justify-self:start;}
 #bar button{color:#c4c2ca;padding:0;line-height:24px;}
 #volume{width:90px;accent-color:#b050c4;}
 

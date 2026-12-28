@@ -4,14 +4,16 @@
 let speech=null; // the line being said: {who, t (text), res (resolves say's promise), until (time it ends), start, voiced}
 
 const textTime=t=>Math.max(1500,t.length*58);
+// Reading along in another language than the voice's takes longer than listening.
+const readTime=(who,t)=>Language?Math.max(1800,900+shown(who,t).length*72):0;
 // Show a line over the speaker's head, play its voice clip, and resolve when it's over (or skipped).
 // A voiced line stays up until its clip ends (plus a beat), however late the clip started; the
 // generous deadline only matters if the clip stalls. Unvoiced lines are timed by their length.
 function speak(who,t){return new Promise(res=>{
   if(!t){res();return;}
   const s={who,t,res,until:Infinity,start:performance.now()};speech=s;
-  const spoken=Voice.play(who,t,played=>{if(speech!==s)return;s.until=Math.min(s.until,performance.now()+(played?350:textTime(t)));if(!played){s.voiced=false;s.start=performance.now();}});
-  s.voiced=spoken>0;s.until=Math.min(s.until,performance.now()+(spoken?spoken+5000:textTime(t)));
+  const spoken=Voice.play(who,t,played=>{if(speech!==s)return;s.until=Math.min(s.until,played?Math.max(performance.now()+350,s.start+readTime(who,t)):performance.now()+Math.max(textTime(t),readTime(who,t)));if(!played){s.voiced=false;s.start=performance.now();}});
+  s.voiced=spoken>0;s.until=Math.min(s.until,performance.now()+Math.max(spoken?spoken+5000:textTime(t),readTime(who,t)));
 });}
 // Say a line. The first one of an answer that was heard in an earlier conversation too gets a
 // word about it first: one of the speaker's own again lines, in turn.
@@ -48,7 +50,7 @@ function drawSpeech(){
   // everything here is measured in pixels of the letters, which have a size of their own (see layout in window.js)
   const s=view.text,r=view.scale/s,wide=W*r;
   const c=CAST[speech.who];let [x,y]=(c.at||[W/2,40]).map(v=>v*r);
-  const lines=Pixel.wrap(speech.t,phone?Math.min(200,wide-8):170),lh=11;
+  const lines=Pixel.wrap(shown(speech.who,speech.t),phone?Math.min(200,wide-8):170),lh=11;
   if(phone){const half=Math.max(...lines.map(Pixel.width))/2+5;x=clamp(x,half,wide-half);} // near an edge, move them together
   let top=Math.round(y)-lines.length*lh;if(top<4)top=4;
   const placed=lines.map((ln,i)=>{
@@ -62,19 +64,22 @@ function drawSpeech(){
 // Offer the player a list of things to say; resolves with the index of the one picked. If leave
 // is given, clicking away from the lines (on the scene, or beside them) picks that one.
 let leaving=null;   // the listener for clicks away from them
+let offered=[];     // what they are, in English
+function renderChoices(){[...$('dialog').children].forEach((b,i)=>{b.textContent=shown(GAME.hero,offered[i]);});}
 const choosing=()=>$('dialog').style.display==='block';
 function stopChoosing(){removeEventListener('click',leaving,true);$('dialog').style.display='none';$('ui').style.display='flex';}
 function choose(list,leave){return new Promise(res=>{
   const d=$('dialog');
   const pick=i=>{stopChoosing();res(i);};
   leaving=e=>{if((e.target===cv||e.target.closest('#dialog'))&&!e.target.closest('.opt')){e.stopPropagation();pick(leave);}};
-  d.replaceChildren(...list.map((t,i)=>newButton(t,()=>pick(i),'opt')));
+  offered=list;d.replaceChildren(...list.map((t,i)=>newButton(shown(GAME.hero,t),()=>pick(i),'opt')));
   if(leave>=0)addEventListener('click',leaving,true);
+  d.classList.toggle('many',list.length>7);
   $('ui').style.display='none';d.style.display='block';
 });}
 
 // A greeting: the first line on meeting someone, then the others in turn on later visits.
-function greet(who,key,lines){const n=state.seen[key]||0;state.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
+function greet(who,key,lines){partner=who;const n=state.seen[key]||0;state.seen[key]=n+1;return say(who,n?lines[1+(n-1)%(lines.length-1)]:lines[0]);}
 
 // A conversation: after the greeting, if there is one, the player picks from options() until
 // one without a script (usually "Goodbye.") ends it; clicking away from the lines picks that one.

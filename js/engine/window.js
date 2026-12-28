@@ -62,4 +62,5 @@ function fullScreen(){
 }
 $('full').onclick=fullScreen;
 $('full').hidden=!document.fullscreenEnabled;
-addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Leave full screen':'Full screen';});
+function nameFullScreen(){$('full').textContent=word(document.fullscreenElement?'Leave full screen':'Full screen');}
+addEventListener('fullscreenchange',nameFullScreen);

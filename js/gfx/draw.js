@@ -30,7 +30,7 @@ function facing(face,left,w,paint){
   if(!(face<0)){paint();return;}
   ctx.save();ctx.translate(left*2+w,0);ctx.scale(-1,1);paint();ctx.restore();
 }
-function text(t,x,y,c){Pixel.tiny(ctx,t,x,y,c);}
+function text(t,x,y,c){Pixel.tiny(ctx,word(t),x,y,c);}
 
 /* ---------- still scenery ----------
    Parts of a scene that never move are painted once into their own layer and reused. */

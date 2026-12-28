@@ -21,7 +21,7 @@ defineLanguage('pl',{
   "Voice: on":"Głosy: tak",
   "Voice: off":"Głosy: nie",
   "Full screen":"Pełny ekran",
-  "Leave full screen":"Zamknij pełny ekran",
+  "Leave full screen":"Wyłącz pełny ekran",
   "Restart":"Od początku",
   "Start over from the beginning? Your progress will be lost.":"Zacząć od początku? To, co już zrobione, przepadnie.",
   "Return to Barnacle Bay":"Powrót do Barnacle Bay",

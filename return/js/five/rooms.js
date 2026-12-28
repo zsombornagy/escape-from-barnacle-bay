@@ -18,8 +18,8 @@
     entrances:{mill:[304,136,-1],default:[70,130]},
     hotspots:[
       {name:'fog',box:[0,54,130,32],stand:[80,128],look:["A big, white wall of fog, right on the water. My fog. I'd know it anywhere.","Home's in there. And that's the trouble. You can't see it."],talk:"'I'm coming.' It doesn't say anything. It never did."},
-      {name:'my boat',main:'use',reach:false,box:[10,96,90,16],stand:[70,125],look:()=>heroSays(flags().bowSeen?"My boat, with its oars back.":"My boat. Somebody's pulled it in. And somebody's taken the oars."),useAlone:rowHome,walk:rowHome,push:rowHome},
-      {name:'crab',box:[40,80,26,16],stand:[60,125],look:"The crab's looking at the fog. It's stopped clacking. I think it's homesick, too.",talk:async()=>{await tell("'Nearly there.'");await wait(600);await tell("It holds up one claw. I hold up one hand. We've got better at this.");}},
+      {name:'my boat',main:'use',reach:false,box:[9,86,96,24],stand:[70,125],look:()=>heroSays(flags().bowSeen?"My boat, with its oars back.":"My boat. Somebody's pulled it in. And somebody's taken the oars."),useAlone:rowHome,walk:rowHome,push:rowHome},
+      {name:'crab',box:[37,76,32,20],stand:[60,125],look:"The crab's looking at the fog. It's stopped clacking. I think it's homesick, too.",talk:async()=>{await tell("'Nearly there.'");await wait(600);await tell("It holds up one claw. I hold up one hand. We've got better at this.");}},
       {name:'pillar of salt',box:[198,36,34,86],stand:[186,132],look:()=>heroSays(flags().lumpT?"There's a piece missing now. It won't mind. It's got plenty.":"A whole pillar of salt. White, hard, and as tall as a house. I could cry. But that's how you waste salt."),
         pick:"It's as hard as rock. My fingers only get salty.",push:"It's been standing here longer than me.",use:{jar:"It won't jump in by itself.",kettle5:"No! It would melt, and then I'd have salty water. I had that before.",
           pickaxe:async()=>{const f=flags();if(f.lumpT)return heroSays("One lump's enough for a jar.");Sound.sfx('coconut');await wait(500);Sound.sfx('coconut');f.lumpT=true;take('lump');await tell("Clack. Clack. And down it comes. A lump of salt as big as my head.");}}},
@@ -28,8 +28,8 @@
         use:{kettle5:async()=>{const f=flags();if(f.pickFree)return heroSays("It's free already.");drop('kettle5');Sound.sfx('splash');const m=animate('the salt melts',2400);await m;f.pickFree=true;await tell("Hot water. And the salt just... goes away. Any cook could have told you that.");}}},
       {name:'Pearl',box:[238,76,26,50],stand:[236,136],person:'pearl',face:1,look:()=>heroSays(flags().bowSeen?"Pearl. She's got her bag, she's got her hat, and she's smiling at the fog.":"A small old woman in a big coat. She's got a hat with a bobble on it. I've seen that hat before, on somebody else."),
         give:{bow:()=>flags().bowSeen?tell('pearl',"You keep it. I'm going to see the real thing."):showBow(),bell:()=>tell('pearl',"That's a pretty sound. But anybody can have a bell."),stone:()=>tell('pearl',"That's good for my hands. But it's not his."),mint:()=>tell('pearl',"Mmm. My nose has woken up. But he never could grow anything."),fireflies:()=>tell('pearl',"Lights for lost people. Oh, love. That's not for me. I know where I am."),jar:()=>tell('pearl',"Empty! On Salt Rock! That's almost funny."),salt5:()=>tell('pearl',"Good and white. That'll last you a year."),kettle5:()=>tell('pearl',"Mind your fingers, it's hot.")}},
-      {name:'oars',box:[264,64,18,62],stand:[290,138],when:()=>!flags().bowSeen,look:"My oars. She's standing right in front of them.",pick:()=>tell('pearl',"Oh no, you don't. I'm old, but I'm quick.")},
-      {name:'path to the mill',box:[300,50,20,100],stand:[312,136],exit:'mill',look:"There's a windmill over there, all white."},
+      {name:'oars',box:[262,62,22,64],stand:[290,138],when:()=>!flags().bowSeen,look:"My oars. She's standing right in front of them.",pick:()=>tell('pearl',"Oh no, you don't. I'm old, but I'm quick.")},
+      {name:'path to the mill',box:[298,50,22,100],stand:[312,136],exit:'mill',look:"There's a windmill over there, all white."},
     ],
   });
 
@@ -45,15 +45,15 @@
     music:still5,floor:[121,145],solid:[{box:[190,116,62,5]},{box:[248,117,14,4]}],entrances:{hut:[304,134,-1],salt:[16,134],default:[16,134]},
     hotspots:[
       {name:'mill',box:[196,20,50,72],stand:[206,130],look:()=>heroSays(flags().sailOn?"The mill's got four good sails now.":"A salt mill. It's got four sails. Three of them have got cloth on them. The fourth one's only sticks.")},
-      {name:'bare sail',box:[176,14,26,48],stand:[196,130],reach:'up',when:()=>!flags().sailOn,look:"The cloth's gone from this one. The wind blows straight through it.",use:{sheet:()=>putSheet()}},
+      {name:'bare sail',box:[180,8,36,34],stand:[196,130],reach:'up',when:()=>!flags().sailOn,look:"The cloth's gone from this one. The wind blows straight through it.",use:{sheet:()=>putSheet()}},
       {name:'mill door',box:[210,90,20,30],stand:[220,128],look:"It's locked. All the interesting things are on the outside, anyway.",open:"It's locked."},
       {name:'funnel',box:[164,62,34,24],stand:[182,128],reach:'up',look:()=>heroSays(flags().lumpIn?"The lump of salt's in there, waiting.":"A big funnel. That's where the salt goes in."),use:{lump:async()=>{drop('lump');flags().lumpIn=true;Sound.sfx('coconut');await tell("In you go.");},jar:"The jar goes under it, not into it."}},
       {name:'spout',box:[174,86,18,40],stand:[182,130],reach:'bend',look:()=>heroSays(flags().jarOn?"My jar's under the spout.":"The spout. That's where the salt comes out, when the mill's turning."),use:{jar:async()=>{drop('jar');flags().jarOn=true;await tell("One empty jar, in just the right place.");},lump:"It has to go in at the top."}},
       {name:'lever',main:'push',box:[238,72,30,48],stand:[262,130],reach:'reach',look:"A lever with a red knob. That's the brake. It holds the sails.",push:brake,useAlone:brake,open:brake,pick:brake},
       {name:'washing',box:[70,68,66,42],stand:[104,130],reach:'up',look:()=>heroSays(flags().sheetT?"One sheet left. She'll have to sleep under that one.":"Two big, white sheets on a line. They're trying to fly away."),
         pick:async()=>{const f=flags();if(f.sheetT)return heroSays("I've had one. That's enough.");f.sheetT=true;take('sheet');await tell("I'll borrow this. It's for a good cause. It's for soup.");}},
-      {name:'path to the shore',box:[0,40,12,110],stand:[4,134],exit:'salt',look:"Back to the shore."},
-      {name:'path to the hut',box:[308,40,12,110],stand:[316,134],exit:'hut',look:"There's a hut with a lamp in the window."},
+      {name:'path to the shore',box:[0,40,14,110],stand:[4,134],exit:'salt',look:"Back to the shore."},
+      {name:'path to the hut',box:[306,40,14,110],stand:[316,134],exit:'hut',look:"There's a hut with a lamp in the window."},
     ],
   });
   async function putSheet(){const f=flags();if(f.sailOn)return;drop('sheet');f.sailOn=true;Sound.sfx('creak');fade=0.3;await wait(400);await tell("I tie it on. With real knots. Four sails, all the same.");}
@@ -66,7 +66,7 @@
       {name:'drawing',box:[58,28,54,44],stand:[66,126],reach:'up',look:()=>{flags().seenDrawing=true;return heroSays(inTurn('drawing',["A child's drawing. A little boy with a hat, a striped shirt and a very big smile. 'ME', it says.","Look at his shoes. They've got the biggest bows I've ever seen."]));},pick:"She'd miss it. I would."},
       {name:'lamp in the window',box:[126,30,58,44],stand:[156,126],look:"A lamp in the window. It's daytime, and it's still on. She's been keeping it on for somebody.",close:"No. I'd never do that."},
       {name:'bottles',box:[76,78,48,20],stand:[100,128],look:["Bottles, with letters in them. 'Dear Wilfred. Are you eating?' 'Dear Wilfred. Are your feet dry?'","'Dear Wilfred. I'm not angry. I only want to know.' I'll stop reading."],pick:"They're waiting for the tide. I'll leave them."},
-      {name:'kettle',main:'pick',box:[246,40,26,20],stand:[230,126],reach:'up',when:()=>!flags().kettleT5,look:"A blue kettle, on the stove. It's boiling.",pick:async()=>{flags().kettleT5=true;take('kettle5');await tell("Hot, hot, hot. I've got it.");}},
+      {name:'kettle',main:'pick',box:[240,34,33,26],stand:[230,126],reach:'up',when:()=>!flags().kettleT5,look:"A blue kettle, on the stove. It's boiling.",pick:async()=>{flags().kettleT5=true;take('kettle5');await tell("Hot, hot, hot. I've got it.");}},
       {name:'stove',box:[234,60,50,56],stand:[226,128],look:"A small black stove. It's the only black thing on the whole island."},
       {name:'chair',box:[190,82,34,36],stand:[206,130],look:"Her chair. It's facing the window. There's a cushion on it that's never moved."},
     ],

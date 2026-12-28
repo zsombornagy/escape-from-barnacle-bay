@@ -27,6 +27,8 @@ async function tell(...parts){
 }
 // Marks a line, or a list of them, as this character's, where nothing else says so.
 const of=(who,line)=>line;
+// A thing that's in more than one place, or not a plain box: the same hotspot, once for each box.
+const spots=(h,...boxes)=>boxes.map(box=>({...h,box}));
 // Look at another room for a while, without him in it.
 async function lookIn(id){state.room=id;hero.hidden=true;fade=1;await wait(700);}
 // Put him somewhere, in a scene.

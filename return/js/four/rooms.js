@@ -16,9 +16,9 @@
     hotspots:[
       {name:'great knot',box:[134,48,96,68],stand:[180,132],when:()=>!flags().showDone,look:["The biggest knot I've ever seen. There are ropes in there that have never met the ones on the other side.","A hundred ropes go in. I can't see one of them coming out."],push:"It doesn't even notice.",open:"With what? A hundred years?",pick:"I pull one end. Three boats turn round."},
       {name:'ropes',box:[150,94,56,24],stand:[180,132],when:()=>!!flags().showDone,look:"The great knot's gone. All the ropes are lying in a neat, round heap."},
-      {name:'shell',main:'pick',box:[44,80,12,10],stand:[56,122],when:()=>!flags().shellT,look:"There's a shell in my boat. A pink one. The sea must have thrown it in.",pick:async()=>{flags().shellT=true;take('shell');await tell("Pretty. I can hear the sea in it. I can hear the sea everywhere, to be honest.");}},
-      {name:'my boat',main:'use',reach:false,box:[18,86,92,22],stand:[66,122],look:()=>heroSays(flags().showDone?"My boat. Free, and ready to go.":"My boat. It's tied to all the other boats, and they're all tied to the knot."),useAlone:leave4,walk:leave4,push:leave4,pick:leave4},
-      {name:'crab',box:[70,72,26,16],stand:[84,122],look:()=>heroSays(flags().showDone?"The crab. It's bowing. It won't stop bowing.":"The crab's looking at all the lights. Its eyes are going round and round."),talk:async()=>{await tell(flags().showDone?"'You were very good.'":"'Do you want to stay in the boat?'");await wait(600);await tell(flags().showDone?"It bows again.":"It climbs on to my shoulder, takes one look at the crowd, and climbs down again.");}},
+      {name:'my boat',main:'use',reach:false,box:[17,84,95,24],stand:[66,122],look:()=>heroSays(flags().showDone?"My boat. Free, and ready to go.":"My boat. It's tied to all the other boats, and they're all tied to the knot."),useAlone:leave4,walk:leave4,push:leave4,pick:leave4},
+      {name:'shell',main:'pick',box:[39,74,21,16],stand:[56,122],when:()=>!flags().shellT,look:"There's a shell in my boat. A pink one. The sea must have thrown it in.",pick:async()=>{flags().shellT=true;take('shell');await tell("Pretty. I can hear the sea in it. I can hear the sea everywhere, to be honest.");}},
+      {name:'crab',box:[68,69,29,20],stand:[84,122],look:()=>heroSays(flags().showDone?"The crab. It's bowing. It won't stop bowing.":"The crab's looking at all the lights. Its eyes are going round and round."),talk:async()=>{await tell(flags().showDone?"'You were very good.'":"'Do you want to stay in the boat?'");await wait(600);await tell(flags().showDone?"It bows again.":"It climbs on to my shoulder, takes one look at the crowd, and climbs down again.");}},
       {name:'Bruna',box:[230,58,34,64],stand:[216,130],person:'bruna',face:1,look:["She's as big as a door, with ropes round her shoulders and a gold tooth.","She's holding on to one end of the knot. I think it would run away if she didn't."],
         give:{twine:()=>tell('bruna',"You want to give it BACK? Oh. Oh, that's nice. No, no, you keep it."),bow:()=>tell('bruna',"That's a bow. I know every knot there is, and that's not a knot. That's a present.",'fennimore',"A friend tied it.",'bruna',"He ties like a grandmother."),fish:()=>tell('bruna',"Not on the ropes! They'll smell for a year!"),jar:()=>tell('bruna',"Empty? You want the next rock, then. It's all salt."),bell:()=>tell('bruna',"Pretty. Keep it dry.")}},
       {name:'planks to the market',box:[300,50,20,100],stand:[312,132],exit:'lane',look:"There's a long row of boats, with planks between them. I can smell fried things."},
@@ -47,16 +47,16 @@
   }
   const ANY=['shell','button','twine','fish','scarf4','drum','mirror','kite','fireflies',...KEEP];
   const stallSpots=roomId=>Object.entries(STALLS).filter(([,s])=>s.room===roomId).flatMap(([id,s])=>[
-    {name:TRADER[id],box:[s.x-28,76,56,38],stand:[s.x-6,128],person:'m'+id,look:()=>readSign(id),give:Object.fromEntries(ANY.map(i=>[i,()=>swapAt(id,i)])),pick:"They'd notice. They're all looking at me. I think."},
-    {name:'sign',box:[s.x-24,56,48,20],stand:[s.x-6,128],look:()=>readSign(id)}]);
+    {name:TRADER[id],box:[s.x-28,74,56,40],stand:[s.x-6,128],person:'m'+id,look:()=>readSign(id),give:Object.fromEntries(ANY.map(i=>[i,()=>swapAt(id,i)])),pick:"They'd notice. They're all looking at me. I think."},
+    {name:'sign',box:[s.x-24,52,48,22],stand:[s.x-6,128],look:()=>readSign(id)}]);
   defineRoom('lane',{
     music:market,floor:[119,145],entrances:{knot:[16,132],bridge:[304,132,-1],default:[16,132]},
     onEnter:async()=>{const f=flags();if(f.seenLane)return;f.seenLane=true;await tell("Lights, masks and boats, as far as I can see. And it's completely quiet.");},
     hotspots:[...stallSpots('lane'),
       {name:'lanterns',box:[0,8,320,28],stand:[160,130],look:"Lanterns, in every colour. Even my apron looks interesting in this light."},
-      {name:'button',main:'pick',box:[144,129,14,12],stand:[151,143],when:()=>!flags().buttonT,look:"Something's shining between the planks. It's a gold button.",pick:async()=>{flags().buttonT=true;take('button');await tell("Somebody's trousers are in danger tonight.");}},
-      {name:'planks to the knot',box:[0,40,12,110],stand:[4,132],exit:'knot',look:"Back to my boat, and to the big knot."},
-      {name:'planks',box:[308,40,12,110],stand:[316,132],exit:'bridge',look:"More boats, more lights, more masks."},
+      {name:'button',main:'pick',box:[140,124,23,20],stand:[151,143],when:()=>!flags().buttonT,look:"Something's shining between the planks. It's a gold button.",pick:async()=>{flags().buttonT=true;take('button');await tell("Somebody's trousers are in danger tonight.");}},
+      {name:'planks to the knot',box:[0,40,14,110],stand:[4,132],exit:'knot',look:"Back to my boat, and to the big knot."},
+      {name:'planks',box:[306,40,14,110],stand:[316,132],exit:'bridge',look:"More boats, more lights, more masks."},
     ]});
   defineRoom('bridge',{
     music:market,floor:[119,145],solid:[{box:[144,130,28,6]}],entrances:{lane:[16,132],theatre:[304,132,-1],default:[16,132]},
@@ -64,8 +64,8 @@
       {name:'lanterns',box:[0,8,320,28],stand:[110,130],look:"I could look at those lanterns all night. That's lucky. I think it IS all night here."},
       {name:'Madame Moon',box:[142,76,32,58],stand:[126,140],person:'moon',face:1,look:["A lady in violet, with a hat as round and white as the moon. When she nods, it's like a small eclipse.","She's the only one here without a mask. Or it's a very good one."],
         give:{fireflies:()=>tell('moon',"Look how they shine for you! Oh, you ARE lost, my darling."),bow:()=>tell('moon',"Somebody tied that with love, and with no idea how."),mirror:()=>tell('moon',"Round and bright. It reminds me of somebody. Me."),jar:()=>tell('moon',"Empty things are the best things. You can still put anything in them."),kite:()=>tell('moon',"Pretty. But is it what you came for? Swap it back, if it isn't."),stone:()=>tell('moon',"It's warm. Somebody big gave you that.")}},
-      {name:'planks back',box:[0,40,12,110],stand:[4,132],exit:'lane',look:"Back to the first stalls."},
-      {name:'planks to the theatre',box:[308,40,12,110],stand:[316,132],exit:'theatre',look:"There's a red and gold boat over there, with a curtain."},
+      {name:'planks back',box:[0,40,14,110],stand:[4,132],exit:'lane',look:"Back to the first stalls."},
+      {name:'planks to the theatre',box:[306,40,14,110],stand:[316,132],exit:'theatre',look:"There's a red and gold boat over there, with a curtain."},
     ]});
 
   /* ---------- the theatre ---------- */
@@ -79,11 +79,11 @@
     hotspots:[
       {name:'stage',box:[88,30,134,58],stand:[156,130],reach:'up',look:()=>{const f=flags();return heroSays(f.showDone?"The stage. The curtain's open, and the moon's up.":f.moonOn&&f.lampOn&&f.drumOn?"It's all there now. A sea, a fisherman, a moon and a light.":!f.moonOn?"A little stage, with paper waves and a fisherman in a boat. There's a string where the moon should be. There's nothing on it.":!f.lampOn?"A little stage with paper waves. There's a lamp in front of it, but it isn't lit.":"The moon's up, and the light's on. It's very quiet, though.");},
         open:"The curtain has to wait for the show.",use:{mirror:hang,fireflies:shine,drum:beat,kite:"There's no kite in the story. Pity.",scarf4:"The fisherman's got one already.",fish:"The fish on the stage are made of paper. This one isn't, and you can smell it."}},
-      {name:'poster',box:[254,36,58,60],stand:[282,130],look:["Four pictures. One: the sea. Two: the moon falls down. Three: a storm. The fourth one's been torn off.","The sea, the moon, the storm. And then there's only a hole in the paper."]},
+      {name:'poster',box:[254,36,58,64],stand:[282,130],look:["Four pictures. One: the sea. Two: the moon falls down. Three: a storm. The fourth one's been torn off.","The sea, the moon, the storm. And then there's only a hole in the paper."]},
       {name:'Fitz',box:[38,64,30,62],stand:[80,132],person:'fitz',face:-1,look:["A thin man in a violet coat. He's got a puppet on his hand. The puppet looks happier than he does.","He's wiping his eyes with the puppet."],
         give:{mirror:hang,fireflies:shine,drum:beat,kite:()=>tell('fitz',"A kite? That's another play."),fish:()=>tell('fitz',"He's a fisherman! He'd be so happy! But no. It would only make him hungry."),bow:()=>tell('fitz',"What a sad little bow. I love it."),jar:()=>tell('fitz',"I could cry into that."),scarf4:()=>tell('fitz',"I've got one. It's wet."),bell:()=>tell('fitz',"Ting! That's the sound of a very small ending."),shell:()=>tell('fitz',"The sea! I've got one of those, it's made of paper.")}},
-      {name:'planks back',box:[0,40,12,110],stand:[4,136],exit:'bridge',look:"Back to the market."},
-      {name:'steps behind the stage',box:[236,96,22,28],stand:[262,130],exit:'backstage',look:"There are steps behind the stage. That's where the ropes are."},
+      {name:'planks back',box:[0,40,14,110],stand:[4,136],exit:'bridge',look:"Back to the market."},
+      {name:'steps behind the stage',box:[232,74,30,48],stand:[262,130],exit:'backstage',look:"There are steps behind the stage. That's where the ropes are."},
     ]});
 
   /* ---------- behind the stage ---------- */
@@ -133,7 +133,7 @@
       ...Object.entries({blue:94,yellow:126,red:158}).map(([name,x])=>({name:name+' rope',main:'push',box:[x-6,18,16,88],stand:[x+2,126],reach:'up',look:{blue:"A blue rope. It goes up, over a wheel, and down to the paper sea.",yellow:"A yellow rope. The moon hangs on the other end.",red:"A red rope. It goes to a box with 'WEATHER' on it."}[name],push:()=>pull(name),useAlone:()=>pull(name),pick:()=>pull(name),open:()=>pull(name)})),
       {name:'back of the stage',box:[196,20,96,82],stand:[230,126],look:"The stage from behind. It's all sticks and paper. From the front, it's a whole sea.",use:{mirror:hang,fireflies:shine,drum:beat}},
       {name:'drum',box:[162,96,20,22],stand:[172,130],when:()=>!!flags().drumOn,look:"The drum. When you pull the red rope, a stick comes down on it. Boom."},
-      {name:'crab',main:'push',box:[28,80,28,18],stand:[56,130],reach:'kneel',look:()=>heroSays(showing()?"The crab's sitting on the box, and watching the stage. It's never been so interested in anything.":"The crab! It must have climbed out of the boat. It wants to see the show."),push:crabOn,pick:crabOn,useAlone:crabOn,talk:crabOn},
+      {name:'crab',main:'push',box:[27,76,30,21],stand:[56,130],reach:'kneel',look:()=>heroSays(showing()?"The crab's sitting on the box, and watching the stage. It's never been so interested in anything.":"The crab! It must have climbed out of the boat. It wants to see the show."),push:crabOn,pick:crabOn,useAlone:crabOn,talk:crabOn},
       {name:'box',box:[18,96,48,22],stand:[60,128],look:"A big box for puppets. 'FITZ, THE GREAT', it says. Somebody's written 'QUITE' in front of 'GREAT'."},
       {name:'steps',box:[302,40,18,110],stand:[312,132],exit:'theatre',when:()=>!showing(),look:"Back to the front of the stage."},
       {name:'steps',box:[302,40,18,110],stand:[298,132],when:showing,look:"I can't go now! The show's on!"},

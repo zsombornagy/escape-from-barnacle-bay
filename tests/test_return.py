@@ -1,5 +1,6 @@
-"""Part three, in return/: it can be played to the end, whatever is tried on the way, and its chapters
-leave behind what they should."""
+"""Part three, in return/: it can be played to the end, whatever is tried on the way, its chapters
+leave behind what they should, and all of it can be read in Polish."""
+import re
 import sys
 
 import pytest
@@ -93,3 +94,64 @@ def test_each_game_has_a_save_of_its_own(browser):
         keys.append(pg.evaluate("GAME.saveKey"))
         pg.close()
     assert len({*keys, "barnacle_bay_save_v1"}) == 3
+
+
+# Everything that can be shown and has no Polish: what's said (given from the files), names, buttons and cards.
+ENGLISH_ONLY = """said=>{const pl=LANGUAGES.pl,out=[];
+  for(const [who,t] of said)if(!pl.lines[who]?.[t])out.push(`${who}: ${t}`);
+  const names=[...Object.values(ROOMS).flatMap(r=>r.hotspots.map(h=>h.name)),...Object.values(CAST).filter(c=>c.stranger&&Object.values(ROOMS).some(r=>r.hotspots.some(h=>h.person===c.id))).flatMap(c=>[c.name,c.stranger]),...Object.values(ITEMS).map(i=>i.name)];
+  for(const n of names)if(!(pl.names[n]?.length>=5))out.push('name: '+n);
+  for(const t of [...VERBS.map(v=>v[1]),...CHAPTERS.map(c=>c.card),...PAGE_TEXTS.map(([,t])=>t)])if(!pl.words[t])out.push('word: '+t);
+  return out;}"""
+
+
+def test_everything_has_its_polish(three):
+    from secret import spoken
+    cast, said = three.evaluate("""()=>{const out=[],hero=t=>{if(typeof t==='string')out.push(['fennimore',t]);else for(const k in t)hero(t[k]);};
+        hero(REPLIES);return [Object.keys(CAST),out];}""")
+    for path in (ROOT / "return/js").glob("**/*.js"):
+        if path.parent.name != "polish" and not path.name.startswith(("voice-", "music")):
+            source = path.read_text()
+            said += [s for s in map(list, spoken(source, cast)) if s[1] != "use strict"]
+            said += [list(m) for m in re.findall(r"say\('(\w+)','([^']+)'\)", source)]   # what has no voice
+    assert len(said) > 1500
+    assert three.evaluate(ENGLISH_ONLY, said) == []
+
+
+def test_every_polish_letter_can_be_drawn(three):
+    """In both alphabets, the one for speech and buttons and the one for signs; and nothing is too long for its place."""
+    assert three.evaluate("""()=>{const pl=LANGUAGES.pl,bad=[],all=[...Object.values(pl.words),...Object.values(pl.names).flat(),...Object.values(pl.lines).flatMap(l=>Object.values(l))];
+        for(const t of all)for(const c of t)if(!GLYPHS[c])bad.push(c+' in '+t);
+        for(const e of [...CHAPTERS.map(c=>c.card),'BREAD','TOES','WOOF','TING'])for(const c of pl.words[e])if(!TINY[c]&&!TINY_MARKS[c])bad.push(c+' on '+e);
+        for(const i of Object.values(ITEMS))if(Pixel.width(pl.names[i.name][0])>78)bad.push('long: '+i.name);
+        return bad;}""") == []
+
+
+def test_the_language_can_be_changed_at_any_time(three):
+    """In the middle of a line and of a choice; the story goes on as it was, and the voice's own line stays English."""
+    three.evaluate("()=>{localStorage.clear();useLanguage('en');P.begin();}")
+    seen = three.evaluate("""()=>{const out=[],mayor=ROOMS.square.hotspots.find(h=>h.person==='mayor');
+        state.room='square';busy=false;take('towerkey');over=mayor;chooseVerb('use',true);picked='towerkey';
+        speech={who:'odo',t:"I drink at three.",res(){},until:Infinity};
+        const now=()=>[sentence(),shown(speech.who,speech.t),speech.t,$('verbs').textContent.includes('Give'),$('inv').textContent];
+        out.push(now());changeLanguage();out.push(now());state.seen['name/mayor']=1;out.push(sentence());changeLanguage();out.push(now());
+        useLanguage('pl');out.push(localStorage.getItem(LANGUAGE_KEY),document.documentElement.lang);useLanguage('en');return out;}""")
+    english = ["Use big key with man with scissors", "I drink at three.", "I drink at three.", True, "empty jarrope endbig key"]
+    assert seen[0] == english and seen[3] == ["Use big key with the Mayor", *english[1:]]
+    assert seen[1] == ["Użyj dużego klucza i pana z nożyczkami", "Piję o trzeciej.", "I drink at three.", False, "pusty słoikkoniec linyduży klucz"]
+    assert seen[2] == "Użyj dużego klucza i burmistrza" and seen[4:] == ["pl", "pl"]
+
+
+def test_everybody_is_spoken_to_properly(three):
+    """Who are you? isn't the same question to a man, a woman and a child in Polish."""
+    assert three.evaluate("""()=>{useLanguage('pl');const out=['odo','lull','tilda'].map(w=>{partner=w;return shown('fennimore',"Who are you?");});partner=null;useLanguage('en');return out;}""") == ["Kim pan jest?", "Kim pani jest?", "Kim jesteś?"]
+
+
+def test_a_choice_is_read_in_the_language_that_is_on(browser):
+    """The buttons change with it, and picking one still picks the same answer."""
+    pg = browser.new_page()
+    pg.goto((ROOT / "return" / "index.html").as_uri())
+    texts = pg.evaluate("""async()=>{start(newState(),false);useLanguage('en');const picked=choose(["Who are you?","Goodbye."],1),of=()=>[...$('dialog').children].map(b=>b.textContent);
+        const out=[of()];useLanguage('pl');out.push(of());$('dialog').children[1].click();out.push(await picked);return out;}""")
+    pg.close()
+    assert texts == [["Who are you?", "Goodbye."], ["Kim pan jest?", "Do widzenia."], 1]

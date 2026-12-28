@@ -74,7 +74,7 @@ def collect():
           hero(REPLIES);for(const id in CAST)for(const t of CAST[id].again||[])out.push([id,t]);return [Object.keys(CAST),out];}""")
     lines = {tuple(b) for b in borrowed}
     for path in sorted(GAME.glob("js/**/*.js")):
-        if not path.name.startswith(("voice-", "music")):   # notes are in double quotes too
+        if path.parent.name != "polish" and not path.name.startswith(("voice-", "music")):   # notes are in double quotes too
             lines |= set(spoken(path.read_text(), cast))
     return sorted(l for l in lines if l[0] not in UNVOICED)
 

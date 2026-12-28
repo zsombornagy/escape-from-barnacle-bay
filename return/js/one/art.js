@@ -115,7 +115,7 @@
     for(let i=0;i<9;i++){const a=Math.PI+i/8*Math.PI;R(248+Math.cos(a)*30-3,72+Math.sin(a)*24-3,7,6,i%2?'#a19ea8':'#c4c2ca');}R(214,92,68,4,'#887664');R(214,92,68,1,'#c4c2ca');
     // shelves: every one empty, and ready
     for(const y of [30,48]){R(62,y,76,3,'#945224');R(62,y,76,1,'#ecbc70');for(const x of [66,132])R(x,y+3,2,4,'#4a2412');}for(let i=0;i<4;i++){R(70+i*16,24,9,6,'#e4e2e8');R(70+i*16,24,9,1,'#4650d0');R(72+i*16,43,8,5,['#2e7c32','#ae2818','#2c28a0','#dc9e50'][i]);R(74+i*16,41,4,2,'#efdcae');}
-    R(156,24,24,20,'#4a2412');R(158,26,20,16,'#15481e');text('BREAD',168,33,'#efdcae');circ(168,38,4,'#efdcae');line(167.5,37.5,167.5,34.5,'#ae2818');R(167,36,1,2,'#24100a');
+    R(156,24,24,20,'#4a2412');R(158,26,20,16,'#15481e');circ(168,38,4,'#efdcae');line(167.5,37.5,167.5,34.5,'#ae2818');R(167,36,1,2,'#24100a');
     // wheat and onions, hung up to dry, and flour in sacks
     for(const [x,k] of [[146,0],[190,1]]){R(x,11,1,6,'#85653c');if(k)for(let i=0;i<5;i++){circ(x+(i%2?2.5:-1.5),18+i*4,2.6,i%2?'#dc9e50':'#ae682e');R(x+(i%2?1:-3),17+i*4,1,1,'#f6da9c');}else for(let i=0;i<7;i++){line(x,18,x-6+i*2,31,i%2?'#dc9e50':'#ecbc70');R(x-7+i*2,30,2,4,'#ecbc70');}if(!k)R(x-2,18,5,2,'#d24024');}
     for(const [x,s] of [[304,1],[316,0.86]]){shaded(['#85653c','#c4a468','#dcc288','#efdcae','#ffffff'],Math.round(x-10*s),Math.round(120-24*s),Math.ceil(20*s),Math.ceil(24*s),(u,v)=>{const t=(v-120+24*s)/(24*s),w=10*s*(t<0.2?0.5+t*2:0.9+Math.sin(t*3)*0.1);return Math.abs(u-x)>w?null:0.85-Math.abs((u-x)/w+0.3)*0.5;});R(x-3*s,96+(1-s)*24+5,6*s,1,'#ae2818');}
@@ -134,7 +134,7 @@
   defineRoom('bakery',{
     mood:{shadow:[70,30,30],dark:0.26,light:[255,236,190],bright:0.14},
     draw(now){
-      const f=flags();still('one-bakery',bakeryStill);ovenDoor(now);layer(121,rack);
+      const f=flags();still('one-bakery',bakeryStill);text('BREAD',168,33,'#efdcae');ovenDoor(now);layer(121,rack);
       if(!f.bucket)pail(248,95);else if(f.ovenAnchor)anchor(248,95);
       if(!f.noon)layer(122,()=>{drawPerson('brioche',188,123,{face:1});});
     },

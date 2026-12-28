@@ -276,10 +276,10 @@ defineLanguage('pl',{
  // a child isn't a "pan"; nor is a lady
  to:{tilda:{"Who are you?":"Kim jesteś?","Goodbye.":"Cześć."},bo:{"Who are you?":"Kim jesteś?","Goodbye.":"Cześć."},
   lull:{"Who are you?":"Kim pani jest?"},may:{"Who are you?":"Kim pani jest?"},june:{"Who are you?":"Kim pani jest?"},bruna:{"Who are you?":"Kim pani jest?"},pearl:{"Who are you?":"Kim pani jest?"}},
- // "Użyj dużego klucza i drzwi wieży", "Daj okruchy gęsi"
+ // "Użyj dużego klucza z drzwiami wieży", "Daj okruchy gęsi"
  sentence(verb,item,thing){
   const v=this.words[VERB_NAME[verb]];
-  if(item)return verb==='give'?`${v} ${item[1]}${thing?' '+thing[4]:''}`:`${v} ${item[2]}${thing?' i '+thing[2]:''}`;
+  if(item)return verb==='give'?`${v} ${item[1]}${thing?' '+thing[4]:''}`:`${v} ${item[2]}${thing?' '+thing[3]:''}`;
   if(!thing)return v;
   if(verb==='walk')return thing[5]||`${v} do ${thing[2]}`;
   return `${v} ${thing[{use:2,talk:3}[verb]??1]}`;

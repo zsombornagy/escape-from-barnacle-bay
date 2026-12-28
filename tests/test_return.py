@@ -138,8 +138,8 @@ def test_the_language_can_be_changed_at_any_time(three):
         useLanguage('pl');out.push(localStorage.getItem(LANGUAGE_KEY),document.documentElement.lang);useLanguage('en');return out;}""")
     english = ["Use big key with man with scissors", "I drink at three.", "I drink at three.", True, "empty jarrope endbig key"]
     assert seen[0] == english and seen[3] == ["Use big key with the Mayor", *english[1:]]
-    assert seen[1] == ["Użyj dużego klucza i pana z nożyczkami", "Piję o trzeciej.", "I drink at three.", False, "pusty słoikkoniec linyduży klucz"]
-    assert seen[2] == "Użyj dużego klucza i burmistrza" and seen[4:] == ["pl", "pl"]
+    assert seen[1] == ["Użyj dużego klucza z panem z nożyczkami", "Piję o trzeciej.", "I drink at three.", False, "pusty słoikkoniec linyduży klucz"]
+    assert seen[2] == "Użyj dużego klucza z burmistrzem" and seen[4:] == ["pl", "pl"]
 
 
 def test_everybody_is_spoken_to_properly(three):

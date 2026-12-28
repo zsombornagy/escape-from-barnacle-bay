@@ -14,6 +14,8 @@ You can also download this repository and open `index.html`. There is nothing to
 
 The game saves your progress in the browser as you go, so you can close it and carry on later. Every line is spoken, so turn the sound on if you can.
 
+There is also a **[Commodore 64 version](https://github.com/zsombornagy/escape-from-barnacle-bay-c64)**, a cartridge that you can [play in the browser](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) too.
+
 ## The island
 
 | ![The beach, where Fennimore looks up at a coconut](docs/images/room-beach.png) | ![The docks at night, with the dockmaster in his booth](docs/images/room-dock.png) |

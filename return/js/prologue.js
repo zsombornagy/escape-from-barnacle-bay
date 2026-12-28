@@ -2,6 +2,7 @@
 
 /* ---------- how it begins: five minutes in the fog ---------- */
 {
+  for(const [who,row] of Object.entries({fennimore:33,molly:26,barnaby:26,sailor:36,hardtack:35,quibble:26,grimsby:30,pruitt:26}))CAST[who]&&(CAST[who].breath=row);   // how far down they breathe
   paintOverBeach();
   function paintOverBeach(){
     const {draw}=ROOMS.beach;

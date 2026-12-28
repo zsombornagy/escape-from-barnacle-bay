@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- Salt Rock, and home again: what's said there ---------- */
-defineCharacter('pearl',{name:'Pearl',stranger:'old woman',colour:'#6cccca',mouth:[10,14,3],eye:[9,10,2,3],
+defineCharacter('pearl',{name:'Pearl',stranger:'old woman',colour:'#6cccca',mouth:[10,14,3],breath:34,eye:[9,10,2,3],
   again:["I've got time to say it twice. I've got nothing but time.","Come here, I'll say it into the other ear.","It's still true, love."],
   talk(){const f=flags();return conversation(()=>f.bowSeen?[
     ["Are you ready to go?",()=>tell('pearl',"I've packed! One bag. Socks, mostly. He never remembers his socks.")],

@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- the second island: who lives there, and what they whisper ---------- */
-defineCharacter('pim',{name:'Pim',stranger:'night watchman',colour:'#ffac30',mouth:[12,14,3],eye:[9,10,2,3],
+defineCharacter('pim',{name:'Pim',stranger:'night watchman',colour:'#ffac30',mouth:[12,14,3],breath:36,eye:[9,10,2,3],
   again:["I'll say it again, but even more quietly.","Shh. I told you. Shh.","Once more. Lean closer."],
   talk(){const f=flags();return conversation(()=>f.handOpen?[
     ["He let go!",()=>tell('pim',"He's never done that before. And he's smiling. Look, you can see it from here. It's as wide as a street.")],
@@ -17,7 +17,7 @@ defineCharacter('pim',{name:'Pim',stranger:'night watchman',colour:'#ffac30',mou
     ["Goodbye.",null]],()=>greet('pim','hi-pim',["Shhhh! Stop! Not so loud! You'll wake him up!","Shh. It's you. Good. Walk on your toes.","Did you hear that? No? Good. That's how it should be."]));},
 });
 
-defineCharacter('lull',{name:'Nurse Lull',stranger:'nurse',colour:'#cce0fc',mouth:[12,11,3,'#5a2c22'],eye:[11,7,2,3],
+defineCharacter('lull',{name:'Nurse Lull',stranger:'nurse',colour:'#cce0fc',mouth:[12,12,3,'#5a2c22'],breath:36,eye:[11,8,2,3],
   again:["Softly, now. I'll tell you once more.","You're tired. Tired people ask things twice.","It's the same as before, my dear."],
   talk(){const f=flags();return conversation(()=>f.handOpen?[
     ["He's smiling.",()=>tell('lull',"Yes. I've looked after him for a hundred years, and I've never seen that. Thank you.")],
@@ -32,7 +32,7 @@ defineCharacter('lull',{name:'Nurse Lull',stranger:'nurse',colour:'#cce0fc',mout
     ["Goodbye.",null]],()=>greet('lull','hi-lull',["Good evening. Walk softly. That's his tummy.","There you are again. Quietly, quietly.","Shh. He's just had a hiccup. We all jumped."]));},
 });
 
-defineCharacter('bo',{name:'Bo',stranger:'little boy',colour:'#ffe45c',mouth:[11,12,3],eye:[10,7,2,4],
+defineCharacter('bo',{name:'Bo',stranger:'little boy',colour:'#ffe45c',mouth:[11,12,3],breath:31,eye:[10,7,2,4],
   again:["I said that already.","You forgot? It's all right. I forget things in dreams, too.","Again? All right."],
   talk(){const f=flags(),good=f.sun&&f.warm&&f.fed;if(good)return bedtime();return conversation(()=>[
     ["Who are you?",()=>tell('bo',"I'm Bo. I'm the biggest boy in the world. But not in here. In here I'm small.")],

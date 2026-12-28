@@ -24,7 +24,7 @@
                  try, or a function (usually async) that runs a script.
    A character: {name, stranger (what they're called until the hero has heard their name),
                  colour (of their speech), sprite (its id, if not theirs), eye, mouth, walk and
-                 poses (where these are in the sprite, see js/gfx/people.js), speechHeight (how far above
+                 poses (where these are in the sprite, see js/gfx/people.js), breath (the row they breathe down to), speechHeight (how far above
                  the feet their speech is shown, if not just over their head), talk() (what talking
                  to them does), again (what they say, in turn, before giving an answer the
                  hero has heard in an earlier conversation)}.

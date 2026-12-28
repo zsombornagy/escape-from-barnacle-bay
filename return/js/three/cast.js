@@ -1,7 +1,7 @@
 "use strict";
 
 /* ---------- the third island: who lives there, and what they say ---------- */
-defineCharacter('may',{name:'May',stranger:'woman in a straw hat',colour:'#d4ec84',mouth:[13,18,3],eye:[12,14,2,3],
+defineCharacter('may',{name:'May',stranger:'woman in a straw hat',colour:'#d4ec84',mouth:[13,20,3],breath:33,eye:[12,16,2,3],
   again:["My ears are fine. How are yours?","Once more, with sugar on it.","I'll tell you again. My carrots like the sound of it."],
   talk(){const f=flags();return conversation(()=>f.boatFree?[
     ["How is it, having a sister again?",()=>tell('may',"Noisy! She snores! I can hear it through the floor! It's lovely.")],
@@ -18,7 +18,7 @@ defineCharacter('may',{name:'May',stranger:'woman in a straw hat',colour:'#d4ec8
     ["Have you lost your glasses?",()=>tell('may',f.glassesT?"They fell down the well. It doesn't matter. I've got used to everything being round and green.":"They fell down the well, while I was looking for my glasses. Now I can't find anything.")],
     ["Goodbye.",null]],()=>greet('may','hi-may',["Hello! Mind the carrots! Is that a hat, or are you a mushroom?","Back again! Take your shoes off. No, leave them on. There are worms.","Hello, hello! It's a good day for growing."]));},
 });
-defineCharacter('june',{name:'June',stranger:'woman on the ceiling',colour:'#7894ec',mouth:[13,17,3],eye:[12,13,2,3],
+defineCharacter('june',{name:'June',stranger:'woman on the ceiling',colour:'#7894ec',mouth:[13,19,3],breath:33,eye:[12,15,2,3],
   again:["Is there earth in your ears? There's always earth in mine.","I said it once. It fell up. I'll say it again.","Same as before. Only upside down."],
   talk(){const f=flags();return conversation(()=>f.sisters?[
     ["May I use the wheels?",()=>tell('june',"Go on! I'll tell you a secret: they only turn one way. Two clicks, and then they jump back to the start.")],
@@ -32,7 +32,7 @@ defineCharacter('june',{name:'June',stranger:'woman on the ceiling',colour:'#789
     ["Can I use the root wheels?",()=>tell('june',"My wheels? Did SHE send you? No! If she wants something, she can write to me!")],
     ["Goodbye.",null]],()=>greet('june','hi-june',["Who's there? You came through my CARPET! ...Why are you upside down?","It's you again. You're still the wrong way up.","Mind the lamp. You nearly sat on it."]));},
 });
-defineCharacter('mole',{name:'the Mole',stranger:'mole',colour:'#eca0d8',mouth:[20,16,5],
+defineCharacter('mole',{name:'the Mole',stranger:'mole',colour:'#eca0d8',mouth:[20,16,5],breath:28,
   again:["Haven't I said? I may have said it to the wall.","Yes, yes. The same again.","I'll say it to you, if that IS you."],
   talk(){const f=flags();return conversation(()=>f.moleReads?[
     ["How are the glasses?",()=>tell('mole',"Wonderful! I can see my own hands! I've got TWO!")],

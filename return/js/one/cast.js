@@ -4,7 +4,7 @@
 defineCharacter('grimsby',{name:'Inspector Grimsby',colour:'#e4e2e8',mouth:[15,12,4]});
 Object.assign(CAST.sailor,{name:'Wilf',sprite:'wilf',mouth:[12,14,4],eye:[11,10,2,3]});
 
-defineCharacter('odo',{name:'Odo',stranger:'man in uniform',colour:'#a0bcf4',mouth:[13,17,3],eye:[12,11,2,3],
+defineCharacter('odo',{name:'Odo',stranger:'man in uniform',colour:'#a0bcf4',mouth:[13,17,3],breath:44,eye:[12,11,2,3],
   again:["I have told you once. I will tell you twice. But not three times.","The answer is the same. The time is the same, too.","As I said. At five to twelve."],
   talk(){const f=flags();return f.noon?conversation(()=>[
     ["Is the gate open?",()=>tell('odo',"Open! At twelve o'clock exactly! Oh, it's a beautiful sight.")],
@@ -19,7 +19,7 @@ defineCharacter('odo',{name:'Odo',stranger:'man in uniform',colour:'#a0bcf4',mou
     ["Goodbye.",null]],()=>f.odoWet?greet('odo','hi-odo-wet',["Rain! At five to twelve! That is FOUR HOURS too early!","I'm staying in my box, thank you."]):greet('odo','hi-odo',["Good morning! It's five to twelve.","Good morning! It's still five to twelve.","Good morning again! Guess what time it is."]));},
 });
 
-defineCharacter('mayor',{name:'the Mayor',stranger:'man with scissors',colour:'#ffcc40',mouth:[14,19,3],eye:[13,14,1,3],
+defineCharacter('mayor',{name:'the Mayor',stranger:'man with scissors',colour:'#ffcc40',mouth:[14,21,3],breath:44,eye:[13,16,1,3],
   again:["I've said that already. It's in my speech, on page nine.","Were you asleep? Don't worry. Many people are, when I speak.","Once more, then, for the people at the back!"],
   talk(){const f=flags();return f.noon?conversation(()=>[
     ["How does it feel?",()=>tell('mayor',"I cut the ribbon! SNIP! Did you hear it? Snip!")],
@@ -33,7 +33,7 @@ defineCharacter('mayor',{name:'the Mayor',stranger:'man with scissors',colour:'#
     ["Goodbye.",null]],()=>greet('mayor','hi-mayor',["Stand back, please! The great moment is coming!","It's almost time! It's always almost time!","Ah, a crowd! Well. You."]));},
 });
 
-defineCharacter('brioche',{name:'Madame Brioche',stranger:'baker',colour:'#eca0d8',mouth:[16,16,3],eye:[14,11,2,3],
+defineCharacter('brioche',{name:'Madame Brioche',stranger:'baker',colour:'#eca0d8',mouth:[16,19,3],breath:40,eye:[14,14,2,3],
   again:["Again? You've got flour in your ears, my dear.","It's like bread, my dear. I'll say it until it's done.","I said it before, but I like saying it."],
   talk(){const f=flags();return f.noon?conversation(()=>[
     ["How's the bread?",()=>tell('brioche',"It's READY! Listen to it! That crack! That's a crust singing!")],
@@ -47,7 +47,7 @@ defineCharacter('brioche',{name:'Madame Brioche',stranger:'baker',colour:'#eca0d
     ["Goodbye.",null]],()=>greet('brioche','hi-brioche',["Hello, my dear! Don't touch! Don't open! Don't even breathe on it!","Shh! It's at a very difficult moment!","Back again? It's still nearly ready."]));},
 });
 
-defineCharacter('tilda',{name:'Tilda',stranger:'girl',colour:'#a4d458',mouth:[10,15,3],eye:[9,11,2,3],
+defineCharacter('tilda',{name:'Tilda',stranger:'girl',colour:'#a4d458',mouth:[10,15,3],breath:33,eye:[9,11,2,3],
   again:["I told you that already. Grown-ups never listen.","Do you want me to write it on your hand?","Same answer. I checked."],
   talk(){const f=flags();return f.noon?conversation(()=>[
     ["You did it!",()=>tell('tilda',"WE did it. I had the cogs. You had the arms.")],

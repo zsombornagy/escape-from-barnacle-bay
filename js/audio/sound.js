@@ -111,6 +111,6 @@ const Sound=(()=>{
     sfx(name){if(ac&&ac.state==='running')play(master,name,ac.currentTime+0.01,Synth.EVENTS[name]);},
     toggle(){prefs.muted=!prefs.muted;apply();},
     setVolume(v){prefs.volume=v;prefs.muted=false;apply();},
-    debug:{samples:SAMPLES,get context(){return ac;},get output(){return master;}},
+    debug:{samples:SAMPLES,get context(){return ac;},get output(){return master;},get track(){return track;}},
   };
 })();

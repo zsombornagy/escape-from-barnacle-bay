@@ -12,8 +12,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-GAMES = ("secret", "return")   # the later games, each a page in its own folder
-PUBLIC = ("css", "js", "assets", *GAMES)
+PAGES = ("secret", "return", "music")   # the later games and the music page, each a page in its own folder
+PUBLIC = ("css", "js", "assets", *PAGES)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
     def reply(self, body):
         # translate_path decodes the address and drops any "..": resolve() then follows links
         path = Path(self.translate_path(self.path)).resolve()
-        if path in (ROOT, *(ROOT / game for game in GAMES)):
+        if path in (ROOT, *(ROOT / page for page in PAGES)):
             path = path / "index.html"
         inside = path.relative_to(ROOT).parts if path.is_relative_to(ROOT) else ()
         allowed = inside == ("index.html",) or inside and inside[0] in PUBLIC and not any(p.startswith(".") for p in inside)

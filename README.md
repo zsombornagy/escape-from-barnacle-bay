@@ -82,6 +82,7 @@ js/game/             the game itself (spoilers!): the puzzles, items, music and 
 art/sprites/         the characters, as pixel pictures you can edit
 art/concept/         the drawings they were based on
 assets/              the voice clips and the recorded sounds
+music/               a page to listen to every tune and take it apart (spoilers!)
 tools/               scripts that build and check things
 tests/               automatic tests, which play the real game in a browser
 docs/                how it works, and the art catalogue

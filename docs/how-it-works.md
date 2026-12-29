@@ -396,6 +396,9 @@ is silence. Each place has its own tune, and there are a few more, for the Boast
 ending. When the tune changes, the old one fades out as the new one fades in. They all go round and
 round, except the very last one: it's marked `once`, so it's played to its final chord and stops.
 
+The page in `music/` plays every tune of the first two games from these same files. It shows the notes
+as a picture, says when each tune plays, and lets you switch the instruments off one by one.
+
 Every note has to start at exactly the right moment, but a browser is often busy with something
 else. So the game always plans about a fifth of a second ahead, and hands the notes to the browser's
 audio system early. That has a very precise clock of its own.

@@ -35,4 +35,6 @@ def open_game(browser, root=ROOT, script=None, clock=False, **options):
     if script:
         page.add_init_script(script)
     page.goto((Path(root) / "index.html").as_uri())
+    if clock:
+        page.clock.pause_at(5)   # installed, it still runs by itself; 5 seconds in, so after the page has loaded
     return page

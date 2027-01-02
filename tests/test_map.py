@@ -54,11 +54,12 @@ def test_walking_there(live, start):
         live.wait_for_function("r=>state.room===r&&!busy", arg=room, timeout=10000)
 
 
-def test_on_the_map_there_are_no_verbs_and_no_names(live):
+def test_on_the_map_there_are_no_verbs_no_pockets_and_no_names(live):
     """Where the docks' name used to be written, there is none."""
-    live.evaluate("start(newState(),false);goTo('island')")
+    live.evaluate("start(newState(),false);take('stick');goTo('island')")
     live.wait_for_function("document.documentElement.classList.contains('map')")
     assert not live.is_visible(".verb >> text=Push")
+    assert not live.is_visible(".item")
     live.keyboard.press("KeyD")   # Push, elsewhere
     assert live.evaluate("verb") == "walk"
     live.evaluate("speech=null;fade=0;Screen.out.clearRect(0,0,cv.width,cv.height);frame(performance.now())")
@@ -68,6 +69,7 @@ def test_on_the_map_there_are_no_verbs_and_no_names(live):
     live.evaluate("goTo('dock')")
     live.wait_for_function("!document.documentElement.classList.contains('map')")
     assert live.is_visible(".verb >> text=Push")
+    assert live.is_visible(".item")
 
 
 @pytest.mark.parametrize("room,x", [("beach", 319), ("dock", 0), ("jungle", 0)])

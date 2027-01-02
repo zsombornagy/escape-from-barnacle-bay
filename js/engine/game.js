@@ -52,7 +52,7 @@ function frame(now){
     drawRoom(ROOMS[GAME.titleRoom],now);
   }
   tintWindow(state?room():ROOMS[GAME.titleRoom]);
-  const onMap=!!(state&&room().paths);   // up there he only walks: no verbs
+  const onMap=!!(state&&room().paths);   // up there he only walks: no verbs, no pockets
   if(onMap!==document.documentElement.classList.contains('map'))document.documentElement.classList.toggle('map',onMap);
   requestAnimationFrame(frame);
 }
